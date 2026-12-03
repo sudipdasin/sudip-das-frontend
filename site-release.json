@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-preview-v3.65.0-cosmic-neon",
+  "release": "personal-preview-v3.65.1-cosmic-neon",
   "stage": "candidate",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
@@ -11,7 +11,7 @@
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Neon orbital labels no broken words, responsive navigation and deterministic Smart Landing; Cosmic stability preserved",
-  "verification": "Source tests: seven themes x four viewport widths; zero horizontal overflow; 820px menu functional; Neon labels restored at desktop; eight mobile Neon caption collision tests pass; exact branch deployment/regression validation required before production.",
+  "fix": "Cosmic stable portrait, Neon no-split orbit labels and dock-readiness gating, responsive cross-theme tablet menu",
+  "verification": "28 browser layout/theme-width cases; 60 ten-language Cosmic/Neon layout cases; 8 mobile orbit-caption clearances; 6 width initial-to-settled orbit readiness tests. Localhost Turnstile 110200 excluded from UI-only QA. Not deployed production. Source-commit test and Central Vault restore required.",
   "sourcePreviewBranch": "fix/cosmic-satellites-v363-20261203"
 }
