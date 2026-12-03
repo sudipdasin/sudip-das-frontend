@@ -15,3 +15,10 @@ Cloudflare `masterci-vault-worker` live `/check` returned `ok:true`; GitHub App 
 ## RC29 blocked transfer checkpoint — 2026-12-03
 
 The MasterCI protected uploader implementation was committed and successfully exercised against the existing 19,026,302-byte encrypted portfolio staging. Vercel refused the production upload-backend deployment with a specific **HTTP 402** free API-deployments-per-day quota response. The backend did not deploy; no Vault backup branch/release was created; no owner-key restore was performed. Temporary transfer secrets were disabled and the staging bridge stopped without changing production. [MasterCI RC29 attempt](https://github.com/sudipdasin/CI-Master-Control/blob/feat/rc29-live-vault-transfer-20261203/docs/RC29_LIVE_VAULT_TRANSFER_ATTEMPT_20261203.md). Do not mark online Vault backup or recovery as complete.
+
+## Cloudflare-only Central Vault policy (owner correction, 2026-12-03)
+
+The owner expressly ruled out Vercel as the hosted backup/restore executor. MasterCI uses the existing protected Cloudflare `masterci-vault-worker` and Cloudflare Access with its dedicated Vault-only GitHub App; GitHub Central Backup Vault remains the ciphertext destination. The RC29 Vercel uploader is superseded. Do not redeploy it or interpret Vercel quotas as Cloudflare infrastructure blockers.
+
+A candidate on MasterCI `feat/cloudflare-only-vault-transfer-20261203` supports short, signed upload plans, encrypted 64-KiB Git blob chunks, independent Vault readback, immutable catalog refs and owner-local RSA/AES-GCM restore. No source writer credential is introduced into the site. Existing staged encrypted artifacts remain intact; **the candidate has not yet been deployed to Cloudflare and no real owner-certified Vault restore exists**. Keep all website production/promotions gated accordingly. [Cloudflare runbook](https://github.com/sudipdasin/CI-Master-Control/blob/feat/cloudflare-only-vault-transfer-20261203/docs/CLOUDFLARE_ONLY_VAULT_CUTOVER_20261203.md).
+
