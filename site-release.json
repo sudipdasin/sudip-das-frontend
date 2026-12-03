@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-preview-v3.63.0-cosmic",
+  "release": "personal-preview-v3.64.0-cosmic-stable",
   "stage": "candidate",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
@@ -11,6 +11,7 @@
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Restore Cosmic circular orbit satellites, with collision-aware responsive positioning",
-  "verification": "Exact feature-branch browser tests: eight responsive widths and 33 localization/isolation cases passed; offsite RC27 vault gate pending. Production remains v3.62.1."
+  "fix": "Cosmic portrait stage geometric stability, original-sized circular badges and caption-safe positioning",
+  "verification": "390px stable 351px art & 274px portrait; 8 widths stable / 0 circle-caption collisions / 0 overflow; 33 locale-isolation cases passed. Live production remains v3.62.1 until central vault recovery gate satisfied.",
+  "sourcePreviewBranch": "fix/cosmic-satellites-v363-20261203"
 }
