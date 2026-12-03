@@ -1,0 +1,44 @@
+/* Neon v3.65 — repair split-word orbital labels.
+   Scoped to Neon Studio; preserve rings, glyphs, color and theme identity. */
+@media (min-width: 651px) {
+ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]>.ws-orbit-chip[data-orbit-dock] {
+  width:max-content!important;
+  max-width:none!important;
+  min-width:0!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+ }
+ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]>.ws-orbit-chip[data-orbit-dock]>.ws-orbit-label {
+  display:inline-block!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  line-height:1.25!important;
+ }
+ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]>.ws-orbit-chip[data-orbit-dock="center"]>.ws-orbit-label{
+  display:none!important;
+ }
+}
+/* Keep tablet/laptop portrait legible; never shrink art just to meet
+   artificial one-screen smart-landing height targets. */
+@media (min-width:651px) and (max-width:1099px) {
+ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero>.hero-art {
+  zoom:1!important;
+  max-width:560px!important;
+  width:min(100%,560px)!important;
+ }
+}
+/* At widths <=650px, preserve the approved icon-only mobile orbit. */
+@media(max-width:650px){
+ /* Prevent the last satellite from touching the Neon nameplate. */
+ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]>.ws-orbit-chip[data-pos="e"]{
+  translate:14px -10px!important;
+ }
+}
