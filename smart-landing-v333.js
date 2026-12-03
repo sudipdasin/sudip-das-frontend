@@ -21,6 +21,16 @@ const plugin={id:'smart-landing',version:'3.37.0',priority:20,dependsOn:['hero',
   if(!active||!hero)return;
   const viewport=Math.floor(global.visualViewport?.height||global.innerHeight||0);
   if(!viewport)return;
+  // Cosmic must not enter the viewport-height feedback loop: the portrait
+  // stage has a fixed responsive geometry, while other themes retain
+  // adaptive normal/compact/tight evaluation unchanged.
+  if(root.dataset.theme==='design-2'){
+   const mode=(global.innerWidth||0)<=1040?'tight':'normal';
+   if(root.getAttribute(fitMarker)!==mode)root.setAttribute(fitMarker,mode);
+   const bottom=measure();
+   fitResult={mode,bottom,viewport,overflow:Math.max(0,bottom-viewport),stable:'cosmic'};
+   return;
+  }
   let bottom=0,mode='fallback';
   for(const level of ['normal','compact','tight']){
    root.setAttribute(fitMarker,level);bottom=measure();
