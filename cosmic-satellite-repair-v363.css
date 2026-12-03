@@ -1,0 +1,27 @@
+/* Cosmic-only circular satellites. Shared hero-profile-v353 text-pill rules
+   previously overrode this theme's round icon medallions. */
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]{
+ --cosmic-satellite-size:54px;
+}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock]{
+ box-sizing:border-box!important;display:grid!important;place-items:center!important;
+ flex:none!important;width:var(--cosmic-satellite-size)!important;
+ min-width:var(--cosmic-satellite-size)!important;max-width:var(--cosmic-satellite-size)!important;
+ height:var(--cosmic-satellite-size)!important;min-height:var(--cosmic-satellite-size)!important;max-height:var(--cosmic-satellite-size)!important;
+ padding:0!important;overflow:visible!important;white-space:nowrap!important;overflow-wrap:normal!important;
+ font:750 var(--cosmic-glyph-size,24px)/1 system-ui,sans-serif!important;text-align:center!important;
+ color:#f1faff!important;background:linear-gradient(140deg,#173e88,#172451 56%,#291951)!important;
+ border:2px solid #85d7ff!important;border-radius:50%!important;
+ box-shadow:0 0 0 3px #0a18448f,0 4px 20px #052768a8,inset 0 1px 9px #7c8cff55!important;
+ position:absolute!important;left:var(--cosmic-badge-x,var(--orbit-dock-x))!important;
+ top:var(--cosmic-badge-y,var(--orbit-dock-y))!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;z-index:9!important;
+}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"],
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"],
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="center"]{
+ transform:translate(-50%,-50%)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="design-2"] .hero-art .ws-orbit-chip{animation:none!important;transition:none!important}
+}
