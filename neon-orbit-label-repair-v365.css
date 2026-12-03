@@ -42,3 +42,26 @@
   translate:14px -10px!important;
  }
 }
+@media(min-width:1200px) and (max-width:1399px){
+ /* Keep the Creative satellite clear of the left CTA panel at 1280px.
+    Two complete words on two lines are preferable to arbitrary splitting. */
+ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]>.ws-orbit-chip[data-pos="d"]>.ws-orbit-label{
+  white-space:normal!important;
+  min-width:75px!important;
+  width:75px!important;
+  max-width:75px!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  text-align:right!important;
+ }
+}
+/* Applies to all viewports: avoid first-paint misdocked badges. */
+@media (min-width:1px){
+ /* Avoid the briefly incorrect five-right-badges first paint while the
+    existing renderer establishes the actual ring geometry. */
+ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero>.hero-art:not([data-neon-orbit-ready="true"])>.ws-orbit-chip[data-pos]{
+   visibility:hidden!important;
+   opacity:0!important;
+ }
+}
