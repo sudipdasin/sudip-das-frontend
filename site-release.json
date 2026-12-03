@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-preview-v3.64.0-cosmic-stable",
+  "release": "personal-preview-v3.65.0-cosmic-neon",
   "stage": "candidate",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
@@ -11,7 +11,7 @@
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Cosmic portrait stage geometric stability, original-sized circular badges and caption-safe positioning",
-  "verification": "390px stable 351px art & 274px portrait; 8 widths stable / 0 circle-caption collisions / 0 overflow; 33 locale-isolation cases passed. Live production remains v3.62.1 until central vault recovery gate satisfied.",
+  "fix": "Neon orbital labels no broken words, responsive navigation and deterministic Smart Landing; Cosmic stability preserved",
+  "verification": "Source tests: seven themes x four viewport widths; zero horizontal overflow; 820px menu functional; Neon labels restored at desktop; eight mobile Neon caption collision tests pass; exact branch deployment/regression validation required before production.",
   "sourcePreviewBranch": "fix/cosmic-satellites-v363-20261203"
 }
