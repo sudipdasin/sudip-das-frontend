@@ -1,0 +1,68 @@
+/* Cosmic v3.64 candidate: CSS-only stable portrait stage and medallions.
+   Do not mutate geometry in a ResizeObserver or rely on switching fit states.
+   Applied strictly to the Cosmic design-2 identity. */
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]{
+  --hp-w: min(77%, 355px, 45svh)!important;
+  box-sizing:border-box!important;
+  position:relative!important;
+  width:min(100%,560px)!important;
+  max-width:560px!important;
+  height:clamp(360px,90vw,550px)!important;
+  min-height:clamp(360px,90vw,550px)!important;
+  max-height:clamp(360px,90vw,550px)!important;
+  aspect-ratio:auto!important;
+  zoom:1!important;
+  transform:none!important;
+  align-self:center!important;
+  justify-self:center!important;
+  overflow:visible!important;
+  contain:layout!important;
+  isolation:isolate!important;
+}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.core{
+  top:45%!important;
+  width:var(--hp-w)!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-pos]{
+  display:grid!important;
+  box-sizing:border-box!important;
+  place-items:center!important;
+  flex:none!important;
+  position:absolute!important;
+  width:clamp(38px,3.7vw,52px)!important;
+  height:clamp(38px,3.7vw,52px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  font:700 clamp(18px,1.6vw,24px)/1 system-ui,sans-serif!important;
+  color:#f6fcff!important;
+  background:linear-gradient(145deg,#263d8c,#151a42 62%,#30185c)!important;
+  border:2px solid #8ad9ff!important;
+  border-radius:50%!important;
+  box-shadow:0 0 0 4px #0d1f4fa6,0 4px 16px #00104a99,inset 0 1px 8px #9bbaff55!important;
+  transform:translate(-50%,-50%)!important;
+  translate:none!important;rotate:none!important;
+  z-index:9!important;
+  right:auto!important;bottom:auto!important;
+  pointer-events:none!important;
+  animation:none!important;
+}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-pos="a"]{left:72%!important;top:8%!important}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-pos="b"]{left:93%!important;top:43%!important}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-pos="c"]{left:8%!important;top:66%!important}
+body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-pos="d"]{left:82%!important;top:77%!important}
+@media(max-width:600px){
+  body.ws-parity[data-theme="design-2"][data-theme="design-2"] main>.hero.hd-hero>.hero-art[data-hero-profile]{
+    --hp-w:min(77%,315px,43svh)!important;
+    height:clamp(330px,90vw,410px)!important;
+    min-height:clamp(330px,90vw,410px)!important;
+    max-height:clamp(330px,90vw,410px)!important;
+  }
+}
