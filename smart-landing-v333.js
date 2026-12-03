@@ -24,7 +24,7 @@ const plugin={id:'smart-landing',version:'3.37.0',priority:20,dependsOn:['hero',
   // Cosmic must not enter the viewport-height feedback loop: the portrait
   // stage has a fixed responsive geometry, while other themes retain
   // adaptive normal/compact/tight evaluation unchanged.
-  if(root.dataset.theme==='design-2'){
+  if(root.dataset.theme==='design-2'||root.dataset.theme==='neon-studio'){
    const mode=(global.innerWidth||0)<=1040?'tight':'normal';
    if(root.getAttribute(fitMarker)!==mode)root.setAttribute(fitMarker,mode);
    const bottom=measure();
