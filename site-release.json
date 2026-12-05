@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.62.1",
-  "stage": "production",
+  "release": "personal-neon-cosmic-preview-v3.63.0",
+  "stage": "preview",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
-  "sourcePreviewCommit": "afbc63bf051acca31f362f9466b643782680df00",
-  "previousProductionCommit": "0a879d993974d2833bed4a5e0b51bf589c059593",
+  "sourcePreviewCommit": "af3d621ea5409b85ed6f33397118ded691c386bf",
+  "previousProductionCommit": "af3d621ea5409b85ed6f33397118ded691c386bf",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
-  "ownerManualApproval": true,
+  "ownerManualApproval": false,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Enable public visitor presentation engines separately from private request preview mode",
-  "verification": "Source-level guard and asset checks; real browser parity not verified"
+  "fix": "Neon Studio and Cosmic visible section content and compact responsive Experience/Capabilities/Contact flow",
+  "verification": "Source-level assertions and preview HTTP checks pending; not production/browser certified"
 }
