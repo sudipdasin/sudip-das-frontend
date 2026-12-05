@@ -1,0 +1,104 @@
+/* v3.71.0 — Neon Studio / Cosmic viewport-background continuity.
+ * The hero lives in a constrained .wrap; decorative .theme-scene and legacy
+ * pseudo elements were anchored to that smaller content box. Render the scene
+ * and its atmosphere from the viewport center, on BOTH halves, independent
+ * of the two-column text/portrait grid. Do not touch other themes.
+ */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero {
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+}
+/* Full-bleed independent scene, never a half-width art-column background. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero>.theme-scene {
+  box-sizing:border-box!important;
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:0!important;
+  bottom:0!important;
+  width:100vw!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:100%!important;
+  margin:0!important;
+  transform:translateX(-50%)!important;
+  translate:none!important;
+  overflow:hidden!important;
+  border-radius:0!important;
+  pointer-events:none!important;
+  z-index:0!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+/* Preserve the supplied theme artwork but fill its full-width scene. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero>.theme-scene>img {
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  pointer-events:none!important;
+}
+/* Establish opaque full-width night material behind every scene and effect.
+ * Stops unrelated body gradients showing as a blank right-hand rectangle.
+ * Existing animated ring / starlight / wave layers stay above this surface. */
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero::before {
+  content:""!important;
+  position:absolute!important;
+  inset:-2px calc(50% - 50vw) -2px!important;
+  width:auto!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 77% 37%,rgba(0,189,235,.30),transparent 45%),
+    radial-gradient(ellipse at 20% 75%,rgba(83,74,225,.21),transparent 52%),
+    linear-gradient(100deg,rgba(2,15,38,.50),rgba(5,24,57,.20) 55%,rgba(3,17,47,.35)),
+    url("neon-horizon.svg") center bottom / cover no-repeat,
+    linear-gradient(120deg,#031128,#092b4a 48%,#05162e)!important;
+  opacity:1!important;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero::before {
+  content:""!important;
+  position:absolute!important;
+  inset:-2px calc(50% - 50vw) -2px!important;
+  width:auto!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(circle at 9% 22%,#bdd5ffb0 1px,transparent 2px),
+    radial-gradient(circle at 28% 74%,#8ebaff91 1px,transparent 2px),
+    radial-gradient(circle at 78% 19%,#e0c7ffa3 1px,transparent 2px),
+    radial-gradient(circle at 93% 65%,#a1e8ffad 1px,transparent 2px),
+    radial-gradient(ellipse at 77% 42%,rgba(86,86,207,.37),transparent 48%),
+    radial-gradient(ellipse at 22% 66%,rgba(68,91,198,.24),transparent 55%),
+    linear-gradient(112deg,#06112d,#15224f 48%,#071a3a)!important;
+  opacity:1!important;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero>.hero-text,
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero>.hero-art {
+  position:relative!important;
+  z-index:2!important;
+}
+/* Match viewport coverage for the original moving light trace. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero::after {
+  left:calc(50% - 50vw)!important;
+  right:calc(50% - 50vw)!important;
+  width:auto!important;
+}
+/* Decorative scene remains inert for reduced motion and when atmosphere off.
+ * Do not hide static artwork: Off must not create a blank half of the site. */
+@media(prefers-reduced-motion:reduce) {
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+   main#top>.hero.hd-hero>.theme-scene {animation:none!important}
+}
+@media(forced-colors:active) {
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+   main#top>.hero.hd-hero::before {background:Canvas!important}
+}
