@@ -202,3 +202,59 @@ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero::after{opacity:.53!i
       min-height:clamp(340px,95vw,435px)!important;
   }
 }
+
+/* Neon header: at tablet widths the five inline links exceeded the viewport
+ * by 8–30px. Focus on a right-side control could then make the page appear
+ * horizontally displaced. Use the existing working hamburger interaction,
+ * without changing desktop navigation or the other themes. */
+@media (min-width:601px) and (max-width:920px) {
+  body.ws-parity[data-theme="neon-studio"] .topbar .nav {
+    box-sizing:border-box!important;
+    width:calc(100% - 32px)!important;
+    max-width:100%!important;
+    min-width:0!important;
+    flex-wrap:wrap!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    padding-block:10px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] .topbar .nav > .navlinks {
+    display:none!important;
+    position:absolute!important;
+    top:calc(100% - 1px)!important;
+    left:0!important;
+    right:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    padding:12px!important;
+    z-index:95!important;
+    background:#061c31f8!important;
+    border:1px solid #3dd6eb77!important;
+    border-radius:0 0 14px 14px!important;
+    box-shadow:0 22px 40px #0009!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:3px!important;
+    overflow-y:auto!important;
+    max-height:calc(100dvh - 100px)!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] .topbar .nav > .navlinks.open {
+    display:flex!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] .topbar .nav > .navlinks.open a {
+    width:100%!important;
+    min-height:42px!important;
+    box-sizing:border-box!important;
+    white-space:normal!important;
+    padding:11px 13px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] .topbar .nav > #mobile-menu {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:44px!important;
+    min-height:44px!important;
+    flex:0 0 44px!important;
+    order:8!important;
+  }
+}
