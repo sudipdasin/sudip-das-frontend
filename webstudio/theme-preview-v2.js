@@ -21,6 +21,27 @@ try {
    exit.textContent='Exit preview';
    ribbon.append(label,exit);
    b.append(ribbon);
+   // Show the active preview in the actual theme chooser, not only as an overlay.
+   const chooser=document.getElementById('theme-select');
+   if(chooser){
+     let opt=Array.from(chooser.options).find(o=>o.value==='glass-canopy');
+     if(!opt){opt=document.createElement('option');opt.value='glass-canopy';opt.textContent='Glass Canopy · Preview';chooser.add(opt);}
+     chooser.value='glass-canopy';
+     chooser.addEventListener('change',()=>{
+       if(chooser.value==='glass-canopy'){
+         b.dataset.wsThemePack='glass-canopy';
+         if(!ribbon.isConnected)b.append(ribbon);
+       }else{
+         b.removeAttribute('data-ws-theme-pack');
+         b.removeAttribute('data-ws-theme-preview');
+         ribbon.remove();
+         const clean=new URL(window.location.href);
+         clean.searchParams.delete('ws_theme');
+         window.history.replaceState(window.history.state,'',clean.pathname+clean.search+clean.hash);
+       }
+     });
+   }
+
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});
  else render();
