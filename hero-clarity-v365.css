@@ -248,7 +248,7 @@ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero::after{opacity:.53!i
     white-space:normal!important;
     padding:11px 13px!important;
   }
-  body.ws-parity[data-theme="neon-studio"] .topbar .nav > #mobile-menu {
+  body.ws-parity[data-theme="neon-studio"] .topbar .nav > .menu {
     display:flex!important;
     align-items:center!important;
     justify-content:center!important;
