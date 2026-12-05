@@ -301,6 +301,8 @@ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero::after{opacity:.53!i
  * and had no accompanying labels. Keep the circular portrait and its
  * meaningful star-ring geometry; remove the stray UI-like floating pills. */
 body.ws-parity[data-theme="design-2"]
+ main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock],
+body.ws-parity[data-theme="design-2"]
  main>.hero.hd-hero>.hero-art>.ws-orbit-chip {
   display:none!important;
 }
