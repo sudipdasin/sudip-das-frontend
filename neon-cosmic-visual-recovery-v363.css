@@ -1,0 +1,169 @@
+/* WebStudio public portfolio visual recovery v3.63 PREVIEW — 2026-12-05
+ * Owner screenshots: long blank bands after portfolio, missing Experience /
+ * Capabilities / Contact text in full-page screenshots.
+ *
+ * The existing initial .reveal { opacity:0 } is driven by IntersectionObserver.
+ * A full-page screenshot and some browser scroll/restore states do not trigger
+ * those intersections. These two themes must have robust readable content even
+ * without animation: progressive enhancement, never hidden-by-default.
+ *
+ * ONLY Neon Studio and Cosmic (design-2) are targeted. Keep the already
+ * approved 6-theme hero, portrait, navigation, galleries and source assets.
+ * No remote requests, scripts or private runtime configuration.
+ */
+@layer ws-visual-recovery {
+/* Intentionally empty: selectors below are unlayered to win against the
+ * existing unlayered style cascade. */
+}
+
+/* No essential visitor content may depend on a JS intersection/scroll event.
+ * Keep the original reveal class for compatibility but make content stable. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  main > section .reveal,
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  main > section .reveal.in {
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  translate:none!important;
+  filter:none!important;
+  transition:none!important;
+}
+
+/* Restore natural content flow. The screenshot showed >100vh of near-empty
+ * atmospheric color between actual section content and the footer. Decorative
+ * overlays must not dictate the section's block height. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  main > :is(#about,#projects,#experience,#capabilities,#contact) {
+  min-height:0!important;
+  height:auto!important;
+  padding-block:clamp(46px,5.3vw,82px)!important;
+  scroll-margin-top:94px;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  main > :is(#about,#projects,#experience,#capabilities,#contact) > .wrap {
+  position:relative;
+  min-width:0;
+  height:auto;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  :is(#about,#projects,#experience,#capabilities) > .wrap > .section-head {
+  margin-block:0 clamp(20px,2.7vw,37px)!important;
+  gap:clamp(14px,3vw,36px);
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  #experience .work-grid {
+  min-width:0;
+  grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
+  gap:clamp(22px,3vw,48px)!important;
+  align-items:start;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  #experience :is(.work-aside,.foundation-summary) {
+  min-width:0;
+  max-width:100%;
+  align-self:start;
+  opacity:1!important;
+  visibility:visible!important;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  #experience .work-aside {
+  position:relative!important;
+  top:auto!important;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  #capabilities .cap-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(10px,1.6vw,18px);
+  min-width:0;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  #capabilities .cap {
+  min-width:0;
+  overflow-wrap:anywhere;
+  padding:clamp(17px,2vw,26px);
+  min-height:0;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  #contact .contact-card {
+  height:auto;
+  min-height:0;
+  overflow-wrap:anywhere;
+  margin-block:0;
+}
+
+/* Neon Studio: crisp deep-blue/cyan materials without giant glossy blank
+ * backgrounds; make core experience and contribution cards recognizable. */
+body.ws-parity[data-theme="neon-studio"] #experience .foundation-summary,
+body.ws-parity[data-theme="neon-studio"] #capabilities .cap {
+  background:linear-gradient(145deg,rgba(10,43,65,.97),rgba(7,27,48,.98));
+  border:1px solid rgba(60,216,235,.34);
+  box-shadow:0 12px 34px rgba(0,16,35,.22);
+  border-radius:12px;
+}
+body.ws-parity[data-theme="neon-studio"] #experience .foundation-summary :is(h3,strong),
+body.ws-parity[data-theme="neon-studio"] #capabilities .cap h3 {
+  color:#f0fbff;
+}
+body.ws-parity[data-theme="neon-studio"] #capabilities .cap-num,
+body.ws-parity[data-theme="neon-studio"] #experience .foundation-pillar-index {
+  color:#54ebf1;
+}
+
+/* Cosmic/design-2: midnight-violet cards and distinct lavender/gold accents,
+ * rather than leaking Neon cyan surfaces into the experience. */
+body.ws-parity:is([data-theme="design-2"],[data-theme="cosmic"])
+  #experience .foundation-summary,
+body.ws-parity:is([data-theme="design-2"],[data-theme="cosmic"])
+  #capabilities .cap {
+  background:linear-gradient(145deg,rgba(35,28,78,.96),rgba(16,18,52,.98));
+  border:1px solid rgba(181,155,254,.35);
+  box-shadow:0 14px 42px rgba(6,6,33,.28);
+  border-radius:14px;
+}
+body.ws-parity:is([data-theme="design-2"],[data-theme="cosmic"])
+  #experience .foundation-summary :is(h3,strong),
+body.ws-parity:is([data-theme="design-2"],[data-theme="cosmic"])
+  #capabilities .cap h3 {
+  color:#f7f0ff;
+}
+body.ws-parity:is([data-theme="design-2"],[data-theme="cosmic"])
+  #capabilities .cap-num,
+body.ws-parity:is([data-theme="design-2"],[data-theme="cosmic"])
+  #experience .foundation-pillar-index {
+  color:#d5b5ff;
+}
+
+/* Tablet: 2-up contribution cards, experience naturally single-column. */
+@media(max-width:960px) {
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+    #experience .work-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:24px!important;
+  }
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+    #capabilities .cap-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+/* Mobile: remove oversized section padding and avoid narrow unreadable columns. */
+@media(max-width:600px) {
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+    main > :is(#about,#projects,#experience,#capabilities,#contact) {
+    padding-block:38px!important;
+    scroll-margin-top:75px;
+  }
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+    #capabilities .cap-grid {grid-template-columns:minmax(0,1fr);gap:11px}
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+    #experience .work-grid {grid-template-columns:minmax(0,1fr);gap:18px!important}
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+    #contact .contact-card {padding:clamp(20px,5vw,28px)!important}
+}
+/* Explicit focus feedback survives theme palette changes. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"],[data-theme="cosmic"])
+  :is(#experience,#capabilities,#contact) :is(a,button):focus-visible {
+  outline:3px solid var(--lime,#5ce8f6);
+  outline-offset:3px;
+}
