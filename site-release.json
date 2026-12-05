@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.66.0",
-  "stage": "production",
+  "release": "personal-preview-v3.67.0",
+  "stage": "preview",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
   "sourcePreviewCommit": "24db1e032a84c13f6a4215089a7137ff5289ef10",
-  "previousProductionCommit": "230f79a86ac39fc5b53357b36c931458c50e9dd1",
+  "previousProductionCommit": "95cd6530e050ac272c078b22a7f2088483a2c3bf",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
-  "ownerManualApproval": true,
+  "ownerManualApproval": false,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Owner screenshot-annotated Neon/Cosmic quality: restore Systems label; remove Cosmic orphan vertical badges; full-bleed atmospheric stars; non-clipping static skills row",
-  "verification": "18/18 Chromium candidate-source tests for two themes across nine widths passed (no horizontal overflow or runtime errors); verify actual production alias postdeployment"
+  "fix": "Hero width aligned with page on wide monitors. Cosmetic orbit restores original four labeled technology icons with native SVG for Cosmic; mobile legend below portrait.",
+  "verification": "Preview-first; browser tests and screenshot inspection required before live."
 }
