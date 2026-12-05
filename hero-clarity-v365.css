@@ -300,6 +300,12 @@ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero::after{opacity:.53!i
 /* Cosmic orbit is an actual skill diagram, not anonymous vertical pills.
  * The generator now makes native SVG glyphs + text. Preserve four readable,
  * evenly distributed labels around the profile while keeping the ring clear. */
+/* Prevent a visible first-paint jumble while the async hero profile engine
+ * computes real orbit docking coordinates (usually the next animation frame).
+ * Once data-orbit-dock is present, all four informational badges appear. */
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip:not([data-orbit-dock]) {
+  visibility:hidden!important;
+}
 @media(min-width:761px) {
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock] {
    display:flex!important;
