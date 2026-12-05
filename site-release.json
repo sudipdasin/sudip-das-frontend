@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.68.0",
-  "stage": "production",
+  "release": "personal-preview-v3.69.0",
+  "stage": "preview",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
   "sourcePreviewCommit": "6478f147ef5075fe11b7446ba5b81c5f7c808f0c",
-  "previousProductionCommit": "78b46915d903962975fb30181b146536b4542037",
+  "previousProductionCommit": "41cbdb18a747c21b5de09633270ae13a4facd4a4",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
-  "ownerManualApproval": true,
+  "ownerManualApproval": false,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Cosmic only: readable orbit skill labels, luminous connector nodes touching portrait rim not face, clarified round orbit outlines, mobile non-clipping two-column skill legend at zoom .46, suppress initial unordered badges",
-  "verification": "49/49 seven-theme Chromium candidate checks at 1897/1693/1440/1024/734/390/360px, all four Cosmic badges; tested portrait overlaps, overflow, label bounds, ticker bounds, connector nodes and dynamic orbit profile readiness. Requires independent production browser checks after deploy."
+  "fix": "Cosmic only: native icon centres positioned directly on actual outer SVG orbit contour, no fake detached connector dots, badges scaled to 22px/11.5px, moving dashed ring and comet stroke in Auto/Eco with explicit Off / reduced-motion respected",
+  "verification": "56/56 seven-theme eight-viewport Chromium candidate tests; measured icon-to-orbit anchors <=2.7px; observed stroke-dashoffset advance after paint; reduced-motion + Off stop animation. Independent production tests pending."
 }
