@@ -1,0 +1,261 @@
+/* Cosmic Reference Reconstruction 3.70.0 | actual live SVG/CSS design.
+ * Owner's approved visual benchmark: large cyan outer orbit, magenta portrait
+ * rim, spacious circular technology icons with separated labels, illuminated
+ * title panel, and genuine motion. Cosmic-only: every selector is scoped. */
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]{
+  box-sizing:border-box!important;
+  width:min(100%,610px)!important;
+  max-width:610px!important;
+  min-width:0!important;
+  height:630px!important;
+  min-height:630px!important;
+  zoom:1!important;
+  position:relative!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+  background:radial-gradient(ellipse 57% 54% at 50% 44%,rgba(93,67,211,.16),transparent 72%)!important;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.core{
+  top:45%!important;
+  z-index:8!important;
+  border:3px solid #36ebff!important;
+  box-shadow:0 0 0 5px rgba(207,76,255,.89),0 0 0 8px rgba(70,237,255,.38),0 0 27px 11px rgba(50,213,255,.28),0 0 67px rgba(126,63,246,.37)!important;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.hp-geometry{
+  opacity:.43!important;
+  z-index:6!important;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.portrait-caption{display:none!important}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.cosmic-reference-stage{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:block;
+  overflow:visible!important;
+  pointer-events:none!important;
+  z-index:9!important;
+  contain:layout style;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.cosmic-reference-stage[hidden]{display:none!important}
+.cosmic-reference-stage circle{fill:none;vector-effect:non-scaling-stroke}
+.cosmic-reference-stage .cosmic370-outer-halo{
+ stroke:#21d7ff;stroke-width:7;opacity:.24;filter:drop-shadow(0 0 12px #18dcff);
+}
+.cosmic-reference-stage .cosmic370-outer-ring{
+ stroke:url(#cosmic370Track);stroke-width:2.3;opacity:1;
+ filter:drop-shadow(0 0 4px rgba(22,228,255,.9));
+}
+.cosmic-reference-stage .cosmic370-outer-photon{
+ stroke:#dcffff;stroke-width:5.1;stroke-linecap:round;stroke-dasharray:1.3 98.7;
+ filter:drop-shadow(0 0 6px rgba(92,238,255,.92));opacity:.98;
+}
+.cosmic-reference-stage .cosmic370-inner-dashes{
+ stroke:#8bcfff;stroke-width:1.25;stroke-dasharray:1.2 2.7;opacity:.72;
+}
+.cosmic-reference-stage .cosmic370-violet-rim{
+ stroke:#db51ff;stroke-width:3.4;opacity:.93;
+ filter:drop-shadow(0 0 6px rgba(212,83,255,.76));
+}
+.cosmic-reference-stage .cosmic370-cyan-rim{
+ stroke:#2ae8ff;stroke-width:2.4;opacity:.96;
+ filter:drop-shadow(0 0 7px rgba(21,214,255,.8));
+}
+.cosmic-reference-stage .cosmic370-inner-light{
+ stroke:#e3f7ff;stroke-width:2.5;stroke-linecap:round;
+ stroke-dasharray:1.0 99;opacity:.9;
+ filter:drop-shadow(0 0 5px rgba(152,185,255,.8));
+}
+.cosmic-reference-stage .cosmic370-quiet-orbit{
+ stroke:#a596ff;stroke-width:1.2;stroke-dasharray:3 3.8;opacity:.32;
+}
+.cosmic-reference-stage .cosmic370-starlight{
+ fill:#bbfbff!important;stroke:#7ba6ff;stroke-width:1;opacity:.94;
+ filter:drop-shadow(0 0 5px rgba(145,204,255,.9));
+}
+@keyframes cosmic370-travel{to{stroke-dashoffset:-100}}
+@keyframes cosmic370-travel-reverse{to{stroke-dashoffset:100}}
+@keyframes cosmic370-star-pulse{50%{opacity:.28}}
+@media(prefers-reduced-motion:no-preference){
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]:not([data-hero-atmosphere="off"]) .cosmic370-outer-photon{animation:cosmic370-travel 14s linear infinite}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]:not([data-hero-atmosphere="off"]) .cosmic370-inner-light{animation:cosmic370-travel-reverse 20s linear infinite}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]:not([data-hero-atmosphere="off"]) .cosmic370-inner-dashes{animation:cosmic370-travel 56s linear infinite}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]:not([data-hero-atmosphere="off"]) .cosmic370-star-a{animation:cosmic370-star-pulse 4.7s ease-in-out infinite}
+}
+/* Reuse the existing skill/icon data, but draw large circular markers on
+ * the NEW wider outer orbit. Skill text sits beyond, not ON, the ring. */
+@media(min-width:761px){
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-cosmic370-side]{
+   display:flex!important;
+   position:absolute!important;
+   left:var(--cosmic370-x)!important;
+   top:var(--cosmic370-y)!important;
+   right:auto!important;bottom:auto!important;
+   margin:0!important;translate:none!important;
+   width:max-content!important;max-width:none!important;min-width:0!important;
+   min-height:0!important;height:auto!important;
+   padding:0!important;gap:10px!important;
+   align-items:center!important;
+   justify-content:flex-start!important;
+   flex-wrap:nowrap!important;
+   overflow:visible!important;
+   background:transparent!important;border:0!important;
+   border-radius:0!important;box-shadow:none!important;
+   color:#eff6ff!important;
+   font:650 clamp(12px,.93vw,15px)/1.22 system-ui,sans-serif!important;
+   letter-spacing:.003em!important;
+   text-shadow:0 1px 8px #060c28!important;
+   z-index:20!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-cosmic370-side="left"]{
+   flex-direction:row-reverse!important;
+   transform:translate(calc(-100% + 23px),-50%)!important;
+   text-align:right!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-cosmic370-side="right"]{
+   flex-direction:row!important;
+   transform:translate(-23px,-50%)!important;
+   text-align:left!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip:not([data-cosmic370-side]){visibility:hidden!important}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-glyph{
+   display:grid!important;place-items:center!important;
+   flex:0 0 46px!important;
+   width:46px!important;height:46px!important;
+   box-sizing:border-box!important;
+   border:2px solid #2aeaff!important;
+   border-radius:50%!important;
+   background:radial-gradient(circle at 34% 26%,#0f6072,#061a43 68%,#070e2c)!important;
+   box-shadow:0 0 0 3px rgba(36,180,255,.17),0 0 17px rgba(25,219,255,.63),inset 0 0 16px rgba(26,208,255,.12)!important;
+   color:#5df9ff!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-glyph svg{
+   width:24px!important;height:24px!important;stroke:currentColor!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-label{
+   display:block!important;
+   position:relative!important;flex:0 0 auto!important;
+   width:max-content!important;max-width:145px!important;
+   min-width:0!important;overflow:visible!important;
+   white-space:normal!important;word-break:normal!important;
+   overflow-wrap:normal!important;text-wrap:balance!important;
+   font:inherit!important;color:#f4f8ff!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-label::after{
+   content:"";display:block;
+   height:2px;width:65%;margin-top:5px;
+   background:linear-gradient(90deg,#24e8f7,#a751fa);
+   box-shadow:0 0 8px rgba(89,197,255,.42);
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-cosmic370-side="left"]>.ws-orbit-label::after{margin-left:auto}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip::before,
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip::after{display:none!important;content:none!important}
+}
+/* Prominent accessible nameplate is placed using the measured ring radius. */
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.cosmic-reference-nameplate{
+ position:absolute!important;transform:translateX(-50%)!important;
+ box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;
+ width:min(330px,70%)!important;
+ min-height:63px!important;
+ padding:9px 22px!important;
+ border:2px solid #31eaff!important;border-radius:24px!important;
+ background:linear-gradient(108deg,rgba(8,22,64,.96),rgba(19,38,90,.96))!important;
+ box-shadow:0 0 16px rgba(31,223,255,.41),inset 0 0 20px rgba(69,140,255,.14)!important;
+ color:white!important;z-index:24!important;
+ pointer-events:none!important;text-align:center!important;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.cosmic-reference-nameplate[hidden]{display:none!important}
+.cosmic-reference-nameplate strong{
+ display:block!important;color:#f9fbff!important;
+ font:750 clamp(17px,1.58vw,24px)/1.12 system-ui,sans-serif!important;
+ letter-spacing:-.035em!important;
+}
+.cosmic-reference-nameplate span{
+ display:block!important;color:#9aeaff!important;
+ font:500 clamp(10px,.89vw,13px)/1.4 system-ui,sans-serif!important;
+ letter-spacing:.018em!important;margin-top:3px!important;
+}
+body.ws-parity[data-theme="design-2"] main>.hero.hd-hero::before{
+ background:
+ radial-gradient(ellipse at 64% 37%,rgba(59,73,183,.23),transparent 45%),
+ radial-gradient(ellipse at 92% 90%,rgba(90,30,168,.17),transparent 47%),
+ radial-gradient(circle at 6% 23%,rgba(136,244,255,.83) 1px,transparent 2px),
+ radial-gradient(circle at 93% 17%,rgba(185,169,255,.76) 1px,transparent 2px),
+ linear-gradient(112deg,#07132d 0%,#10183c 46%,#071735 100%)!important;
+}
+@media(min-width:761px) and (max-width:1199px){
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]{
+  width:min(100%,620px)!important;max-width:620px!important;
+  height:680px!important;min-height:680px!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.core{top:42%!important}
+}
+@media(max-width:760px){
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]{
+  width:min(100%,560px)!important;max-width:560px!important;
+  height:clamp(610px,100vw,750px)!important;
+  min-height:clamp(610px,100vw,750px)!important;
+  zoom:1!important;margin-bottom:0!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.core{top:36%!important}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.cosmic-reference-nameplate{
+  width:min(240px,75%)!important;min-height:56px!important;padding:7px 12px!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-cosmic370-side]{
+  position:absolute!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;
+  transform:none!important;translate:none!important;
+  left:3%!important;top:calc(100% - 110px)!important;
+  width:45%!important;max-width:45%!important;
+  height:46px!important;min-height:46px!important;
+  padding:4px 7px!important;gap:7px!important;
+  flex-direction:row!important;
+  font:650 clamp(10px,2.65vw,13px)/1.12 system-ui,sans-serif!important;
+  background:rgba(9,26,62,.91)!important;
+  border:1px solid rgba(77,206,255,.43)!important;
+  border-radius:12px!important;
+  box-shadow:0 3px 10px rgba(4,10,34,.23)!important;
+  overflow:hidden!important;z-index:24!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-pos="b"],
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-pos="d"]{left:52%!important}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-pos="c"],
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-pos="d"]{top:calc(100% - 56px)!important}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-glyph{
+  flex:0 0 31px!important;width:31px!important;height:31px!important;
+  display:grid!important;place-items:center!important;
+  border:1.5px solid #39e1ff!important;border-radius:50%!important;
+  background:#071a40!important;box-shadow:0 0 9px #24cfff67!important;color:#62f3ff!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-glyph svg{width:17px!important;height:17px!important}
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-label{
+  display:block!important;max-width:calc(100% - 38px)!important;
+  flex:1 1 auto!important;white-space:normal!important;overflow:visible!important;
+  overflow-wrap:normal!important;line-height:1.15!important;font:inherit!important;color:#edf6ff!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip>.ws-orbit-label::after{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art .cosmic-reference-stage :is(.cosmic370-outer-photon,.cosmic370-inner-light,.cosmic370-inner-dashes,.cosmic370-starlight){animation:none!important}
+}
+@media(forced-colors:active){
+ body.ws-parity[data-theme="design-2"] .cosmic-reference-stage circle{stroke:CanvasText!important;filter:none!important}
+ body.ws-parity[data-theme="design-2"] .cosmic-reference-nameplate{border-color:CanvasText!important}
+}
+
+/* At 761–1550px the label beside the southeast node must wrap, not cross
+ * the viewport edge or collide with the next section. */
+@media(min-width:761px) and (max-width:1550px){
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-pos="d"]>.ws-orbit-label{
+  max-width:112px!important;
+ }
+}
+
+/* The reconstruction is impossible to display in non-Cosmic themes even
+ * during an asynchronous plugin/theme transition. */
+body:not([data-theme="design-2"]) .hero-art>.cosmic-reference-stage,
+body:not([data-theme="design-2"]) .hero-art>.cosmic-reference-nameplate{
+ display:none!important;
+}
