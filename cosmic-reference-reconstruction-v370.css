@@ -244,3 +244,11 @@ body.ws-parity[data-theme="design-2"] main>.hero.hd-hero::before{
  body.ws-parity[data-theme="design-2"] .cosmic-reference-stage circle{stroke:CanvasText!important;filter:none!important}
  body.ws-parity[data-theme="design-2"] .cosmic-reference-nameplate{border-color:CanvasText!important}
 }
+
+/* At 761–1550px the label beside the southeast node must wrap, not cross
+ * the viewport edge or collide with the next section. */
+@media(min-width:761px) and (max-width:1550px){
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-cosmic-reference="on"]>.ws-orbit-chip[data-pos="d"]>.ws-orbit-label{
+  max-width:112px!important;
+ }
+}
