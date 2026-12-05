@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.68.0",
+  "release": "personal-live-v3.69.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
-  "sourcePreviewCommit": "6478f147ef5075fe11b7446ba5b81c5f7c808f0c",
-  "previousProductionCommit": "78b46915d903962975fb30181b146536b4542037",
+  "sourcePreviewCommit": "8359cc84effe3c40c657b5085a89eb9ceb6dac8e",
+  "previousProductionCommit": "41cbdb18a747c21b5de09633270ae13a4facd4a4",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Cosmic only: readable orbit skill labels, luminous connector nodes touching portrait rim not face, clarified round orbit outlines, mobile non-clipping two-column skill legend at zoom .46, suppress initial unordered badges",
-  "verification": "49/49 seven-theme Chromium candidate checks at 1897/1693/1440/1024/734/390/360px, all four Cosmic badges; tested portrait overlaps, overflow, label bounds, ticker bounds, connector nodes and dynamic orbit profile readiness. Requires independent production browser checks after deploy."
+  "fix": "Cosmic only: four native SVG bubble centres on computed outer orbit (<=2.7px center error); reduced 22px glyph and 10-11.5px labels; remove fake detached connectors; animate actual round ring and comet stroke even in Auto/Eco; Off and reduced-motion disable animation",
+  "verification": "56/56 Chromium candidate theme/width checks, independent animated frame offsets measured after rendering, off/reduced-motion verified. Live production verification pending."
 }
