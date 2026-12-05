@@ -1,0 +1,136 @@
+/* WebStudio v3.72 — actual visible full-viewport Neon/Cosmic atmosphere.
+ * Root-cause correction: earlier theme-scene remained opacity:.32 and z-index:-2
+ * (webstudio-visual-port.css), underneath a second ::before full-bleed backdrop.
+ * v3.71 resized that almost-invisible layer but did not change paint order.
+ * This layer is drawn above the static backdrop, BELOW the text and portrait.
+ * A CSS-only ambient layer adds visible motion on both halves, safely disabled
+ * when Atmosphere is Off/Eco or reduced motion is requested.
+ */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+  main#top>.hero.hd-hero>.theme-scene {
+  z-index:1!important;
+  opacity:1!important;
+  display:block!important;
+  isolation:isolate!important;
+  visibility:visible!important;
+  pointer-events:none!important;
+  background:linear-gradient(95deg,rgba(5,31,76,.12),rgba(12,40,94,.24) 57%,rgba(39,64,132,.23))!important;
+}
+/* Show the authentic existing landscape reference across the full viewport.
+ * Hide inactive theme media, without introducing new assets/network requests. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+  main#top>.hero.hd-hero>.theme-scene>img {
+  z-index:0!important;
+  opacity:0!important;
+  display:block!important;
+  visibility:visible!important;
+}
+body.ws-parity[data-theme="neon-studio"]
+  main#top>.hero.hd-hero>.theme-scene>img[data-scene="neon"] {
+  opacity:.85!important;
+}
+body.ws-parity[data-theme="design-2"]
+  main#top>.hero.hd-hero>.theme-scene>img[data-scene="cosmic"] {
+  opacity:.80!important;
+}
+/* Explicitly visible, native CSS moving atmospheric light.
+ * Wide gradient lights occur in BOTH 0-50% and 50-100% regions;
+ * the right edge is no longer entirely dependent on the narrow hero-art.
+ * All layers are decorative; no pointer interception, no canvas, no layout.
+ */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+  main#top>.hero.hd-hero>.theme-scene::before,
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+  main#top>.hero.hd-hero>.theme-scene::after {
+  content:""!important;
+  position:absolute!important;
+  display:block!important;
+  pointer-events:none!important;
+  inset:-8% -6%!important;
+  z-index:1!important;
+  border:0!important;
+  box-shadow:none!important;
+  will-change:transform;
+}
+body.ws-parity[data-theme="neon-studio"]
+  main#top>.hero.hd-hero>.theme-scene::before {
+  background:
+    radial-gradient(ellipse 37% 29% at 18% 48%,rgba(20,220,250,.27),transparent 92%),
+    radial-gradient(ellipse 41% 27% at 75% 42%,rgba(6,205,241,.31),transparent 94%),
+    radial-gradient(ellipse 33% 23% at 92% 73%,rgba(116,91,248,.22),transparent 95%),
+    linear-gradient(176deg,transparent 32%,rgba(10,199,233,.08) 55%,transparent 82%);
+  opacity:.83!important;
+  animation:ws372-neon-ambient 18s ease-in-out infinite alternate;
+}
+body.ws-parity[data-theme="design-2"]
+  main#top>.hero.hd-hero>.theme-scene::before {
+  background:
+    radial-gradient(ellipse 38% 31% at 15% 30%,rgba(83,99,240,.27),transparent 92%),
+    radial-gradient(ellipse 42% 32% at 72% 36%,rgba(123,88,236,.36),transparent 91%),
+    radial-gradient(ellipse 35% 25% at 93% 78%,rgba(11,207,249,.22),transparent 93%),
+    linear-gradient(170deg,transparent 27%,rgba(80,112,244,.12) 55%,transparent 83%);
+  opacity:.84!important;
+  animation:ws372-cosmic-ambient 24s ease-in-out infinite alternate;
+}
+body.ws-parity[data-theme="neon-studio"]
+  main#top>.hero.hd-hero>.theme-scene::after {
+  z-index:2!important;
+  inset:0!important;
+  opacity:.57!important;
+  background:
+    radial-gradient(circle at 10% 26%,rgba(122,250,255,.88) 1px,transparent 2px),
+    radial-gradient(circle at 39% 63%,rgba(140,234,255,.80) 1px,transparent 2px),
+    radial-gradient(circle at 67% 19%,rgba(112,234,255,.88) 1px,transparent 2px),
+    radial-gradient(circle at 88% 48%,rgba(140,247,255,.86) 1px,transparent 2px),
+    radial-gradient(ellipse 65% 15% at 67% 64%,rgba(11,225,243,.22),transparent 94%);
+  animation:ws372-photon-shift 32s linear infinite alternate;
+}
+body.ws-parity[data-theme="design-2"]
+  main#top>.hero.hd-hero>.theme-scene::after {
+  z-index:2!important;
+  inset:0!important;
+  opacity:.68!important;
+  background:
+    radial-gradient(circle at 13% 19%,rgba(228,226,255,.95) 1px,transparent 2px),
+    radial-gradient(circle at 35% 66%,rgba(159,232,255,.90) 1px,transparent 2px),
+    radial-gradient(circle at 59% 29%,rgba(222,196,255,.90) 1px,transparent 2px),
+    radial-gradient(circle at 82% 77%,rgba(149,225,255,.90) 1px,transparent 2px),
+    radial-gradient(circle at 95% 13%,rgba(216,201,255,.90) 1px,transparent 2px);
+  animation:ws372-photon-shift 37s linear infinite alternate;
+}
+@keyframes ws372-neon-ambient {
+  from{transform:translate3d(-1.2%,.6%,0) scale(1)}
+  to{transform:translate3d(1.8%,-1.1%,0) scale(1.045)}
+}
+@keyframes ws372-cosmic-ambient {
+  from{transform:translate3d(-1.1%,1.2%,0) scale(1)}
+  to{transform:translate3d(1.9%,-1.2%,0) scale(1.055)}
+}
+@keyframes ws372-photon-shift {
+  from{transform:translate3d(-.8%,0,0)}
+  to{transform:translate3d(1%,.8%,0)}
+}
+/* Keep the actual source photo + labels and the full-size left text panel above
+ * all decoration, including the HUD. This does not alter their dimensions. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero>.hero-text {z-index:35!important}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main#top>.hero.hd-hero>.hero-art {z-index:3!important}
+/* Auto/Cinematic/Balanced animate; Off/Eco and accessibility remain static. */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"]):is([data-atmosphere-tier="off"],[data-atmosphere-tier="eco"],[data-ws-motion="off"])
+ main#top>.hero.hd-hero>.theme-scene::before,
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"]):is([data-atmosphere-tier="off"],[data-atmosphere-tier="eco"],[data-ws-motion="off"])
+ main#top>.hero.hd-hero>.theme-scene::after {
+  animation:none!important;
+  will-change:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+  main#top>.hero.hd-hero>.theme-scene::before,
+ body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+  main#top>.hero.hd-hero>.theme-scene::after {animation:none!important;will-change:auto!important}
+}
+@media(forced-colors:active){
+ body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+  main#top>.hero.hd-hero>.theme-scene {display:none!important}
+}
