@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.66.0",
+  "release": "personal-live-v3.67.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
-  "sourcePreviewCommit": "24db1e032a84c13f6a4215089a7137ff5289ef10",
-  "previousProductionCommit": "230f79a86ac39fc5b53357b36c931458c50e9dd1",
+  "sourcePreviewCommit": "7b153320b66fffe958a086ca336f62fa0670cb1f",
+  "previousProductionCommit": "95cd6530e050ac272c078b22a7f2088483a2c3bf",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Owner screenshot-annotated Neon/Cosmic quality: restore Systems label; remove Cosmic orphan vertical badges; full-bleed atmospheric stars; non-clipping static skills row",
-  "verification": "18/18 Chromium candidate-source tests for two themes across nine widths passed (no horizontal overflow or runtime errors); verify actual production alias postdeployment"
+  "fix": "Widen Neon/Cosmic hero from 1450px to responsive max1760px to match full layout; reintroduce four fully labeled Cosmic SVG orbit badges with outside-portrait positioning and 2x2 mobile legend",
+  "verification": "12/12 two-theme collision/no-overflow checks (six widths); 28/28 cross-theme runtime checks (seven themes/four widths), close-up screenshot inspected; live postdeploy QA pending"
 }
