@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.67.0",
+  "release": "personal-live-v3.68.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
-  "sourcePreviewCommit": "7b153320b66fffe958a086ca336f62fa0670cb1f",
-  "previousProductionCommit": "95cd6530e050ac272c078b22a7f2088483a2c3bf",
+  "sourcePreviewCommit": "6478f147ef5075fe11b7446ba5b81c5f7c808f0c",
+  "previousProductionCommit": "78b46915d903962975fb30181b146536b4542037",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Widen Neon/Cosmic hero from 1450px to responsive max1760px to match full layout; reintroduce four fully labeled Cosmic SVG orbit badges with outside-portrait positioning and 2x2 mobile legend",
-  "verification": "12/12 two-theme collision/no-overflow checks (six widths); 28/28 cross-theme runtime checks (seven themes/four widths), close-up screenshot inspected; live postdeploy QA pending"
+  "fix": "Cosmic only: readable orbit skill labels, luminous connector nodes touching portrait rim not face, clarified round orbit outlines, mobile non-clipping two-column skill legend at zoom .46, suppress initial unordered badges",
+  "verification": "49/49 seven-theme Chromium candidate checks at 1897/1693/1440/1024/734/390/360px, all four Cosmic badges; tested portrait overlaps, overflow, label bounds, ticker bounds, connector nodes and dynamic orbit profile readiness. Requires independent production browser checks after deploy."
 }
