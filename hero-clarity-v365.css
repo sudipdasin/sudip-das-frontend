@@ -386,7 +386,28 @@ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::after {
    right:100%!important;
    width:76px!important;
-   background:linear-gradient(90deg,rgba(146,213,255,.12),rgba(186,181,255,.75))!important;
+   background:linear-gradient(90deg,rgba(146,213,255,.24),rgba(186,181,255,.9))!important;
+ }
+ /* Pinhead sits exactly at the end of the connector, so the labels read
+  * as destinations on a stellar orbit, not a row of floating controls. */
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip:is([data-orbit-dock="left"],[data-orbit-dock="right"])::before {
+   content:""!important;
+   display:block!important;
+   position:absolute!important;
+   top:calc(50% - 4px)!important;
+   width:8px!important;
+   height:8px!important;
+   border:1px solid rgba(235,226,255,.95)!important;
+   border-radius:50%!important;
+   background:#99d8ff!important;
+   box-shadow:0 0 0 3px rgba(117,106,237,.26),0 0 14px rgba(158,169,255,.75)!important;
+   pointer-events:none!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"]::before {
+   right:-39px!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::before {
+   left:-80px!important;
  }
 }
 /* Increase contrast on the genuine vector orbital paths without enlarging
