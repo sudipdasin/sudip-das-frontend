@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.64.0",
+  "release": "personal-live-v3.65.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
-  "sourcePreviewCommit": "7bd15cf418d43bec9c248e9fe8a118f52e615677",
-  "previousProductionCommit": "af3d621ea5409b85ed6f33397118ded691c386bf",
+  "sourcePreviewCommit": "dd6e09ffd38ea41b8256b00d8437ea898dfff457",
+  "previousProductionCommit": "c5d8c9042a06266df8b99d39d84924a0844919f1",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Neon Studio/Cosmic: remove opacity-zero reveal dependency and restore visible, responsive Experience, Capabilities and Contact sections",
-  "verification": "14/14 Chromium desktop+mobile simulated-change browser tests passed with no horizontal overflow/errors; live post-deployment visual and contact workflow still require verification"
+  "fix": "Neon Studio and Cosmic hero layout: legible orbital labels, icon-only intermediate viewport satellites, accessible Neon tablet navigation, clear/compact hero presentation",
+  "verification": "18/18 real Chromium HTML/CSS-injected layout tests passed on original public production for two themes across nine widths; menu interaction; unchanged portrait pixel sample; live postdeploy verification still pending"
 }
