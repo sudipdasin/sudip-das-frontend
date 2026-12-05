@@ -366,7 +366,7 @@ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit
  color:#f4f7ff!important;
 }
 /* Orbit pins are informational, not clickable buttons. Delicate radial
- * connectors tie each badge to its actual computed orbital anchor. */
+ * connectors stop at the portrait rim rather than crossing the face. */
 @media(min-width:761px) {
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"]::after,
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::after {
@@ -380,16 +380,16 @@ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"]::after {
    left:100%!important;
-   width:35px!important;
+   width:12px!important;
    background:linear-gradient(90deg,rgba(186,181,255,.75),rgba(146,213,255,.12))!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::after {
    right:100%!important;
-   width:76px!important;
+   width:13px!important;
    background:linear-gradient(90deg,rgba(146,213,255,.24),rgba(186,181,255,.9))!important;
  }
  /* Pinhead sits exactly at the end of the connector, so the labels read
-  * as destinations on a stellar orbit, not a row of floating controls. */
+  * as visual satellites along the portrait rim, not floating controls. */
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip:is([data-orbit-dock="left"],[data-orbit-dock="right"])::before {
    content:""!important;
    display:block!important;
@@ -404,10 +404,10 @@ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit
    pointer-events:none!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"]::before {
-   right:-39px!important;
+   right:-15px!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::before {
-   left:-80px!important;
+   left:-17px!important;
  }
 }
 /* Increase contrast on the genuine vector orbital paths without enlarging
