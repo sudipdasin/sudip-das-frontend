@@ -82,7 +82,7 @@
   art.dataset.cosmic370Ready='true';
  }
  const theme=document.getElementById('theme-select');
- theme?.addEventListener('change',schedule);
+ theme?.addEventListener('change',()=>{layout();schedule()});
  window.addEventListener('resize',schedule,{passive:true});
  window.addEventListener('orientationchange',schedule,{passive:true});
  window.addEventListener('ws-atmosphere-change',schedule);
@@ -91,7 +91,7 @@
  }
  observer=new MutationObserver(schedule);
  observer.observe(art,{childList:true,subtree:false});
- new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ new MutationObserver(()=>{layout();schedule()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
  document.fonts?.ready?.then(schedule).catch(()=>{});
  schedule();requestAnimationFrame(schedule);
 })();
