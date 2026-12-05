@@ -297,136 +297,139 @@ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero::after{opacity:.53!i
       line-height:1.3!important;
   }
 }
-/* Cosmic orbit is an actual skill diagram, not anonymous vertical pills.
- * The generator now makes native SVG glyphs + text. Preserve four readable,
- * evenly distributed labels around the profile while keeping the ring clear. */
-/* Prevent a visible first-paint jumble while the async hero profile engine
- * computes real orbit docking coordinates (usually the next animation frame).
- * Once data-orbit-dock is present, all four informational badges appear. */
+/* v3.69 | Cosmic true-orbit anchors — never use fake detached connectors.
+ * Geometry plugin already computes the exact outer SVG contour contact point
+ * in --orbit-dock-x/y; dock the middle of the 22px native SVG glyph THERE.
+ * The label extends away from the portrait. No JS timing/position hacks. */
 body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip:not([data-orbit-dock]) {
-  visibility:hidden!important;
+ visibility:hidden!important;
 }
 @media(min-width:761px) {
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock] {
    display:flex!important;
+   position:absolute!important;
    align-items:center!important;
    justify-content:flex-start!important;
    flex-direction:row!important;
    flex-wrap:nowrap!important;
-   gap:9px!important;
-   min-width:max-content!important;
+   box-sizing:border-box!important;
+   gap:5px!important;
    width:max-content!important;
+   min-width:0!important;
    max-width:none!important;
-   min-height:38px!important;
-   padding:4px 11px 4px 5px!important;
-   border:1px solid rgba(179,177,255,.54)!important;
+   min-height:29px!important;
+   height:auto!important;
+   padding:3px 7px 3px 3px!important;
+   border:1px solid rgba(183,179,255,.48)!important;
    border-radius:999px!important;
-   background:linear-gradient(116deg,rgba(16,22,56,.91),rgba(36,38,86,.88))!important;
-   box-shadow:0 8px 24px rgba(5,9,33,.34),0 0 12px rgba(151,150,255,.13)!important;
-   color:#f3e9ff!important;
-   font:650 clamp(12px,.88vw,14px)/1.2 var(--sans,system-ui)!important;
-   letter-spacing:.005em!important;
+   background:linear-gradient(110deg,rgba(20,27,65,.88),rgba(29,32,76,.83))!important;
+   box-shadow:0 4px 15px rgba(6,10,31,.28)!important;
+   color:#f0ecff!important;
+   font:600 clamp(10px,.66vw,11.5px)/1.24 var(--sans,system-ui)!important;
+   letter-spacing:.002em!important;
    white-space:nowrap!important;
-   z-index:8!important;
    overflow:visible!important;
+   z-index:8!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"] {
-   transform:translate(calc(-100% - 35px),-50%)!important;
    flex-direction:row-reverse!important;
-   padding:4px 5px 4px 10px!important;
+   padding:3px 3px 3px 7px!important;
+   transform:translate(calc(-100% + 15px),-50%)!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"] {
-   transform:translate(76px,-50%)!important;
+   transform:translate(-15px,-50%)!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="center"] {
    transform:translate(-50%,-50%)!important;
  }
 }
+/* Only the native technology icon is anchored on the visible outer orbit.
+ * There is no artificial pin/line offset that could detach at other widths. */
 body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip>.ws-orbit-glyph {
  display:grid!important;
  place-items:center!important;
- flex:0 0 29px!important;
- width:29px!important;
- height:29px!important;
- border:1px solid rgba(171,143,255,.57)!important;
+ flex:0 0 22px!important;
+ width:22px!important;
+ height:22px!important;
+ box-sizing:border-box!important;
+ border:1px solid rgba(173,185,255,.69)!important;
  border-radius:50%!important;
- background:radial-gradient(circle at 32% 25%,rgba(172,187,255,.45),rgba(55,53,119,.81))!important;
- box-shadow:inset 0 0 13px rgba(145,102,237,.25)!important;
- color:#ececff!important;
+ background:radial-gradient(circle at 30% 28%,rgba(146,177,249,.52),rgba(50,52,116,.89))!important;
+ box-shadow:0 0 8px rgba(162,160,255,.35)!important;
+ color:#e8edff!important;
 }
 body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip>.ws-orbit-glyph svg {
- width:16px!important;height:16px!important;stroke:currentColor!important;
+ width:13px!important;
+ height:13px!important;
+ stroke:currentColor!important;
 }
 body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip>.ws-orbit-label {
  display:inline-block!important;
  flex:0 0 auto!important;
  min-width:0!important;
- width:auto!important;
  max-width:none!important;
+ width:auto!important;
  overflow:visible!important;
  white-space:nowrap!important;
  overflow-wrap:normal!important;
  word-break:normal!important;
  font-size:inherit!important;
- line-height:1.3!important;
- color:#f4f7ff!important;
+ line-height:1.24!important;
+ color:#f2edff!important;
 }
-/* Orbit pins are informational, not clickable buttons. Delicate radial
- * connectors stop at the portrait rim rather than crossing the face. */
 @media(min-width:761px) {
- body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"]::after,
- body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::after {
-   content:""!important;
-   display:block!important;
-   position:absolute!important;
-   top:50%!important;
-   height:1px!important;
-   pointer-events:none!important;
-   opacity:.84!important;
- }
- body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"]::after {
-   left:100%!important;
-   width:12px!important;
-   background:linear-gradient(90deg,rgba(186,181,255,.75),rgba(146,213,255,.12))!important;
- }
- body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::after {
-   right:100%!important;
-   width:13px!important;
-   background:linear-gradient(90deg,rgba(146,213,255,.24),rgba(186,181,255,.9))!important;
- }
- /* Pinhead sits exactly at the end of the connector, so the labels read
-  * as visual satellites along the portrait rim, not floating controls. */
- body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip:is([data-orbit-dock="left"],[data-orbit-dock="right"])::before {
-   content:""!important;
-   display:block!important;
-   position:absolute!important;
-   top:calc(50% - 4px)!important;
-   width:8px!important;
-   height:8px!important;
-   border:1px solid rgba(235,226,255,.95)!important;
-   border-radius:50%!important;
-   background:#99d8ff!important;
-   box-shadow:0 0 0 3px rgba(117,106,237,.26),0 0 14px rgba(158,169,255,.75)!important;
-   pointer-events:none!important;
- }
- body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="left"]::before {
-   right:-15px!important;
- }
- body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock="right"]::before {
-   left:-17px!important;
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip::before,
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip::after {
+   content:none!important;
+   display:none!important;
  }
 }
-/* Increase contrast on the genuine vector orbital paths without enlarging
- * or altering the photograph. Scope to Cosmic round shape only. */
+/* The existing profile renderer draws one SVG contour family. Animate
+ * dashed photons ALONG those actual contours, not the photograph or badges.
+ * This lightweight CSS animation remains available in Auto/Eco mode even
+ * when heavy particles/JS animation have been disabled for performance. */
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile="round"] {
+ --hp-ink:#a9c3ff;
+ --hp-glow:#c5eaff;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile="round"] .hp-ring-0 {
+ stroke:rgba(190,191,255,.78)!important;
+ stroke-dasharray:3 9!important;
+ opacity:.75!important;
+}
 body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile="round"] .hp-ring-1 {
- stroke:rgba(175,175,255,.9)!important;
- stroke-width:1.4!important;
- opacity:.9!important;
+ stroke:rgba(175,175,255,.8)!important;
+ stroke-width:1.15!important;
+ opacity:.8!important;
 }
 body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile="round"] .hp-ring-3 {
  stroke:rgba(112,222,252,.75)!important;
- stroke-width:1.3!important;
+ stroke-width:1.15!important;
  opacity:.83!important;
+}
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile="round"] .hp-travel {
+ stroke:#cbdfff!important;
+ stroke-width:3!important;
+ stroke-dasharray:1.55 98.45!important;
+ opacity:1!important;
+ filter:drop-shadow(0 0 3px rgba(156,175,255,.95))!important;
+}
+@keyframes ws-cosmic-orbit-drift {
+ from {stroke-dashoffset:0}
+ to {stroke-dashoffset:-144}
+}
+@media(prefers-reduced-motion:no-preference) {
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile="round"]:not([data-hero-atmosphere="off"]) .hp-ring-0 {
+   animation:ws-cosmic-orbit-drift 24s linear infinite!important;
+ }
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile="round"]:not([data-hero-atmosphere="off"]) .hp-travel {
+   animation:hp-perimeter 16s linear infinite!important;
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art :is(.hp-ring-0,.hp-travel) {
+   animation:none!important;
+ }
 }
 @media(max-width:760px) {
  /* 2×2 orbit legend below the portrait avoids overlapping the face on phones
