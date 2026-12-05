@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.62.1",
+  "release": "personal-live-v3.64.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
-  "sourcePreviewCommit": "afbc63bf051acca31f362f9466b643782680df00",
-  "previousProductionCommit": "0a879d993974d2833bed4a5e0b51bf589c059593",
+  "sourcePreviewCommit": "7bd15cf418d43bec9c248e9fe8a118f52e615677",
+  "previousProductionCommit": "af3d621ea5409b85ed6f33397118ded691c386bf",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Enable public visitor presentation engines separately from private request preview mode",
-  "verification": "Source-level guard and asset checks; real browser parity not verified"
+  "fix": "Neon Studio/Cosmic: remove opacity-zero reveal dependency and restore visible, responsive Experience, Capabilities and Contact sections",
+  "verification": "14/14 Chromium desktop+mobile simulated-change browser tests passed with no horizontal overflow/errors; live post-deployment visual and contact workflow still require verification"
 }
