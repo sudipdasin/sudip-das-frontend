@@ -300,10 +300,8 @@ body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero::after{opacity:.53!i
 /* The four Cosmic glyphs were aria-hidden decoration, not usable navigation
  * and had no accompanying labels. Keep the circular portrait and its
  * meaningful star-ring geometry; remove the stray UI-like floating pills. */
-body.ws-parity[data-theme="design-2"]
- main>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock],
-body.ws-parity[data-theme="design-2"]
- main>.hero.hd-hero>.hero-art>.ws-orbit-chip {
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero-profile]>.ws-orbit-chip[data-orbit-dock],
+body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip {
   display:none!important;
 }
 /* Full-bleed Cosmic environment must have continuity beyond its centred
@@ -367,6 +365,9 @@ body.ws-parity[data-theme="design-2"] .ticker-group:first-child {
   gap:clamp(10px,1.4vw,26px)!important;
   width:100%!important;
   max-width:100%!important;
+  min-width:0!important;
+  flex:0 0 100%!important;
+  white-space:normal!important;
 }
 body.ws-parity[data-theme="design-2"] .ticker-group:nth-child(2) {
   display:none!important;
