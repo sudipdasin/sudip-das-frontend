@@ -1,0 +1,78 @@
+/* WebStudio Theme Workshop — Glass Canopy v0.1.0 personal-preview adapter.
+ * Isolated opt-in only: body[data-ws-theme-pack="glass-canopy"] is added
+ * exclusively for ?ws_theme=glass-canopy on the Cloudflare preview branch.
+ * No site identity, content, access rules, editor or production changes.
+ */
+body.ws-parity[data-ws-theme-pack="glass-canopy"]{
+ --bg:#071b27!important;--panel:#113343!important;--panel2:#1a4050!important;
+ --ink:#eafbf7!important;--muted:#9fc8c7!important;--line:#53d4c35e!important;
+ --lime:#32ecd0!important;--orange:#aa8cff!important;--blue:#7daefa!important;
+ --ws-accent:#32ecd0!important;--ws-glow:#32ecd0!important;--ws-chip:#103b43!important;
+ --ws-contrast:#eafbf7!important;--display:"Century Gothic",Arial,sans-serif!important;
+ background:#071b27!important;color:#eafbf7!important;color-scheme:dark;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"]::before{
+ background:
+  radial-gradient(ellipse at 82% 16%,#32ecd01f,transparent 45%),
+  radial-gradient(ellipse at 9% 55%,#aa8cff24,transparent 48%),
+  linear-gradient(140deg,#071b27,#10313c 53%,#071b27)!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] .topbar{
+ background:rgba(6,30,42,.94)!important;
+ border-bottom:1px solid rgba(50,236,208,.27)!important;
+ backdrop-filter:blur(20px);
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] main>.hero::before{
+ content:""!important;position:absolute!important;
+ inset:0 calc(50% - 50vw)!important;
+ background:
+  radial-gradient(ellipse 42% 63% at 86% 42%,rgba(50,236,208,.24),transparent 94%),
+  radial-gradient(ellipse 55% 57% at 14% 76%,rgba(170,140,255,.16),transparent 89%),
+  radial-gradient(ellipse 48% 40% at 50% 62%,rgba(17,75,86,.52),transparent 94%),
+  linear-gradient(120deg,#061925 0%,#0d3340 53%,#061c2c 100%)!important;
+ opacity:1!important;border-radius:0!important;pointer-events:none!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] main>.hero .hero-text{
+ background:linear-gradient(135deg,rgba(6,25,36,.94),rgba(12,52,63,.86))!important;
+ border:1px solid rgba(86,234,209,.25)!important;
+ border-radius:22px!important;
+ box-shadow:0 21px 70px #01151d86,inset 0 1px 0 #eaffff19!important;
+ backdrop-filter:blur(15px);
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] main>.hero .neon-name-gradient{
+ background:linear-gradient(115deg,#e8fff7 0%,#32ecd0 52%,#a98cff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] .hero .hero-role{
+ color:#f1fffc!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] .hero .hero-copy{
+ color:#aee0d7!important;border-left-color:#32ecd0!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] .hero-art .orbit,
+body.ws-parity[data-ws-theme-pack="glass-canopy"] .hero-art .ws-neon-precise-outer,
+body.ws-parity[data-ws-theme-pack="glass-canopy"] .hero-art .ws-neon-precise-inner{
+ border-color:#32ecd0a0!important;
+ box-shadow:0 0 18px #32ecd047,inset 0 0 18px #32ecd01d!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] .hero-art .core{
+ border-color:#43f8d2!important;box-shadow:0 0 30px #32ecd06b,0 0 85px #aa8cff4b!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] :is(.card,.project-card,.bento-card,.ws-aurora-info-band,.ticker-window,.ws-quick-hub-panel){
+ background:linear-gradient(130deg,rgba(9,46,58,.92),rgba(13,56,67,.89))!important;
+ color:#eafbf7!important;border-color:#32ecd04c!important;
+ box-shadow:inset 0 1px 0 #ffffff16,0 15px 28px #0003;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] :is(.eyebrow,.ws-orbit-chip,.ws-orbit-label){
+ color:#87ffe9!important;
+}
+body.ws-parity[data-ws-theme-pack="glass-canopy"] :is(a,button):focus-visible{
+ outline:3px solid #68f3d8!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-ws-theme-pack="glass-canopy"] .hero-art :is(.orbit,.ws-neon-precise-outer,.ws-neon-precise-inner){animation:none!important}
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-theme-pack="glass-canopy"] main>.hero .hero-text{background:Canvas!important;border-color:CanvasText!important}
+}
