@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.71.0",
+  "release": "personal-live-v3.72.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
   "sourcePreviewCommit": "1d3b5c0fba6a5be3faebfeaea6a8376037ed70e9",
-  "previousProductionCommit": "e331fa35679e2bd143f680d357b10413b71b9960",
+  "previousProductionCommit": "fd51e2c5c373edfdc1069713d22eaa9e88e486fa",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
   "ownerManualApproval": false,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Neon Studio + Cosmic hero backdrop full viewport width: force theme-scene and static backplate across the whole page, preserve dynamic light-trace and v3.70 portrait and rings, no changes to other themes",
-  "verification": "Source checks 11/11 passed on exact branch. Cloudflare Browser Rendering screenshot API denied to this session (approval refused); actual desktop/mobile screenshot and animation parity NOT VERIFIED. GitHub Actions/CircleCI NOT RUN. Pending live Cloudflare deploy and visual acceptance."
+  "fix": "v3.71-only viewport expansion insufficient: legacy .theme-scene was opacity .32 and z-index -2 behind separate full-bleed backplate. v3.72 raises existing Neon/Cosmic SVG art above backplate and adds visible controlled CSS ambient animation on both halves of hero. Other themes unchanged.",
+  "verification": "Live Cloudflare v3.71 deployment success independently observed. For v3.72 source checks passed; remote Chromium screenshots NOT AVAILABLE (Cloudflare Browser Rendering endpoint returned access refusal). Production deploy, visual rendering and animation not yet verified at branch stage."
 }
