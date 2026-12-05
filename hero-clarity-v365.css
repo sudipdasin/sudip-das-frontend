@@ -1,0 +1,204 @@
+/* WebStudio v3.65 — hero composition and orbit badge legibility.
+ * Fixes the user-supplied 2026-12-05 Neon and Cosmic hero captures.
+ * Essential content, portrait source, other themes and backend are unchanged.
+ * The v3.40 orbit engine constrained badge labels to the remaining ring-dock
+ * space (sometimes < 45px), while an older rule allowed arbitrary wrapping.
+ * Keep desktop legends readable and make narrower rings icon-only instead.
+ */
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main>.hero.hd-hero {
+  box-sizing:border-box!important;
+  width:min(1450px,calc(100% - 2 * clamp(18px,3vw,54px)))!important;
+  max-width:1450px!important;
+  margin-inline:auto!important;
+  min-width:0!important;
+  grid-template-columns:minmax(0,1.07fr) minmax(310px,.93fr)!important;
+  grid-template-areas:"hd-copy hd-art"!important;
+  column-gap:clamp(24px,4vw,70px)!important;
+  justify-items:stretch!important;
+  overflow:visible;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main>.hero.hd-hero>.hero-text {
+  grid-area:hd-copy!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:100%!important;
+  margin:0!important;
+  transform:none!important;
+  translate:none!important;
+  position:relative!important;
+  z-index:35!important;
+  box-sizing:border-box!important;
+  border-radius:18px!important;
+  padding:clamp(18px,2.2vw,32px)!important;
+  overflow:visible!important;
+}
+body.ws-parity[data-theme="neon-studio"]
+ main>.hero.hd-hero>.hero-text {
+  background:linear-gradient(115deg,rgba(3,21,38,.96),rgba(7,39,59,.84))!important;
+  border:1px solid rgba(36,218,231,.23)!important;
+  box-shadow:0 18px 45px rgba(0,8,25,.2)!important;
+}
+body.ws-parity[data-theme="design-2"]
+ main>.hero.hd-hero>.hero-text {
+  background:linear-gradient(120deg,rgba(16,18,50,.96),rgba(34,28,77,.85))!important;
+  border:1px solid rgba(182,149,255,.35)!important;
+  box-shadow:0 20px 55px rgba(5,7,29,.32)!important;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main>.hero.hd-hero>.hero-text h1 {
+  font-size:clamp(2.8rem,5.6vw,6rem)!important;
+  line-height:1.07!important;
+  letter-spacing:-.065em!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  max-width:100%!important;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main>.hero.hd-hero>.hero-text .hero-copy,
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main>.hero.hd-hero>.hero-text .hero-role {
+  max-width:100%!important;
+  overflow-wrap:break-word;
+}
+body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+ main>.hero.hd-hero>.hero-art {
+  grid-area:hd-art!important;
+  min-width:0!important;
+  justify-self:center!important;
+  margin-inline:auto!important;
+  position:relative!important;
+}
+/* Cosmic: retain its stars and halo but turn down foreground waves so the
+ * legible professional introduction, not the light trails, remains primary. */
+body.ws-parity[data-theme="design-2"] main>.hero.hd-hero .hd-grain{opacity:.24!important}
+body.ws-parity[data-theme="design-2"] main>.hero.hd-hero .hd-trace{opacity:.36!important}
+body.ws-parity[data-theme="design-2"] main>.hero.hd-hero .hd-haze{opacity:.40!important}
+body.ws-parity[data-theme="design-2"] main>.hero.hd-hero::after{opacity:.39!important}
+body.ws-parity[data-theme="design-2"] main>.hero.hd-hero .theme-scene{opacity:.52!important}
+body.ws-parity[data-theme="neon-studio"] main>.hero.hd-hero::after{opacity:.53!important}
+/* The orbit has five circular symbols. On large screens they have one-line,
+ * unsqueezed labels. This wins over both the old "normal" whitespace rule
+ * and the v3.40 JavaScript-managed --orbit-dock-space clamp. */
+@media (min-width:1400px) {
+  body.ws-parity[data-theme="neon-studio"]
+    main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]
+    >.ws-orbit-chip[data-orbit-dock] {
+      width:max-content!important;
+      min-width:max-content!important;
+      max-width:none!important;
+      flex-wrap:nowrap!important;
+      gap:8px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"]
+    main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]
+    >.ws-orbit-chip>.ws-orbit-glyph {
+      width:40px!important;
+      min-width:40px!important;
+      flex:0 0 40px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"]
+    main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]
+    >.ws-orbit-chip>.ws-orbit-label {
+      display:block!important;
+      flex:0 0 auto!important;
+      width:max-content!important;
+      min-width:max-content!important;
+      max-width:none!important;
+      white-space:nowrap!important;
+      word-break:keep-all!important;
+      overflow-wrap:normal!important;
+      overflow:visible!important;
+      line-height:1.3!important;
+      font-size:clamp(10px,.79vw,12px)!important;
+  }
+}
+/* There isn't room for text radially docked around the circle on laptops,
+ * tablets or phones. Keep symbols clean and retain the original chip
+ * aria-label, instead of breaking a word into four lines over the face. */
+@media (max-width:1399px) {
+  body.ws-parity[data-theme="neon-studio"]
+    main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]
+    >.ws-orbit-chip[data-orbit-dock] {
+      width:40px!important;
+      min-width:40px!important;
+      max-width:40px!important;
+      flex:0 0 40px!important;
+      flex-wrap:nowrap!important;
+      gap:0!important;
+  }
+  body.ws-parity[data-theme="neon-studio"]
+    main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]
+    >.ws-orbit-chip>.ws-orbit-label {
+      position:absolute!important;
+      width:1px!important;
+      min-width:1px!important;
+      max-width:1px!important;
+      height:1px!important;
+      overflow:hidden!important;
+      padding:0!important;
+      white-space:nowrap!important;
+      clip-path:inset(50%)!important;
+  }
+}
+@media (max-width:600px) {
+  body.ws-parity[data-theme="neon-studio"]
+    main>.hero.hd-hero>.hero-art[data-orbit-geometry="circular"]
+    >.ws-orbit-chip[data-orbit-dock] {
+      width:29px!important;
+      min-width:29px!important;
+      max-width:29px!important;
+      flex:0 0 29px!important;
+  }
+}
+/* Medium and mobile hero content: explicitly stack the copy before the art
+ * and keep within the viewport. Old skins used incompatible 980/1040/1190px
+ * breakpoints which could leave a squeezed copy next to oversized ornaments. */
+@media (max-width:1199px) {
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+    main>.hero.hd-hero {
+      grid-template-columns:minmax(0,1fr)!important;
+      grid-template-areas:"hd-copy" "hd-art"!important;
+      gap:clamp(16px,3vw,30px)!important;
+      padding:clamp(24px,4vw,48px) 0!important;
+      min-height:0!important;
+  }
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+    main>.hero.hd-hero>.hero-text {
+      width:100%!important;
+      max-width:min(100%,780px)!important;
+      margin-inline:auto!important;
+      justify-self:center!important;
+  }
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+    main>.hero.hd-hero>.hero-art {
+      width:min(100%,560px)!important;
+      margin-inline:auto!important;
+      min-height:clamp(335px,48vw,470px)!important;
+      justify-self:center!important;
+  }
+}
+@media (max-width:600px) {
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+    main>.hero.hd-hero {
+      width:calc(100% - 28px)!important;
+      gap:8px!important;
+      padding:16px 0 32px!important;
+  }
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+    main>.hero.hd-hero>.hero-text {
+      padding:18px 15px!important;
+      border-radius:14px!important;
+      min-width:0!important;
+  }
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+    main>.hero.hd-hero>.hero-text h1 {
+      font-size:clamp(2.65rem,10vw,4.8rem)!important;
+  }
+  body.ws-parity:is([data-theme="neon-studio"],[data-theme="design-2"])
+    main>.hero.hd-hero>.hero-art {
+      min-height:clamp(340px,95vw,435px)!important;
+  }
+}
