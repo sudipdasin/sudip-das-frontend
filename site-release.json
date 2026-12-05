@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.70.0",
+  "release": "personal-live-v3.71.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
   "sourcePreviewCommit": "1d3b5c0fba6a5be3faebfeaea6a8376037ed70e9",
-  "previousProductionCommit": "db38310cc59ff6986acc09c64a11e9916deb113c",
+  "previousProductionCommit": "e331fa35679e2bd143f680d357b10413b71b9960",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
-  "ownerManualApproval": true,
+  "ownerManualApproval": false,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "User-approved reference-first Cosmic orbital rebuild: new actual SVG concentric cyan/magenta animated rings, measured real photo center, 4 large circular skill icons on wide outer ring with separate labels, luminous title plaque; responsive 2x2 mobile skills; other themes untouched",
-  "verification": "5 desktop/mobile widths × Cosmic/Neon: 10/10 pass; 3 widths × 7 themes:21/21 pass; rendered desktop and mobile screenshots reviewed; Cloudflare preview build success; production live checks pending. Existing v3.69 animation control respected."
+  "fix": "Neon Studio + Cosmic hero backdrop full viewport width: force theme-scene and static backplate across the whole page, preserve dynamic light-trace and v3.70 portrait and rings, no changes to other themes",
+  "verification": "Source checks 11/11 passed on exact branch. Cloudflare Browser Rendering screenshot API denied to this session (approval refused); actual desktop/mobile screenshot and animation parity NOT VERIFIED. GitHub Actions/CircleCI NOT RUN. Pending live Cloudflare deploy and visual acceptance."
 }
