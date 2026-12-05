@@ -463,7 +463,14 @@ body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art[data-hero
    flex:0 0 49px!important;width:49px!important;height:49px!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip>.ws-orbit-label {
-   min-width:0!important;white-space:normal!important;overflow-wrap:normal!important;
+   min-width:0!important;
+   flex:1 1 auto!important;
+   max-width:calc(100% - 61px)!important;
+   white-space:normal!important;
+   overflow-wrap:normal!important;
+   word-break:normal!important;
+   text-wrap:balance!important;
+   line-height:1.16!important;
  }
  body.ws-parity[data-theme="design-2"] main#top>.hero.hd-hero>.hero-art>.ws-orbit-chip>.ws-orbit-glyph svg {
    width:28px!important;height:28px!important;
