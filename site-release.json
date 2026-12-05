@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-live-v3.69.0",
+  "release": "personal-live-v3.70.0",
   "stage": "production",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
-  "sourcePreviewCommit": "8359cc84effe3c40c657b5085a89eb9ceb6dac8e",
-  "previousProductionCommit": "41cbdb18a747c21b5de09633270ae13a4facd4a4",
+  "sourcePreviewCommit": "1d3b5c0fba6a5be3faebfeaea6a8376037ed70e9",
+  "previousProductionCommit": "db38310cc59ff6986acc09c64a11e9916deb113c",
   "rollbackBranch": "backup/production-before-preview-promotion-20261125",
   "ownerManualApproval": true,
   "hostedCI": "NOT_RUN",
   "privateBackendBundled": false,
-  "fix": "Cosmic only: four native SVG bubble centres on computed outer orbit (<=2.7px center error); reduced 22px glyph and 10-11.5px labels; remove fake detached connectors; animate actual round ring and comet stroke even in Auto/Eco; Off and reduced-motion disable animation",
-  "verification": "56/56 Chromium candidate theme/width checks, independent animated frame offsets measured after rendering, off/reduced-motion verified. Live production verification pending."
+  "fix": "User-approved reference-first Cosmic orbital rebuild: new actual SVG concentric cyan/magenta animated rings, measured real photo center, 4 large circular skill icons on wide outer ring with separate labels, luminous title plaque; responsive 2x2 mobile skills; other themes untouched",
+  "verification": "5 desktop/mobile widths × Cosmic/Neon: 10/10 pass; 3 widths × 7 themes:21/21 pass; rendered desktop and mobile screenshots reviewed; Cloudflare preview build success; production live checks pending. Existing v3.69 animation control respected."
 }
