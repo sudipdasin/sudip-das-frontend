@@ -252,3 +252,10 @@ body.ws-parity[data-theme="design-2"] main>.hero.hd-hero::before{
   max-width:112px!important;
  }
 }
+
+/* The reconstruction is impossible to display in non-Cosmic themes even
+ * during an asynchronous plugin/theme transition. */
+body:not([data-theme="design-2"]) .hero-art>.cosmic-reference-stage,
+body:not([data-theme="design-2"]) .hero-art>.cosmic-reference-nameplate{
+ display:none!important;
+}
