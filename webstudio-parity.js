@@ -135,11 +135,11 @@
       const list = theme === 'neon-studio' ? skills : isCosmic ? skills.slice(0, 4) : skills.slice(0, 3);
       for (const [name, position, glyph] of list) {
         const isAuroraReference = theme === 'neon-studio';
-        const chip = node('span', 'ws-orbit-chip', isCosmic ? glyph : isAuroraReference ? undefined : name);
+        const chip = node('span', 'ws-orbit-chip', isCosmic || isAuroraReference ? undefined : name);
         chip.dataset.pos = position;
         chip.setAttribute('aria-label', name);
         chip.setAttribute('aria-hidden', 'true');
-        if (isAuroraReference) {
+        if (isAuroraReference || isCosmic) {
           const symbol={a:'database',b:'terminal',c:'layers',d:'sparkle',e:'headset'}[position];
           const bubble=node('span','ws-orbit-glyph');
           bubble.append(vectorIcon(symbol));
