@@ -4,7 +4,7 @@
 ((global)=>{'use strict';if(!global)return;
  const shapeLibrary=()=>global.WebStudioHeroShapes352;
  const circular=new Set(['orbit','terminal','neon-studio','design-2']);
- const angleSets={orbit:{a:-48,b:180,c:48},terminal:{a:-48,b:180,c:48},'neon-studio':{a:-50,b:-148,c:0,d:148,e:50},'design-2':{a:-68,b:9,c:145,d:57}};
+ const angleSets={orbit:{a:-48,b:180,c:48},terminal:{a:-48,b:180,c:48},'neon-studio':{a:-50,b:-148,c:0,d:148,e:50},'design-2':{a:-57,b:-140,c:140,d:57}};
  const names={en:'Hero Orbit Geometry',hi:'मुख्य कक्षा ज्यामिति',bn:'প্রধান কক্ষপথ জ্যামিতি',es:'Geometría orbital principal',fr:'Géométrie orbitale principale',de:'Orbitgeometrie der Hauptansicht',pt:'Geometria orbital principal',ar:'هندسة المدار الرئيسي','zh-CN':'主视觉轨道几何',ja:'メイン軌道ジオメトリ'};
  const keys=['--orbit-dock-x','--orbit-dock-y','--orbit-dock-space','--orbit-glyph-size'];
  function point(cx,cy,r,angle){const lib=shapeLibrary();if(lib)return lib.circlePoint(cx,cy,r,angle);const t=angle*Math.PI/180;return {x:cx+r*Math.cos(t),y:cy+r*Math.sin(t)}}
