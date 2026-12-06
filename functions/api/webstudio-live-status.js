@@ -1,7 +1,7 @@
 /* Verified public readback: current live package ID, generation and SHA-256.
  * Used by the protected owner release console; no public mutations.
  */
-import {HOSTS,OWNER_ORIGIN,STATUS_SCHEMA,active,verifiedPackage,verifyDependencies}
+import {HOSTS,OWNER_ORIGIN,STATUS_SCHEMA,active,verifiedPackage,verifyDependencies,renderNativePortfolio,verifyNativeLayoutAssets}
  from '../../shared/live-release-state.mjs';
 const headers=origin=>{
  const h=new Headers({'Content-Type':'application/json; charset=utf-8',
@@ -27,7 +27,11 @@ export async function onRequest({request,env}){
    releaseId:'original',generation:x.generation,originalHomepage:true});
   const pkg=await verifiedPackage(env.ASSETS,u.origin,x);
   const dependencies=await verifyDependencies(env.ASSETS,u.origin,x);
-  return respond(200,{livePublished:true,active:'package',completePackage:true,
+  await verifyNativeLayoutAssets(env.ASSETS,u.origin,x.bundle.themeId);
+  const source=await env.ASSETS.fetch(new Request(u.origin+'/'));
+  if(!source.ok||!(source.headers.get('content-type')||'').includes('text/html'))throw Error('ORIGINAL_SITE_UNAVAILABLE');
+  renderNativePortfolio(await source.text(),x.bundle.themeId);
+  return respond(200,{livePublished:true,active:'package',renderMode:'native-layout',shellPreserved:true,completePackage:true,
    integrityVerified:true,dependenciesVerified:dependencies===5,dependencyCount:dependencies,
    releaseId:x.releaseId,generation:x.generation,
    revision:x.revision,themeId:x.bundle.themeId,packageSha256:pkg.sha,
