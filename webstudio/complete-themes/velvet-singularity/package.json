@@ -1,0 +1,22 @@
+{
+  "schema": "webstudio-embedded-complete-theme/1",
+  "themeId": "velvet-singularity",
+  "version": "2.0.0-preview",
+  "rendering": "independent-original-ws-portable-dom",
+  "inline": [
+    "theme-css",
+    "theme-js",
+    "all-theme-backgrounds",
+    "native-FX",
+    "background-studio",
+    "user-gesture-sound"
+  ],
+  "source": "webstudio-private",
+  "profile": "Sudip Das",
+  "originalDependenciesEmbedded": true,
+  "production": false,
+  "files": [
+    "index.html",
+    "package.json"
+  ]
+}
