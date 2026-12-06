@@ -14,9 +14,9 @@ const EXTRA=window.WebStudioNativeWorlds?.themes||[];
 const NATIVE_IDS=['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
  'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom',
  'velvet-singularity'];
-if((EXTRA.length!==0&&EXTRA.length!==10)||EXTRA.some((t,i)=>t.id!==NATIVE_IDS[i]||
+if(EXTRA.length>1||EXTRA.some(t=>!NATIVE_IDS.includes(t.id)||
  !Array.isArray(t.colors)||t.colors.length!==2))return;
-const IDS=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento',...(EXTRA.length===10?NATIVE_IDS:[])];
+const IDS=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento',...EXTRA.map(t=>t.id)];
 const EXPECTED_SOURCE='c5383df1ebda7a0e5f05d9f59048a136dc99dac5';
 const PALETTES={
  orbit:['#092431','#51d6cb'],editorial:['#efece4','#8d583d'],
