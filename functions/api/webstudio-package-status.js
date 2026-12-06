@@ -25,11 +25,18 @@ export async function onRequest({request,env}){
  if(u.search)return reply(400,{completePackage:false,error:'UNKNOWN_QUERY'});
  if(!env?.ASSETS?.fetch)return reply(503,{completePackage:false,error:'STATIC_STORAGE_MISSING'});
  try{
-  const active=await readSelection(request);
+  const active=await readSelection(request,{db:env.WS_DB});
   const rootRequest=new Request(PREVIEW_ORIGIN+'/');
   const page=await renderPackage(env.ASSETS,rootRequest,active);
-  if(!page.ok||page.headers.get('X-WebStudio-Package-Mode')!=='complete-original-theme')
-   throw Error('PACKAGE_RENDER_REJECTED');
+  if(!page.ok||page.headers.get('X-WebStudio-Package-Mode')!=='native-layout-preserved'||
+   page.headers.get('X-WebStudio-Shell-Preserved')!=='true')
+   throw Error('NATIVE_SITE_SHELL_MISSING');
+  const actualPage=await page.text();
+  for(const needed of ['id="navlinks"','id="theme-select"','id="language-select"',
+   'id="projects"','id="experience"','id="private-details"',
+   'personal-native-worlds-v1.js','personal-quick-hub-v2.js']){
+   if(!actualPage.includes(needed))throw Error('NATIVE_PANEL_MISSING');
+  }
   const manifest=await env.ASSETS.fetch(new Request(PREVIEW_ORIGIN+packagePath(active.themeId)+'package.json'));
   if(!manifest.ok||!(manifest.headers.get('content-type')||'').includes('json'))throw Error('PACKAGE_MANIFEST_MISSING');
   const info=await manifest.json();
@@ -39,7 +46,7 @@ export async function onRequest({request,env}){
    !Number.isSafeInteger(info.htmlBytes)||info.htmlBytes<10000||info.htmlBytes>2000000)
    throw Error('PACKAGE_MANIFEST_INVALID');
   const source=await env.ASSETS.fetch(
-   new Request(PREVIEW_ORIGIN+packagePath(active.themeId)+'index.html'));
+   new Request(PREVIEW_ORIGIN+packagePath(active.themeId)));
   if(!source.ok||!(source.headers.get('content-type')||'').includes('text/html'))
    throw Error('PACKAGE_SOURCE_MISSING');
   const bytes=await source.arrayBuffer();
@@ -62,7 +69,17 @@ export async function onRequest({request,env}){
      (d.headers.get('content-type')||'').includes('text/html'))
     throw Error('PACKAGE_DEPENDENCY_INVALID');
   }
-  return reply(200,{completePackage:true,mode:'native-portable',integrityVerified:true,
+  // Live/preview apply a native layout on the preserved portfolio, NOT the
+  // standalone package's HTML. Verify that the layout's CSS/JS are installed.
+  for(const [path,marker] of [
+   ['/personal-native-worlds-v1.css','data-theme="'+active.themeId+'"'],
+   ['/personal-native-worlds-v1.js',active.themeId]
+  ]){
+   const a=await env.ASSETS.fetch(new Request(PREVIEW_ORIGIN+path));
+   if(!a.ok||!(await a.text()).includes(marker))
+    throw Error('NATIVE_LAYOUT_ADAPTER_MISSING');
+  }
+  return reply(200,{completePackage:true,mode:'native-layout',shellPreserved:true,integrityVerified:true,
    dependenciesVerified:true,dependencyCount:dependencies.length,
    htmlSha256:digest,themeId:active.themeId,
    revision:active.revision,release:active.bundle,packagePath:packagePath(active.themeId),
