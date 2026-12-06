@@ -4,7 +4,7 @@ import {createHash,webcrypto} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {active,verifiedPackage,verifyDependencies,renderPackage,releaseID,digest} from '../shared/live-release-state.mjs';
+import {active,verifiedPackage,verifyDependencies,renderNativePortfolio,verifyNativeLayoutAssets,NATIVE_LAYOUT_IDS,releaseID,digest} from '../shared/live-release-state.mjs';
 import {defaultPersonalBundle} from '../shared/personal-release-contract.mjs';
 globalThis.crypto??=webcrypto;
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -42,7 +42,9 @@ test('no approved pointer means original production homepage, not an overlay',as
  const a=await active(db);
  assert.equal(a.original,true);assert.equal(a.releaseId,'original');assert.equal(a.generation,0);
  const rootCode=(await file('functions/index.js')).toString();
- assert.match(rootCode,/if\(live\.original\)return env\.ASSETS\.fetch\(request\)/);
+ assert.match(rootCode,/activeVersion\.original/);
+ assert.match(rootCode,/renderNativePortfolio/);
+ assert.doesNotMatch(rootCode,/renderPackage\(/);
  assert.doesNotMatch(rootCode,/location\.reload\(|git push|github\.com/);
 });
 test('pinned original theme package validates and renders independently of previous home',async()=>{
@@ -65,12 +67,20 @@ test('pinned original theme package validates and renders independently of previ
   'Cloudflare Pages redirects /index.html to the canonical immutable directory');
  assert.equal(original.sha,m.htmlSha256);
  assert.equal(await verifyDependencies(assets,origin,v),5);
- const html=renderPackage(original,v);
- assert.ok(html.includes('<body class="ws-portable" data-theme="velvet-singularity"'));
- assert.ok(html.includes('data-ws-live="true"'));
- assert.ok(html.includes('data-ws-release-world="scene"'));
- assert.ok(html.includes('/webstudio/immutable/velvet-singularity/'+m.htmlSha256+'/native-plugins.js'));
- assert.ok(!html.includes('<body class="ws-parity"'));
+ const nativeSource=(await file('index.html')).toString();
+ const html=renderNativePortfolio(nativeSource,'velvet-singularity');
+ assert.ok(html.includes('<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity"'));
+ for(const marker of ['id="navlinks"','id="theme-select"','id="language-select"',
+  'id="projects"','id="experience"','id="private-details"',
+  'personal-quick-hub-v2.js','personal-theme-library.js','webstudio-visitor-hub.js',
+  'sudip-das-portrait.jpg','LinWin','Tux Steward']){
+  assert.ok(html.includes(marker),'native site lost '+marker);
+ }
+ assert.ok(!html.includes('<body class="ws-portable"'));
+ const replacedAttrs=nativeSource.replace('<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
+  '<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity">');
+ assert.equal(html,replacedAttrs,'only allowlisted theme identifiers may change original user/site data');
+ assert.equal(await verifyNativeLayoutAssets(assets,origin,'velvet-singularity'),true);
 });
 
 test('fail closed on mismatched runtime SHA and altered native dependency',async()=>{
@@ -92,4 +102,36 @@ test('fail closed on mismatched runtime SHA and altered native dependency',async
  }};
  assert.equal(Object.keys(original.files).length,5);
  await assert.rejects(verifyDependencies(tampered,'https://sudipdas.is-a.dev',{...release,runtimeSha256}),/TAMPERED/);
+});
+
+test('all ten native layout choices are installed without removing site identity or existing menu',async()=>{
+ const [html,css,js,library,engine,themePlugin]=await Promise.all([
+  file('index.html'),file('personal-native-worlds-v1.css'),
+  file('personal-native-worlds-v1.js'),file('personal-theme-library.js'),
+  file('plugins/webstudio-plugin-engine-v331.js'),file('plugins/modules/theme-v331.js')]);
+ const source=html.toString(),styles=css.toString(),registry=js.toString();
+ assert.equal(NATIVE_LAYOUT_IDS.length,10);
+ for(const id of NATIVE_LAYOUT_IDS){
+  assert.match(styles,new RegExp('body\\.ws-parity\\[data-theme="'+id+'"\\]'));
+  assert.ok(registry.includes('"'+id+'"'),'registered native option missing '+id);
+  assert.ok(engine.toString().includes("'"+id+"'"),'plugin engine missing '+id);
+  assert.ok(themePlugin.toString().includes("'"+id+"'"),'plugin selector missing '+id);
+  const version=renderNativePortfolio(source,id);
+  assert.equal(version.includes('id="private-details"'),true);
+  assert.equal(version.includes('id="navlinks"'),true);
+  assert.equal(version.includes('id="theme-select"'),true);
+  assert.equal(version.includes('id="projects"'),true);
+  assert.equal(version.includes('id="experience"'),true);
+ }
+ assert.ok(library.toString().includes('IDS.length'));
+ assert.ok(source.includes('personal-native-worlds-v1.js?v=1.0.0'));
+ assert.ok(source.includes('personal-native-worlds-v1.css?v=1.0.0'));
+ assert.ok(source.includes('personal-quick-hub-v2.js'));
+});
+test('fail closed if visitor shell, native stylesheet or theme mapping are missing',async()=>{
+ const html=(await file('index.html')).toString();
+ assert.throws(()=>renderNativePortfolio(html.replace('id="navlinks"','id="missing"'),'enchanted-forest'),/NATIVE_SITE_SHELL_NOT_VERIFIED/);
+ assert.throws(()=>renderNativePortfolio(html,'../../unapproved'),/UNKNOWN_NATIVE_LAYOUT/);
+ const asset={fetch:async()=>new Response('missing',{status:404})};
+ await assert.rejects(verifyNativeLayoutAssets(asset,'https://sudipdas.is-a.dev','enchanted-forest'),/NATIVE_LAYOUT_ASSET_MISSING/);
 });

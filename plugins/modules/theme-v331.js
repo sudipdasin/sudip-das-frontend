@@ -2,8 +2,8 @@
 ((global)=>{
  'use strict';
  if(!global)return;
- const themes=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento'];
- const names=['Orbit','Editorial','Terminal','Aurora Peak','Neon Studio','Cosmic','Obsidian Bento'];
+ const themes=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento','cosmic-aurora','noir-atelier','prism-tide','kinetic-pop','emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity'];
+ const names=['Orbit','Editorial','Terminal','Aurora Peak','Neon Studio','Cosmic','Obsidian Bento','Cosmic Aurora','Noir Atelier','Prism Tide','Kinetic Pop','Emerald Sanctuary','Holo Future','Aether Canvas','Enchanted Forest','Chrono Bloom','Velvet Singularity'];
  const copy={
   en:{title:'Theme engine',label:'Choose presentation',description:'Change the look without modifying content'},
   hi:{title:'थीम इंजन',label:'प्रस्तुति चुनें',description:'सामग्री बदले बिना रूप बदलें'},

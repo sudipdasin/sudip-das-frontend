@@ -110,3 +110,53 @@ export function renderPackage(p,release){
   .replace('</body></html>','<script defer src="'+runtime+'shader.js"></script>'+
    '<script defer src="'+runtime+'native-plugins.js"></script></body></html>');
 }
+
+/* Native-layout release contract — NO standalone theme HTML may become homepage.
+ * Original visitor data, menu, Quick Hub, theme selector, contact controls and
+ * section DOM stay byte-for-byte unchanged except the two allowlisted theme
+ * attributes in the <body> opening tag. Preview must use this same contract.
+ */
+export const NATIVE_LAYOUT_IDS=Object.freeze([
+ 'cosmic-aurora','noir-atelier','prism-tide','kinetic-pop','emerald-sanctuary',
+ 'holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity'
+]);
+const nativeSet=new Set(NATIVE_LAYOUT_IDS);
+const REQUIRED_SHELL=[
+ '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
+ 'id="navlinks"','id="language-select"','id="theme-select"',
+ 'id="projects"','id="experience"','id="private-details"',
+ 'src="personal-native-worlds-v1.js?v=1.0.0"',
+ 'href="personal-native-worlds-v1.css?v=1.0.0"',
+ 'src="webstudio-parity.js', 'src="personal-quick-hub-v2.js',
+ 'src="personal-theme-library.js'
+];
+export function assertNativeShell(html){
+ if(typeof html!=='string'||!html.startsWith('<!doctype html>')||
+  REQUIRED_SHELL.some(marker=>!html.includes(marker))||
+  !html.includes('id="theme-select"')||
+  html.includes('<body class="ws-portable"'))
+  throw Error('NATIVE_SITE_SHELL_NOT_VERIFIED');
+ return true;
+}
+export function renderNativePortfolio(html,themeId){
+ assertNativeShell(html);
+ if(!nativeSet.has(themeId))throw Error('UNKNOWN_NATIVE_LAYOUT');
+ return html.replace(
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
+  '<body class="ws-parity" data-theme="'+themeId+'" data-approved-theme="'+themeId+'">'
+ );
+}
+export async function verifyNativeLayoutAssets(assets,origin,themeId){
+ if(!nativeSet.has(themeId))throw Error('UNKNOWN_NATIVE_LAYOUT');
+ const checks=[['personal-native-worlds-v1.css','data-theme="'+themeId+'"','text/css'],
+  ['personal-native-worlds-v1.js',themeId,'javascript']];
+ for(const [path,marker,type] of checks){
+  const response=await assets.fetch(new Request(origin+'/'+path));
+  if(!response.ok||!(response.headers.get('content-type')||'').includes(type))
+   throw Error('NATIVE_LAYOUT_ASSET_MISSING');
+  const source=await response.text();
+  if(source.length<1000||source.length>100000||!source.includes(marker))
+   throw Error('NATIVE_LAYOUT_ASSET_NOT_VERIFIED');
+ }
+ return true;
+}
