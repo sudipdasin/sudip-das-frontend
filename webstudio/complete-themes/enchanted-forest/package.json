@@ -1,0 +1,11 @@
+{
+  "schema": "webstudio-embedded-complete-theme/1",
+  "themeId": "enchanted-forest",
+  "version": "2.1.0-preview",
+  "standaloneNative": true,
+  "assetsEmbedded": true,
+  "profile": "Sudip Das",
+  "htmlSha256": "7d839b631c6c08eba052218406b4e55df6f5a0d0c299dfb39a52e87e3795b5fc",
+  "htmlBytes": 1226030,
+  "production": false
+}
