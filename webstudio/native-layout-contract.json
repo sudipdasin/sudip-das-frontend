@@ -1,0 +1,47 @@
+{
+  "schema": "webstudio-native-layout-contract/1",
+  "version": "1.0.0",
+  "mode": "native-layout",
+  "shellPreserved": true,
+  "originalPortfolioRequired": true,
+  "productionApprovalSeparate": true,
+  "themeIds": [
+    "cosmic-aurora",
+    "noir-atelier",
+    "prism-tide",
+    "kinetic-pop",
+    "emerald-sanctuary",
+    "holo-future",
+    "aether-canvas",
+    "enchanted-forest",
+    "chrono-bloom",
+    "velvet-singularity"
+  ],
+  "legacyThemeCount": 7,
+  "visitorThemeCount": 17,
+  "assets": {
+    "js": {
+      "path": "/personal-native-worlds-v1.js",
+      "sha256": "e6e4245bd9e7fdd29344069f54332a4c9f3c716fd64bf0ff681f097c84b07779",
+      "bytes": 3717
+    },
+    "css": {
+      "path": "/personal-native-worlds-v1.css",
+      "sha256": "38693e824517278e2e1d9e6e7ca41e4f4c35a7394d4928d313a3e0130cb77697",
+      "bytes": 47452
+    }
+  },
+  "requiredShellIds": [
+    "navlinks",
+    "language-select",
+    "theme-select",
+    "projects",
+    "experience",
+    "private-details"
+  ],
+  "requiredFeatures": [
+    "personal-quick-hub-v2.js",
+    "personal-theme-library.js",
+    "webstudio-parity.js"
+  ]
+}
