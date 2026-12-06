@@ -34,9 +34,21 @@ export async function onRequest({request,env}){
   if(!manifest.ok||!(manifest.headers.get('content-type')||'').includes('json'))throw Error('PACKAGE_MANIFEST_MISSING');
   const info=await manifest.json();
   if(info.schema!=='webstudio-embedded-complete-theme/1'||info.themeId!==active.themeId||
-   info.standaloneNative!==true||info.assetsEmbedded!==true||info.production!==false)
+   info.standaloneNative!==true||info.assetsEmbedded!==true||info.production!==false||
+   !/^[a-f0-9]{64}$/.test(info.htmlSha256||'')||
+   !Number.isSafeInteger(info.htmlBytes)||info.htmlBytes<10000||info.htmlBytes>2000000)
    throw Error('PACKAGE_MANIFEST_INVALID');
-  return reply(200,{completePackage:true,mode:'native-portable',themeId:active.themeId,
+  const source=await env.ASSETS.fetch(
+   new Request(PREVIEW_ORIGIN+packagePath(active.themeId)+'index.html'));
+  if(!source.ok||!(source.headers.get('content-type')||'').includes('text/html'))
+   throw Error('PACKAGE_SOURCE_MISSING');
+  const bytes=await source.arrayBuffer();
+  if(bytes.byteLength!==info.htmlBytes)throw Error('PACKAGE_SIZE_MISMATCH');
+  const hash=await crypto.subtle.digest('SHA-256',bytes);
+  const digest=[...new Uint8Array(hash)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  if(digest!==info.htmlSha256)throw Error('PACKAGE_DIGEST_MISMATCH');
+  return reply(200,{completePackage:true,mode:'native-portable',integrityVerified:true,
+   htmlSha256:digest,themeId:active.themeId,
    revision:active.revision,release:active.bundle,packagePath:packagePath(active.themeId),
    productionChanged:false,productionWritable:false,livePublished:false});
  }catch{return reply(503,{completePackage:false,error:'PACKAGE_NOT_VERIFIED'})}
