@@ -1,7 +1,7 @@
 /* Verified public readback: current live package ID, generation and SHA-256.
  * Used by the protected owner release console; no public mutations.
  */
-import {HOSTS,OWNER_ORIGIN,STATUS_SCHEMA,active,verifiedPackage}
+import {HOSTS,OWNER_ORIGIN,STATUS_SCHEMA,active,verifiedPackage,verifyDependencies}
  from '../../shared/live-release-state.mjs';
 const headers=origin=>{
  const h=new Headers({'Content-Type':'application/json; charset=utf-8',
@@ -26,8 +26,10 @@ export async function onRequest({request,env}){
   if(x.original)return respond(200,{livePublished:false,active:'original',
    releaseId:'original',generation:x.generation,originalHomepage:true});
   const pkg=await verifiedPackage(env.ASSETS,u.origin,x);
+  const dependencies=await verifyDependencies(env.ASSETS,u.origin);
   return respond(200,{livePublished:true,active:'package',completePackage:true,
-   integrityVerified:true,releaseId:x.releaseId,generation:x.generation,
+   integrityVerified:true,dependenciesVerified:dependencies===5,dependencyCount:dependencies,
+   releaseId:x.releaseId,generation:x.generation,
    revision:x.revision,themeId:x.bundle.themeId,packageSha256:pkg.sha,
    originalHomepage:false});
  }catch{return respond(503,{livePublished:false,error:'LIVE_VERIFY_UNAVAILABLE'})}
