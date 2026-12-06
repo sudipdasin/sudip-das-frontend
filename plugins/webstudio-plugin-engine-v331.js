@@ -14,7 +14,17 @@
   'aurora-peak':Object.freeze({accent:'#dce8ad',surface:'#1c3c32',ink:'#f2f7e8',geometry:'arch',motion:'mist'}),
   'neon-studio':Object.freeze({accent:'#61f5e4',surface:'#0d273a',ink:'#edfbff',geometry:'glass',motion:'glow'}),
   'design-2':Object.freeze({accent:'#d2c0ff',surface:'#1a1a42',ink:'#f7f1ff',geometry:'prism',motion:'stars'}),
-  bento:Object.freeze({accent:'#91b5ff',surface:'#24282d',ink:'#f4f0e9',geometry:'bento',motion:'card-light'})
+  bento:Object.freeze({accent:'#91b5ff',surface:'#24282d',ink:'#f4f0e9',geometry:'bento',motion:'card-light'}),
+  'cosmic-aurora':Object.freeze({accent:'#d36bff',surface:'#192449',ink:'#f4f1ff',geometry:'orbit',motion:'balanced'}),
+  'noir-atelier':Object.freeze({accent:'#e9c078',surface:'#28201a',ink:'#fff7e9',geometry:'folio',motion:'balanced'}),
+  'prism-tide':Object.freeze({accent:'#20bfc5',surface:'#e5eefb',ink:'#162448',geometry:'glass',motion:'balanced'}),
+  'kinetic-pop':Object.freeze({accent:'#edff00',surface:'#1725ed',ink:'#ffffff',geometry:'bento',motion:'balanced'}),
+  'emerald-sanctuary':Object.freeze({accent:'#f5d39b',surface:'#164f39',ink:'#fff2ce',geometry:'arch',motion:'balanced'}),
+  'holo-future':Object.freeze({accent:'#68fff9',surface:'#293754',ink:'#f1faff',geometry:'glass',motion:'balanced'}),
+  'aether-canvas':Object.freeze({accent:'#ffc38c',surface:'#222a48',ink:'#fff5e7',geometry:'prism',motion:'balanced'}),
+  'enchanted-forest':Object.freeze({accent:'#bdff85',surface:'#133e32',ink:'#f3f5df',geometry:'arch',motion:'balanced'}),
+  'chrono-bloom':Object.freeze({accent:'#e95a37',surface:'#d2c4b1',ink:'#202940',geometry:'folio',motion:'balanced'}),
+  'velvet-singularity':Object.freeze({accent:'#ff6a9a',surface:'#39152f',ink:'#fff2e9',geometry:'orbit',motion:'balanced'})
  });
  const LOCALES=Object.freeze(['en','hi','bn','es','fr','de','pt','ar','zh-CN','ja']);
  const MODES=Object.freeze(['auto','cinematic','balanced','eco','off']);
