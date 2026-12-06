@@ -154,6 +154,9 @@ test('native layout manifest version and loaded JS are synchronized after theme 
 
 test('staged theme customizations remain inactive until the visitor chooses the same verified candidate and revision',async()=>{
  const sync=await read('webstudio/theme-preview-sync-v1.js');
+ const page=await read('index.html');
+ assert.ok(page.includes('webstudio/theme-preview-sync-v1.js?v=1.2.1'),
+  'preview must bust the cached script when staging isolation is repaired');
  const start=sync.indexOf(' function applyActive(){');
  const end=sync.indexOf('\n function select(',start);
  assert.ok(start>=0&&end>start,'active-theme isolation function must be present');
