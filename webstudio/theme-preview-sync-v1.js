@@ -58,7 +58,7 @@
   body.dataset.wsReleasePlugins=b.plugins.join(',');
   window.WebStudioShaderStage?.apply(b.shaderId,b.motion);
   const label=b.backgroundId==='scene'?'Original scene':b.backgroundId.replaceAll('-',' ');
-  message('STAGED · '+THEMES[theme]+' · '+label+' · '+b.effect+' · '+b.plugins.length+' customer plugins · Production unchanged',true);
+  message('STAGED v1.2 · revision '+rev+' · '+THEMES[theme]+' · '+label+' · '+b.effect+' · '+b.plugins.length+' customer plugins · Production unchanged',true);
   banner().querySelector('#ws-stage-release-list').textContent=
    'Theme: '+THEMES[theme]+' · World: '+label+' · Effect: '+b.effect+
    ' · Shader: '+b.shaderId+' · Motion: '+b.motion+

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-preview-webstudio-selection-v1.0.0",
+  "release": "personal-preview-webstudio-unified-release-v1.2.0",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
   "features": [
@@ -407,7 +407,14 @@
     "v362-terminal-matrix-contrast",
     "webstudio-preview-selected-theme-bridge",
     "original-ten-theme-scene-adapter",
-    "read-only-cross-project-theme-synchronization"
+    "read-only-cross-project-theme-synchronization",
+    "all-33-first-party-v4-background-worlds",
+    "seven-bounded-shader-presets",
+    "owner-selected-preview-release-effect-and-world",
+    "fifteen-reviewed-customer-elements",
+    "five-existing-customer-plugin-ids",
+    "release-inventory-revision-banner",
+    "preview-only-atomic-release-receipt"
   ],
   "source": "approved-private-source-public-only",
   "privateBackendBundled": false,
@@ -1937,5 +1944,17 @@
     "themeCount": 10,
     "source": "WebStudio owner selection D1 via read-only Worker",
     "productionBranchChanged": false
+  },
+  "webstudioUnifiedRelease": {
+    "schema": "webstudio-personal-bundle/1",
+    "source": "WebStudio owner preview D1",
+    "themeCount": 10,
+    "backgroundWorlds": 33,
+    "shaderPresets": 7,
+    "pluginModules": 5,
+    "elementTypes": 15,
+    "appliedOnlyOnPreviewHostname": true,
+    "productionChanged": false,
+    "liveCandidate": "draft PR #100; APPROVED=false"
   }
 }
