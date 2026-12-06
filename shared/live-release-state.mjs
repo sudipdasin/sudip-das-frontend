@@ -61,6 +61,24 @@ export async function verifiedPackage(assets,origin,release){
   throw Error('NOT_ORIGINAL_THEME');
  return {html,marker,sha:info.htmlSha256};
 }
+export async function verifyDependencies(assets,origin){
+ const files=[
+  ['/webstudio/complete-theme-runtime/shader.js','ws-release-shader'],
+  ['/webstudio/complete-theme-runtime/shader.css','#ws-release-shader'],
+  ['/webstudio/complete-theme-runtime/native-plugins.js','WebStudioNativeModules'],
+  ['/webstudio/complete-theme-runtime/native-plugins.css','ws-native-shortcuts'],
+  ['/webstudio/v4-stage-shaders.json','webstudio-compiled-preview-shaders/1']
+ ];
+ for(const [path,marker] of files){
+  const response=await assets.fetch(new Request(origin+path));
+  if(!response.ok)throw Error('LIVE_DEPENDENCY_MISSING');
+  const body=await response.text();
+  if(body.length<100||body.length>80000||!body.includes(marker)||
+     (response.headers.get('content-type')||'').includes('text/html'))
+   throw Error('LIVE_DEPENDENCY_INVALID');
+ }
+ return files.length;
+}
 export function renderPackage(p,release){
  const b=release.bundle;
  const attrs=' data-ws-release-world="'+b.backgroundId+'"'+
