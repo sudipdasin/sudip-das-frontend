@@ -111,10 +111,11 @@ export function renderPackage(p,release){
    '<script defer src="'+runtime+'native-plugins.js"></script></body></html>');
 }
 
-/* Native-layout release contract — NO standalone theme HTML may become homepage.
- * Original visitor data, menu, Quick Hub, theme selector, contact controls and
- * section DOM stay byte-for-byte unchanged except the two allowlisted theme
- * attributes in the <body> opening tag. Preview must use this same contract.
+/* Theme-catalog-only release contract — NEVER auto-apply a live theme.
+ * Release approval makes a verified native theme available in the existing
+ * 17-option selector; it MUST NOT override the visitor's active/default theme.
+ * The original DOM, menu, Quick Hub, data, contact panels and site scripts stay
+ * unchanged. Only a non-operative data-ws-catalog-release attribute may be added.
  */
 export const NATIVE_LAYOUT_IDS=Object.freeze([
  'cosmic-aurora','noir-atelier','prism-tide','kinetic-pop','emerald-sanctuary',
@@ -141,9 +142,12 @@ export function assertNativeShell(html){
 export function renderNativePortfolio(html,themeId){
  assertNativeShell(html);
  if(!nativeSet.has(themeId))throw Error('UNKNOWN_NATIVE_LAYOUT');
+ // The approved, hash-verified theme is a CATALOG ENTRY ONLY. Never change
+ // data-theme, data-approved-theme or any original visitor-controlled state.
+ // Visitors select the newly available theme using the original selector.
  return html.replace(
   '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
-  '<body class="ws-parity" data-theme="'+themeId+'" data-approved-theme="'+themeId+'">'
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-catalog-release="'+themeId+'">'
  );
 }
 export async function verifyNativeLayoutAssets(assets,origin,themeId){
