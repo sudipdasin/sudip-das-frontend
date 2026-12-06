@@ -111,3 +111,17 @@ test('production remains independently gated and preview scripts contain no auto
  assert.doesNotMatch(shader,/github\.com\/(?:api|repos)|api\.cloudflare\.com|eval\s*\(/);
  assert.doesNotMatch(root,/git push|github\.com|deployments\/create/);
 });
+
+test('preview native layout contract pins exact public JS/CSS without exposing owner data',async()=>{
+ const contract=JSON.parse(await read('webstudio/native-layout-contract.json'));
+ assert.equal(contract.schema,'webstudio-native-layout-contract/1');
+ assert.equal(contract.visitorThemeCount,17);
+ assert.equal(contract.shellPreserved,true);
+ assert.equal(contract.productionApprovalSeparate,true);
+ assert.deepEqual(contract.themeIds,ids);
+ for(const kind of ['js','css']){
+  const part=contract.assets[kind],bytes=await readFile(join(here,part.path.slice(1)));
+  assert.equal(bytes.length,part.bytes);
+  assert.equal(hash(bytes),part.sha256);
+ }
+});
