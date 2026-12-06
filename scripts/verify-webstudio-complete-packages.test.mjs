@@ -71,7 +71,7 @@ test('preview root applies staged native layout to ORIGINAL personal portfolio w
  assert.equal((original.match(/<body class="ws-parity"/g)||[]).length,1);
  for(const id of ids){
   assert.ok(css.includes('data-theme="'+id+'"'),'missing native CSS layout '+id);
-  assert.ok(registry.includes('"'+id+'"'),'missing native selector '+id);
+  assert.ok(registry.includes('"'+id+'"'),'missing compiled native style '+id);
  }
 });
 test('staged preview adds native theme to selector but never auto-takes over the owner website',async()=>{
