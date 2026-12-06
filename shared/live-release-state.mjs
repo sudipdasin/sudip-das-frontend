@@ -11,17 +11,18 @@ export async function digest(input){
  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))]
   .map(x=>x.toString(16).padStart(2,'0')).join('');
 }
-export const releaseSeed=(revision,sha,bundle)=>JSON.stringify({
- schema:'webstudio-personal-live-id/1',revision,packageSha256:sha,bundle:validatePersonalBundle(bundle)});
-export const releaseID=(revision,sha,bundle)=>digest(releaseSeed(revision,sha,bundle));
+export const releaseSeed=(revision,sha,runtimeSha,bundle)=>JSON.stringify({
+ schema:'webstudio-personal-live-id/2',revision,packageSha256:sha,runtimeSha256:runtimeSha,
+ bundle:validatePersonalBundle(bundle)});
+export const releaseID=(revision,sha,runtimeSha,bundle)=>digest(releaseSeed(revision,sha,runtimeSha,bundle));
 export async function checkedVersion(v){
  if(!v||!HEX.test(v.release_id||'')||!HEX.test(v.package_sha256||'')||
-  !validInt(v.stage_revision)||!validInt(v.created_at_ms))throw Error('INVALID_VERSION');
+  !HEX.test(v.runtime_sha256||'')||!validInt(v.stage_revision)||!validInt(v.created_at_ms))throw Error('INVALID_VERSION');
  let bundle;try{bundle=validatePersonalBundle(JSON.parse(v.bundle_json))}
  catch{throw Error('INVALID_BUNDLE')}
- if(await releaseID(v.stage_revision,v.package_sha256,bundle)!==v.release_id)throw Error('CORRUPTED_VERSION');
+ if(await releaseID(v.stage_revision,v.package_sha256,v.runtime_sha256,bundle)!==v.release_id)throw Error('CORRUPTED_VERSION');
  return {releaseId:v.release_id,revision:v.stage_revision,packageSha256:v.package_sha256,
-  bundle,createdAt:v.created_at_ms};
+  runtimeSha256:v.runtime_sha256,bundle,createdAt:v.created_at_ms};
 }
 export async function active(db){
  if(!db?.prepare)throw Error('LIVE_REGISTRY_UNAVAILABLE');
@@ -31,7 +32,7 @@ export async function active(db){
  if(!validInt(p.generation)||!validInt(p.changed_at_ms))throw Error('INVALID_POINTER');
  if(p.release_id===ORIGINAL)return {original:true,releaseId:ORIGINAL,generation:p.generation,changedAt:p.changed_at_ms};
  if(!HEX.test(p.release_id||''))throw Error('INVALID_POINTER');
- const row=await db.prepare('SELECT release_id,stage_revision,bundle_json,package_sha256,created_at_ms FROM ws_personal_live_versions WHERE release_id=?').bind(p.release_id).first();
+ const row=await db.prepare('SELECT release_id,stage_revision,bundle_json,package_sha256,runtime_sha256,created_at_ms FROM ws_personal_live_versions WHERE release_id=?').bind(p.release_id).first();
  return {original:false,generation:p.generation,changedAt:p.changed_at_ms,...await checkedVersion(row)};
 }
 export const folder=(id,sha)=>{
@@ -61,26 +62,40 @@ export async function verifiedPackage(assets,origin,release){
   throw Error('NOT_ORIGINAL_THEME');
  return {html,marker,sha:info.htmlSha256};
 }
-export async function verifyDependencies(assets,origin){
- const files=[
-  ['/webstudio/complete-theme-runtime/shader.js','ws-release-shader'],
-  ['/webstudio/complete-theme-runtime/shader.css','#ws-release-shader'],
-  ['/webstudio/complete-theme-runtime/native-plugins.js','WebStudioNativeModules'],
-  ['/webstudio/complete-theme-runtime/native-plugins.css','ws-native-shortcuts'],
-  ['/webstudio/v4-stage-shaders.json','webstudio-compiled-preview-shaders/1']
- ];
- for(const [path,marker] of files){
-  const response=await assets.fetch(new Request(origin+path));
-  if(!response.ok)throw Error('LIVE_DEPENDENCY_MISSING');
-  const body=await response.text();
-  if(body.length<100||body.length>80000||!body.includes(marker)||
-     (response.headers.get('content-type')||'').includes('text/html'))
-   throw Error('LIVE_DEPENDENCY_INVALID');
+export async function verifyDependencies(assets,origin,release){
+ if(release?.original||!HEX.test(release?.runtimeSha256||''))throw Error('UNPINNED_RUNTIME');
+ const base=folder(release.bundle.themeId,release.packageSha256);
+ const m=await assets.fetch(new Request(origin+base+'runtime-manifest.json'));
+ if(!m.ok||!(m.headers.get('content-type')||'').includes('json'))throw Error('RUNTIME_MANIFEST_MISSING');
+ const manifestBytes=await m.arrayBuffer();
+ if(manifestBytes.byteLength<150||manifestBytes.byteLength>8000||
+   await digest(manifestBytes)!==release.runtimeSha256)throw Error('RUNTIME_MANIFEST_HASH_MISMATCH');
+ const manifest=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(manifestBytes));
+ const names=['shader.js','shader.css','native-plugins.js','native-plugins.css','v4-stage-shaders.json'];
+ const markers=['ws-release-shader','#ws-release-shader','WebStudioNativeModules',
+  'ws-native-shortcuts','webstudio-compiled-preview-shaders/1'];
+ if(manifest?.schema!=='webstudio-immutable-runtime/1'||
+   manifest.themeId!==release.bundle.themeId||manifest.packageSha256!==release.packageSha256||
+   !manifest.files||Object.keys(manifest.files).sort().join('|')!==names.slice().sort().join('|'))
+  throw Error('RUNTIME_MANIFEST_INVALID');
+ for(let i=0;i<names.length;i++){
+  const name=names[i],part=manifest.files[name];
+  if(!HEX.test(part?.sha256||'')||!validInt(part?.bytes)||part.bytes>80000)
+   throw Error('RUNTIME_FILE_INVENTORY_INVALID');
+  const response=await assets.fetch(new Request(origin+base+name));
+  if(!response.ok||(response.headers.get('content-type')||'').includes('text/html'))
+   throw Error('IMMUTABLE_RUNTIME_FILE_MISSING');
+  const bytes=await response.arrayBuffer();
+  if(bytes.byteLength!==part.bytes||await digest(bytes)!==part.sha256)
+   throw Error('IMMUTABLE_RUNTIME_TAMPERED');
+  const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  if(!source.includes(markers[i]))throw Error('IMMUTABLE_RUNTIME_STRUCTURE_MISMATCH');
  }
- return files.length;
+ return names.length;
 }
 export function renderPackage(p,release){
  const b=release.bundle;
+ const runtime=folder(b.themeId,release.packageSha256);
  const attrs=' data-ws-release-world="'+b.backgroundId+'"'+
   ' data-ws-release-effect="'+b.effect+'"'+
   ' data-ws-release-shader="'+b.shaderId+'"'+
@@ -90,8 +105,8 @@ export function renderPackage(p,release){
   ' data-ws-release-elements="'+b.elements.join(',')+'"'+
   ' data-ws-live="true" data-ws-release-state="production"';
  return p.html.replace(p.marker,p.marker+attrs)
-  .replace('</head>','<link rel="stylesheet" href="/webstudio/complete-theme-runtime/shader.css">'+
-   '<link rel="stylesheet" href="/webstudio/complete-theme-runtime/native-plugins.css"></head>')
-  .replace('</body></html>','<script defer src="/webstudio/complete-theme-runtime/shader.js"></script>'+
-   '<script defer src="/webstudio/complete-theme-runtime/native-plugins.js"></script></body></html>');
+  .replace('</head>','<link rel="stylesheet" href="'+runtime+'shader.css">'+
+   '<link rel="stylesheet" href="'+runtime+'native-plugins.css"></head>')
+  .replace('</body></html>','<script defer src="'+runtime+'shader.js"></script>'+
+   '<script defer src="'+runtime+'native-plugins.js"></script></body></html>');
 }
