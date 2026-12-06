@@ -155,7 +155,7 @@ test('native layout manifest pins exact adapter bytes for all 17 accessible them
 test('every approved native theme is catalog-only: same visitor default, menus, content and private panels',async()=>{
  const original=(await file('index.html')).toString();
  const ids=['navlinks','theme-select','language-select','projects','experience',
-  'private-details','ws-visitor-hub.js','personal-quick-hub-v2.js',
+  'private-details','webstudio-visitor-hub.js','personal-quick-hub-v2.js',
   'personal-theme-library.js','webstudio-parity.js'];
  for(const themeId of NATIVE_LAYOUT_IDS){
   const result=renderNativePortfolio(original,themeId);
