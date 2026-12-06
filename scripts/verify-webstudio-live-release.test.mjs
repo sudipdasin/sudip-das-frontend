@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash,webcrypto} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -196,4 +197,43 @@ test('only exactly one owner-approved theme may be exposed in public native regi
  assert.match(js,/themes:Object\.freeze\(eligible\)/);
  assert.match(gallery,/EXTRA\.length>1/);
  assert.match(gallery,/\.\.\.EXTRA\.map\(t=>t\.id\)/);
+});
+
+test('runtime: seven original options persist; exactly one D1-approved native theme is added',async()=>{
+ const script=(await file('personal-native-worlds-v1.js')).toString();
+ const legacy=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento'];
+ const run=(dataset,preview=false)=>{
+  const events=[];
+  const select={
+   value:'neon-studio',options:legacy.map(value=>({value})),
+   add(option){this.options.push(option)},
+   dispatchEvent(ev){events.push(ev.type)}
+  };
+  const valid=new Set(['navlinks','language-select','projects','experience',
+   'private-details','ws-visitor-quick-panel','ws-visitor-quick-open']);
+  const document={
+   body:{dataset:{approvedTheme:'neon-studio',...dataset},
+    classList:{contains:term=>term==='ws-parity'}},
+   getElementById:id=>id==='theme-select'?select:valid.has(id)?{}:null,
+   createElement:()=>({value:'',textContent:''})
+  };
+  const window={PORTFOLIO_PREVIEW_MODE:preview};
+  runInNewContext(script,{window,document,Event:class {constructor(type){this.type=type}}});
+  return {list:select.options.map(x=>x.value),selected:select.value,
+   registered:window.WebStudioNativeWorlds?.ids||[],events};
+ };
+ const original=run({});
+ assert.deepEqual(original.list,legacy);assert.deepEqual(original.registered,[]);
+ const unapproved=run({wsCatalogRelease:'enchanted-forest'});
+ assert.deepEqual(unapproved.list,legacy);
+ const approved=run({wsLiveNativeApproved:'true',wsCatalogRelease:'enchanted-forest'});
+ assert.deepEqual(approved.list,[...legacy,'enchanted-forest']);
+ assert.deepEqual([...approved.registered],['enchanted-forest']);
+ assert.equal(approved.selected,'neon-studio','new approved theme never takes over homepage');
+ assert.deepEqual(approved.events,[]);
+ const forged=run({wsLiveNativeApproved:'true',wsCatalogRelease:'../../invalid'});
+ assert.deepEqual(forged.list,legacy);
+ const staged=run({wsPreviewAvailableTheme:'prism-tide'},true);
+ assert.deepEqual(staged.list,[...legacy,'prism-tide']);
+ assert.equal(staged.selected,'neon-studio');
 });
