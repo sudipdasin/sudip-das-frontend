@@ -126,7 +126,7 @@ test('all ten native layout choices are installed without removing site identity
   assert.equal(version.includes('id="experience"'),true);
  }
  assert.ok(library.toString().includes('IDS.length'));
- assert.ok(source.includes('personal-native-worlds-v1.js?v=1.0.0'));
+ assert.ok(source.includes('personal-native-worlds-v1.js?v=1.1.0'));
  assert.ok(source.includes('personal-native-worlds-v1.css?v=1.0.0'));
  assert.ok(source.includes('personal-quick-hub-v2.js'));
 });
@@ -236,4 +236,15 @@ test('runtime: seven original options persist; exactly one D1-approved native th
  const staged=run({wsPreviewAvailableTheme:'prism-tide'},true);
  assert.deepEqual(staged.list,[...legacy,'prism-tide']);
  assert.equal(staged.selected,'neon-studio');
+});
+
+// Guard against deployment with an unchanged URL and stale cached native registry.
+test('native layout manifest version and loaded JS are synchronized after theme approval',async()=>{
+ const html=await file('index.html');
+ const contract=JSON.parse((await file('webstudio/native-layout-contract.json')).toString());
+ const registry=await file('personal-native-worlds-v1.js');
+ assert.equal(contract.version,'1.1.0');
+ assert.ok(html.toString().includes('personal-native-worlds-v1.js?v=1.1.0'));
+ assert.equal(contract.assets.js.bytes,Buffer.byteLength(registry));
+ assert.equal(contract.assets.js.sha256,createHash('sha256').update(registry).digest('hex'));
 });
