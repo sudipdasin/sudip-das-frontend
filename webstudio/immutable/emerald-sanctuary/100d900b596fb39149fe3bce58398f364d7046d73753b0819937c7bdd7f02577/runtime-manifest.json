@@ -1,0 +1,27 @@
+{
+  "schema": "webstudio-immutable-runtime/1",
+  "themeId": "emerald-sanctuary",
+  "packageSha256": "100d900b596fb39149fe3bce58398f364d7046d73753b0819937c7bdd7f02577",
+  "files": {
+    "shader.js": {
+      "sha256": "a4dddab19a0cbbce86875dbb5e5c75eff07caad69b4b7d1c357db2e7b15f2d7c",
+      "bytes": 3013
+    },
+    "shader.css": {
+      "sha256": "89374627e59de3bc9729270c1f6bc217bbbb55781723c326e221f4ae7b0576b0",
+      "bytes": 521
+    },
+    "native-plugins.js": {
+      "sha256": "a22a4692aa9c3c62bdf302f74572795b0a7617478da660b8385180ab87f701fd",
+      "bytes": 3380
+    },
+    "native-plugins.css": {
+      "sha256": "88011b599137b2881a4694a6bb85c3632960b3aa4fd735b50e31899e018191c4",
+      "bytes": 1253
+    },
+    "v4-stage-shaders.json": {
+      "sha256": "55a910f2a6e116e348441220bb5b3f075130392534ed689800c835986a5c63de",
+      "bytes": 4552
+    }
+  }
+}

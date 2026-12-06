@@ -1,0 +1,54 @@
+{
+  "schema": "webstudio-compiled-preview-shaders/1",
+  "shaders": [
+    {
+      "id": "orbit-rings",
+      "vertex": "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}",
+      "fragment": "#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;float r=length(p);float f=exp(-35.*abs(r-.28))+exp(-45.*abs(length(p*vec2(1.,1.5))-.43));f*=.65+.35*cos(atan(p.y,p.x)*5.+t);vec3 c=vec3(.025,.045,.08)+vec3(.04,.8,.69)*clamp(f,0.,1.);fragColor=vec4(c,1.);}",
+      "maxWidth": 640,
+      "maxHeight": 360
+    },
+    {
+      "id": "paper-light",
+      "vertex": "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}",
+      "fragment": "#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;float d=p.y-.5*p.x-.15;float f=.7*exp(-12.*d*d)+.13*(.5+.5*sin(p.x*110.+p.y*80.));vec3 c=vec3(.025,.045,.08)+vec3(.91,.66,.38)*clamp(f,0.,1.);fragColor=vec4(c,1.);}",
+      "maxWidth": 640,
+      "maxHeight": 360
+    },
+    {
+      "id": "terminal-rain",
+      "vertex": "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}",
+      "fragment": "#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;vec2 q=p*vec2(48.,24.);float col=fract(sin(floor(q.x)*17.13)*43758.5);float f=step(.73,fract(q.x))*pow(fract(q.y+t*2.+col*23.),5.);vec3 c=vec3(.025,.045,.08)+vec3(.08,.95,.37)*clamp(f,0.,1.);fragColor=vec4(c,1.);}",
+      "maxWidth": 640,
+      "maxHeight": 360
+    },
+    {
+      "id": "aurora-curtain",
+      "vertex": "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}",
+      "fragment": "#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;float y=.13+.12*sin(p.x*8.+t*.4)+.05*sin(p.x*19.-t*.3);float f=exp(-11.*abs(p.y-y))*(.55+.45*cos(p.x*48.+t));vec3 c=vec3(.025,.045,.08)+vec3(.25,.87,.68)*clamp(f,0.,1.);fragColor=vec4(c,1.);}",
+      "maxWidth": 640,
+      "maxHeight": 360
+    },
+    {
+      "id": "neon-lanes",
+      "vertex": "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}",
+      "fragment": "#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;float f=pow(.5+.5*cos((p.x+p.y*.7)*34.+t),12.)*.55+exp(-12.*length(p-vec2(.24,.03)));vec3 c=vec3(.025,.045,.08)+vec3(.8,.22,1.)*clamp(f,0.,1.);fragColor=vec4(c,1.);}",
+      "maxWidth": 640,
+      "maxHeight": 360
+    },
+    {
+      "id": "cosmic-dust",
+      "vertex": "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}",
+      "fragment": "#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;vec2 q=p*55.;float h=fract(sin(dot(floor(q),vec2(12.9898,78.233)))*43758.5453);float d=p.y-.3*p.x-.12*sin(p.x*6.+t*.15);float f=step(.96,h)*exp(-15.*length(fract(q)-.5))+.42*exp(-8.*d*d);vec3 c=vec3(.025,.045,.08)+vec3(.4,.53,1.)*clamp(f,0.,1.);fragColor=vec4(c,1.);}",
+      "maxWidth": 640,
+      "maxHeight": 360
+    },
+    {
+      "id": "obsidian-glass",
+      "vertex": "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}",
+      "fragment": "#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;vec2 q=abs(fract(p*vec2(3.,2.)+.5)-.5);float f=exp(-38.*abs(max(q.x,q.y)-.40))*.65+.3*exp(-9.*length(p-vec2(-.3,.2)));vec3 c=vec3(.025,.045,.08)+vec3(.93,.71,.34)*clamp(f,0.,1.);fragColor=vec4(c,1.);}",
+      "maxWidth": 640,
+      "maxHeight": 360
+    }
+  ]
+}
