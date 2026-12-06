@@ -99,14 +99,17 @@
  const allowed=new Set(definitions.map(t=>t.id));
  const select=document.getElementById('theme-select');
  const body=document.body;
- // The public site MAY install assets without publishing them. Show additional
- // native theme choices only after an explicit owner-approved D1 release.
- // Private staging is an independent environment and may show all options.
- if(window.PORTFOLIO_PREVIEW_MODE!==true&&body.dataset.wsLiveNativeApproved!=='true')return;
- if(!body?.classList.contains('ws-parity')||!select||
+ // A staged preview or approved public release adds ONLY the one explicitly
+ // selected first-party theme to the existing seven choices. Installing source
+ // assets is never permission to expose all ten in the visitor-facing menu.
+ const candidate=window.PORTFOLIO_PREVIEW_MODE===true?
+  body?.dataset.wsPreviewAvailableTheme:
+  body?.dataset.wsLiveNativeApproved==='true'?body.dataset.wsCatalogRelease:null;
+ const eligible=definitions.filter(theme=>theme.id===candidate);
+ if(eligible.length!==1||!body?.classList.contains('ws-parity')||!select||
     !original.every(id=>[...select.options].some(o=>o.value===id))||
     !['navlinks','language-select','projects','experience','private-details'].every(id=>document.getElementById(id)))return;
- for(const theme of definitions){
+ for(const theme of eligible){
   if([...select.options].some(o=>o.value===theme.id))continue;
   const option=document.createElement('option');
   option.value=theme.id;option.textContent=theme.label;
@@ -121,7 +124,7 @@
   'experience','private-details','ws-visitor-quick-panel','ws-visitor-quick-open']
   .every(id=>!!document.getElementById(id));
  window.WebStudioNativeWorlds=Object.freeze({
-  version:'1.0.0',themes:definitions,ids:Object.freeze(definitions.map(t=>t.id)),
+  version:'1.0.0',themes:Object.freeze(eligible),ids:Object.freeze(eligible.map(t=>t.id)),
   shellIntact:validate,active:()=>body.dataset.theme
  });
 })();
