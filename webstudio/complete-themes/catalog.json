@@ -1,0 +1,79 @@
+{
+  "schema": "webstudio-native-complete-catalog/1",
+  "version": "2.1.0-preview",
+  "count": 10,
+  "production": false,
+  "site": "preview-personalweb",
+  "packages": [
+    {
+      "id": "cosmic-aurora",
+      "sha256": "2878dac789a112de8af3402f61f80ed6ccd590c80df2af8d1040a3ba48ef10d9",
+      "bytes": 238884,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "noir-atelier",
+      "sha256": "afbd4ff9855a28e9fd642735a8dd9b0afdab88c8d2b63b3f66834ce1ec97e47a",
+      "bytes": 130413,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "prism-tide",
+      "sha256": "8859eae3b0e3955e0906cf6771660ca10ecc1423b7ce93d20658f7da8410b48b",
+      "bytes": 140421,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "kinetic-pop",
+      "sha256": "70048b3e96245a9f20a6c176e264d046b8e2b6bc80c54f11400063e6a109b150",
+      "bytes": 132636,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "emerald-sanctuary",
+      "sha256": "100d900b596fb39149fe3bce58398f364d7046d73753b0819937c7bdd7f02577",
+      "bytes": 180469,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "holo-future",
+      "sha256": "b6c5e88c21584300ba1f8442b127f11cf85d6c28436083bf2b4291515f052bc5",
+      "bytes": 157521,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "aether-canvas",
+      "sha256": "3891fc7d2632e421cb4634078fa6a591d4143c977f4f233dbbb263b16dd7cc2d",
+      "bytes": 171241,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "enchanted-forest",
+      "sha256": "7d839b631c6c08eba052218406b4e55df6f5a0d0c299dfb39a52e87e3795b5fc",
+      "bytes": 1226030,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "chrono-bloom",
+      "sha256": "1cb1c6a2c9d58f6f351592194572b3a6021f0280b9ffc8fb29fbad63cf799ae2",
+      "bytes": 841930,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    },
+    {
+      "id": "velvet-singularity",
+      "sha256": "73ca55306743d469d733f8f13415300f51f8bd32e324f511cd4164f4c29e4eaa",
+      "bytes": 146345,
+      "layout": "native-portable",
+      "dependenciesEmbedded": true
+    }
+  ]
+}

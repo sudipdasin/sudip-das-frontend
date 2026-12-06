@@ -1,9 +1,11 @@
 {
   "schema": "webstudio-embedded-complete-theme/1",
   "themeId": "holo-future",
-  "version": "2.0.0-preview",
+  "version": "2.1.0-preview",
   "standaloneNative": true,
   "assetsEmbedded": true,
   "profile": "Sudip Das",
+  "htmlSha256": "b6c5e88c21584300ba1f8442b127f11cf85d6c28436083bf2b4291515f052bc5",
+  "htmlBytes": 157521,
   "production": false
 }

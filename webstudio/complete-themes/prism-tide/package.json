@@ -1,9 +1,11 @@
 {
   "schema": "webstudio-embedded-complete-theme/1",
   "themeId": "prism-tide",
-  "version": "2.0.0-preview",
+  "version": "2.1.0-preview",
   "standaloneNative": true,
   "assetsEmbedded": true,
   "profile": "Sudip Das",
+  "htmlSha256": "8859eae3b0e3955e0906cf6771660ca10ecc1423b7ce93d20658f7da8410b48b",
+  "htmlBytes": 140421,
   "production": false
 }

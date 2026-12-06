@@ -1,9 +1,11 @@
 {
   "schema": "webstudio-embedded-complete-theme/1",
   "themeId": "kinetic-pop",
-  "version": "2.0.0-preview",
+  "version": "2.1.0-preview",
   "standaloneNative": true,
   "assetsEmbedded": true,
   "profile": "Sudip Das",
+  "htmlSha256": "70048b3e96245a9f20a6c176e264d046b8e2b6bc80c54f11400063e6a109b150",
+  "htmlBytes": 132636,
   "production": false
 }

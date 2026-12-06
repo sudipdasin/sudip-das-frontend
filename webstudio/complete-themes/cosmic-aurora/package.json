@@ -1,9 +1,11 @@
 {
   "schema": "webstudio-embedded-complete-theme/1",
   "themeId": "cosmic-aurora",
-  "version": "2.0.0-preview",
+  "version": "2.1.0-preview",
   "standaloneNative": true,
   "assetsEmbedded": true,
   "profile": "Sudip Das",
+  "htmlSha256": "2878dac789a112de8af3402f61f80ed6ccd590c80df2af8d1040a3ba48ef10d9",
+  "htmlBytes": 238884,
   "production": false
 }
