@@ -34,13 +34,14 @@ export async function active(db){
  const row=await db.prepare('SELECT release_id,stage_revision,bundle_json,package_sha256,created_at_ms FROM ws_personal_live_versions WHERE release_id=?').bind(p.release_id).first();
  return {original:false,generation:p.generation,changedAt:p.changed_at_ms,...await checkedVersion(row)};
 }
-export const folder=id=>{
- if(!/^[a-z][a-z0-9-]{1,49}$/.test(id))throw Error('UNKNOWN_THEME');
- return '/webstudio/complete-themes/'+id+'/';
+export const folder=(id,sha)=>{
+ if(!/^[a-z][a-z0-9-]{1,49}$/.test(id)||!/^[a-f0-9]{64}$/.test(sha||''))
+  throw Error('UNKNOWN_IMMUTABLE_PACKAGE');
+ return '/webstudio/immutable/'+id+'/'+sha+'/';
 };
 export async function verifiedPackage(assets,origin,release){
  if(release.original)throw Error('NO_PACKAGE');
- const p=folder(release.bundle.themeId);
+ const p=folder(release.bundle.themeId,release.packageSha256);
  const [m,h]=await Promise.all([
   assets.fetch(new Request(origin+p+'package.json')),
   assets.fetch(new Request(origin+p+'index.html'))]);
