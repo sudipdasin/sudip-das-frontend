@@ -148,15 +148,33 @@ export function renderNativePortfolio(html,themeId){
 }
 export async function verifyNativeLayoutAssets(assets,origin,themeId){
  if(!nativeSet.has(themeId))throw Error('UNKNOWN_NATIVE_LAYOUT');
- const checks=[['personal-native-worlds-v1.css','data-theme="'+themeId+'"','text/css'],
-  ['personal-native-worlds-v1.js',themeId,'javascript']];
- for(const [path,marker,type] of checks){
-  const response=await assets.fetch(new Request(origin+'/'+path));
-  if(!response.ok||!(response.headers.get('content-type')||'').includes(type))
+ const receipt=await assets.fetch(new Request(origin+'/webstudio/native-layout-contract.json'));
+ if(!receipt.ok||!(receipt.headers.get('content-type')||'').includes('json'))
+  throw Error('NATIVE_LAYOUT_CONTRACT_MISSING');
+ const manifest=await receipt.json();
+ if(manifest?.schema!=='webstudio-native-layout-contract/1'||
+   manifest.version!=='1.0.0'||manifest.mode!=='native-layout'||
+   manifest.shellPreserved!==true||manifest.originalPortfolioRequired!==true||
+   manifest.productionApprovalSeparate!==true||manifest.legacyThemeCount!==7||
+   manifest.visitorThemeCount!==17||
+   JSON.stringify(manifest.themeIds)!==JSON.stringify(NATIVE_LAYOUT_IDS))
+  throw Error('NATIVE_LAYOUT_CONTRACT_INVALID');
+ for(const [type,expectedPath,marker,mime] of [
+   ['css','/personal-native-worlds-v1.css','data-theme="'+themeId+'"','text/css'],
+   ['js','/personal-native-worlds-v1.js',themeId,'javascript']
+ ]){
+  const part=manifest.assets?.[type];
+  if(part?.path!==expectedPath||!HEX.test(part.sha256||'')||
+   !validInt(part.bytes)||part.bytes>100000)
+   throw Error('NATIVE_LAYOUT_ASSET_MANIFEST_INVALID');
+  const response=await assets.fetch(new Request(origin+expectedPath));
+  if(!response.ok||!(response.headers.get('content-type')||'').includes(mime))
    throw Error('NATIVE_LAYOUT_ASSET_MISSING');
-  const source=await response.text();
-  if(source.length<1000||source.length>100000||!source.includes(marker))
-   throw Error('NATIVE_LAYOUT_ASSET_NOT_VERIFIED');
+  const bytes=await response.arrayBuffer();
+  if(bytes.byteLength!==part.bytes||await digest(bytes)!==part.sha256)
+   throw Error('NATIVE_LAYOUT_ASSET_HASH_MISMATCH');
+  const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  if(!source.includes(marker))throw Error('NATIVE_LAYOUT_ASSET_STRUCTURE_MISMATCH');
  }
  return true;
 }
