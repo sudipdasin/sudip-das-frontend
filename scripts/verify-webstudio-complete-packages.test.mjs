@@ -139,3 +139,14 @@ test('private preview stages exactly one additional theme without granting produ
  assert.match(library,/EXTRA\.length>1/);
  assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
 });
+
+// Guard against deployment with an unchanged URL and stale cached native registry.
+test('native layout manifest version and loaded JS are synchronized after theme approval',async()=>{
+ const html=await read('index.html');
+ const contract=JSON.parse(await read('webstudio/native-layout-contract.json'));
+ const registry=await read('personal-native-worlds-v1.js');
+ assert.equal(contract.version,'1.1.0');
+ assert.ok(html.toString().includes('personal-native-worlds-v1.js?v=1.1.0'));
+ assert.equal(contract.assets.js.bytes,Buffer.byteLength(registry));
+ assert.equal(contract.assets.js.sha256,hash(registry));
+});
