@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "personal-professional-portfolio",
-  "release": "personal-preview-v3.62.0-bento-cohesion-aurora-seam-terminal-rain",
+  "release": "personal-preview-webstudio-selection-v1.0.0",
   "publicOrigin": "https://sudipdas.is-a.dev",
   "alternateOrigin": "https://sudip-das-frontend.pages.dev",
   "features": [
@@ -404,7 +404,10 @@
     "v361-bento-action-palette",
     "v362-bento-unified-material",
     "v362-aurora-seam-repair",
-    "v362-terminal-matrix-contrast"
+    "v362-terminal-matrix-contrast",
+    "webstudio-preview-selected-theme-bridge",
+    "original-ten-theme-scene-adapter",
+    "read-only-cross-project-theme-synchronization"
   ],
   "source": "approved-private-source-public-only",
   "privateBackendBundled": false,
@@ -1927,5 +1930,12 @@
       "Terminal geometry",
       "other themes"
     ]
+  },
+  "previewOnly": true,
+  "webstudioThemeBridge": {
+    "stagingBranch": "preview-personalweb",
+    "themeCount": 10,
+    "source": "WebStudio owner selection D1 via read-only Worker",
+    "productionBranchChanged": false
   }
 }
