@@ -31,7 +31,11 @@
   design.target='_blank';design.rel='noopener noreferrer';design.textContent='Full original design';
   const check=document.createElement('button');check.type='button';check.textContent='Refresh theme';
   check.addEventListener('click',()=>void refresh());
-  panel.append(label,design,check);body.insertBefore(panel,body.firstChild);return panel;
+  const inventory=document.createElement('details');inventory.id='ws-stage-release-inventory';
+  const summary=document.createElement('summary');summary.textContent='Release components';
+  const list=document.createElement('p');list.id='ws-stage-release-list';
+  inventory.append(summary,list);
+  panel.append(label,design,check,inventory);body.insertBefore(panel,body.firstChild);return panel;
  }
  function message(s,show=false){
   const bar=banner();bar.querySelector('#ws-staged-theme-label').textContent=s;
@@ -55,6 +59,10 @@
   window.WebStudioShaderStage?.apply(b.shaderId,b.motion);
   const label=b.backgroundId==='scene'?'Original scene':b.backgroundId.replaceAll('-',' ');
   message('STAGED · '+THEMES[theme]+' · '+label+' · '+b.effect+' · '+b.plugins.length+' customer plugins · Production unchanged',true);
+  banner().querySelector('#ws-stage-release-list').textContent=
+   'Theme: '+THEMES[theme]+' · World: '+label+' · Effect: '+b.effect+
+   ' · Shader: '+b.shaderId+' · Motion: '+b.motion+
+   ' · Plugins: '+b.plugins.join(', ')+' · Components: '+b.elements.join(', ');
   activeRelease=b;
   id=theme;revision=rev;
  }

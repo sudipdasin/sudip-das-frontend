@@ -59,3 +59,8 @@ body.ws-parity[data-ws-preview-selected] #ws-stage-shader-canvas[hidden]{display
 @media(prefers-reduced-motion:reduce){
  body.ws-parity[data-ws-preview-selected] #ws-stage-shader-canvas{opacity:.12}
 }
+
+#ws-stage-release-inventory{min-width:min(210px,100%);font-size:11px;max-width:min(400px,100%);color:var(--stage-ink,#fff)}
+#ws-stage-release-inventory summary{cursor:pointer;white-space:nowrap;letter-spacing:.03em;font-weight:700}
+#ws-stage-release-inventory p{font-size:11px;line-height:1.5;margin:8px 0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:680px){#ws-stage-release-inventory{width:100%;max-width:100%}}

@@ -6,9 +6,10 @@
  if(window.PORTFOLIO_PREVIEW_MODE!==true||location.hostname!=='preview-personalweb.sudip-das-frontend.pages.dev')return;
  const KNOWN=new Set(["orbit-rings","paper-light","terminal-rain","aurora-curtain","neon-lanes","cosmic-dust","obsidian-glass"]);
  const ASSETS='/webstudio/v4-stage-shaders.json';
- let catalog=null,canvas=null,gl=null,program=null,frame=0,current='none',previous=0;
+ let catalog=null,canvas=null,gl=null,program=null,frame=0,current='none',previous=0,epoch=0;
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
  function stop(){
+  epoch++;
   if(frame){cancelAnimationFrame(frame);frame=0}
   if(gl&&program){try{gl.deleteProgram(program)}catch{}}
   program=null;gl=null;
@@ -25,6 +26,7 @@
   if(!KNOWN.has(id))return false;
   if(current===id&&canvas?.isConnected)return true;
   stop();
+  const token=epoch;
   try{
    if(!catalog){
     const r=await fetch(ASSETS,{cache:'force-cache',credentials:'same-origin'});
@@ -36,6 +38,7 @@
       throw Error('Unsafe shader registry');
     catalog=manifest.shaders;
    }
+   if(token!==epoch)return false;
    const candidate=catalog.find(x=>x.id===id),hero=document.querySelector('main#top>.hero');
    if(!candidate||!hero)return false;
    canvas=document.createElement('canvas');canvas.id='ws-stage-shader-canvas';
