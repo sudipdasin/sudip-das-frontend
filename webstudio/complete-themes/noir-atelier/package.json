@@ -1,0 +1,11 @@
+{
+  "schema": "webstudio-embedded-complete-theme/1",
+  "themeId": "noir-atelier",
+  "version": "2.1.0-preview",
+  "standaloneNative": true,
+  "assetsEmbedded": true,
+  "profile": "Sudip Das",
+  "htmlSha256": "afbd4ff9855a28e9fd642735a8dd9b0afdab88c8d2b63b3f66834ce1ec97e47a",
+  "htmlBytes": 130413,
+  "production": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "webstudio-embedded-complete-theme/1",
+  "themeId": "chrono-bloom",
+  "version": "2.1.0-preview",
+  "standaloneNative": true,
+  "assetsEmbedded": true,
+  "profile": "Sudip Das",
+  "htmlSha256": "1cb1c6a2c9d58f6f351592194572b3a6021f0280b9ffc8fb29fbad63cf799ae2",
+  "htmlBytes": 841930,
+  "production": false
+}
