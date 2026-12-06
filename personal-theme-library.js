@@ -14,9 +14,9 @@ const EXTRA=window.WebStudioNativeWorlds?.themes||[];
 const NATIVE_IDS=['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
  'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom',
  'velvet-singularity'];
-if(EXTRA.length!==10||EXTRA.some((t,i)=>t.id!==NATIVE_IDS[i]||
+if((EXTRA.length!==0&&EXTRA.length!==10)||EXTRA.some((t,i)=>t.id!==NATIVE_IDS[i]||
  !Array.isArray(t.colors)||t.colors.length!==2))return;
-const IDS=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento',...NATIVE_IDS];
+const IDS=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento',...(EXTRA.length===10?NATIVE_IDS:[])];
 const EXPECTED_SOURCE='c5383df1ebda7a0e5f05d9f59048a136dc99dac5';
 const PALETTES={
  orbit:['#092431','#51d6cb'],editorial:['#efece4','#8d583d'],
@@ -87,7 +87,7 @@ root.setAttribute('aria-describedby','pv-theme-description');
 const panel=el('section','pv-theme-panel');
 const head=el('div','pv-theme-head');
 const intro=el('div');
-const title=el('h2','', 'Explore 17 portfolio themes');
+const title=el('h2','', 'Explore '+IDS.length+' portfolio themes');
 title.id='pv-theme-heading';
 const desc=el('p','','Switch the presentation of this portfolio. Personal information and website settings stay unchanged.');
 desc.id='pv-theme-description';
@@ -122,7 +122,7 @@ openButton.append(
  el('span','pv-theme-launch-label','Explore themes'),
  el('span','pv-theme-launch-counter',String(IDS.length))
 );
-openButton.setAttribute('aria-label','Explore 17 portfolio themes');
+openButton.setAttribute('aria-label','Explore '+IDS.length+' portfolio themes');
 openButton.type='button';openButton.id='pv-theme-launch';
 openButton.setAttribute('aria-haspopup','dialog');
 openButton.setAttribute('aria-controls',root.id);

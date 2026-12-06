@@ -78,7 +78,7 @@ test('pinned original theme package validates and renders independently of previ
  }
  assert.ok(!html.includes('<body class="ws-portable"'));
  const replacedAttrs=nativeSource.replace('<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
-  '<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity">');
+  '<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity" data-ws-live-native-approved="true">');
  assert.equal(html,replacedAttrs,'only allowlisted theme identifiers may change original user/site data');
  assert.equal(await verifyNativeLayoutAssets(assets,origin,'velvet-singularity'),true);
 });
@@ -148,4 +148,19 @@ test('native layout manifest pins exact adapter bytes for all 17 accessible them
   assert.equal(content.length,contract.assets[type].bytes);
   assert.equal(createHash('sha256').update(content).digest('hex'),contract.assets[type].sha256);
  }
+});
+
+test('public site keeps the original seven themes until owner D1 authorizes new layouts',async()=>{
+ const [source,registry,library]=await Promise.all([
+ file('index.html'),file('personal-native-worlds-v1.js'),file('personal-theme-library.js')]);
+ const markup=source.toString(),script=registry.toString(),gallery=library.toString();
+ assert.match(markup,/<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">/);
+ assert.ok(!markup.includes('data-ws-live-native-approved="true"'));
+ assert.ok(script.includes("window.PORTFOLIO_PREVIEW_MODE!==true&&body.dataset.wsLiveNativeApproved!=='true'"));
+ assert.ok(gallery.includes("...(EXTRA.length===10?NATIVE_IDS:[])"));
+ assert.ok(gallery.includes("EXTRA.length!==0&&EXTRA.length!==10"));
+ assert.ok(gallery.includes("String(IDS.length)"));
+ const on=renderNativePortfolio(markup,'enchanted-forest');
+ assert.ok(on.includes('data-ws-live-native-approved="true"'));
+ assert.ok(!on.includes('<body class="ws-portable"'));
 });
