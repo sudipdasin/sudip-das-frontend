@@ -69,7 +69,9 @@ test('pinned original theme package validates and renders independently of previ
  assert.equal(await verifyDependencies(assets,origin,v),5);
  const nativeSource=(await file('index.html')).toString();
  const html=renderNativePortfolio(nativeSource,'velvet-singularity');
- assert.ok(html.includes('<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity"'));
+ assert.ok(html.includes('<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-catalog-release="velvet-singularity"'));
+ assert.ok(html.includes('id="theme-select"')&&html.includes('personal-native-worlds-v1.js'),
+  'published theme must remain user-selectable in the original 17-theme registry');
  for(const marker of ['id="navlinks"','id="theme-select"','id="language-select"',
   'id="projects"','id="experience"','id="private-details"',
   'personal-quick-hub-v2.js','personal-theme-library.js','webstudio-visitor-hub.js',
@@ -78,8 +80,8 @@ test('pinned original theme package validates and renders independently of previ
  }
  assert.ok(!html.includes('<body class="ws-portable"'));
  const replacedAttrs=nativeSource.replace('<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
-  '<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity">');
- assert.equal(html,replacedAttrs,'only allowlisted theme identifiers may change original user/site data');
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-catalog-release="velvet-singularity">');
+ assert.equal(html,replacedAttrs,'approved release only registers theme; neither default nor original visitor/site data may change');
  assert.equal(await verifyNativeLayoutAssets(assets,origin,'velvet-singularity'),true);
 });
 
@@ -147,5 +149,22 @@ test('native layout manifest pins exact adapter bytes for all 17 accessible them
   const content=await file(path);
   assert.equal(content.length,contract.assets[type].bytes);
   assert.equal(createHash('sha256').update(content).digest('hex'),contract.assets[type].sha256);
+ }
+});
+ 
+test('every approved native theme is catalog-only: same visitor default, menus, content and private panels',async()=>{
+ const original=(await file('index.html')).toString();
+ const ids=['navlinks','theme-select','language-select','projects','experience',
+  'private-details','ws-visitor-hub.js','personal-quick-hub-v2.js',
+  'personal-theme-library.js','webstudio-parity.js'];
+ for(const themeId of NATIVE_LAYOUT_IDS){
+  const result=renderNativePortfolio(original,themeId);
+  assert.match(result,/\<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio"/);
+  assert.ok(result.includes('data-ws-catalog-release="'+themeId+'"'));
+  assert.ok(!result.includes('data-theme="'+themeId+'"'),
+   'live activation cannot force any visitor theme');
+  for(const marker of ids)assert.ok(result.includes(marker),themeId+' lost '+marker);
+  const restored=result.replace(' data-ws-catalog-release="'+themeId+'"','');
+  assert.equal(restored,original,'all original user data, scripts, CSS and panels must remain byte-for-byte');
  }
 });
