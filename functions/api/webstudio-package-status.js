@@ -71,13 +71,31 @@ export async function onRequest({request,env}){
   }
   // Live/preview apply a native layout on the preserved portfolio, NOT the
   // standalone package's HTML. Verify that the layout's CSS/JS are installed.
-  for(const [path,marker] of [
-   ['/personal-native-worlds-v1.css','data-theme="'+active.themeId+'"'],
-   ['/personal-native-worlds-v1.js',active.themeId]
+  const contractResponse=await env.ASSETS.fetch(new Request(PREVIEW_ORIGIN+'/webstudio/native-layout-contract.json'));
+  if(!contractResponse.ok)throw Error('NATIVE_LAYOUT_CONTRACT_MISSING');
+  const contract=await contractResponse.json();
+  if(contract?.schema!=='webstudio-native-layout-contract/1'||
+   contract.mode!=='native-layout'||contract.shellPreserved!==true||
+   contract.productionApprovalSeparate!==true||contract.visitorThemeCount!==17||
+   !Array.isArray(contract.themeIds)||contract.themeIds.length!==10||
+   !contract.themeIds.includes(active.themeId))
+   throw Error('NATIVE_LAYOUT_CONTRACT_INVALID');
+  for(const [kind,path,marker] of [
+   ['css','/personal-native-worlds-v1.css','data-theme="'+active.themeId+'"'],
+   ['js','/personal-native-worlds-v1.js',active.themeId]
   ]){
-   const a=await env.ASSETS.fetch(new Request(PREVIEW_ORIGIN+path));
-   if(!a.ok||!(await a.text()).includes(marker))
-    throw Error('NATIVE_LAYOUT_ADAPTER_MISSING');
+   const part=contract.assets?.[kind];
+   if(part?.path!==path||!/^[a-f0-9]{64}$/.test(part.sha256||'')||
+      !Number.isSafeInteger(part.bytes)||part.bytes<500||part.bytes>100000)
+    throw Error('NATIVE_LAYOUT_ASSET_MANIFEST_INVALID');
+   const response=await env.ASSETS.fetch(new Request(PREVIEW_ORIGIN+path));
+   if(!response.ok)throw Error('NATIVE_LAYOUT_ADAPTER_MISSING');
+   const bytes=await response.arrayBuffer();
+   const hash=await crypto.subtle.digest('SHA-256',bytes);
+   const digest=[...new Uint8Array(hash)].map(v=>v.toString(16).padStart(2,'0')).join('');
+   if(bytes.byteLength!==part.bytes||digest!==part.sha256||
+      !new TextDecoder('utf-8',{fatal:true}).decode(bytes).includes(marker))
+    throw Error('NATIVE_LAYOUT_ADAPTER_TAMPERED');
   }
   return reply(200,{completePackage:true,mode:'native-layout',shellPreserved:true,integrityVerified:true,
    dependenciesVerified:true,dependencyCount:dependencies.length,
