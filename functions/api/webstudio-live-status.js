@@ -26,11 +26,12 @@ export async function onRequest({request,env}){
   if(x.original)return respond(200,{livePublished:false,active:'original',
    releaseId:'original',generation:x.generation,originalHomepage:true});
   const pkg=await verifiedPackage(env.ASSETS,u.origin,x);
-  const dependencies=await verifyDependencies(env.ASSETS,u.origin);
+  const dependencies=await verifyDependencies(env.ASSETS,u.origin,x);
   return respond(200,{livePublished:true,active:'package',completePackage:true,
    integrityVerified:true,dependenciesVerified:dependencies===5,dependencyCount:dependencies,
    releaseId:x.releaseId,generation:x.generation,
    revision:x.revision,themeId:x.bundle.themeId,packageSha256:pkg.sha,
+   runtimeSha256:x.runtimeSha256,
    originalHomepage:false});
  }catch{return respond(503,{livePublished:false,error:'LIVE_VERIFY_UNAVAILABLE'})}
 }

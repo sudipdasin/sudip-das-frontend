@@ -1,7 +1,7 @@
 /* Fail-safe production homepage: original site until owner explicitly publishes.
  * Every complete theme remains at its own immutable package URL.
  */
-import {HOSTS,active,verifiedPackage,renderPackage} from '../shared/live-release-state.mjs';
+import {HOSTS,active,verifiedPackage,verifyDependencies,renderPackage} from '../shared/live-release-state.mjs';
 export async function onRequest({request,env}){
  const u=new URL(request.url);
  if(!env?.ASSETS?.fetch)return new Response('Static assets unavailable',{status:503});
@@ -14,6 +14,7 @@ export async function onRequest({request,env}){
   live=await active(env.WS_LIVE_DB);
   if(live.original)return env.ASSETS.fetch(request);
   original=await verifiedPackage(env.ASSETS,u.origin,live);
+  await verifyDependencies(env.ASSETS,u.origin,live);
  }catch{
   // Never render a broken partial theme. The existing approved homepage remains safe.
   return env.ASSETS.fetch(request);
