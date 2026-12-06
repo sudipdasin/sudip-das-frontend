@@ -1,0 +1,43 @@
+{
+  "schema": "webstudio-personal-live-candidate/1",
+  "approved": false,
+  "release": {
+    "schema": "webstudio-personal-bundle/1",
+    "themeId": "velvet-singularity",
+    "backgroundId": "mercury-drapery",
+    "effect": "glow",
+    "shaderId": "obsidian-glass",
+    "motion": "system",
+    "plugins": [
+      "atmosphere",
+      "hero",
+      "portfolio",
+      "quick-menu",
+      "theme"
+    ],
+    "elements": [
+      "image",
+      "background",
+      "button",
+      "smart-button",
+      "smart-panel",
+      "header",
+      "footer",
+      "navigation",
+      "typography",
+      "icon",
+      "card",
+      "form",
+      "badge",
+      "divider",
+      "link"
+    ]
+  },
+  "sourceStagingRevision": 1796582010123,
+  "sourcePreviewBranch": "preview-personalweb",
+  "sourcePreviewCommit": "9b1859e29fa439916a83284411a5e5d5c2683bd4",
+  "immutable": true,
+  "previewFirst": true,
+  "productionChanged": false,
+  "operatorAction": "owner confirmation + expected-head PR review and merge required"
+}
