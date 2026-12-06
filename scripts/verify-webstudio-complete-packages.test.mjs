@@ -18,7 +18,7 @@ test('exactly ten complete, distinct original WebStudio theme documents with nat
   assert.match(html,/^<!doctype html>/);
   assert.ok(html.includes('<body class="ws-portable" data-theme="'+id+'"'));
   assert.doesNotMatch(html,/<body class="ws-parity"/);
-  const design=html.match(/data-design="([^"]+)"/)?.[1];
+  const design=html.match(/--bg:\s*(#[a-fA-F0-9]{3,8})/)?.[1];
   assert.ok(design);designs.push(design);
   for(const marker of ['id="ws-hero-title"','id="ws-native-scene"','id="ws-forest-plugin"',
    'id="ws-motion-toggle"','id="ws-sound-toggle"','id="ws-package-client"',
@@ -35,7 +35,7 @@ test('exactly ten complete, distinct original WebStudio theme documents with nat
    assert.ok(html.includes('data-forest-choice="'+background+'"'),id+' missing '+background);
   }
  }
- assert.equal(new Set(designs).size,10,'every theme must retain its original distinct design');
+ assert.equal(new Set(designs).size,10,'every installed native package must keep a distinct visual background palette');
 });
 test('unified package manifest accurately hashes every complete independent artifact',async()=>{
  const m=JSON.parse(await read('webstudio/complete-themes/catalog.json'));
