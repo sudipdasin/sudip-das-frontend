@@ -1,6 +1,6 @@
 {
   "schema": "webstudio-native-layout-contract/1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mode": "native-layout",
   "shellPreserved": true,
   "originalPortfolioRequired": true,
@@ -22,8 +22,8 @@
   "assets": {
     "js": {
       "path": "/personal-native-worlds-v1.js",
-      "sha256": "9bcb1d1b714e9fbbbf116375c36edd38a974d4ac7897a1014dcec7fd31bba3bb",
-      "bytes": 4041
+      "sha256": "b7208a8f66f0ce8d1e9b82b4897cbe594481ff0dc26b11f13bf03205c686c547",
+      "bytes": 4181
     },
     "css": {
       "path": "/personal-native-worlds-v1.css",
