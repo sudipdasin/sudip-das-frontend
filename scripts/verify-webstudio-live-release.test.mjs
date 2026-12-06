@@ -191,7 +191,7 @@ test('all ten catalog approvals preserve original visitor HTML, quick hub, data 
 test('only exactly one owner-approved theme may be exposed in public native registry',async()=>{
  const js=(await file('personal-native-worlds-v1.js')).toString();
  const gallery=(await file('personal-theme-library.js')).toString();
- assert.match(js,/body\.dataset\.wsLiveNativeApproved==='true'\?body\.dataset\.wsCatalogRelease:null/);
+ assert.match(js,/body\?\.dataset\.wsLiveNativeApproved==='true'\?body\.dataset\.wsCatalogRelease:null/);
  assert.match(js,/const eligible=definitions\.filter\(theme=>theme\.id===candidate\)/);
  assert.match(js,/eligible\.length!==1/);
  assert.match(js,/themes:Object\.freeze\(eligible\)/);
