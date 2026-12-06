@@ -99,6 +99,10 @@
  const allowed=new Set(definitions.map(t=>t.id));
  const select=document.getElementById('theme-select');
  const body=document.body;
+ // The public site MAY install assets without publishing them. Show additional
+ // native theme choices only after an explicit owner-approved D1 release.
+ // Private staging is an independent environment and may show all options.
+ if(window.PORTFOLIO_PREVIEW_MODE!==true&&body.dataset.wsLiveNativeApproved!=='true')return;
  if(!body?.classList.contains('ws-parity')||!select||
     !original.every(id=>[...select.options].some(o=>o.value===id))||
     !['navlinks','language-select','projects','experience','private-details'].every(id=>document.getElementById(id)))return;
