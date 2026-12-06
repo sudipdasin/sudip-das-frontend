@@ -53,9 +53,9 @@ export function fallback(){
  return {themeId:'velvet-singularity',revision:0,
   bundle:defaultPersonalBundle('velvet-singularity'),source:'fallback'};
 }
-/* Render the REAL preview portfolio with its existing user data, header, nav,
- * 17-theme selector, Quick Hub, contact suite and owner-reviewed panels.
- * The compiled complete theme package is a visual/reference asset ONLY.
+/* Render REAL preview portfolio unchanged; selected candidate is an available
+ * theme in the existing 17-theme list, not a replacement homepage or forced default.
+ * Navigation, user data, Quick Hub, contact controls and original panels persist.
  */
 export async function renderPackage(assets,request,state,{head=false}={}){
  const u=new URL(request.url);
@@ -76,8 +76,12 @@ export async function renderPackage(assets,request,state,{head=false}={}){
   preserve.some(marker=>!source.includes(marker))||
   source.includes('<body class="ws-portable"'))
   throw Error('PREVIEW_SHELL_INTEGRITY_FAILED');
+ // Staging adds the candidate to the already-installed native theme registry.
+ // It MUST NOT auto-select it, change the owner's canonical default, remove
+ // a menu/panel or overwrite any public visitor-selected preference.
  const page=source.replace(original,
-  '<body class="ws-parity" data-theme="'+state.themeId+'" data-approved-theme="'+state.themeId+'"'+
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio"'+
+  ' data-ws-preview-available-theme="'+state.themeId+'"'+
   ' data-ws-release-revision="'+state.revision+'"'+
   ' data-ws-release-state="'+state.source+'"'+
   ' data-ws-preview-only="true">');
