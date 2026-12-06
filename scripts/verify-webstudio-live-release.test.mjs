@@ -69,7 +69,8 @@ test('pinned original theme package validates and renders independently of previ
  assert.equal(await verifyDependencies(assets,origin,v),5);
  const nativeSource=(await file('index.html')).toString();
  const html=renderNativePortfolio(nativeSource,'velvet-singularity');
- assert.ok(html.includes('<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity"'));
+ assert.ok(html.includes('<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-live-native-approved="true" data-ws-catalog-release="velvet-singularity"'));
+ assert.ok(!html.includes('data-theme="velvet-singularity"'),'live theme registration cannot override original default');
  for(const marker of ['id="navlinks"','id="theme-select"','id="language-select"',
   'id="projects"','id="experience"','id="private-details"',
   'personal-quick-hub-v2.js','personal-theme-library.js','webstudio-visitor-hub.js',
@@ -78,8 +79,8 @@ test('pinned original theme package validates and renders independently of previ
  }
  assert.ok(!html.includes('<body class="ws-portable"'));
  const replacedAttrs=nativeSource.replace('<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
-  '<body class="ws-parity" data-theme="velvet-singularity" data-approved-theme="velvet-singularity" data-ws-live-native-approved="true">');
- assert.equal(html,replacedAttrs,'only allowlisted theme identifiers may change original user/site data');
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-live-native-approved="true" data-ws-catalog-release="velvet-singularity">');
+ assert.equal(html,replacedAttrs,'catalog authorization cannot change original user data, menus, or the selected/default visitor theme');
  assert.equal(await verifyNativeLayoutAssets(assets,origin,'velvet-singularity'),true);
 });
 
@@ -162,5 +163,25 @@ test('public site keeps the original seven themes until owner D1 authorizes new 
  assert.ok(gallery.includes("String(IDS.length)"));
  const on=renderNativePortfolio(markup,'enchanted-forest');
  assert.ok(on.includes('data-ws-live-native-approved="true"'));
+ assert.ok(on.includes('data-ws-catalog-release="enchanted-forest"'));
+ assert.ok(on.includes('data-theme="neon-studio" data-approved-theme="neon-studio"'));
+ assert.ok(!on.includes('data-theme="enchanted-forest"'));
  assert.ok(!on.includes('<body class="ws-portable"'));
+});
+
+test('all ten catalog approvals preserve original visitor HTML, quick hub, data and user choice',async()=>{
+ const original=(await file('index.html')).toString();
+ const shell=['id="navlinks"','id="theme-select"','id="language-select"','id="projects"',
+  'id="experience"','id="private-details"','personal-quick-hub-v2.js',
+  'personal-theme-library.js','webstudio-visitor-hub.js','sudip-das-portrait.jpg'];
+ for(const id of NATIVE_LAYOUT_IDS){
+  const approved=renderNativePortfolio(original,id);
+  assert.ok(approved.includes('data-ws-live-native-approved="true"'));
+  assert.ok(approved.includes('data-ws-catalog-release="'+id+'"'));
+  assert.ok(approved.includes('data-theme="neon-studio" data-approved-theme="neon-studio"'));
+  assert.equal(approved.includes('data-theme="'+id+'"'),false);
+  for(const marker of shell)assert.ok(approved.includes(marker),id+' lost '+marker);
+  assert.equal(approved.replace(' data-ws-live-native-approved="true" data-ws-catalog-release="'+id+'"',''),original,
+   'no visitor data, menu, section, theme script or content change permitted');
+ }
 });
