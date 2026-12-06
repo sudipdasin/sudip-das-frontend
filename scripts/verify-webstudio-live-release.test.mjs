@@ -125,7 +125,7 @@ test('all ten native layout choices are installed without removing site identity
   assert.equal(version.includes('id="experience"'),true);
  }
  assert.ok(library.toString().includes('IDS.length'));
- assert.ok(source.includes('personal-native-worlds-v1.js?v=1.0.0'));
+ assert.ok(source.includes('personal-native-worlds-v1.js?v=1.1.0'));
  assert.ok(source.includes('personal-native-worlds-v1.css?v=1.0.0'));
  assert.ok(source.includes('personal-quick-hub-v2.js'));
 });
@@ -157,9 +157,10 @@ test('public site keeps the original seven themes until owner D1 authorizes new 
  const markup=source.toString(),script=registry.toString(),gallery=library.toString();
  assert.match(markup,/<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">/);
  assert.ok(!markup.includes('data-ws-live-native-approved="true"'));
- assert.ok(script.includes("window.PORTFOLIO_PREVIEW_MODE!==true&&body.dataset.wsLiveNativeApproved!=='true'"));
- assert.ok(gallery.includes("...(EXTRA.length===10?NATIVE_IDS:[])"));
- assert.ok(gallery.includes("EXTRA.length!==0&&EXTRA.length!==10"));
+ assert.ok(!markup.includes('data-ws-catalog-release='));
+ assert.ok(script.includes("if(!preview&&body.dataset.wsLiveNativeApproved!=='true')return"));
+ assert.ok(gallery.includes("...EXTRA.map(t=>t.id)"));
+ assert.ok(gallery.includes("EXTRA.length>1"));
  assert.ok(gallery.includes("String(IDS.length)"));
  const on=renderNativePortfolio(markup,'enchanted-forest');
  assert.ok(on.includes('data-ws-live-native-approved="true"'));
