@@ -15,7 +15,8 @@ export function normalize(raw){
   raw.selected!==true||raw.previewOnly!==true||raw.productionChanged!==false||
   !ids.has(raw.themeId)||!Number.isSafeInteger(raw.revision)||raw.revision<=0)
   throw Error('INVALID_PREVIEW_SELECTION');
- const bundle=raw.release?validatePersonalBundle(raw.release):defaultPersonalBundle(raw.themeId);
+ if(!raw.release)throw Error('COMPLETE_RELEASE_REQUIRED');
+ const bundle=validatePersonalBundle(raw.release);
  if(bundle.themeId!==raw.themeId)throw Error('MISMATCHED_PACKAGE_THEME');
  return {themeId:raw.themeId,revision:raw.revision,bundle,source:'verified'};
 }
@@ -33,7 +34,7 @@ export function fallback(){
   bundle:defaultPersonalBundle('velvet-singularity'),source:'fallback'};
 }
 export async function renderPackage(assets,request,state,{head=false}={}){
- const target=new URL(packagePath(state.themeId),request.url);
+ const target=new URL(packagePath(state.themeId)+'index.html',request.url);
  const original=await assets.fetch(new Request(target,{method:'GET'}));
  if(!original.ok||!(original.headers.get('content-type')||'').includes('text/html'))
   throw Error('ORIGINAL_THEME_PACKAGE_MISSING');
