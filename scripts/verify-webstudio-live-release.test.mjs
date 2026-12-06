@@ -56,11 +56,13 @@ test('pinned original theme package validates and renders independently of previ
  const origin='https://sudipdas.is-a.dev';
  const assets={fetch:async request=>{
   const pathname=new URL(request.url).pathname.replace(/^\//,'');
-  const content=await file(pathname);
+  const content=await file(pathname.endsWith('/')?pathname+'index.html':pathname);
   return new Response(content,{headers:{'Content-Type':pathname.endsWith('.json')?'application/json':
   pathname.endsWith('.js')?'application/javascript':pathname.endsWith('.css')?'text/css':'text/html'}});
  }};
  const original=await verifiedPackage(assets,origin,v);
+ assert.equal((await file('shared/live-release-state.mjs')).toString().includes("assets.fetch(new Request(origin+p+'index.html'))"),false,
+  'Cloudflare Pages redirects /index.html to the canonical immutable directory');
  assert.equal(original.sha,m.htmlSha256);
  assert.equal(await verifyDependencies(assets,origin,v),5);
  const html=renderPackage(original,v);
