@@ -1,0 +1,9 @@
+{
+  "schema": "webstudio-embedded-complete-theme/1",
+  "themeId": "aether-canvas",
+  "version": "2.0.0-preview",
+  "standaloneNative": true,
+  "assetsEmbedded": true,
+  "profile": "Sudip Das",
+  "production": false
+}
