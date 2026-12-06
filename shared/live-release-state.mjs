@@ -143,7 +143,7 @@ export function renderNativePortfolio(html,themeId){
  if(!nativeSet.has(themeId))throw Error('UNKNOWN_NATIVE_LAYOUT');
  return html.replace(
   '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
-  '<body class="ws-parity" data-theme="'+themeId+'" data-approved-theme="'+themeId+'">'
+  '<body class="ws-parity" data-theme="'+themeId+'" data-approved-theme="'+themeId+'" data-ws-live-native-approved="true">'
  );
 }
 export async function verifyNativeLayoutAssets(assets,origin,themeId){
