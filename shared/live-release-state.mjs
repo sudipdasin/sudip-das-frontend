@@ -124,7 +124,7 @@ const REQUIRED_SHELL=[
  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
  'id="navlinks"','id="language-select"','id="theme-select"',
  'id="projects"','id="experience"','id="private-details"',
- 'src="personal-native-worlds-v1.js?v=1.0.0"',
+ 'src="personal-native-worlds-v1.js?v=1.1.0"',
  'href="personal-native-worlds-v1.css?v=1.0.0"',
  'src="webstudio-parity.js', 'src="personal-quick-hub-v2.js',
  'src="personal-theme-library.js'
@@ -157,7 +157,7 @@ export async function verifyNativeLayoutAssets(assets,origin,themeId){
   throw Error('NATIVE_LAYOUT_CONTRACT_MISSING');
  const manifest=await receipt.json();
  if(manifest?.schema!=='webstudio-native-layout-contract/1'||
-   manifest.version!=='1.0.0'||manifest.mode!=='native-layout'||
+   manifest.version!=='1.1.0'||manifest.mode!=='native-layout'||
    manifest.shellPreserved!==true||manifest.originalPortfolioRequired!==true||
    manifest.productionApprovalSeparate!==true||manifest.legacyThemeCount!==7||
    manifest.visitorThemeCount!==17||
