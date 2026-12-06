@@ -47,7 +47,23 @@ export async function onRequest({request,env}){
   const hash=await crypto.subtle.digest('SHA-256',bytes);
   const digest=[...new Uint8Array(hash)].map(v=>v.toString(16).padStart(2,'0')).join('');
   if(digest!==info.htmlSha256)throw Error('PACKAGE_DIGEST_MISMATCH');
+  const dependencies=[
+   ['/webstudio/complete-theme-runtime/shader.js','ws-release-shader'],
+   ['/webstudio/complete-theme-runtime/shader.css','#ws-release-shader'],
+   ['/webstudio/complete-theme-runtime/native-plugins.js','WebStudioNativeModules'],
+   ['/webstudio/complete-theme-runtime/native-plugins.css','ws-native-shortcuts'],
+   ['/webstudio/v4-stage-shaders.json','webstudio-compiled-preview-shaders/1']
+  ];
+  for(const [path,marker] of dependencies){
+   const d=await env.ASSETS.fetch(new Request(PREVIEW_ORIGIN+path));
+   if(!d.ok)throw Error('PACKAGE_DEPENDENCY_MISSING');
+   const source=await d.text();
+   if(source.length<100||source.length>80000||!source.includes(marker)||
+     (d.headers.get('content-type')||'').includes('text/html'))
+    throw Error('PACKAGE_DEPENDENCY_INVALID');
+  }
   return reply(200,{completePackage:true,mode:'native-portable',integrityVerified:true,
+   dependenciesVerified:true,dependencyCount:dependencies.length,
    htmlSha256:digest,themeId:active.themeId,
    revision:active.revision,release:active.bundle,packagePath:packagePath(active.themeId),
    productionChanged:false,productionWritable:false,livePublished:false});
