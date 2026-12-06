@@ -5,7 +5,7 @@
 (()=>{'use strict';
  const root=document.body;
  if(!root||!root.classList.contains('ws-portable')||
-  location.hostname!=='preview-personalweb.sudip-das-frontend.pages.dev')return;
+  !['preview-personalweb.sudip-das-frontend.pages.dev','sudipdas.is-a.dev','sudip-das-frontend.pages.dev'].includes(location.hostname))return;
  const available=['theme','hero','atmosphere','quick-menu','portfolio'];
  const raw=(root.dataset.wsReleasePlugins||'').split(',').filter(Boolean);
  if(raw.some(x=>!available.includes(x))||new Set(raw).size!==raw.length)return;
