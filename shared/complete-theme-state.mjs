@@ -20,11 +20,31 @@ export function normalize(raw){
  if(bundle.themeId!==raw.themeId)throw Error('MISMATCHED_PACKAGE_THEME');
  return {themeId:raw.themeId,revision:raw.revision,bundle,source:'verified'};
 }
-export async function readSelection(request,{fetcher=fetch}={}){
+export async function readSelection(request,{fetcher=fetch,db=null}={}){
  const u=new URL(request.url);
  if(u.hostname!==PREVIEW_HOST||u.protocol!=='https:')throw Error('PREVIEW_ONLY');
+ if(db?.prepare){
+  // WebStudio preview and this protected Pages preview share the SAME
+  // staging database. Query authoritative D1 directly; no same-account Worker
+  // round trip, no forwarded owner cookies or copied production data.
+  const scope='webstudio:owner:preview';
+  const [row,selected]=await Promise.all([
+   db.prepare('SELECT bundle_json,revision,approval_state FROM ws_owner_personal_release_v1 WHERE site_scope=?').bind(scope).first(),
+   db.prepare('SELECT theme_id,updated_at_ms FROM ws_owner_theme_preview_selection_v2 WHERE site_scope=?').bind(scope).first()
+  ]);
+  if(!row||!selected||row.revision!==selected.updated_at_ms||
+   !['staged','requested'].includes(row.approval_state))
+   throw Error('PREVIEW_D1_SELECTION_UNVERIFIED');
+  let bundle;
+  try{bundle=validatePersonalBundle(JSON.parse(row.bundle_json))}
+  catch{throw Error('PREVIEW_D1_BUNDLE_INVALID')}
+  if(bundle.themeId!==selected.theme_id||!ids.has(bundle.themeId))
+   throw Error('PREVIEW_D1_THEME_MISMATCH');
+  return {themeId:bundle.themeId,revision:row.revision,bundle,source:'verified'};
+ }
+ // Legacy independent test injection, not the deployed route.
  const res=await fetcher(BRIDGE,{method:'GET',headers:{Origin:PREVIEW_ORIGIN,Accept:'application/json'},
-   redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)});
+   redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(8000)});
  if(!res.ok||!(res.headers.get('content-type')||'').includes('application/json'))
   throw Error('BRIDGE_UNAVAILABLE');
  return normalize(await res.json());
@@ -33,34 +53,42 @@ export function fallback(){
  return {themeId:'velvet-singularity',revision:0,
   bundle:defaultPersonalBundle('velvet-singularity'),source:'fallback'};
 }
+/* Render the REAL preview portfolio with its existing user data, header, nav,
+ * 17-theme selector, Quick Hub, contact suite and owner-reviewed panels.
+ * The compiled complete theme package is a visual/reference asset ONLY.
+ */
 export async function renderPackage(assets,request,state,{head=false}={}){
- const target=new URL(packagePath(state.themeId)+'index.html',request.url);
- const original=await assets.fetch(new Request(target,{method:'GET'}));
- if(!original.ok||!(original.headers.get('content-type')||'').includes('text/html'))
-  throw Error('ORIGINAL_THEME_PACKAGE_MISSING');
- const html=await original.text();
- const marker='<body class="ws-portable" data-theme="'+state.themeId+'"';
- if(!html.startsWith('<!doctype html>')||!html.includes(marker)||
-  !html.includes('id="ws-package-client"')||!html.includes('id="ws-hero-title"')||
-  !html.includes('LinWin')||html.includes('<body class="ws-parity"'))
-  throw Error('PACKAGE_STRUCTURE_INVALID');
- const p=state.bundle;
- const attrs=' data-ws-release-world="'+p.backgroundId+'"'+
-  ' data-ws-release-effect="'+p.effect+'"'+
-  ' data-ws-release-motion="'+p.motion+'"'+
-  ' data-ws-release-shader="'+p.shaderId+'"'+
-  ' data-ws-release-revision="'+(state.revision||'fallback')+'"'+
+ const u=new URL(request.url);
+ if(u.hostname!==PREVIEW_HOST||!ids.has(state?.themeId))throw Error('PREVIEW_THEME_UNKNOWN');
+ const rootResponse=await assets.fetch(new Request(PREVIEW_ORIGIN+'/',{method:'GET'}));
+ if(!rootResponse.ok||!(rootResponse.headers.get('content-type')||'').includes('text/html'))
+  throw Error('PREVIEW_OWNER_PORTFOLIO_MISSING');
+ const source=await rootResponse.text();
+ const original='<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">';
+ const preserve=[
+  'id="navlinks"','id="language-select"','id="theme-select"','id="projects"',
+  'id="experience"','id="private-details"',
+  'src="personal-native-worlds-v1.js?v=1.0.0"',
+  'href="personal-native-worlds-v1.css?v=1.0.0"',
+  'src="webstudio-parity.js','src="personal-quick-hub-v2.js'
+ ];
+ if(!source.startsWith('<!doctype html>')||!source.includes(original)||
+  preserve.some(marker=>!source.includes(marker))||
+  source.includes('<body class="ws-portable"'))
+  throw Error('PREVIEW_SHELL_INTEGRITY_FAILED');
+ const page=source.replace(original,
+  '<body class="ws-parity" data-theme="'+state.themeId+'" data-approved-theme="'+state.themeId+'"'+
+  ' data-ws-release-revision="'+state.revision+'"'+
   ' data-ws-release-state="'+state.source+'"'+
-  ' data-ws-release-plugins="'+p.plugins.join(',')+'"'+
-  ' data-ws-release-elements="'+p.elements.join(',')+'"';
- const page=html.replace(marker,marker+attrs)
-  .replace('</head>','<link rel="stylesheet" href="/webstudio/complete-theme-runtime/shader.css">'+
-    '<link rel="stylesheet" href="/webstudio/complete-theme-runtime/native-plugins.css"></head>')
-  .replace('</body></html>','<script defer src="/webstudio/complete-theme-runtime/shader.js"></script>'+
-    '<script defer src="/webstudio/complete-theme-runtime/native-plugins.js"></script></body></html>');
- const h=new Headers({'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store, max-age=0',
-  'X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff',
-  'X-WebStudio-Package-Mode':'complete-original-theme','X-WebStudio-Package-ID':state.themeId,
-  'X-WebStudio-Package-Revision':String(state.revision),'X-WebStudio-Package-State':state.source});
- return new Response(head?null:page,{status:200,headers:h});
+  ' data-ws-preview-only="true">');
+ const headers=new Headers({'Content-Type':'text/html; charset=utf-8',
+  'Cache-Control':'no-store, max-age=0',
+  'X-Robots-Tag':'noindex, nofollow, noarchive',
+  'X-Content-Type-Options':'nosniff',
+  'X-WebStudio-Package-Mode':'native-layout-preserved',
+  'X-WebStudio-Shell-Preserved':'true',
+  'X-WebStudio-Package-ID':state.themeId,
+  'X-WebStudio-Package-Revision':String(state.revision),
+  'X-WebStudio-Package-State':state.source});
+ return new Response(head?null:page,{status:200,headers});
 }

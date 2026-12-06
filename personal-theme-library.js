@@ -1,5 +1,5 @@
 /* Visitor-only WebStudio-inspired Theme Library for the REAL personal preview.
- * Only uses already approved theme IDs, CSS and public page sections.
+ * Only uses reviewed original and WebStudio-native style IDs, CSS and public page sections.
  * No Studio/editor APIs, private requests, analytics, imports, exports,
  * user-auth controls or external JavaScript. Does not alter initial layout.
  */
@@ -10,12 +10,19 @@ const picker=document.getElementById('theme-select');
 const quick=document.getElementById('ws-visitor-quick-panel');
 const quickButton=document.getElementById('ws-visitor-quick-open');
 if(!picker||!quick||!quickButton||document.getElementById('pv-theme-library'))return;
-const IDS=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento'];
+const EXTRA=window.WebStudioNativeWorlds?.themes||[];
+const NATIVE_IDS=['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
+ 'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom',
+ 'velvet-singularity'];
+if(EXTRA.length!==10||EXTRA.some((t,i)=>t.id!==NATIVE_IDS[i]||
+ !Array.isArray(t.colors)||t.colors.length!==2))return;
+const IDS=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento',...NATIVE_IDS];
 const EXPECTED_SOURCE='c5383df1ebda7a0e5f05d9f59048a136dc99dac5';
 const PALETTES={
  orbit:['#092431','#51d6cb'],editorial:['#efece4','#8d583d'],
  terminal:['#081b17','#42d98e'],'aurora-peak':['#081b20','#d8e5ae'],
- 'neon-studio':['#071933','#25f1e6'],'design-2':['#121e47','#b970ff'],bento:['#24282d','#91b5ff']
+ 'neon-studio':['#071933','#25f1e6'],'design-2':['#121e47','#b970ff'],bento:['#24282d','#91b5ff'],
+ ...Object.fromEntries(EXTRA.map(t=>[t.id,t.colors]))
 };
 // PREVIEW-LOCAL bundled theme list. This avoids a network fetch that would
 // lose the Cloudflare Access session when credentials were omitted.
@@ -32,7 +39,8 @@ const BUNDLED_CONTRACT=Object.freeze({
   {id:'aurora-peak',personalLabel:'Aurora Peak',personalPreviewAvailable:true,distinctive:'Alpine sunrise, lichen accents, arched portrait, mountain layers and field notes.'},
   {id:'neon-studio',personalLabel:'Neon Studio',personalPreviewAvailable:true,distinctive:'Turquoise aurora ribbon, five medallions and six compact feature tiles.'},
   {id:'design-2',personalLabel:'Cosmic',personalPreviewAvailable:true,distinctive:'Deep cosmic blues, four satellites and four glass information cards.'},
-  {id:'bento',personalLabel:'Obsidian Bento',personalPreviewAvailable:true,distinctive:'Freelancer-focused charcoal, cobalt and ivory modular cards.'}
+  {id:'bento',personalLabel:'Obsidian Bento',personalPreviewAvailable:true,distinctive:'Freelancer-focused charcoal, cobalt and ivory modular cards.'},
+  ...EXTRA.map(t=>({id:t.id,personalLabel:t.label,personalPreviewAvailable:true,distinctive:t.description}))
  ]
 });
 const safeLabel=t=>typeof t==='string'&&t.length<=100&&!/[<>]/.test(t);
@@ -46,7 +54,7 @@ const status={loaded:false,items:[],error:null,original:null};
 function safeManifest(data){
  if(!data||data.schemaVersion!==1||data.previewOnly!==true||
    data.editorialFreeze?.immutableCommit!==EXPECTED_SOURCE||
-   !Array.isArray(data.themes)||data.themes.length!==7||
+   !Array.isArray(data.themes)||data.themes.length!==IDS.length||
    data.currentPreview!=='https://preview-personalweb.sudip-das-frontend.pages.dev/')
   throw Error('Unexpected canonical personal theme manifest');
  return data.themes.map((t,i)=>{
@@ -79,7 +87,7 @@ root.setAttribute('aria-describedby','pv-theme-description');
 const panel=el('section','pv-theme-panel');
 const head=el('div','pv-theme-head');
 const intro=el('div');
-const title=el('h2','', 'Explore seven portfolio themes');
+const title=el('h2','', 'Explore 17 portfolio themes');
 title.id='pv-theme-heading';
 const desc=el('p','','Switch the presentation of this portfolio. Personal information and website settings stay unchanged.');
 desc.id='pv-theme-description';
@@ -112,9 +120,9 @@ const openButton=el('button','pv-theme-launch');
 openButton.append(
  el('span','pv-theme-launch-glyph','◈'),
  el('span','pv-theme-launch-label','Explore themes'),
- el('span','pv-theme-launch-counter','7')
+ el('span','pv-theme-launch-counter',String(IDS.length))
 );
-openButton.setAttribute('aria-label','Explore seven portfolio themes');
+openButton.setAttribute('aria-label','Explore 17 portfolio themes');
 openButton.type='button';openButton.id='pv-theme-launch';
 openButton.setAttribute('aria-haspopup','dialog');
 openButton.setAttribute('aria-controls',root.id);
@@ -129,7 +137,7 @@ let lastFocus=null;
 function render(){
  const query=search.value.trim().toLowerCase(),which=filter.value;
  const items=status.items.filter(t=>
-  (which==='all'||(which==='light')===(t.id==='editorial')) &&
+  (which==='all'||(which==='light')===(['editorial','prism-tide','chrono-bloom'].includes(t.id))) &&
   (!query||[t.name,t.description,t.id].some(v=>v.toLowerCase().includes(query))));
  grid.replaceChildren();
  const active=currentTheme();

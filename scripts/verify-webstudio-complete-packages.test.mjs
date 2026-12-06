@@ -49,19 +49,58 @@ test('unified package manifest accurately hashes every complete independent arti
   assert.equal(x.dependenciesEmbedded,true);
  }
 });
-test('the preview root and independent confirmation use exact complete package assets, not the Neon CSS overlay',async()=>{
- const [root,state,status,original]=await Promise.all([
+test('preview root applies staged native layout to ORIGINAL personal portfolio without losing panels',async()=>{
+ const [root,state,status,original,css,registry]=await Promise.all([
   read('functions/index.js'),read('shared/complete-theme-state.mjs'),
-  read('functions/api/webstudio-package-status.js'),read('index.html')]);
+  read('functions/api/webstudio-package-status.js'),read('index.html'),
+  read('personal-native-worlds-v1.css'),read('personal-native-worlds-v1.js')]);
  assert.ok(root.includes('renderPackage('));
- assert.ok(state.includes("+'index.html'"),'must resolve exact static HTML document');
- assert.ok(state.includes('COMPLETE_RELEASE_REQUIRED'));
- assert.ok(state.includes('class="ws-portable"'));
- assert.ok(state.includes("'X-WebStudio-Package-Mode':'complete-original-theme'"));
- assert.ok(status.includes('integrityVerified:true'));
+ assert.ok(root.includes('readSelection(request,{db:env.WS_DB})'));
+ assert.doesNotMatch(root,/fallBack\(\)|renderStandalone|ws-portable/);
+ assert.ok(state.includes('PREVIEW_D1_SELECTION_UNVERIFIED'));
+ assert.ok(state.includes('NATIVE_SITE_SHELL_NOT_VERIFIED')||state.includes('PREVIEW_SHELL_INTEGRITY_FAILED'));
+ assert.ok(state.includes("'X-WebStudio-Package-Mode':'native-layout-preserved'"));
+ assert.ok(status.includes('shellPreserved:true'));
+ assert.ok(status.includes('mode:\'native-layout\''));
  assert.ok(status.includes("crypto.subtle.digest('SHA-256'"));
  assert.ok(status.includes('PACKAGE_DIGEST_MISMATCH'));
- assert.ok(original.includes('<body class="ws-parity"'),'old site remains available as comparison and rollback');
+ for(const marker of ['id="navlinks"','id="theme-select"','id="language-select"',
+ 'id="experience"','id="private-details"','personal-quick-hub-v2.js']){
+  assert.ok(original.includes(marker),'original visitor data/controls missing '+marker);
+ }
+ assert.equal((original.match(/<body class="ws-parity"/g)||[]).length,1);
+ for(const id of ids){
+  assert.ok(css.includes('data-theme="'+id+'"'),'missing native CSS layout '+id);
+  assert.ok(registry.includes('"'+id+'"'),'missing native selector '+id);
+ }
+});
+test('staged preview renders verified D1 selection without touching profile content',async()=>{
+ const {readSelection,renderPackage,PREVIEW_ORIGIN}=await import('../shared/complete-theme-state.mjs');
+ const {defaultPersonalBundle}=await import('../shared/personal-release-contract.mjs');
+ const original=await read('index.html'),id='enchanted-forest',revision=1796595271085;
+ const db={prepare(sql){return{bind(scope){assert.equal(scope,'webstudio:owner:preview');
+  return{first:async()=>sql.includes('ws_owner_theme_preview_selection_v2')?
+   {theme_id:id,updated_at_ms:revision}:{
+    bundle_json:JSON.stringify(defaultPersonalBundle(id)),revision,approval_state:'staged'}}}}}};
+ const req=new Request(PREVIEW_ORIGIN+'/');
+ const chosen=await readSelection(req,{db,fetcher:async()=>{throw Error('No Worker network fetch allowed')}});
+ assert.equal(chosen.themeId,id);assert.equal(chosen.revision,revision);
+ const assets={fetch:async()=>new Response(original,{headers:{'Content-Type':'text/html'}})};
+ const page=await renderPackage(assets,req,chosen);
+ assert.equal(page.status,200);
+ assert.equal(page.headers.get('X-WebStudio-Shell-Preserved'),'true');
+ assert.equal(page.headers.get('X-WebStudio-Package-Mode'),'native-layout-preserved');
+ const body=await page.text();
+ for(const marker of ['id="navlinks"','id="private-details"','id="theme-select"',
+  'personal-quick-hub-v2.js','personal-theme-library.js','id="experience"']){
+  assert.ok(body.includes(marker),'lost original site control '+marker);
+ }
+ assert.ok(body.includes('data-theme="enchanted-forest" data-approved-theme="enchanted-forest"'));
+ assert.doesNotMatch(body,/<body class="ws-portable"/);
+ const expected=original.replace(
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
+  '<body class="ws-parity" data-theme="enchanted-forest" data-approved-theme="enchanted-forest" data-ws-release-revision="'+revision+'" data-ws-release-state="verified" data-ws-preview-only="true">');
+ assert.equal(body,expected,'only native theme attributes may change; all user data and panels intact');
 });
 test('production remains independently gated and preview scripts contain no auto-production publication',async()=>{
  const [root,contract,shader]=await Promise.all([
