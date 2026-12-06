@@ -68,7 +68,7 @@ export async function renderPackage(assets,request,state,{head=false}={}){
  const preserve=[
   'id="navlinks"','id="language-select"','id="theme-select"','id="projects"',
   'id="experience"','id="private-details"',
-  'src="personal-native-worlds-v1.js?v=1.0.0"',
+  'src="personal-native-worlds-v1.js?v=1.1.0"',
   'href="personal-native-worlds-v1.css?v=1.0.0"',
   'src="webstudio-parity.js','src="personal-quick-hub-v2.js'
  ];
