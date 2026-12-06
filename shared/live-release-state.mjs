@@ -45,7 +45,7 @@ export async function verifiedPackage(assets,origin,release){
  const p=folder(release.bundle.themeId,release.packageSha256);
  const [m,h]=await Promise.all([
   assets.fetch(new Request(origin+p+'package.json')),
-  assets.fetch(new Request(origin+p+'index.html'))]);
+  assets.fetch(new Request(origin+p))]);
  if(!m.ok||!h.ok||!(m.headers.get('content-type')||'').includes('json')||
   !(h.headers.get('content-type')||'').includes('html'))throw Error('MISSING_PACKAGE');
  const info=await m.json();
