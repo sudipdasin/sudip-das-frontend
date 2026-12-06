@@ -1,0 +1,11 @@
+{
+  "schema": "webstudio-embedded-complete-theme/1",
+  "themeId": "velvet-singularity",
+  "version": "2.1.0-preview",
+  "standaloneNative": true,
+  "assetsEmbedded": true,
+  "profile": "Sudip Das",
+  "htmlSha256": "73ca55306743d469d733f8f13415300f51f8bd32e324f511cd4164f4c29e4eaa",
+  "htmlBytes": 146345,
+  "production": false
+}
