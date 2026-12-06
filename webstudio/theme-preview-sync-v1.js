@@ -41,22 +41,42 @@
   const bar=banner();bar.querySelector('#ws-staged-theme-label').textContent=s;
   bar.querySelector('#ws-staged-theme-design').hidden=!show;
  }
+ /* Publishing to the preview catalog must NEVER restyle the default portfolio.
+  * Theme-specific world/effect/shader settings apply only after a visitor
+  * actually selects this same server-verified theme and staging revision.
+  */
+ function applyActive(){
+  const active=!!activeRelease&&id!==null&&revision!==null&&
+   body.dataset.theme===id&&body.dataset.wsPreviewAvailableTheme===id&&
+   body.dataset.wsReleaseRevision===String(revision);
+  if(active){
+   body.dataset.wsPreviewSelected=id;
+   document.documentElement.dataset.wsPreviewSelected=id;
+   if(activeRelease.backgroundId==='scene')body.style.removeProperty('--stage-art');
+   else body.style.setProperty('--stage-art',
+    'url("/webstudio/v4-backgrounds/'+id+'/'+activeRelease.backgroundId+'.svg")');
+   body.dataset.wsEffect=activeRelease.effect;
+   body.dataset.wsMotion=activeRelease.motion;
+   body.dataset.wsReleasePlugins=activeRelease.plugins.join(',');
+   window.WebStudioShaderStage?.apply(activeRelease.shaderId,activeRelease.motion);
+  }else{
+   delete body.dataset.wsPreviewSelected;
+   delete document.documentElement.dataset.wsPreviewSelected;
+   body.style.removeProperty('--stage-art');
+   delete body.dataset.wsEffect;delete body.dataset.wsMotion;
+   delete body.dataset.wsReleasePlugins;
+   window.WebStudioShaderStage?.apply('none','off');
+  }
+ }
  function select(theme,rev,release){
   const b=validRelease(release,theme);
 
   if(!Object.hasOwn(THEMES,theme)||!Number.isSafeInteger(rev)||rev<=0)throw Error('untrusted theme state');
   if(id===theme&&revision===rev)return;
-  body.dataset.wsPreviewSelected=theme;document.documentElement.dataset.wsPreviewSelected=theme;
-  body.removeAttribute('data-ws-theme-pack');body.removeAttribute('data-ws-theme-preview');
+   body.removeAttribute('data-ws-theme-pack');body.removeAttribute('data-ws-theme-preview');
   document.getElementById('ws-glass-canopy-preview-banner')?.remove();
   banner().querySelector('#ws-staged-theme-design').href=
    'https://webstudio-v2.webstudio-admin.pages.dev/admin/theme-library/themes/'+encodeURIComponent(theme)+'/index.html';
-  if(b.backgroundId==='scene')body.style.removeProperty('--stage-art');
-  else body.style.setProperty('--stage-art','url("/webstudio/v4-backgrounds/'+theme+'/'+b.backgroundId+'.svg")');
-  body.dataset.wsEffect=b.effect;
-  body.dataset.wsMotion=b.motion;
-  body.dataset.wsReleasePlugins=b.plugins.join(',');
-  window.WebStudioShaderStage?.apply(b.shaderId,b.motion);
   const label=b.backgroundId==='scene'?'Original scene':b.backgroundId.replaceAll('-',' ');
   message('STAGED v1.2 · revision '+rev+' · '+THEMES[theme]+' · '+label+' · '+b.effect+' · '+b.plugins.length+' customer plugins · Production unchanged',true);
   banner().querySelector('#ws-stage-release-list').textContent=
@@ -64,7 +84,7 @@
    ' · Shader: '+b.shaderId+' · Motion: '+b.motion+
    ' · Plugins: '+b.plugins.join(', ')+' · Components: '+b.elements.join(', ');
   activeRelease=b;
-  id=theme;revision=rev;
+  id=theme;revision=rev;applyActive();
  }
  async function refresh(){
   if(busy)return;busy=true;
@@ -80,14 +100,12 @@
      effect:'none',shaderId:'none',motion:'system',plugins:[...PLUGINS],elements:[...ELEMENTS]};
     select(state.themeId,state.revision,state.release||fallback);
    }
-   else{delete body.dataset.wsPreviewSelected;delete document.documentElement.dataset.wsPreviewSelected;
-    body.style.removeProperty('--stage-art');
-    delete body.dataset.wsEffect;delete body.dataset.wsMotion;delete body.dataset.wsReleasePlugins;
-    window.WebStudioShaderStage?.apply('none','off');
-    id=null;revision=null;activeRelease=null;message('PERSONAL PREVIEW · No WebStudio theme selected');}
+   else{id=null;revision=null;activeRelease=null;applyActive();
+    message('PERSONAL PREVIEW · No WebStudio theme selected');}
   }catch{if(id===null)message('PERSONAL PREVIEW · Theme sync unavailable · Existing design retained')}
   finally{busy=false}
  }
+ document.getElementById('theme-select')?.addEventListener('change',applyActive);
  void refresh();
  window.addEventListener('focus',()=>void refresh());
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});

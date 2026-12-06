@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -149,4 +150,55 @@ test('native layout manifest version and loaded JS are synchronized after theme 
  assert.ok(html.toString().includes('personal-native-worlds-v1.js?v=1.1.0'));
  assert.equal(contract.assets.js.bytes,Buffer.byteLength(registry));
  assert.equal(contract.assets.js.sha256,hash(registry));
+});
+
+test('staged theme customizations remain inactive until the visitor chooses the same verified candidate and revision',async()=>{
+ const sync=await read('webstudio/theme-preview-sync-v1.js');
+ const page=await read('index.html');
+ assert.ok(page.includes('webstudio/theme-preview-sync-v1.js?v=1.2.1'),
+  'preview must bust the cached script when staging isolation is repaired');
+ const start=sync.indexOf(' function applyActive(){');
+ const end=sync.indexOf('\n function select(',start);
+ assert.ok(start>=0&&end>start,'active-theme isolation function must be present');
+ const applySource=sync.slice(start,end);
+ assert.ok(sync.includes("addEventListener('change',applyActive)"),
+  'changing the original theme selector must update staged customizations');
+ assert.equal((sync.match(/body\.dataset\.wsPreviewSelected=id/g)||[]).length,1,
+  'staging must not set global legacy theme overlays outside the active guard');
+ const previewCss=await read('webstudio/theme-preview-sync-v1.css');
+ assert.match(previewCss,/body\.ws-parity\[data-ws-preview-selected\]/);
+ function exercise(theme,available='enchanted-forest',rev='101'){
+  const applied=[],properties=new Map();
+  const body={dataset:{theme,wsPreviewAvailableTheme:available,wsReleaseRevision:rev},
+   style:{setProperty:(key,value)=>properties.set(key,value),
+    removeProperty:key=>properties.delete(key)}};
+  const html={dataset:{}};
+  const context={body,id:'enchanted-forest',revision:101,
+   activeRelease:{backgroundId:'firefly-glade',effect:'glow',motion:'on',
+    shaderId:'aurora-curtain',plugins:['theme','hero']},
+   document:{documentElement:html},
+   window:{WebStudioShaderStage:{apply:(...args)=>applied.push(args)}}};
+  runInNewContext(applySource+'\napplyActive();',context);
+  return {body,html,applied,properties};
+ }
+ for(const [name,theme,available,rev] of [
+  ['original','neon-studio','enchanted-forest','101'],
+  ['another original','editorial','enchanted-forest','101'],
+  ['unapproved candidate','enchanted-forest','chrono-bloom','101'],
+  ['outdated revision','enchanted-forest','enchanted-forest','100']]){
+  const result=exercise(theme,available,rev);
+  assert.equal(result.body.dataset.wsPreviewSelected,undefined,name);
+  assert.equal(result.html.dataset.wsPreviewSelected,undefined,name);
+  assert.equal(result.properties.size,0,name);
+  assert.equal(result.body.dataset.wsEffect,undefined,name);
+  assert.equal(JSON.stringify(result.applied),JSON.stringify([['none','off']]),name);
+ }
+ const active=exercise('enchanted-forest');
+ assert.equal(active.body.dataset.wsPreviewSelected,'enchanted-forest');
+ assert.equal(active.html.dataset.wsPreviewSelected,'enchanted-forest');
+ assert.equal(active.body.dataset.wsEffect,'glow');
+ assert.equal(active.body.dataset.wsMotion,'on');
+ assert.equal(active.properties.get('--stage-art'),
+  'url("/webstudio/v4-backgrounds/enchanted-forest/firefly-glade.svg")');
+ assert.equal(JSON.stringify(active.applied),JSON.stringify([['aurora-curtain','on']]));
 });
