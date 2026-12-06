@@ -34,3 +34,28 @@ body.ws-parity[data-ws-preview-selected] :is(a,button):focus-visible{outline:3px
 @media(min-width:950px){body.ws-parity[data-ws-preview-selected] main#top>.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;gap:clamp(22px,3vw,52px)!important}}
 @media(max-width:760px){body.ws-parity[data-ws-preview-selected] .hero h1{font-size:clamp(38px,10vw,65px)!important}body.ws-parity[data-ws-preview-selected] main#top>.hero::before{background:linear-gradient(180deg,var(--stage-overlay),transparent),var(--stage-art) center/cover no-repeat!important;opacity:.6!important}}
 @media(prefers-reduced-motion:reduce){body.ws-parity[data-ws-preview-selected]{animation:none!important;transition:none!important}}
+
+/* Unified theme + world + effect staging adapter, preview branch only. */
+body.ws-parity[data-ws-preview-selected][data-ws-effect="glow"] :is(.hero-text,.project-card,.bento-card,.card,.ws-signature-card){
+ box-shadow:0 0 28px var(--stage-glow),0 16px 50px #00000033!important;
+}
+body.ws-parity[data-ws-preview-selected][data-ws-effect="gradient"] :is(.hero-text,.project-card,.bento-card,.card,.ws-signature-card){
+ background:linear-gradient(135deg,var(--stage-bg),var(--stage-panel) 55%,var(--stage-bg))!important;
+}
+body.ws-parity[data-ws-preview-selected][data-ws-motion="off"] *,
+body.ws-parity[data-ws-preview-selected][data-ws-motion="off"] *::before,
+body.ws-parity[data-ws-preview-selected][data-ws-motion="off"] *::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important;
+}
+body.ws-parity[data-ws-preview-selected] #ws-stage-shader-canvas{
+ position:absolute!important;z-index:2!important;right:0;top:0;
+ width:min(48%,660px)!important;height:100%!important;pointer-events:none!important;
+ mix-blend-mode:screen;opacity:.31;display:block;
+}
+body.ws-parity[data-ws-preview-selected] #ws-stage-shader-canvas[hidden]{display:none!important}
+@media(max-width:750px){
+ body.ws-parity[data-ws-preview-selected] #ws-stage-shader-canvas{width:100%!important;opacity:.16}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-ws-preview-selected] #ws-stage-shader-canvas{opacity:.12}
+}
