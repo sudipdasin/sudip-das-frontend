@@ -135,3 +135,17 @@ test('fail closed if visitor shell, native stylesheet or theme mapping are missi
  const asset={fetch:async()=>new Response('missing',{status:404})};
  await assert.rejects(verifyNativeLayoutAssets(asset,'https://sudipdas.is-a.dev','enchanted-forest'),/NATIVE_LAYOUT_ASSET_MISSING/);
 });
+
+test('native layout manifest pins exact adapter bytes for all 17 accessible themes',async()=>{
+ const contract=JSON.parse((await file('webstudio/native-layout-contract.json')).toString());
+ assert.equal(contract.schema,'webstudio-native-layout-contract/1');
+ assert.equal(contract.shellPreserved,true);
+ assert.equal(contract.productionApprovalSeparate,true);
+ assert.equal(contract.visitorThemeCount,17);
+ assert.deepEqual(contract.themeIds,NATIVE_LAYOUT_IDS);
+ for(const [type,path] of [['css','personal-native-worlds-v1.css'],['js','personal-native-worlds-v1.js']]){
+  const content=await file(path);
+  assert.equal(content.length,contract.assets[type].bytes);
+  assert.equal(createHash('sha256').update(content).digest('hex'),contract.assets[type].sha256);
+ }
+});
