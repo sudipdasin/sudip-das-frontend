@@ -50,10 +50,14 @@ export async function renderPackage(assets,request,state,{head=false}={}){
   ' data-ws-release-motion="'+p.motion+'"'+
   ' data-ws-release-shader="'+p.shaderId+'"'+
   ' data-ws-release-revision="'+(state.revision||'fallback')+'"'+
-  ' data-ws-release-state="'+state.source+'"';
+  ' data-ws-release-state="'+state.source+'"'+
+  ' data-ws-release-plugins="'+p.plugins.join(',')+'"'+
+  ' data-ws-release-elements="'+p.elements.join(',')+'"';
  const page=html.replace(marker,marker+attrs)
-  .replace('</head>','<link rel="stylesheet" href="/webstudio/complete-theme-runtime/shader.css"></head>')
-  .replace('</body></html>','<script defer src="/webstudio/complete-theme-runtime/shader.js"></script></body></html>');
+  .replace('</head>','<link rel="stylesheet" href="/webstudio/complete-theme-runtime/shader.css">'+
+    '<link rel="stylesheet" href="/webstudio/complete-theme-runtime/native-plugins.css"></head>')
+  .replace('</body></html>','<script defer src="/webstudio/complete-theme-runtime/shader.js"></script>'+
+    '<script defer src="/webstudio/complete-theme-runtime/native-plugins.js"></script></body></html>');
  const h=new Headers({'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store, max-age=0',
   'X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff',
   'X-WebStudio-Package-Mode':'complete-original-theme','X-WebStudio-Package-ID':state.themeId,
