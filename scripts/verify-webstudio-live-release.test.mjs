@@ -133,7 +133,7 @@ test('fail closed if visitor shell, native stylesheet or theme mapping are missi
  assert.throws(()=>renderNativePortfolio(html.replace('id="navlinks"','id="missing"'),'enchanted-forest'),/NATIVE_SITE_SHELL_NOT_VERIFIED/);
  assert.throws(()=>renderNativePortfolio(html,'../../unapproved'),/UNKNOWN_NATIVE_LAYOUT/);
  const asset={fetch:async()=>new Response('missing',{status:404})};
- await assert.rejects(verifyNativeLayoutAssets(asset,'https://sudipdas.is-a.dev','enchanted-forest'),/NATIVE_LAYOUT_ASSET_MISSING/);
+ await assert.rejects(verifyNativeLayoutAssets(asset,'https://sudipdas.is-a.dev','enchanted-forest'),/NATIVE_LAYOUT_CONTRACT_MISSING/);
 });
 
 test('native layout manifest pins exact adapter bytes for all 17 accessible themes',async()=>{
