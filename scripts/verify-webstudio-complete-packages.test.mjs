@@ -74,7 +74,7 @@ test('preview root applies staged native layout to ORIGINAL personal portfolio w
   assert.ok(registry.includes('"'+id+'"'),'missing native selector '+id);
  }
 });
-test('staged preview renders verified D1 selection without touching profile content',async()=>{
+test('staged preview adds native theme to selector but never auto-takes over the owner website',async()=>{
  const {readSelection,renderPackage,PREVIEW_ORIGIN}=await import('../shared/complete-theme-state.mjs');
  const {defaultPersonalBundle}=await import('../shared/personal-release-contract.mjs');
  const original=await read('index.html'),id='enchanted-forest',revision=1796595271085;
@@ -95,11 +95,14 @@ test('staged preview renders verified D1 selection without touching profile cont
   'personal-quick-hub-v2.js','personal-theme-library.js','id="experience"']){
   assert.ok(body.includes(marker),'lost original site control '+marker);
  }
- assert.ok(body.includes('data-theme="enchanted-forest" data-approved-theme="enchanted-forest"'));
+ assert.ok(body.includes('data-theme="neon-studio" data-approved-theme="neon-studio"'));
+ assert.ok(body.includes('data-ws-preview-available-theme="enchanted-forest"'));
+ assert.ok(body.includes('id="theme-select"')&&body.includes('personal-native-worlds-v1.js'),
+  'staging cannot remove the native 17-theme selector');
  assert.doesNotMatch(body,/<body class="ws-portable"/);
  const expected=original.replace(
   '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
-  '<body class="ws-parity" data-theme="enchanted-forest" data-approved-theme="enchanted-forest" data-ws-release-revision="'+revision+'" data-ws-release-state="verified" data-ws-preview-only="true">');
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-preview-available-theme="enchanted-forest" data-ws-release-revision="'+revision+'" data-ws-release-state="verified" data-ws-preview-only="true">');
  assert.equal(body,expected,'only native theme attributes may change; all user data and panels intact');
 });
 test('production remains independently gated and preview scripts contain no auto-production publication',async()=>{
