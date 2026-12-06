@@ -1,0 +1,7 @@
+/* Optional soft light layer only; does not replace original theme geometry. */
+body.ws-portable .ws-hero{position:relative;isolation:isolate}
+body.ws-portable #ws-release-shader{position:absolute;inset:0;z-index:2;pointer-events:none;
+ width:100%;height:100%;opacity:.2;mix-blend-mode:screen}
+body.ws-portable .ws-hero>.ws-shell{position:relative;z-index:4}
+@media(max-width:720px){body.ws-portable #ws-release-shader{opacity:.12}}
+@media(prefers-reduced-motion:reduce){body.ws-portable #ws-release-shader{opacity:.08}}
