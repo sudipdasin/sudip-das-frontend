@@ -157,9 +157,10 @@ test('public site keeps the original seven themes until owner D1 authorizes new 
  const markup=source.toString(),script=registry.toString(),gallery=library.toString();
  assert.match(markup,/<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">/);
  assert.ok(!markup.includes('data-ws-live-native-approved="true"'));
- assert.ok(script.includes("window.PORTFOLIO_PREVIEW_MODE!==true&&body.dataset.wsLiveNativeApproved!=='true'"));
- assert.ok(gallery.includes("...(EXTRA.length===10?NATIVE_IDS:[])"));
- assert.ok(gallery.includes("EXTRA.length!==0&&EXTRA.length!==10"));
+ assert.ok(script.includes("body.dataset.wsCatalogRelease:null"));
+ assert.ok(script.includes("eligible.length!==1"));
+ assert.ok(gallery.includes("...EXTRA.map(t=>t.id)"));
+ assert.ok(gallery.includes("EXTRA.length>1"));
  assert.ok(gallery.includes("String(IDS.length)"));
  const on=renderNativePortfolio(markup,'enchanted-forest');
  assert.ok(on.includes('data-ws-live-native-approved="true"'));
@@ -184,4 +185,15 @@ test('all ten catalog approvals preserve original visitor HTML, quick hub, data 
   assert.equal(approved.replace(' data-ws-live-native-approved="true" data-ws-catalog-release="'+id+'"',''),original,
    'no visitor data, menu, section, theme script or content change permitted');
  }
+});
+
+test('only exactly one owner-approved theme may be exposed in public native registry',async()=>{
+ const js=(await file('personal-native-worlds-v1.js')).toString();
+ const gallery=(await file('personal-theme-library.js')).toString();
+ assert.match(js,/body\.dataset\.wsLiveNativeApproved==='true'\?body\.dataset\.wsCatalogRelease:null/);
+ assert.match(js,/const eligible=definitions\.filter\(theme=>theme\.id===candidate\)/);
+ assert.match(js,/eligible\.length!==1/);
+ assert.match(js,/themes:Object\.freeze\(eligible\)/);
+ assert.match(gallery,/EXTRA\.length>1/);
+ assert.match(gallery,/\.\.\.EXTRA\.map\(t=>t\.id\)/);
 });
