@@ -129,12 +129,13 @@ test('preview native layout contract pins exact public JS/CSS without exposing o
  }
 });
 
-test('preview may show all 17 first-party themes without granting production access',async()=>{
+test('private preview stages exactly one additional theme without granting production access',async()=>{
  const [html,script,library]=await Promise.all([
   read('index.html'),read('personal-native-worlds-v1.js'),read('personal-theme-library.js')]);
  assert.match(html,/window.PORTFOLIO_PREVIEW_MODE=true/);
- assert.match(script,/window.PORTFOLIO_PREVIEW_MODE!==true&&body.dataset.wsLiveNativeApproved!=='true'/);
- assert.match(library,/\.\.\.\(EXTRA.length===10\?NATIVE_IDS:\[\]\)/);
- assert.match(library,/EXTRA.length!==0&&EXTRA.length!==10/);
+ assert.match(script,/body\?\.dataset\.wsPreviewAvailableTheme/);
+ assert.match(script,/eligible\.length!==1/);
+ assert.match(library,/\.\.\.EXTRA\.map\(t=>t\.id\)/);
+ assert.match(library,/EXTRA\.length>1/);
  assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
 });
