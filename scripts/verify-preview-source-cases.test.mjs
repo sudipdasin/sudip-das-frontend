@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext,Script} from 'node:vm';
 import {CASE_SOURCE_DATE,CASE_STUDIES,validateCaseSource,
  selectCaseStudies,buildCaseComparison,buildCaseShareText,caseAudienceLens,
- buildCaseMarkdownDossier}
+ buildCaseMarkdownDossier,buildCaseComparisonCsv}
  from '../shared/public-case-study-evidence.mjs';
 
 test('four public README snapshot dossiers have strict provenance and honest limits',()=>{
@@ -63,7 +63,7 @@ const script=await readFile(new URL('../personal-preview-source-cases-v1.js',imp
 const execution=script.slice(script.indexOf('const body=document.body;'));
 new Script(execution);
 function fixture({host='sudip-das-frontend.pages.dev',mode=true,
- stage=true,missingRepo=false,inquiry=false}={}){
+ stage=true,missingRepo=false,inquiry=false,clipboardWrite=null}={}){
  const nodes=[],added=[],clipboard=[],prints=[],downloads=[],blobs=[];
  class Element{
   constructor(tag,content=''){this.tag=tag;this.textContent=content;this.children=[];
@@ -107,14 +107,14 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
   createElement:tag=>{const e=new Element(tag);nodes.push(e);return e}
  };
  const window={PORTFOLIO_PREVIEW_MODE:mode,print:()=>{prints.push('print-click')}};
- const navigator={clipboard:{writeText:text=>{clipboard.push(text);return Promise.resolve()}}};
+ const navigator={clipboard:{writeText:text=>{clipboard.push(text);return clipboardWrite?clipboardWrite(text):Promise.resolve()}}};
  const URL={createObjectURL:blob=>{blobs.push(blob);return 'blob:local-preview';},
   revokeObjectURL:()=>{}};
  class Blob{constructor(parts,options){this.parts=parts;this.type=options.type}}
  runInNewContext(execution,{document:doc,window,navigator,
   location:{hostname:host},Event:class{constructor(type){this.type=type}},
   CASE_STUDIES,CASE_SOURCE_DATE,caseAudienceLens,buildCaseComparison,
-  buildCaseShareText,buildCaseMarkdownDossier,Blob,URL,setTimeout:fn=>fn()});
+  buildCaseShareText,buildCaseMarkdownDossier,buildCaseComparisonCsv,Blob,URL,setTimeout:fn=>fn()});
  return {nodes,added,clipboard,prints,editor,picker,kind,repoCards,doc,downloads,blobs,
   find:id=>nodes.find(x=>x.id===id),
   role:id=>nodes.find(x=>x.dataset.audience===id)};
@@ -341,6 +341,76 @@ test('Markdown download requires a visitor click, respects current role and neve
  assert.match(f.find('ws-source-case-status').textContent,/No data was uploaded or submitted/);
 });
 
+
+test('CSV source matrix is human-readable, fixed-schema and contains explicit noncertification',()=>{
+ const csv=buildCaseComparisonCsv(['linwin','syspulse'],'hiring');
+ assert.ok(csv.startsWith('"Audience","Project","Area"'));
+ assert.ok(csv.includes('"README evidence"'));
+ assert.ok(csv.includes('"Git blob SHA"'));
+ assert.ok(csv.includes('"linwin"')===false);
+ assert.ok(csv.includes('"LinWin"'));
+ assert.ok(csv.includes('"sudipdasin/tux-steward"'));
+ assert.ok(csv.includes('"no","no"'));
+ assert.ok(csv.endsWith('\r\n'));
+ assert.equal(csv.trimEnd().split('\r\n').length,3);
+ assert.throws(()=>buildCaseComparisonCsv([]));
+ assert.throws(()=>buildCaseComparisonCsv(['linwin','linwin']));
+ assert.throws(()=>buildCaseComparisonCsv(['linwin'],'wrong'));
+});
+test('CSV download is visitor-initiated, role-specific, memory-only and includes source SHA',()=>{
+ const f=fixture();
+ const button=f.find('ws-source-case-csv');
+ assert.equal(button.disabled,true);
+ assert.equal(f.blobs.length,0);
+ const box=f.nodes.find(x=>x.tag==='input'&&x.attributes['aria-label']==='Compare LinWin');
+ box.checked=true;box.handlers.change();
+ f.role('client').click();button.click();
+ assert.equal(f.blobs.length,1);
+ assert.equal(f.downloads[0].download,'public-project-source-comparison-client.csv');
+ assert.equal(f.blobs[0].type,'text/csv;charset=utf-8');
+ const exported=f.blobs[0].parts.join('');
+ assert.ok(exported.includes('"client","LinWin"'));
+ assert.ok(exported.includes(CASE_STUDIES[0].readmeBlob));
+ assert.ok(exported.includes('"no","no"'));
+ assert.match(f.find('ws-source-case-status').textContent,/not a performance or release certificate/);
+});
+test('late clipboard grant cannot claim to copy an obsolete reader lens or selection',async()=>{
+ let release;
+ const f=fixture({clipboardWrite:()=>new Promise(resolve=>release=resolve)});
+ const box=f.nodes.find(x=>x.tag==='input'&&x.attributes['aria-label']==='Compare LinWin');
+ box.checked=true;box.handlers.change();
+ const pending=f.find('ws-source-case-copy').click();
+ assert.equal(typeof release,'function');
+ f.role('client').click();
+ release();await pending;
+ assert.doesNotMatch(f.find('ws-source-case-status').textContent,/Copied public-source briefing/);
+ const fallback=f.find('ws-source-case-copy-fallback');
+ assert.equal(fallback.hidden,true);
+ assert.equal(fallback.value,'');
+});
+test('late clipboard rejection cannot expose a cleared comparison fallback',async()=>{
+ let reject;
+ const f=fixture({clipboardWrite:()=>new Promise((res,rej)=>reject=rej)});
+ const box=f.nodes.find(x=>x.tag==='input'&&x.attributes['aria-label']==='Compare LinWin');
+ box.checked=true;box.handlers.change();
+ const pending=f.find('ws-source-case-copy').click();
+ f.find('ws-source-case-clear').click();
+ reject(new Error('Denied'));await pending;
+ const fallback=f.find('ws-source-case-copy-fallback');
+ assert.equal(fallback.value,'');
+ assert.equal(fallback.hidden,true);
+ assert.equal(f.find('ws-source-case-copy').disabled,true);
+});
+test('current clipboard denial retains local manual-copy support',async()=>{
+ const f=fixture({clipboardWrite:()=>Promise.reject(Error('Denied'))});
+ const box=f.nodes.find(x=>x.tag==='input'&&x.attributes['aria-label']==='Compare LinWin');
+ box.checked=true;box.handlers.change();
+ await f.find('ws-source-case-copy').click();
+ assert.equal(f.find('ws-source-case-copy-fallback').hidden,false);
+ assert.match(f.find('ws-source-case-copy-fallback').value,/Known limits:/);
+ assert.match(f.find('ws-source-case-status').textContent,/manual copy/);
+});
+
 test('production source preserved; new read-only Preview assets and accessibility support are present',async()=>{
  const [index,controller,css,gate]=await Promise.all([
   readFile(new URL('../index.html',import.meta.url),'utf8'),
@@ -349,8 +419,8 @@ test('production source preserved; new read-only Preview assets and accessibilit
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(index,/ws-preview-case-centre|personal-preview-source-cases-v1/);
- assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.3\.0/);
- assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.3\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.4\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.4\.0/);
  assert.match(css,/@media\(max-width:820px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/@media\(forced-colors:active\)/);
