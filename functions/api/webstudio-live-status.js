@@ -30,7 +30,7 @@ export async function onRequest({request,env}){
   await verifyNativeLayoutAssets(env.ASSETS,u.origin,x.bundle.themeId);
   const source=await env.ASSETS.fetch(new Request(u.origin+'/'));
   if(!source.ok||!(source.headers.get('content-type')||'').includes('text/html'))throw Error('ORIGINAL_SITE_UNAVAILABLE');
-  renderNativePortfolio(await source.text(),x.bundle.themeId);
+  renderNativePortfolio(await source.text(),x.bundle.themeId,x.bundle);
   return respond(200,{livePublished:true,active:'package',renderMode:'native-layout',shellPreserved:true,completePackage:true,
    integrityVerified:true,dependenciesVerified:dependencies===5,dependencyCount:dependencies,
    releaseId:x.releaseId,generation:x.generation,
