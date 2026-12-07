@@ -8,6 +8,7 @@ import './verify-native-ten-theme-world-panel-matrix.test.mjs';
 import './verify-staged-direct-open.test.mjs';
 import './verify-preview-browser-checks.test.mjs';
 import './verify-preview-viewport-matrix.test.mjs';
+import './verify-preview-opportunity-brief.test.mjs';
 import './verify-personal-design-parity.test.mjs';
 import './verify-preview-live-effects-parity.test.mjs';
 import './verify-obsidian-canvas2d-fallback.test.mjs';
