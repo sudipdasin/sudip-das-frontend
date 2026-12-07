@@ -12,15 +12,22 @@
  const discovery=q('#projects .project-discovery');
  const quickTools=document.getElementById('pv-hub-panel-tools');
  if(!picker||!discovery)return;
- const IDs=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2'];
  const THEMES={
   orbit:{symbol:'◎',shape:'ring',tint:'#75efdb',name:'Orbit'},
   editorial:{symbol:'◇',shape:'folio',tint:'#805337',name:'Editorial'},
   terminal:{symbol:'▣',shape:'terminal',tint:'#73ffa9',name:'Terminal'},
   'aurora-peak':{symbol:'△',shape:'mountain',tint:'#dce8ad',name:'Aurora Peak'},
   'neon-studio':{symbol:'✧',shape:'glass',tint:'#61f5e4',name:'Neon Studio'},
-  'design-2':{symbol:'✦',shape:'star',tint:'#d2c0ff',name:'Cosmic'}
+  'design-2':{symbol:'✦',shape:'star',tint:'#d2c0ff',name:'Cosmic'},
+  bento:{symbol:'▦',shape:'bento',tint:'#91b5ff',name:'Obsidian Bento'},
+  ...Object.fromEntries((window.WebStudioNativeWorlds?.themes||[])
+   .filter(t=>/^[a-z][a-z0-9-]{1,49}$/.test(t?.id||'')&&
+    typeof t?.label==='string'&&t.label.length<80&&
+    Array.isArray(t.colors)&&t.colors.length===2&&
+    /^#[a-f0-9]{6}$/i.test(t.colors[1]))
+   .map(t=>[t.id,{symbol:'✧',shape:'native',tint:t.colors[1],name:t.label}]))
  };
+ const IDs=Object.keys(THEMES);
  const LANGS=['en','hi','bn','es','fr','de','pt','ar','zh-CN','ja'];
  const LOCAL={
   en:['Explore portfolio','Search projects, sections, engines or themes','Navigation','Themes','Engines','Portfolio','Theme','Introduction','About','Projects','Experience','Strengths','Contact','Show atmosphere settings','Open quick menu','Focus project search','Open theme library','Run manual theme check','Nothing matches this search','Press Enter to open · Esc to close','Open command palette','Project pathways','All','Linux & desktop','AI & media','Web & apps','Clear filters','Showing','of','projects','Keyboard shortcut Alt+Shift+P','Presentation style','Reduced motion respected','Performance mode','Open','Close','Select','Current','Result','results','Use ↑ and ↓ to navigate','No hosted CI was executed'],

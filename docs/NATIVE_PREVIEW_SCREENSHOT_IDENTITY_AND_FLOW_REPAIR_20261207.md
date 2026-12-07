@@ -1,0 +1,18 @@
+# Screenshot-driven personal theme preview visual repair — 2026-12-07
+
+## Evidence and scope
+Owner-provided actual screenshot of `https://sudip-das-frontend.pages.dev/`, Chromium/Brave approximately 1710×895 CSS pixels, with **Velvet Singularity** selected. Visible screenshot shows the lower profile/skills strip crowded by other hero content and a contradictory hero identity `Creative direction · Neon Studio / Digital atelier`. Native preview is the original first-party portfolio shell, NOT an independent full standalone WebStudio website. This repair preserves the portfolio identity, portrait, content, navigation, original seven themes and immutable live D1 pointer.
+
+MasterCI fleet policy version 1.0.0, initial central commit `98af8c63c33278993355ddcc59a635aec752115b`, governance overlay revision 0, portfolio base `64def084c572f446c47e6f406062e2f788e0934a`. Cloudflare first; GitHub Actions, CircleCI, TinyFish disabled; no new secrets or paid service.
+
+## Root cause from source
+`webstudio-five-engine-v329.js` and `hero-display-engine-v327.js` recognized only seven old visitor themes, defaulting unknown valid native WebStudio themes to `neon-studio`; `webstudio-experience-v330.js` included only six. Their stale identity differs from the theme selector/body. The short-viewport Smart Landing fit tier compresses the signature hero; an animated marquee can show clipped half-words mid-frame. These are source-verified issues corroborated by the uploaded screenshot, not a newly acquired post-fix browser screenshot.
+
+## Focused correction
+- The five-engine hero dossier, decorative hero edition and command palette now take the **single** native theme already validated and added by `personal-native-worlds-v1.js`, reading `window.WebStudioNativeWorlds.themes`. No other nine unapproved standalone themes are exposed. Velvet gets its correct owner-approved native name, plum/pink palette and descriptive identity; original seven have the same legacy behavior. The preexisting `WebStudioNativeWorlds` registration runs earlier in the deferred script order.
+- The preview-only `personal-native-preview-effects-v1.css` lets the selected staged hero grow to fit its real content. It keeps the skills ticker in normal flow, with a readable static wrapped single group instead of the clipped duplicated animated marquee; mobile can wrap naturally. The stylesheet is injected only into the staged official preview when the selected native theme is active, never on live.
+- The preview-host rendering function refreshes **only the staged preview HTML's** three repaired first-party engine version query strings and preview stylesheet URL, to bypass stale browser caches. `index.html` remains byte-identical in Git; unselected preview and live default theme preserve old asset references.
+- New `scripts/verify-native-presentation-identity.test.mjs` checks exact original-seven + one-native registry, no extra native themes, correct Velvet label and palette, cached-asset versioning, preview-only flow and original/live source isolation. It is imported by `scripts/verify-webstudio-live-release.test.mjs`, the Cloudflare Pages build gate.
+
+## Runtime acceptance
+Cloudflare Pages build/test and deployment must match exact merged main SHA and be read back before calling this deployed. No automatic live theme publication or D1 change. Original LIVE release stays `original` generation 2 and owner approval remains separate. Real latest-build desktop/mobile screenshot pixel comparison and animated shader visual review remain pending until Cloudflare Browser Run quota becomes available, or the owner supplies subsequent screenshots.

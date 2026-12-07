@@ -61,11 +61,26 @@ export function renderOwnerPreview(html,chosen=null){
  // Register this environment BEFORE the original deferred native theme JS.
  // It prevents visitor/request forms from dispatching production requests.
  const previewHead='<script>'+previewAssignment+'</script>'+
-  (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css">'+
+  (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.2.0">'+
    '<script defer src="/personal-native-preview-effects-v1.js"></script>')+'</head>';
- const previewHtml=html.replace('</head>',previewHead)
+ // Only the verified staged preview HTML selects the updated first-party
+ // theme identity engines. New version parameters prevent visitors from
+ // running old cached Neon-fallback scripts after a Cloudflare Pages deploy.
+ // The production index and approved homepage are not modified.
+ const nativeScriptRefs=[
+  ['hero-display-engine-v327.js?v=3.62.1','hero-display-engine-v327.js?v=3.74.0'],
+  ['webstudio-five-engine-v329.js?v=3.62.1','webstudio-five-engine-v329.js?v=3.74.0'],
+  ['webstudio-experience-v330.js?v=3.62.1','webstudio-experience-v330.js?v=3.74.0']
+ ];
+ if(chosen!==null&&nativeScriptRefs.some(([oldName])=>!html.includes(oldName)))
+  throw Error('NATIVE_PREVIEW_SCRIPT_REFERENCE_DRIFT');
+ let previewHtml=html.replace('</head>',previewHead)
   .replace(original,original.slice(0,-1)+attrs+'>')
   .replace(sourcePreviewAssignment,previewAssignment);
+ if(chosen!==null){
+  for(const [before,after] of nativeScriptRefs)
+   previewHtml=previewHtml.replace(before,after);
+ }
  if(previewHtml.includes(sourcePreviewAssignment)||
     previewHtml.split(previewAssignment).length!==3)
   throw Error('PREVIEW_BOOTSTRAP_NOT_ACTIVE');
