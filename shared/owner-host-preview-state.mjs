@@ -10,6 +10,8 @@ export const PREVIEW_HOST='sudip-das-frontend.pages.dev';
 export const LIVE_HOST='sudipdas.is-a.dev';
 export const PREVIEW_SCOPE='webstudio:owner:preview';
 const original='<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">';
+const sourcePreviewAssignment='window.PORTFOLIO_PREVIEW_MODE=false;';
+const previewAssignment='window.PORTFOLIO_PREVIEW_MODE=true;';
 const validThemes=new Set(NATIVE_LAYOUT_IDS);
 export async function selectedPreview(db){
  if(!db?.prepare)return null;
@@ -34,6 +36,13 @@ export function renderOwnerPreview(html,chosen=null){
   html.includes('data-ws-catalog-release=')||
   html.includes('data-ws-preview-only='))
   throw Error('PREVIEW_SHELL_NOT_PRISTINE');
+ // The original portfolio has one late inline bootstrap script which runs
+ // while parsing, AFTER the head injection but BEFORE deferred native-worlds
+ // registry evaluation. Leaving its PREVIEW_MODE=false resets the preview
+ // flag and silently hides the D1-staged theme from the visitor's selector.
+ // Preserve production source bytes; override ONLY the preview HTML copy.
+ if(html.split(sourcePreviewAssignment).length!==2)
+  throw Error('PREVIEW_BOOTSTRAP_SOURCE_DRIFT');
  let attrs=' data-ws-preview-only="true"';
  if(chosen!==null){
   if(!validThemes.has(chosen.themeId)||!Number.isSafeInteger(chosen.revision)||chosen.revision<1)
@@ -44,9 +53,14 @@ export function renderOwnerPreview(html,chosen=null){
  }
  // Register this environment BEFORE the original deferred native theme JS.
  // It prevents visitor/request forms from dispatching production requests.
- return html.replace('</head>',
-  '<script>window.PORTFOLIO_PREVIEW_MODE=true;</script></head>')
-  .replace(original,original.slice(0,-1)+attrs+'>');
+ const previewHtml=html.replace('</head>',
+  '<script>'+previewAssignment+'</script></head>')
+  .replace(original,original.slice(0,-1)+attrs+'>')
+  .replace(sourcePreviewAssignment,previewAssignment);
+ if(previewHtml.includes(sourcePreviewAssignment)||
+    previewHtml.split(previewAssignment).length!==3)
+  throw Error('PREVIEW_BOOTSTRAP_NOT_ACTIVE');
+ return previewHtml;
 }
 export function previewHeaders(chosen=null){
  return new Headers({
