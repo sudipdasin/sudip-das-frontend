@@ -1,0 +1,113 @@
+/* Preview-only, owner-triggered browser readiness audit.
+ * Reads the existing DOM and first-party plugin status without changing theme,
+ * form contents, storage, Cloudflare D1, or LIVE publication. This is NOT
+ * screenshot/pixel approval or a claim about every interaction.
+ */
+(()=>{'use strict';
+ const body=document.body;
+ if(location.hostname!=='sudip-das-frontend.pages.dev'||
+    window.PORTFOLIO_PREVIEW_MODE!==true||
+    body?.dataset.wsPreviewOnly!=='true'||
+    !body.dataset.wsPreviewAvailableTheme)return;
+ const details=document.querySelector('details.ws-preview-diagnostics');
+ const health=document.getElementById('ws-preview-health-report');
+ if(!details||!health)return;
+ const button=document.createElement('button');
+ button.type='button';
+ button.id='ws-preview-check-run';
+ button.textContent='Run browser readiness checks';
+ button.setAttribute('aria-controls','ws-preview-check-results');
+ const report=document.createElement('output');
+ report.id='ws-preview-check-results';
+ report.setAttribute('role','status');
+ report.setAttribute('aria-live','polite');
+ report.style.display='block';
+ report.style.whiteSpace='pre-wrap';
+ report.textContent='Not run. Checks read the current page without saving or publishing.';
+ details.append(button,report);
+ const panelIds=['navlinks','language-select','theme-select','projects','experience','private-details'];
+ const moduleIds=['theme','hero','atmosphere','quick-menu','portfolio'];
+ function run(){
+  const records=[];
+  const add=(name,ok,reason,severity='fail')=>records.push({
+   name,state:ok?'PASS':severity==='warning'?'WARN':'FAIL',
+   detail:ok?'':reason
+  });
+  const selected=body.dataset.wsPreviewAvailableTheme;
+  const pick=document.getElementById('theme-select');
+  const staged=body.dataset.theme===selected&&pick?.value===selected;
+  add('Owner-staged theme identity',Boolean(staged),
+   'Choose the staged theme using the selector or its verified direct link.');
+  const missing=panelIds.filter(id=>!document.getElementById(id));
+  add('Six original portfolio panels',missing.length===0,
+   'Missing: '+missing.join(', '));
+  const choices=pick?.options?[...pick.options].map(o=>o.value):[];
+  add('Seven original themes retained',
+   ['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento']
+    .every(x=>choices.includes(x)),'Original theme choices are missing.');
+  add('Only one staged WebStudio theme available',
+   choices.filter(x=>['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
+    'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest',
+    'chrono-bloom','velvet-singularity'].includes(x)).length===1&&
+    choices.includes(selected),'Staged native theme authorization differs from selector.');
+  const plugins=window.WebStudioSitePlugins331?.getStatus?.();
+  for(const id of moduleIds)add('Plugin mounted: '+id,plugins?.modules?.[id]==='mounted',
+   'Actual first-party host did not report a mounted module (not just a declared ID).');
+  add('First-party plugin host error log',Boolean(plugins)&&!plugins.errors?.length,
+   'Plugin host has errors or is not initialized.');
+  const projects=document.querySelectorAll('article.project');
+  add('Original project content',projects.length>0,
+   'No original project cards were found.');
+  add('Portfolio explorer controls',
+   Boolean(document.getElementById('ws-tour-start')&&
+    document.getElementById('ws-shortlist-clear')),
+   'Original tour or shortlist controls have not been created.');
+  if(staged){
+   add('Reviewed world artwork',
+    body.dataset.wsPreviewWorldStatus==='applied'&&
+    Boolean(document.getElementById('ws-native-preview-world')),
+    'World layer not applied or its image was unavailable.');
+   const configured=body.dataset.wsPreviewShader;
+   const state=body.dataset.wsPreviewShaderStatus;
+   if(configured==='none')add('Shader intentionally disabled',state==='not-selected',
+     'Shader status disagrees with the selected none preset.');
+   else {
+    add('Selected shader visible',
+     ['rendered','rendered-fallback'].includes(state)&&
+     Boolean(document.getElementById('ws-native-preview-shader')),
+     'Shader has not rendered a canvas; check WebGL2 availability or selected fallback.');
+    if(state==='rendered-fallback')add('WebGL2 acceleration',false,
+     'Verified Canvas2D static fallback is being used.', 'warning');
+   }
+  }else add('World/shader inspection skipped',false,
+   'Select the staged theme before checking its visual layers.','warning');
+  const root=document.documentElement;
+  add('No horizontal document overflow',
+   Boolean(root)&&root.scrollWidth<=root.clientWidth+4,
+   'Document exceeds the viewport horizontally.');
+  const hero=document.querySelector('.hero');
+  const rect=hero?.getBoundingClientRect?.();
+  add('Hero has measurable visible bounds',Boolean(rect&&rect.width>5&&rect.height>5),
+   'Hero layout is missing, collapsed, or hidden.');
+  const failures=records.filter(x=>x.state==='FAIL').length;
+  const warnings=records.filter(x=>x.state==='WARN').length;
+  const passes=records.length-failures-warnings;
+  report.textContent='Browser DOM readiness: '+passes+' pass · '+failures+
+   ' fail · '+warnings+' warning\n'+records.map(x=>
+   x.state+' — '+x.name+(x.detail?' · '+x.detail:'')).join('\n')+
+   '\nIndependent desktop/mobile screenshots and interactive owner approval are still required.';
+  report.dataset.state=failures?'error':warnings?'warning':'informational';
+  return Object.freeze({passes,failures,warnings,records});
+ }
+ button.addEventListener('click',async()=>{
+  button.disabled=true;
+  try{
+   await window.WebStudioSitePlugins331?.ready;
+   run();
+  }catch{
+   report.dataset.state='error';
+   report.textContent='Browser readiness check could not complete; reload preview and try again.';
+  }finally{button.disabled=false}
+ });
+ window.WebStudioPreviewRuntimeAcceptance=Object.freeze({run});
+})();
