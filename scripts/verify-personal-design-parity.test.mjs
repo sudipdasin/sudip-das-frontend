@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {validatePersonalDesign,validatePersonalBundle,defaultPersonalBundle}
  from '../shared/personal-release-contract.mjs';
 import {renderPersonalDesignHead,verifyPersonalDesignAssets} from '../shared/personal-design-bridge.mjs';
+import {PRESENTATION_PATHS,verifyPersonalPresentationAssets} from '../shared/personal-presentation-runtime.mjs';
 import {renderOwnerPreview} from '../shared/owner-host-preview-state.mjs';
 import {renderNativePortfolio} from '../shared/live-release-state.mjs';
 
@@ -16,7 +17,8 @@ const design=Object.freeze({
   accent:'#ff7aab',accent2:'#b493ff'}
 });
 const theme='velvet-singularity';
-const bundle=validatePersonalBundle({...defaultPersonalBundle(theme),design});
+const bundle=validatePersonalBundle({...defaultPersonalBundle(theme),design,
+ presentationRuntimeSha256:'b'.repeat(64)});
 const data=(markup)=>markup.match(/<script type="application\/json" id="ws-personal-design-spec"[^>]*>(.*?)<\/script>/)?.[1];
 test('strict design snapshot is included canonically in the approved release bundle',()=>{
  assert.equal(bundle.design.id,'velvet-custom');
@@ -51,6 +53,12 @@ test('preview and LIVE embed exactly the same validated design JSON and static r
   assert.match(target,/id="projects"/);
   assert.match(target,/id="private-details"/);
  }
+ assert.match(live,/data-ws-live-world="scene"/);
+ assert.match(live,/data-ws-live-effect="none"/);
+ assert.match(live,/personal-native-live-world-v1\.js/);
+ assert.match(live,/personal-native-live-effects-v1\.js/);
+ assert.match(live,/personal-native-live-effects-v1\.css/);
+ assert.match(live,/personal-live-default-theme-v1\.js/);
  assert.doesNotMatch(html,/ws-personal-design-spec/);
  const original=renderNativePortfolio(html,theme,defaultPersonalBundle(theme));
  assert.doesNotMatch(original,/ws-personal-design-spec/);
@@ -91,4 +99,44 @@ test('pinned adapter proof accepts exact JS/CSS bytes and fails changed runtime'
  const broken={fetch:async(req)=>new Response('not installed',{status:404})};
  await assert.rejects(verifyPersonalDesignAssets(broken,'https://sudipdas.is-a.dev',sha),
   /DESIGN_ADAPTER_MISSING/);
+});
+
+test('presentation-source fingerprint pins eight exact original world/shader/effect assets',async()=>{
+ const files=await Promise.all(PRESENTATION_PATHS.map(path=>
+  readFile(new URL('..'+path,import.meta.url),'utf8')));
+ const sha=createHash('sha256').update(files.join('\n')).digest('hex');
+ const fake={fetch:async(req)=>{
+  const index=PRESENTATION_PATHS.indexOf(new URL(req.url).pathname);
+  if(index<0)return new Response('not found',{status:404});
+  const path=PRESENTATION_PATHS[index];
+  const mime=path.endsWith('.js')?'application/javascript':
+   path.endsWith('.css')?'text/css':'application/json';
+  return new Response(files[index],{headers:{'Content-Type':mime}});
+ }};
+ assert.equal(await verifyPersonalPresentationAssets(fake,'https://sudipdas.is-a.dev',sha),true);
+ assert.equal(await verifyPersonalPresentationAssets(fake,'https://sudip-das-frontend.pages.dev',sha),true);
+ await assert.rejects(
+  verifyPersonalPresentationAssets(fake,'https://sudipdas.is-a.dev','f'.repeat(64)),
+  /PRESENTATION_SHA_CHANGED/);
+ await assert.rejects(
+  verifyPersonalPresentationAssets(fake,'https://attacker.example',sha),
+  /PRESENTATION_HOST_NOT_ALLOWED/);
+});
+test('live artwork and shader engines are protected by separate LIVE approval, not preview staging',async()=>{
+ const [liveWorld,liveFx,previewFx,defaultScript]=await Promise.all([
+  readFile(new URL('../personal-native-live-world-v1.js',import.meta.url),'utf8'),
+  readFile(new URL('../personal-native-live-effects-v1.js',import.meta.url),'utf8'),
+  readFile(new URL('../personal-native-preview-effects-v1.js',import.meta.url),'utf8'),
+  readFile(new URL('../personal-live-default-theme-v1.js',import.meta.url),'utf8')
+ ]);
+ for(const s of [liveWorld,liveFx,defaultScript]){
+  assert.match(s,/sudipdas\.is-a\.dev/);
+  assert.match(s,/wsLiveNativeApproved/);
+  assert.match(s,/PORTFOLIO_PREVIEW_MODE/);
+ }
+ assert.match(liveFx,/pinnedObsidianFragment/);
+ assert.match(previewFx,/pinnedObsidianFragment/);
+ assert.match(liveFx,/v4-stage-shaders\.json/);
+ assert.match(defaultScript,/wsLiveOpenedTheme/);
+ assert.doesNotMatch(liveFx,/localStorage|eval\s*\(|new Function/);
 });
