@@ -1,11 +1,11 @@
 /* Strictly LIVE-approved stage preset layer; original seven themes and live shell untouched. */
-body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-preview-effect="glow"] .hero-art{
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-live-effect="glow"] .hero-art{
  filter:drop-shadow(0 0 32px color-mix(in srgb,var(--lime) 38%,transparent));
 }
-body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-preview-effect="glow"] .core{
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-live-effect="glow"] .core{
  box-shadow:0 0 68px color-mix(in srgb,var(--lime) 34%,transparent),0 20px 50px #0004;
 }
-body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-preview-effect="gradient"] .hero{
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-live-effect="gradient"] .hero{
  background:radial-gradient(ellipse at 75% 45%,color-mix(in srgb,var(--lime) 14%,transparent),transparent 67%);
 }
 body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .hero{
