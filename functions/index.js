@@ -26,7 +26,8 @@ export async function onRequest({request,env}){
   try{
    // A deep link may auto-select ONLY the currently D1-verified staged ID.
    // Unrecognized/stale query values never override a visitor selection.
-   const requested=url.searchParams.get('theme');
+   const submittedThemes=url.searchParams.getAll('theme');
+   const requested=submittedThemes.length===1?submittedThemes[0]:null;
    const selected=chosen&&requested===chosen.themeId?chosen.themeId:null;
    const html=renderOwnerPreview(await source.text(),chosen,selected);
    return new Response(request.method==='HEAD'?null:html,
