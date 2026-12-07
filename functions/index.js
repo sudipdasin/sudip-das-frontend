@@ -51,7 +51,7 @@ export async function onRequest({request,env}){
   await verifiedPackage(env.ASSETS,url.origin,activeVersion);
   await verifyDependencies(env.ASSETS,url.origin,activeVersion);
   await verifyNativeLayoutAssets(env.ASSETS,url.origin,activeVersion.bundle.themeId);
-  const html=renderNativePortfolio(await original.text(),activeVersion.bundle.themeId);
+  const html=renderNativePortfolio(await original.text(),activeVersion.bundle.themeId,activeVersion.bundle);
   return new Response(request.method==='HEAD'?null:html,{status:200,headers:{
    'Content-Type':'text/html; charset=utf-8',
    'Cache-Control':'no-store, max-age=0',
