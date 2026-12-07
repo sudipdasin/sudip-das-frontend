@@ -2,7 +2,7 @@
  * Human-curated source summaries, not fabricated benchmark/outcome claims.
  */
 import {CASE_STUDIES,CASE_SOURCE_DATE,buildCaseComparison,buildCaseShareText,
- caseAudienceLens}
+ caseAudienceLens,buildCaseMarkdownDossier}
  from './shared/public-case-study-evidence.mjs';
 const body=document.body;
 if(location.hostname==='sudip-das-frontend.pages.dev'&&
@@ -30,6 +30,24 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   const sourceNote=create('p','ws-source-case-source-note',
    'Public README snapshots reviewed '+CASE_SOURCE_DATE+
    ' · Not a live feature scan, verified performance benchmark or production-readiness certificate.');
+
+  // Optional read-only search; queries never leave this page or persist.
+  const explorer=create('div','ws-case-explorer');
+  const searchLabel=create('label','ws-case-search-label','Search public project evidence');
+  const search=create('input','ws-case-search');
+  search.id='ws-source-case-search';search.type='search';search.maxLength=80;
+  search.placeholder='Project, technology or documented limitation';
+  search.setAttribute('autocomplete','off');
+  search.setAttribute('aria-describedby','ws-source-case-search-status');
+  searchLabel.append(search);
+  const clearSearch=create('button','ws-case-search-reset','Reset search');
+  clearSearch.id='ws-source-case-search-reset';clearSearch.type='button';
+  clearSearch.disabled=true;
+  const searchStatus=create('output','ws-case-search-status');
+  searchStatus.id='ws-source-case-search-status';
+  searchStatus.setAttribute('role','status');searchStatus.setAttribute('aria-live','polite');
+  explorer.append(searchLabel,clearSearch,searchStatus);
+  const renderedCases=new Map();
   const paths=create('div','ws-source-case-paths');
   paths.setAttribute('role','group');
   paths.setAttribute('aria-label','Review from the perspective of');
@@ -58,11 +76,13 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   copy.id='ws-source-case-copy';copy.type='button';
   const download=create('button','','Export source comparison (JSON)');
   download.id='ws-source-case-export';download.type='button';
+  const markdown=create('button','','Download evidence dossier (.md)');
+  markdown.id='ws-source-case-markdown';markdown.type='button';
   const clear=create('button','','Clear selection');
   clear.id='ws-source-case-clear';clear.type='button';
   const print=create('button','','Print / Save evidence as PDF');
   print.id='ws-source-case-print';print.type='button';
-  compareTools.append(compare,copy,download,print,clear);
+  compareTools.append(compare,copy,download,markdown,print,clear);
   const comparison=create('section','ws-source-case-comparison');
   comparison.id='ws-source-case-comparison';
   comparison.setAttribute('aria-label','Side by side project evidence');
@@ -81,6 +101,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    compare.disabled=size<2;
    copy.disabled=size===0;
    download.disabled=size===0;
+   markdown.disabled=size===0;
    clear.disabled=size===0;
    compareStatus.textContent=size+
     ' of 3 selected. '+(size<2?'Choose at least two to compare side by side.':
@@ -184,6 +205,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     update();
    });
    checks.set(source.id,input);
+   renderedCases.set(source.id,{article,source});
    article.append(eyebrow,h,stack,facts,links,discuss,provenance,checkboxLabel);
    results.append(article);
    // One contextual jump from the original card into sourced proof.
@@ -193,6 +215,32 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    original.append(jump);
    verifiedView=true;
   }
+  function applySearch(){
+   const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+   let shown=0,wasSelected=false;
+   for(const [id,{article,source}]of renderedCases){
+    const publicFacts=[source.name,source.category,source.stack,source.phase,
+     source.challenge,source.approach,source.evidence,source.limitation].join(' ').toLowerCase();
+    const match=terms.every(term=>publicFacts.includes(term));
+    article.hidden=!match;
+    if(match)shown++;
+    else if(selected.delete(id))wasSelected=true;
+   }
+   clearSearch.disabled=!search.value;
+   searchStatus.textContent=shown+' of '+renderedCases.size+
+    ' public project evidence cards visible. Filter stays in this browser.';
+   // Never keep hidden projects in a comparison or exported file.
+   if(wasSelected||!comparison.hidden){
+    comparison.hidden=true;comparisonItems.replaceChildren();
+    const fallback=document.getElementById('ws-source-case-copy-fallback');
+    if(fallback){fallback.value='';fallback.hidden=true;}
+   }
+   update();
+  }
+  search.addEventListener('input',applySearch);
+  clearSearch.addEventListener('click',()=>{
+   search.value='';applySearch();search.focus?.();
+  });
   const currentIds=()=>CASE_STUDIES.filter(x=>selected.has(x.id)).map(x=>x.id);
   function showComparison(){
    const ids=currentIds();
@@ -239,6 +287,20 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     compareStatus.textContent='Clipboard unavailable. The local briefing is selected below for manual copy.';
    }
   });
+  markdown.addEventListener('click',()=>{
+   if(!selected.size)return;
+   // Portable, provenance-labeled Markdown produced strictly on demand.
+   const text=buildCaseMarkdownDossier(currentIds(),role);
+   const blob=new Blob([text],{type:'text/markdown;charset=utf-8'});
+   const url=URL.createObjectURL(blob);
+   const a=create('a');a.href=url;a.download='public-project-evidence-'+role+'.md';
+   a.rel='noopener';document.body.append(a);
+   try{a.click()}finally{
+    a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   }
+   compareStatus.textContent='Downloaded a local source-only '+role+
+    ' dossier. No data was uploaded or submitted.';
+  });
   download.addEventListener('click',()=>{
    if(!selected.size)return;
    const data=buildCaseComparison(currentIds(),role);
@@ -262,13 +324,13 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   fallback.setAttribute('aria-label','Manually copy public-source project briefing');
   const footer=create('p','ws-source-case-footer',
    'Source summaries are editorial descriptions of public README content; versions and capabilities may have changed since review. Check each linked repository before making technical or commercial decisions.');
-  panel.append(heading,sourceNote,paths,roleIntro,results,compareTools,compareStatus,
+  panel.append(heading,sourceNote,explorer,paths,roleIntro,results,compareTools,compareStatus,
    comparison,fallback,footer);
   const note=section.querySelector('.project-note');
   if(verifiedView){
    if(note)note.after(panel);
    else grid.after(panel);
-   update();
+   applySearch();
   }
  }
 }
