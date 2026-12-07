@@ -19,7 +19,16 @@
   terminal:Object.freeze({layout:'terminal',label:'~/portfolio $ overview',detail:'OPEN SOURCE / SYSTEMS',geometry:'console workstation'}),
   'aurora-peak':Object.freeze({layout:'alpine',label:'ALPINE / FIELD NOTES',detail:'PEOPLE · SYSTEMS · PURPOSE',geometry:'panoramic landscape'}),
   'design-2':Object.freeze({layout:'cosmic',label:'CONSTELLATION / PROFILE',detail:'EXPLORATION × CREATION',geometry:'cosmic observatory'}),
-  bento:Object.freeze({layout:'bento',label:'INDEPENDENT / STUDIO',detail:'SYSTEMS · SOFTWARE · COLLABORATION',geometry:'asymmetric modular cards'})
+  bento:Object.freeze({layout:'bento',label:'INDEPENDENT / STUDIO',detail:'SYSTEMS · SOFTWARE · COLLABORATION',geometry:'asymmetric modular cards'}),
+  // The portfolio registry exposes exactly one owner-staged or approved
+  // original WebStudio theme. Do not fall back to Neon Studio for that ID.
+  ...Object.fromEntries((window.WebStudioNativeWorlds?.themes||[])
+   .filter(t=>/^[a-z][a-z0-9-]{1,49}$/.test(t?.id||'')&&
+     typeof t?.label==='string'&&t.label.length<80)
+   .map(t=>[t.id,Object.freeze({layout:'native',
+     label:t.label.toUpperCase()+' / PROFILE',
+     detail:'OWNER-SELECTED · NATIVE VISUAL SYSTEM',
+     geometry:'native first-party composition'})]))
  });
  const create=(tag,cls)=>{const el=document.createElement(tag);el.className=cls;return el};
  const stage=create('div','hd-stage');
