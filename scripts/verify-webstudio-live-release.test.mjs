@@ -5,6 +5,7 @@ import './verify-native-preview-effects.test.mjs';
 import './verify-native-presentation-identity.test.mjs';
 import './verify-preview-theme-showroom.test.mjs';
 import './verify-native-ten-theme-world-panel-matrix.test.mjs';
+import './verify-staged-direct-open.test.mjs';
 import './verify-obsidian-canvas2d-fallback.test.mjs';
 import assert from 'node:assert/strict';
 import {createHash,webcrypto} from 'node:crypto';
