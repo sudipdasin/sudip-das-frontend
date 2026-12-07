@@ -45,6 +45,11 @@ export async function onRequest({request,env}){
    designRuntimeSha256:x.bundle.design?.runtimeSha256||null,
    designParityVerified:x.bundle.design?true:null,
    presentationRuntimeSha256:x.bundle.presentationRuntimeSha256||null,
-   presentationParityVerified:x.bundle.presentationRuntimeSha256?true:null});
+   presentationParityVerified:x.bundle.presentationRuntimeSha256?true:null,
+   appearance:{
+    world:x.bundle.backgroundId,effect:x.bundle.effect,
+    shader:x.bundle.shaderId,motion:x.bundle.motion,
+    designId:x.bundle.design?.id||null
+   }});
  }catch{return respond(503,{livePublished:false,error:'LIVE_VERIFY_UNAVAILABLE'})}
 }
