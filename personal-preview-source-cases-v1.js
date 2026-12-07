@@ -1,7 +1,8 @@
 /* Owner-staged Preview only: public README evidence, no production mutation.
  * Human-curated source summaries, not fabricated benchmark/outcome claims.
  */
-import {CASE_STUDIES,CASE_SOURCE_DATE,buildCaseComparison,buildCaseShareText}
+import {CASE_STUDIES,CASE_SOURCE_DATE,buildCaseComparison,buildCaseShareText,
+ caseAudienceLens}
  from './shared/public-case-study-evidence.mjs';
 const body=document.body;
 if(location.hostname==='sudip-das-frontend.pages.dev'&&
@@ -38,8 +39,11 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    ['contributor','Contributor','Check implementation approach, source links and what remains experimental.']
   ];
   const roleButtons=new Map();
+  const lensRenderers=new Map();
   let role='hiring';
   const roleIntro=create('p','ws-source-case-path-intro',roleOptions[0][2]);
+  roleIntro.setAttribute('role','status');
+  roleIntro.setAttribute('aria-live','polite');
   const selected=new Set();
   const checks=new Map();
   const results=create('div','ws-source-case-grid');
@@ -56,7 +60,9 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   download.id='ws-source-case-export';download.type='button';
   const clear=create('button','','Clear selection');
   clear.id='ws-source-case-clear';clear.type='button';
-  compareTools.append(compare,copy,download,clear);
+  const print=create('button','','Print / Save evidence as PDF');
+  print.id='ws-source-case-print';print.type='button';
+  compareTools.append(compare,copy,download,print,clear);
   const comparison=create('section','ws-source-case-comparison');
   comparison.id='ws-source-case-comparison';
   comparison.setAttribute('aria-label','Side by side project evidence');
@@ -85,6 +91,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    button.setAttribute('aria-pressed',String(id===role));
    button.addEventListener('click',()=>{
     role=id;roleIntro.textContent=summary;
+    for(const render of lensRenderers.values())render(id);
     for(const [which,b]of roleButtons)b.setAttribute('aria-pressed',String(which===id));
     comparison.hidden=true;
     compareStatus.textContent='Viewing the '+label.toLowerCase()+
@@ -113,16 +120,18 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    const h=create('h4','',source.name);
    const stack=create('p','ws-source-case-stack',source.stack);
    const facts=create('dl','ws-source-case-facts');
-   for(const [heading,value]of [
-    ['Problem addressed',source.challenge],
-    ['Engineering approach',source.approach],
-    ['Public source evidence',source.evidence],
-    ['Known limits',source.limitation]
-   ]){
-    const pair=create('div','ws-source-case-fact');
-    pair.append(create('dt','',heading),create('dd','',value));
-    facts.append(pair);
-   }
+   facts.setAttribute('aria-label','README evidence for the selected review purpose');
+   const renderLens=audience=>{
+    const view=caseAudienceLens(source.id,audience);
+    facts.replaceChildren(...view.rows.map(({label,value})=>{
+     const pair=create('div','ws-source-case-fact');
+     pair.append(create('dt','',label),create('dd','',value));
+     return pair;
+    }));
+    article.dataset.audience=audience;
+   };
+   lensRenderers.set(source.id,renderLens);
+   renderLens(role);
    const links=create('div','ws-source-case-links');
    for(const [label,href]of [
     ['Repository',source.source],['Read source README',source.readme],
@@ -131,6 +140,26 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     const a=create('a','',label);a.href=href;
     a.target='_blank';a.rel='noopener noreferrer';links.append(a);
    }
+   const discuss=create('button','ws-source-case-discuss','Discuss this public project');
+   discuss.type='button';
+   discuss.setAttribute('aria-label','Prepare an inquiry about '+source.name);
+   discuss.addEventListener('click',()=>{
+    const editor=document.getElementById('ws-preview-opportunity-brief');
+    const picker=document.getElementById('ws-opportunity-project');
+    const options=picker?.options?[...picker.options]:[];
+    const option=options.find(x=>x.dataset?.publicRepo===source.source);
+    if(!editor||!option){
+     compareStatus.textContent='The staged inquiry composer is unavailable. Use the public contact link instead.';
+     return;
+    }
+    picker.value=option.value;
+    picker.dispatchEvent(new Event('change',{bubbles:true}));
+    editor.open=true;
+    editor.scrollIntoView?.({block:'start',behavior:'auto'});
+    picker.focus?.();
+    compareStatus.textContent='Opened the local inquiry composer for '+source.name+
+     '. No email has been sent.';
+   });
    const provenance=create('p','ws-source-case-provenance',
     'README snapshot · Git blob '+source.readmeBlob.slice(0,12)+
     ' · '+CASE_SOURCE_DATE+' · '+source.license);
@@ -147,7 +176,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     update();
    });
    checks.set(source.id,input);
-   article.append(eyebrow,h,stack,facts,links,provenance,checkboxLabel);
+   article.append(eyebrow,h,stack,facts,links,discuss,provenance,checkboxLabel);
    results.append(article);
    // One contextual jump from the original card into sourced proof.
    const jump=create('a','ws-source-case-jump','Inspect source evidence');
@@ -180,6 +209,13 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     ' projects using reviewed README snapshots. No independent runtime verification implied.';
   }
   compare.addEventListener('click',showComparison);
+  print.addEventListener('click',()=>{
+   if(!verifiedView)return;
+   // Browser print UI lets the visitor explicitly choose print or Save to PDF.
+   // No document is generated or uploaded by the site itself.
+   if(typeof window.print==='function')window.print();
+   else compareStatus.textContent='Print is unavailable in this browser. Use the source briefing export instead.';
+  });
   copy.addEventListener('click',async()=>{
    if(!selected.size)return;
    const text=buildCaseShareText(currentIds(),role);
