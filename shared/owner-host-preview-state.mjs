@@ -68,6 +68,7 @@ export function renderOwnerPreview(html,chosen=null){
  // running old cached Neon-fallback scripts after a Cloudflare Pages deploy.
  // The production index and approved homepage are not modified.
  const nativeScriptRefs=[
+  ['webstudio-engine-mesh-v328.js?v=3.62.1','webstudio-engine-mesh-v328.js?v=3.74.0'],
   ['hero-display-engine-v327.js?v=3.62.1','hero-display-engine-v327.js?v=3.74.0'],
   ['webstudio-five-engine-v329.js?v=3.62.1','webstudio-five-engine-v329.js?v=3.74.0'],
   ['webstudio-experience-v330.js?v=3.62.1','webstudio-experience-v330.js?v=3.74.0']
