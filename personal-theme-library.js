@@ -30,7 +30,7 @@ const PALETTES={
 const BUNDLED_CONTRACT=Object.freeze({
  schemaVersion:1,
  previewOnly:true,
- currentPreview:'https://preview-personalweb.sudip-das-frontend.pages.dev/',
+ currentPreview:'https://sudip-das-frontend.pages.dev/',
  editorialFreeze:{immutableCommit:EXPECTED_SOURCE},
  themes:[
   {id:'orbit',personalLabel:'Orbit · Portfolio',personalPreviewAvailable:true,distinctive:'Ocean teal, circular portrait and read-only portfolio.'},
@@ -55,7 +55,7 @@ function safeManifest(data){
  if(!data||data.schemaVersion!==1||data.previewOnly!==true||
    data.editorialFreeze?.immutableCommit!==EXPECTED_SOURCE||
    !Array.isArray(data.themes)||data.themes.length!==IDS.length||
-   data.currentPreview!=='https://preview-personalweb.sudip-das-frontend.pages.dev/')
+   data.currentPreview!=='https://sudip-das-frontend.pages.dev/')
   throw Error('Unexpected canonical personal theme manifest');
  return data.themes.map((t,i)=>{
   if(t.id!==IDS[i]||t.personalPreviewAvailable!==true||
