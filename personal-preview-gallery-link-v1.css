@@ -127,3 +127,40 @@ body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics output[data-
 body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics small{
  display:block;color:var(--muted);
 }
+
+/* Owner-run preview acceptance remains part of the compact diagnostics drawer.
+ * Keyboard/touch accessible, never floating over original portfolio controls. */
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-run{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:42px;margin:10px 0 7px;padding:9px 15px;
+ font:700 .81rem/1.4 var(--sans,system-ui);text-align:center;
+ color:var(--ink);background:color-mix(in srgb,var(--lime) 15%,var(--panel));
+ border:1px solid color-mix(in srgb,var(--lime) 60%,transparent);
+ border-radius:10px;cursor:pointer;
+}
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-run:hover:not(:disabled){
+ background:color-mix(in srgb,var(--lime) 24%,var(--panel));
+}
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-run:focus-visible{
+ outline:3px solid var(--lime);outline-offset:2px;
+}
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-run:disabled{
+ opacity:.6;cursor:progress;
+}
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-results{
+ box-sizing:border-box;max-height:350px;overflow:auto;
+ margin:0;padding:10px 12px;border-radius:9px;
+ border:1px solid color-mix(in srgb,var(--lime) 20%,transparent);
+ background:color-mix(in srgb,var(--bg) 76%,var(--panel));
+ font:500 .76rem/1.65 ui-monospace,monospace;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+ body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-run{width:100%;}
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-run,
+ body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-results{
+  background:Canvas;color:CanvasText;border-color:CanvasText;
+ }
+}
