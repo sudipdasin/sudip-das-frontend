@@ -1,7 +1,7 @@
 /* Owner-staged Preview only: public README evidence, no production mutation.
  * Human-curated source summaries, not fabricated benchmark/outcome claims.
  */
-import {CASE_STUDIES,CASE_SOURCE_DATE,buildCaseComparison,buildCaseShareText,
+import {CASE_STUDIES,CASE_SOURCE_DATE,CASE_COMMIT_PIN_DATE,immutableReadmeUrl,buildCaseComparison,buildCaseShareText,
  caseAudienceLens,buildCaseMarkdownDossier,buildCaseComparisonCsv}
  from './shared/public-case-study-evidence.mjs';
 const body=document.body;
@@ -169,6 +169,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    const links=create('div','ws-source-case-links');
    for(const [label,href]of [
     ['Repository',source.source],['Read source README',source.readme],
+    ['Reviewed README · immutable',immutableReadmeUrl(source)],
     ...(source.release?[['Documented release',source.release]]:[])
    ]){
     const a=create('a','',label);a.href=href;
@@ -203,7 +204,8 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    });
    const provenance=create('p','ws-source-case-provenance',
     'README snapshot · Git blob '+source.readmeBlob.slice(0,12)+
-    ' · '+CASE_SOURCE_DATE+' · '+source.license);
+    ' · '+CASE_SOURCE_DATE+' · pinned commit '+source.readmeCommit.slice(0,12)+
+    ' ('+CASE_COMMIT_PIN_DATE+' readback) · '+source.license);
    const checkboxLabel=create('label','ws-source-case-select');
    const input=create('input');input.type='checkbox';
    input.setAttribute('aria-label','Compare '+source.name);
@@ -266,7 +268,8 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     for(const [key,value]of Object.entries({
      Area:x.area,Stage:x.phase,'Technology':x.stack,
      'Approach':x.approach,'Source evidence':x.evidence,
-     'Limitations':x.limitations
+     'Limitations':x.limitations,
+     'Immutable reviewed README':x.immutableReadme
     })){
      const p=create('p');
      p.append(create('strong','',key+': '),create('span','',value));
