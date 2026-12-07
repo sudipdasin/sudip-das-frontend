@@ -95,14 +95,14 @@ const nativeRuntime=await readFile(new URL('../personal-native-worlds-v1.js',imp
 function executeDeferredNativeSelector(html){
  // Model the real browser ordering: the late inline document bootstrap runs
  // before scripts with defer, even though their tags appear earlier.
- const assignments=[...html.matchAll(/window\\.PORTFOLIO_PREVIEW_MODE=(true|false);/g)];
+ const assignments=[...html.matchAll(/window\.PORTFOLIO_PREVIEW_MODE=(true|false);/g)];
  assert.equal(assignments.length,2,'the preview flag must be explicitly set in head and late bootstrap');
  const actualMode=assignments.at(-1)[1]==='true';
  const tag=html.match(/<body class="ws-parity"([^>]*)>/)?.[1]||'';
  const attrs={};
  for(const a of tag.matchAll(/data-([a-z0-9-]+)="([^"]*)"/g))
   attrs[a[1].replace(/-([a-z])/g,(_,v)=>v.toUpperCase())]=a[2];
- const from=html.match(/<select id="theme-select"[^>]*>(.*?)<\\/select>/s)?.[1];
+ const from=html.match(/<select id="theme-select"[^>]*>(.*?)<\/select>/s)?.[1];
  assert.ok(from,'original native theme select missing');
  const initial=[...from.matchAll(/<option value="([^"]+)"/g)].map(a=>({value:a[1]}));
  const select={options:initial,value:'neon-studio',add(option){this.options.push(option)},
@@ -126,7 +126,7 @@ test('REGRESSION: published Velvet Singularity is actually installed after the f
  assert.equal(source.headers.get('X-WebStudio-Preview-Revision'),String(currentRevision));
  const html=await source.text();
  assert.match(html,/data-ws-preview-available-theme="velvet-singularity"/);
- assert.doesNotMatch(html,/window\\.PORTFOLIO_PREVIEW_MODE=false;/);
+ assert.doesNotMatch(html,/window\.PORTFOLIO_PREVIEW_MODE=false;/);
  const runtime=executeDeferredNativeSelector(html);
  assert.equal(runtime.mode,true,'late bootstrap must retain preview mode until deferred script runs');
  assert.equal(runtime.registry?.ids[0],'velvet-singularity');
@@ -144,7 +144,7 @@ test('preview no-stage and live original keep all original portfolio choices and
  const live=await homepage({request:new Request(liveURL),env:{ASSETS:assets,WS_LIVE_DB:liveDB}});
  const html=await live.text();
  assert.equal(html,original,'live source MUST remain byte-identical');
- const assignments=[...html.matchAll(/window\\.PORTFOLIO_PREVIEW_MODE=(true|false);/g)];
+ const assignments=[...html.matchAll(/window\.PORTFOLIO_PREVIEW_MODE=(true|false);/g)];
  assert.deepEqual(assignments.map(a=>a[1]),['false'],'live remains an actual live page');
 });
 test('reject missing, duplicated or altered late inline preview bootstrap instead of claiming published',()=>{
