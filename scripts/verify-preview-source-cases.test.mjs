@@ -349,7 +349,7 @@ test('CSV source matrix is human-readable, fixed-schema and contains explicit no
  assert.ok(csv.includes('"Git blob SHA"'));
  assert.ok(csv.includes('"linwin"')===false);
  assert.ok(csv.includes('"LinWin"'));
- assert.ok(csv.includes('"sudipdasin/tux-steward"'));
+ assert.ok(csv.includes("https://github.com/sudipdasin/tux-steward"));
  assert.ok(csv.includes('"no","no"'));
  assert.ok(csv.endsWith('\r\n'));
  assert.equal(csv.trimEnd().split('\r\n').length,3);
