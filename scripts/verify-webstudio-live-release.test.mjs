@@ -1,4 +1,6 @@
 import test from 'node:test';
+// Included in the configured Cloudflare Pages build gate (no GitHub Actions).
+import './verify-owner-host-routing.test.mjs';
 import assert from 'node:assert/strict';
 import {createHash,webcrypto} from 'node:crypto';
 import {runInNewContext} from 'node:vm';

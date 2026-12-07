@@ -4,13 +4,36 @@
  */
 import {HOSTS,active,verifiedPackage,verifyDependencies,renderNativePortfolio,
  verifyNativeLayoutAssets} from '../shared/live-release-state.mjs';
+import {PREVIEW_HOST,LIVE_HOST,selectedPreview,renderOwnerPreview,previewHeaders}
+ from '../shared/owner-host-preview-state.mjs';
 export async function onRequest({request,env}){
  const url=new URL(request.url);
  if(!env?.ASSETS?.fetch)return new Response('Static assets unavailable',{status:503});
- if(url.protocol!=='https:'||!HOSTS.has(url.hostname)||url.pathname!=='/')
+ if(url.protocol!=='https:'||url.pathname!=='/'||
+  (url.hostname!==LIVE_HOST&&url.hostname!==PREVIEW_HOST))
   return env.ASSETS.fetch(request);
  if(request.method!=='GET'&&request.method!=='HEAD')
   return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+ if(url.hostname===PREVIEW_HOST){
+  // The Pages root is the owner's designated PREVIEW, regardless of
+  // Cloudflare's internal production-branch assignment for static assets.
+  // This path never references WS_LIVE_DB or a live publication pointer.
+  const source=await env.ASSETS.fetch(new Request(url.origin+'/',{method:'GET'}));
+  if(!source.ok||!(source.headers.get('content-type')||'').includes('text/html'))
+   return new Response('Preview source unavailable',{status:503});
+  let chosen=null;
+  try{chosen=await selectedPreview(env.WS_DB)}catch{chosen=null}
+  try{
+   const html=renderOwnerPreview(await source.text(),chosen);
+   return new Response(request.method==='HEAD'?null:html,
+    {status:200,headers:previewHeaders(chosen)});
+  }catch{
+   // Never present a corrupted/standalone document as the owner's preview.
+   return new Response('Preview integrity unavailable',{status:503,
+    headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  }
+ }
+ if(!HOSTS.has(url.hostname))return env.ASSETS.fetch(request);
  // Static source is always the original owner website, never an imported
  // standalone WebStudio package. Keep scripts, user data and all panels intact.
  let original=await env.ASSETS.fetch(new Request(url.origin+'/',{method:'GET'}));
