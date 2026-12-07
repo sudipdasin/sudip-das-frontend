@@ -181,3 +181,43 @@ export function caseAudienceLens(id,audience='hiring'){
   ownerApproved:false,livePublished:false
  });
 }
+
+/* A portable human-readable dossier for hiring teams, clients and
+ * contributors. Built only from the four approved public README snapshots.
+ * Never sends data, certifies a runtime or implies a production release.
+ */
+export function buildCaseMarkdownDossier(ids,audience='hiring'){
+ const report=buildCaseComparison(ids,audience);
+ const headings={
+  hiring:'Hiring team',client:'Prospective client',contributor:'Open-source contributor'
+ };
+ const lines=[
+  '# Public project evidence — '+headings[audience],
+  '',
+  '**Source snapshot reviewed:** '+report.sourceCheckedAt,
+  '**Provenance:** Public repository README snapshots; no live capability check.',
+  '**Acceptance:** Not a runtime test, release certification or commercial commitment.',
+  '',
+  '## Comparison scope',
+  'Selected public projects: '+report.projectCount+' (maximum 3).',
+  ''
+ ];
+ for(const [index,p]of report.projects.entries()){
+  const lens=caseAudienceLens(
+   CASE_STUDIES.find(x=>x.source===p.repo).id,audience);
+  lines.push(
+   '## '+(index+1)+'. '+p.name,
+   '',
+   '**Current documented stage:** '+p.phase,
+   '**Public repository:** '+p.repo,
+   '**Reviewed README:** '+p.readme,
+   '**README Git blob SHA:** `'+p.snapshotGitBlob+'`',
+   '**Documented license:** '+p.license,
+   ''
+  );
+  for(const item of lens.rows)lines.push('### '+item.label,'',item.value,'');
+ }
+ lines.push('---','','This dossier is source-backed editorial context only. '+
+  'Verify current repository documentation before making hiring, product or release decisions.','');
+ return lines.join('\n');
+}
