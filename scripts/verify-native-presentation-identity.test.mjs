@@ -76,7 +76,7 @@ test('static readable ticker and full-height hero flow apply only to selected st
  const preview=renderOwnerPreview(original,{themeId:'velvet-singularity',revision:1796608850198,
   bundle:{...defaultPersonalBundle('velvet-singularity'),effect:'glow',shaderId:'obsidian-glass'}});
  assert.match(preview,/personal-native-preview-effects-v1\.css/);
- assert.match(preview,/personal-native-preview-effects-v1\.css\?v=1\.2\.0/);
+ assert.match(preview,/personal-native-preview-effects-v1\.css\?v=1\.3\.0/);
  for(const name of ['webstudio-engine-mesh-v328','hero-display-engine-v327','webstudio-five-engine-v329','webstudio-experience-v330']){
   assert.ok(preview.includes(name+'.js?v=3.75.0'),'staged code must bypass old cached engine '+name);
   assert.ok(original.includes(name+'.js?v=3.62.1'),'original production baseline must be intact');

@@ -56,7 +56,9 @@ export function renderOwnerPreview(html,chosen=null){
    ' data-ws-preview-effect="'+bundle.effect+'"'+
    ' data-ws-preview-shader="'+bundle.shaderId+'"'+
    ' data-ws-preview-motion="'+bundle.motion+'"'+
-   ' data-ws-preview-world="'+bundle.backgroundId+'"';
+   ' data-ws-preview-world="'+bundle.backgroundId+'"'+
+   ' data-ws-preview-plugins="'+bundle.plugins.join(',')+'"'+
+   ' data-ws-preview-elements="'+bundle.elements.join(',')+'"';
  }
  // A separate preview-host-only showroom exposes all ten original complete
  // packages for read-only inspection. It does NOT create extra D1 staged
@@ -72,7 +74,8 @@ export function renderOwnerPreview(html,chosen=null){
  // It prevents visitor/request forms from dispatching production requests.
  const previewHead='<script>'+previewAssignment+'</script>'+
   '<link rel="stylesheet" href="/personal-preview-gallery-link-v1.css?v=1.0.0">'+
-  (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.2.0">'+
+  (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.3.0">'+
+   '<script defer src="/personal-native-preview-world-v1.js?v=1.0.0"></script>'+
    '<script defer src="/personal-native-preview-effects-v1.js"></script>')+'</head>';
  // Only the verified staged preview HTML selects the updated first-party
  // theme identity engines. New version parameters prevent visitors from
