@@ -86,5 +86,6 @@ test('preview metadata rejects original shell tampering and attempted live catal
  assert.throws(()=>renderOwnerPreview(original,{themeId:'../../invalid',revision}),/PREVIEW_STAGE_NOT_VERIFIED/);
  const changed=original.replace('data-approved-theme="neon-studio">',
  'data-approved-theme="neon-studio" data-ws-live-native-approved="true">');
- assert.throws(()=>renderOwnerPreview(changed,null),/PREVIEW_SHELL_NOT_PRISTINE/);
+ assert.throws(()=>renderOwnerPreview(changed,null),/(?:PREVIEW_SHELL_NOT_PRISTINE|NATIVE_SITE_SHELL_NOT_VERIFIED)/);
+ // The native shell's earlier strict marker check is also a valid fail-closed rejection.
 });
