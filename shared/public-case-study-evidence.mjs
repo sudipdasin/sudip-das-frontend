@@ -221,3 +221,28 @@ export function buildCaseMarkdownDossier(ids,audience='hiring'){
   'Verify current repository documentation before making hiring, product or release decisions.','');
  return lines.join('\n');
 }
+
+
+/* User-initiated spreadsheet-ready, source-only comparison. Spreadsheet
+ * formula payloads are treated as text, never executed on file open.
+ */
+function caseCsvCell(value){
+ const s=String(value??'');
+ if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s))
+  throw Error('CASE_CSV_CONTROL_CHARACTER');
+ const literal=/^\s*[=+\-@]/.test(s)? "'"+s:s;
+ return '"'+literal.replace(/"/g,'""')+'"';
+}
+export function buildCaseComparisonCsv(ids,audience='hiring'){
+ const report=buildCaseComparison(ids,audience);
+ const columns=['Audience','Project','Area','Stage','Technology','Challenge',
+  'Implementation approach','README evidence','Documented limitations',
+  'Public repository','Reviewed README','Git blob SHA','Source checked',
+  'Source only','Independent runtime certified','LIVE release certified'];
+ const rows=report.projects.map(p=>[
+  report.audience,p.name,p.area,p.phase,p.stack,p.challenge,p.approach,
+  p.evidence,p.limitations,p.repo,p.readme,p.snapshotGitBlob,
+  report.sourceCheckedAt,'yes','no','no'
+ ]);
+ return [columns,...rows].map(row=>row.map(caseCsvCell).join(',')).join('\r\n')+'\r\n';
+}
