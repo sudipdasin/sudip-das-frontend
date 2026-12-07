@@ -115,7 +115,7 @@ test('session-only matrix does not POST, store credentials or assert fake screen
   readFile(new URL('../index.html',import.meta.url),'utf8')
  ]);
  assert.match(state,/personal-preview-viewport-matrix-v1\.js\?v=1\.0\.0/);
- assert.match(state,/personal-preview-gallery-link-v1\.css\?v=1\.3\.0/);
+ assert.match(state,/personal-preview-gallery-link-v1\.css\?v=1\.4\.0/);
  assert.match(style,/#ws-preview-viewport-matrix/);
  assert.match(style,/@media\(forced-colors:active\)/);
  assert.match(source,/sourceOnly:true,screenshotCertified:false/);
