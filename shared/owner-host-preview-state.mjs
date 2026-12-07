@@ -75,6 +75,9 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
   '<small>Original standalone previews · '+galleryStatus+'</small></span>'+
   (stagedPath?'<a href="'+stagedPath+'" aria-label="Activate the selected staged theme on the personal preview">Show staged design ↗</a>':'')+
   '<a href="/preview-themes">View all 10 original themes ↗</a>'+
+  // Never show a dead project-evidence or inquiry link when no D1 theme is staged.
+  (chosen?'<a href="#ws-source-cases-heading" aria-label="Review public README-backed engineering evidence">Engineering evidence ↗</a>'+
+   '<a href="#ws-preview-opportunity-brief" aria-label="Prepare a private local project inquiry">Discuss a project ↗</a>':'')+
   (chosen?'<details class="ws-preview-diagnostics"><summary>Preview health</summary>'+
    '<output id="ws-preview-health-report" aria-live="polite">Checking native panels and runtime layers…</output>'+
    '<small>Shows local browser diagnostics; visual inspection is still required.</small></details>':'')+

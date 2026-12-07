@@ -49,6 +49,22 @@ test('Pages root renders approved preview candidate without touching production 
  const head=await homepage({request:new Request(previewURL,{method:'HEAD'}),env});
  assert.equal(head.status,200);assert.equal(await head.text(),'');
 });
+test('staged Preview links technical evidence and local inquiries from the first screen without touching LIVE',async()=>{
+ const rendered=await homepage({request:new Request(previewURL),
+  env:{ASSETS:assets,WS_DB:staging('velvet-singularity')}});
+ const html=await rendered.text();
+ assert.equal((html.match(/href="#ws-source-cases-heading"/g)||[]).length,1);
+ assert.equal((html.match(/href="#ws-preview-opportunity-brief"/g)||[]).length,1);
+ assert.match(html,/Review public README-backed engineering evidence/);
+ assert.match(html,/Prepare a private local project inquiry/);
+ const empty=await homepage({request:new Request(previewURL),env:{ASSETS:assets}});
+ const noStage=await empty.text();
+ assert.doesNotMatch(noStage,/href="#ws-source-cases-heading"/);
+ assert.doesNotMatch(noStage,/href="#ws-preview-opportunity-brief"/);
+ const live=await homepage({request:new Request(liveURL),env:{ASSETS:assets,
+  WS_LIVE_DB:{prepare(){return {bind(){return {first:async()=>({release_id:'original',generation:2})}}}}}}});
+ assert.equal(await live.text(),original);
+});
 test('without valid staging binding or matching D1 revisions Pages stays a safe preview of original content',async()=>{
  for(const db of [undefined,staging('enchanted-forest',revision+1,revision),{
   prepare(sql){return {bind(){return {first:async()=>sql.includes('ws_owner_personal_release_v1')?
