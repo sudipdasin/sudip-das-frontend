@@ -46,7 +46,11 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   const searchStatus=create('output','ws-case-search-status');
   searchStatus.id='ws-source-case-search-status';
   searchStatus.setAttribute('role','status');searchStatus.setAttribute('aria-live','polite');
-  explorer.append(searchLabel,clearSearch,searchStatus);
+  const noMatch=create('p','ws-case-search-empty',
+   'No reviewed public projects match. Try a technology, project name or documented limitation.');
+  noMatch.id='ws-source-case-no-match';
+  noMatch.hidden=true;
+  explorer.append(searchLabel,clearSearch,searchStatus,noMatch);
   const renderedCases=new Map();
   const paths=create('div','ws-source-case-paths');
   paths.setAttribute('role','group');
@@ -227,6 +231,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     else if(selected.delete(id))wasSelected=true;
    }
    clearSearch.disabled=!search.value;
+   noMatch.hidden=shown!==0;
    searchStatus.textContent=shown+' of '+renderedCases.size+
     ' public project evidence cards visible. Filter stays in this browser.';
    // Never keep hidden projects in a comparison or exported file.
