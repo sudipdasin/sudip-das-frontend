@@ -29,7 +29,7 @@ export async function selectedPreview(db){
  if(!validThemes.has(bundle.themeId)||bundle.themeId!==selected.theme_id)return null;
  return {themeId:bundle.themeId,revision:staged.revision,bundle};
 }
-export function renderOwnerPreview(html,chosen=null){
+export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
  assertNativeShell(html);
  if(typeof html!=='string'||!html.includes('</head>')||
   html.includes('data-ws-live-native-approved=')||
@@ -50,6 +50,8 @@ export function renderOwnerPreview(html,chosen=null){
   const bundle=chosen.bundle?validatePersonalBundle(chosen.bundle):
    defaultPersonalBundle(chosen.themeId);
   if(bundle.themeId!==chosen.themeId)throw Error('PREVIEW_STAGE_NOT_VERIFIED');
+  if(requestedThemeId!==null&&requestedThemeId!==chosen.themeId)throw Error('PREVIEW_LINK_STAGE_MISMATCH');
+  if(requestedThemeId===chosen.themeId)attrs+=' data-ws-preview-open-theme="'+chosen.themeId+'"';
   attrs+=' data-ws-preview-available-theme="'+chosen.themeId+'"'+
    ' data-ws-release-revision="'+chosen.revision+'"'+
    ' data-ws-release-state="verified"'+
@@ -66,9 +68,11 @@ export function renderOwnerPreview(html,chosen=null){
  const galleryStatus=chosen===null?'No homepage theme staged':
   'Homepage stage: '+chosen.themeId.split('-').map(x=>
    x.charAt(0).toUpperCase()+x.slice(1)).join(' ');
+ const stagedPath=chosen?'/?theme='+encodeURIComponent(chosen.themeId):null;
  const galleryBanner='<nav class="ws-preview-gallery-banner" aria-label="Original WebStudio theme previews">'+
   '<span class="ws-preview-gallery-copy"><strong>10 complete WebStudio designs</strong>'+
   '<small>Original standalone previews · '+galleryStatus+'</small></span>'+
+  (stagedPath?'<a href="'+stagedPath+'" aria-label="Activate the selected staged theme on the personal preview">Show staged design ↗</a>':'')+
   '<a href="/preview-themes">View all 10 original themes ↗</a></nav>';
  // Register this environment BEFORE the original deferred native theme JS.
  // It prevents visitor/request forms from dispatching production requests.
@@ -76,7 +80,8 @@ export function renderOwnerPreview(html,chosen=null){
   '<link rel="stylesheet" href="/personal-preview-gallery-link-v1.css?v=1.0.0">'+
   (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.3.0">'+
    '<script defer src="/personal-native-preview-world-v1.js?v=1.0.0"></script>'+
-   '<script defer src="/personal-native-preview-effects-v1.js"></script>')+'</head>';
+   '<script defer src="/personal-native-preview-effects-v1.js"></script>'+
+   (requestedThemeId===chosen.themeId?'<script defer src="/personal-preview-staged-open-v1.js?v=1.0.0"></script>':''))+'</head>';
  // Only the verified staged preview HTML selects the updated first-party
  // theme identity engines. New version parameters prevent visitors from
  // running old cached Neon-fallback scripts after a Cloudflare Pages deploy.
