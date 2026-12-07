@@ -6,7 +6,8 @@ import {runInNewContext,Script} from 'node:vm';
 const source=await readFile(new URL('../personal-preview-browser-checks-v1.js',import.meta.url),'utf8');
 new Script(source);
 function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
- design=false,styleDrift=false,designDrift=false}={}){
+ design=false,styleDrift=false,designDrift=false,
+ fakeWorld=false,emptyCanvas=false}={}){
  const nodes=new Map(),listeners={};
  const body={dataset:{wsPreviewOnly:'true',wsPreviewAvailableTheme:'velvet-singularity',
   theme:broken?'neon-studio':'velvet-singularity',
@@ -26,11 +27,12 @@ function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
   nodes.set(name,{});
  nodes.set('theme-select',themePick);
  nodes.set('ws-native-preview-world',{style:{
-  backgroundImage:'url("/webstudio/native-preview-worlds/velvet-singularity/obsidian-pulse.svg")'
+  backgroundImage:fakeWorld?'url("https://unknown.example/art.svg")':
+   'url("/webstudio/native-preview-worlds/velvet-singularity/obsidian-pulse.svg")'
  }});
  nodes.set('ws-native-preview-shader',{
-  width:640,height:360,isConnected:true,
-  getBoundingClientRect:()=>({width:640,height:360})
+  width:emptyCanvas?0:640,height:emptyCanvas?0:360,isConnected:!emptyCanvas,
+  getBoundingClientRect:()=>({width:emptyCanvas?0:640,height:emptyCanvas?0:360})
  });
  const canonical={schema:'webstudio-personal-design/1',
   id:'reviewed-design',title:'Reviewed Design',description:'Professional selected design',
@@ -156,9 +158,14 @@ test('read-only QA report is invalidated after visitor theme selection',()=>{
  assert.match(f.controls[2].textContent,/prior receipt has expired/);
 });
 test('fake loaded SVG or missing shader geometry fails rather than trusting D1 metadata',()=>{
- const f=fixture();
- // The actual fixture returns a valid world/canvas; the script also requires
- // exact first-party SVG path, canvas geometry and shader backend.
+ for(const mutation of [{fakeWorld:true},{emptyCanvas:true}]){
+  const f=fixture(mutation);
+  const result=f.win.WebStudioPreviewRuntimeAcceptance.run();
+  assert.ok(result.failures>=1);
+  assert.equal(f.controls[2].dataset.state,'error');
+  assert.match(f.controls[2].textContent,
+   /Reviewed first-party SVG world loaded|Selected shader canvas drawn and visible/);
+ }
  assert.match(source,/native-preview-worlds/);
  assert.match(source,/canvas\.width>0&&canvas\.height>0/);
  assert.match(source,/canvas\?\.isConnected===true/);
