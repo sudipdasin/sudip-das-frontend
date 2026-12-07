@@ -90,9 +90,10 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   previewLabel.append(preview);
   const disclaimer=el('p','ws-opportunity-disclaimer',
    'Project descriptions reflect published portfolio copy, not independently verified current capabilities. Check each repository for its latest status. No details are transmitted unless you explicitly open your email app.');
-  let current=null;
+  let current=null,draftEpoch=0;
   const controls=[copy,download,email];
   const invalidate=()=>{
+   draftEpoch++;
    current=null;preview.value='';preview.hidden=true;
    for(const x of controls)x.disabled=true;
    status.textContent='Draft changed. Preview your inquiry again to enable copy or email.';
@@ -113,6 +114,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     current=result;
     preview.value=result.text;
     preview.hidden=false;
+    preview.focus?.();
     for(const x of controls)x.disabled=false;
     status.textContent='Prepared a local '+result.subject+
      '. Review before copying or opening your email app; nothing has been submitted.';
@@ -125,12 +127,17 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   create.addEventListener('click',build);
   copy.addEventListener('click',async()=>{
    if(!current)return;
+   const source=current,epoch=draftEpoch;
+   // Clipboard permissions may settle *after* a visitor edits or clears
+   // the form. Old text must never reappear or certify a newer draft.
    try{
     if(typeof navigator.clipboard?.writeText!=='function')
      throw Error('Clipboard API unavailable');
-    await navigator.clipboard.writeText(current.text);
+    await navigator.clipboard.writeText(source.text);
+    if(current!==source||draftEpoch!==epoch)return;
     status.textContent='Public-source inquiry copied. No message has been sent.';
    }catch{
+    if(current!==source||draftEpoch!==epoch)return;
     preview.hidden=false;preview.focus();preview.select();
     status.textContent='Clipboard unavailable. Select and copy the prepared text manually.';
    }

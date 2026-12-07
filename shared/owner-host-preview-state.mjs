@@ -94,7 +94,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
    '<script defer src="/personal-preview-health-v1.js?v=1.0.0"></script>'+ 
    '<script defer src="/personal-preview-browser-checks-v1.js?v=1.3.0"></script>'+
    '<script defer src="/personal-preview-viewport-matrix-v1.js?v=1.0.0"></script>'+
-   '<script type="module" src="/personal-preview-opportunity-brief-v1.js?v=1.1.0"></script>'+
+   '<script type="module" src="/personal-preview-opportunity-brief-v1.js?v=1.2.0"></script>'+
    '<script type="module" src="/personal-preview-source-cases-v1.js?v=1.2.0"></script>'+
    (requestedThemeId===chosen.themeId?'<script defer src="/personal-preview-staged-open-v1.js?v=1.0.0"></script>':''))+'</head>';
  // Only the verified staged preview HTML selects the updated first-party
