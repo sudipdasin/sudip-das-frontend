@@ -7,6 +7,7 @@ import {HOSTS,active,verifiedPackage,verifyDependencies,renderNativePortfolio,
 import {PREVIEW_HOST,LIVE_HOST,selectedPreview,renderOwnerPreview,previewHeaders}
  from '../shared/owner-host-preview-state.mjs';
 import {verifyPersonalDesignAssets} from '../shared/personal-design-bridge.mjs';
+import {verifyPersonalPresentationAssets} from '../shared/personal-presentation-runtime.mjs';
 export async function onRequest({request,env}){
  const url=new URL(request.url);
  if(!env?.ASSETS?.fetch)return new Response('Static assets unavailable',{status:503});
@@ -27,6 +28,8 @@ export async function onRequest({request,env}){
    chosen=await selectedPreview(env.WS_DB);
    if(chosen?.bundle?.design)
     await verifyPersonalDesignAssets(env.ASSETS,url.origin,chosen.bundle.design.runtimeSha256);
+   if(chosen?.bundle?.presentationRuntimeSha256)
+    await verifyPersonalPresentationAssets(env.ASSETS,url.origin,chosen.bundle.presentationRuntimeSha256);
   }catch{return new Response('Preview design integrity unavailable',{status:503,
    headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
   try{
@@ -59,6 +62,8 @@ export async function onRequest({request,env}){
   await verifyNativeLayoutAssets(env.ASSETS,url.origin,activeVersion.bundle.themeId);
   if(activeVersion.bundle.design)
    await verifyPersonalDesignAssets(env.ASSETS,url.origin,activeVersion.bundle.design.runtimeSha256);
+  if(activeVersion.bundle.presentationRuntimeSha256)
+   await verifyPersonalPresentationAssets(env.ASSETS,url.origin,activeVersion.bundle.presentationRuntimeSha256);
   const html=renderNativePortfolio(await original.text(),activeVersion.bundle.themeId,activeVersion.bundle);
   return new Response(request.method==='HEAD'?null:html,{status:200,headers:{
    'Content-Type':'text/html; charset=utf-8',
