@@ -136,18 +136,8 @@
  const disclaimer=e('p','ws29-audit-disclaimer');
  rack.append(rackHeading,rackSub,engines,meter,auditButtons,output,disclaimer);
  quick?.append(rack);
- const summary=e('div','ws29-project-summary');
- summary.setAttribute('role','status');
- const summaryText=e('span','ws29-project-counter');
- const emptyButton=e('button','ws29-clear-empty');
- emptyButton.type='button';
- emptyButton.hidden=true;
- emptyButton.addEventListener('click',()=>{
-  window.__wsPortfolio328?.reset?.();
-  window.__wsPortfolio328?.focusSearch?.();
- });
- summary.append(summaryText,emptyButton);
- projectPanel?.append(summary);
+ // Project Discovery already owns the accessible count, empty state and
+ // Clear filters action. Never append a second nested count/status card.
  function motionSafe(){return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)}
  function have(key){
   if(key==='hero')return Boolean(window.__wsHeroDisplay327?.getStatus&&hero.classList.contains('hd-hero'));
@@ -190,12 +180,6 @@
   exportButton.textContent=tr('export');exportButton.disabled=!lastAudit||running;
   if(!lastAudit&&!running)output.textContent=tr('pending');
   disclaimer.textContent=tr('disclaimer')+' · '+tr('noCI');
-  const counts=window.__wsPortfolio328?.getStatus?.();
-  if(counts){
-   summaryText.textContent=counts.shown+' / '+counts.total+' · '+tr('shown');
-   emptyButton.textContent=tr('clear');emptyButton.hidden=counts.shown!==0;
-   if(counts.shown===0)summaryText.textContent=tr('empty');
-  }
  }
  function queueRender(){
   if(renderQueued)return;
