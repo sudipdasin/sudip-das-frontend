@@ -18,7 +18,7 @@ const exact=(x,keys)=>!!x&&typeof x==='object'&&!Array.isArray(x)&&
  * through preview staging, independent LIVE approval and production pointer.
  * No arbitrary CSS, HTML, JavaScript or network URLs are permitted. */
 export const PERSONAL_DESIGN_SCHEMA='webstudio-personal-design/1';
-const DESIGN_FIELDS=['schema','id','title','description','version','font','layout','motion','radius','colors'];
+const DESIGN_FIELDS=['schema','id','title','description','version','font','layout','motion','radius','colors','runtimeSha256'];
 const DESIGN_COLORS=['background','surface','ink','muted','accent','accent2'];
 const DESIGN_FONTS=['system','humanist','geometric','serif','mono'];
 const DESIGN_LAYOUTS=['split','centered','editorial'];
@@ -33,6 +33,7 @@ export function validatePersonalDesign(d){
   !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-alpha\.[1-9]\d*)?$/.test(d.version)||
   !DESIGN_FONTS.includes(d.font)||!DESIGN_LAYOUTS.includes(d.layout)||
   !DESIGN_MOTIONS.includes(d.motion)||
+  !/^[a-f0-9]{64}$/.test(d.runtimeSha256||'')||
   !Number.isInteger(d.radius)||d.radius<4||d.radius>36||
   !exact(d.colors,DESIGN_COLORS)||
   DESIGN_COLORS.some(k=>typeof d.colors[k]!=='string'||
@@ -41,7 +42,7 @@ export function validatePersonalDesign(d){
  return Object.freeze({
   schema:PERSONAL_DESIGN_SCHEMA,id:d.id,title:d.title,
   description:d.description,version:d.version,
-  font:d.font,layout:d.layout,motion:d.motion,radius:d.radius,
+  font:d.font,layout:d.layout,motion:d.motion,radius:d.radius,runtimeSha256:d.runtimeSha256,
   colors:Object.freeze(Object.fromEntries(DESIGN_COLORS.map(k=>[k,d.colors[k].toLowerCase()])))
  });
 }
