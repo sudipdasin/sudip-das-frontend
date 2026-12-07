@@ -56,7 +56,7 @@ function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
  };
  const modules=Object.fromEntries(['theme','hero','atmosphere','quick-menu','portfolio'].map(
   id=>[id,broken&&id==='hero'?'failed':'mounted']));
- const win={PORTFOLIO_PREVIEW_MODE:preview,
+ const win={PORTFOLIO_PREVIEW_MODE:preview,addEventListener(){},
   WebStudioNativePreviewWorld:{active:()=>!broken},
   WebStudioNativePreviewEffects:{shaderId:'obsidian-glass',active:()=>!broken},
   ...(design?{
