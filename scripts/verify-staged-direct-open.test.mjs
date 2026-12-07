@@ -55,3 +55,43 @@ test('direct stage opener waits for full deferred page, runs once, and uses only
  assert.equal(body.dataset.wsPreviewOpenedTheme,'chrono-bloom');
  assert.doesNotMatch(js,/fetch\(|localStorage|sessionStorage|XMLHttpRequest|eval\(/);
 });
+
+
+test('read-only preview health reports real panel DOM presence and selected world/shader state',async()=>{
+ const source=await readFile(new URL('../personal-preview-health-v1.js',import.meta.url),'utf8');
+ new Script(source);
+ let listener,updateChanges,watch,disconnected=false;
+ const report={textContent:'',dataset:{}};
+ const ids=new Set(['navlinks','language-select','theme-select','projects','experience','private-details']);
+ const picker={value:'velvet-singularity',addEventListener(){}};
+ const body={dataset:{
+  wsPreviewOnly:'true',wsPreviewAvailableTheme:'velvet-singularity',
+  theme:'velvet-singularity',wsPreviewWorldStatus:'applied',
+  wsPreviewShaderStatus:'rendered-fallback',wsPreviewShaderBackend:'canvas2d-static',
+  wsPreviewPlugins:'theme,hero,atmosphere,quick-menu,portfolio',
+  wsPreviewElements:'image,background,button,smart-button,smart-panel,header,footer,navigation,typography,icon,card,form,badge,divider,link'
+ }};
+ const document={body,readyState:'loading',addEventListener(type,fn){assert.equal(type,'DOMContentLoaded');listener=fn},
+  getElementById(id){return id==='ws-preview-health-report'?report:id==='theme-select'?picker:
+   ids.has(id)?{}:null}};
+ class Observer{constructor(fn){updateChanges=fn}
+  observe(_root,options){assert.ok(options.attributeFilter.includes('data-ws-preview-shader-status'))}
+  disconnect(){disconnected=true}}
+ const handlers={};
+ runInNewContext(source,{document,window:{
+  PORTFOLIO_PREVIEW_MODE:true,addEventListener(name,fn){handlers[name]=fn}},
+  location:{hostname:'sudip-das-frontend.pages.dev'},
+  MutationObserver:Observer,queueMicrotask:fn=>fn()});
+ listener();
+ assert.match(report.textContent,/Original panels: 6\/6/);
+ assert.match(report.textContent,/Original world: applied/);
+ assert.match(report.textContent,/rendered-fallback \(canvas2d-static\)/);
+ assert.match(report.textContent,/Declared modules: 5/);
+ assert.match(report.textContent,/Element kinds: 15/);
+ assert.equal(report.dataset.state,'informational');
+ ids.delete('projects');updateChanges();
+ assert.equal(report.dataset.state,'error');
+ assert.match(report.textContent,/missing projects/);
+ handlers.pagehide();assert.equal(disconnected,true);
+ assert.doesNotMatch(source,/fetch\(|localStorage|sessionStorage|eval\(/);
+});
