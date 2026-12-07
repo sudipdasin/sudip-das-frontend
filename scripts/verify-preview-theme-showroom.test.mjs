@@ -94,7 +94,7 @@ test('owner preview footer/sidebar links to ten full themes, LIVE source untouch
  for(const html of [staged,unselected]){
   assert.match(html,/View all 10 original themes/);
   assert.match(html,/href="\/preview-themes"/);
-  assert.match(html,/personal-preview-gallery-link-v1\.css\?v=1\.2\.0/);
+  assert.match(html,/personal-preview-gallery-link-v1\.css\?v=1\.3\.0/);
  }
  assert.match(staged,/Homepage stage: Velvet Singularity/);
  assert.match(unselected,/No homepage theme staged/);
