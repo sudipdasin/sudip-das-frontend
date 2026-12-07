@@ -120,7 +120,7 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  runInNewContext(execution,{document:doc,window,navigator,
   location:{hostname:host},Event:class{constructor(type){this.type=type}},
   CASE_STUDIES,CASE_SOURCE_DATE,CASE_COMMIT_PIN_DATE,immutableReadmeUrl,caseAudienceLens,buildCaseComparison,
-  buildCaseShareText,buildCaseMarkdownDossier,buildCaseComparisonCsv,Blob,URL,setTimeout:fn=>fn()});
+  buildCaseShareText,buildCaseMarkdownDossier,buildCaseComparisonCsv,buildCaseVerificationMarkdown,Blob,URL,setTimeout:fn=>fn()});
  return {nodes,added,clipboard,prints,editor,picker,kind,repoCards,doc,downloads,blobs,
   find:id=>nodes.find(x=>x.id===id),
   role:id=>nodes.find(x=>x.dataset.audience===id)};
