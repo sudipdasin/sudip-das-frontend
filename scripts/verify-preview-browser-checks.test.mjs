@@ -7,12 +7,12 @@ const source=await readFile(new URL('../personal-preview-browser-checks-v1.js',i
 new Script(source);
 function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
  design=false,styleDrift=false,designDrift=false,
- fakeWorld=false,emptyCanvas=false}={}){
+ fakeWorld=false,emptyCanvas=false,brokenNav=false,missingContact=false,missingAlt=false}={}){
  const nodes=new Map(),listeners={};
  const body={dataset:{wsPreviewOnly:'true',wsPreviewAvailableTheme:'velvet-singularity',
   theme:broken?'neon-studio':'velvet-singularity',
   wsPreviewWorldStatus:broken?'unavailable':'applied',
-  wsPreviewShader:'obsidian-glass',wsPreviewEffect:design?'glow':'none',
+  wsPreviewShader:'obsidian-glass',wsPreviewWorld:'obsidian-pulse',wsPreviewEffect:design?'glow':'none',
   wsPreviewShaderBackend:broken?undefined:'canvas2d-static',
   wsPreviewShaderStatus:broken?'unavailable':'rendered-fallback',
   ...(design?{wsPersonalDesignActive:'true',wsPersonalDesignId:'reviewed-design',
@@ -26,8 +26,13 @@ function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
   'ws-native-preview-world','ws-native-preview-shader','ws-preview-health-report'])
   nodes.set(name,{});
  nodes.set('theme-select',themePick);
+ for(const id of ['about','capabilities','contact'])nodes.set(id,{});
+ if(missingContact)nodes.delete('contact');
+ const navAnchors=['about','projects','experience','capabilities','contact'].map((id,i)=>({
+  getAttribute:()=>brokenNav&&i===2?'#missing-section':'#'+id
+ }));
  nodes.set('ws-native-preview-world',{style:{
-  backgroundImage:fakeWorld?'url("https://unknown.example/art.svg")':
+  backgroundImage:fakeWorld?'url("https://unknown.example/webstudio/native-preview-worlds/velvet-singularity/obsidian-pulse.svg")':
    'url("/webstudio/native-preview-worlds/velvet-singularity/obsidian-pulse.svg")'
  }});
  nodes.set('ws-native-preview-shader',{
@@ -48,10 +53,14 @@ function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
  const doc={
   body,documentElement:{scrollWidth:broken?1010:390,clientWidth:390},
   getElementById:id=>nodes.get(id)||null,
-  querySelector:s=>s==='details.ws-preview-diagnostics'?
+  querySelector:s=>s==='a[href^="mailto:"]'?
+   (missingContact?null:{getAttribute:()=> 'mailto:contact@example.org'}):
+   s==='.core img'?{getAttribute:()=>missingAlt?'':'Portrait of the portfolio owner',
+    complete:true,naturalWidth:992}:s==='details.ws-preview-diagnostics'?
    {append(...x){controls.push(...x)}}:s==='.hero'?
    {getBoundingClientRect(){return {width:390,height:260}}}:s==='.hero-art'?{}:null,
-  querySelectorAll:s=>s==='article.project'?broken?[]:[{},{}]:[],
+  querySelectorAll:s=>s==='.navlinks a[href^="#"]'?navAnchors:
+   s==='article.project'?broken?[]:[{},{}]:[],
   createElement:()=>({
    dataset:{},style:{},setAttribute(){},addEventListener(event,fn){listeners[event]=fn}
   })
@@ -59,7 +68,7 @@ function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
  const modules=Object.fromEntries(['theme','hero','atmosphere','quick-menu','portfolio'].map(
   id=>[id,broken&&id==='hero'?'failed':'mounted']));
  const win={PORTFOLIO_PREVIEW_MODE:preview,addEventListener(){},
-  WebStudioNativePreviewWorld:{active:()=>!broken},
+  WebStudioNativePreviewWorld:{theme:'velvet-singularity',world:'obsidian-pulse',active:()=>!broken},
   WebStudioNativePreviewEffects:{shaderId:'obsidian-glass',active:()=>!broken},
   ...(design?{
    WebStudioPersonalDesignV1:{getStatus:()=>({
@@ -170,4 +179,25 @@ test('fake loaded SVG or missing shader geometry fails rather than trusting D1 m
  assert.match(source,/canvas\.width>0&&canvas\.height>0/);
  assert.match(source,/canvas\?\.isConnected===true/);
  assert.match(source,/backend==='webgl2'\|\|backend==='canvas2d-static'/);
+});
+
+test('real section targets, client email and portrait accessible name are checked in Preview',()=>{
+ const healthy=fixture();
+ const pass=healthy.win.WebStudioPreviewRuntimeAcceptance.run();
+ assert.equal(pass.failures,0);
+ assert.match(healthy.controls[2].textContent,/Original section navigation reaches real content/);
+ assert.match(healthy.controls[2].textContent,/Hiring and client email contact remains reachable/);
+ assert.match(healthy.controls[2].textContent,/Professional portrait includes descriptive alternative text/);
+ for(const broken of [{brokenNav:true},{missingContact:true},{missingAlt:true}]){
+  const f=fixture(broken);
+  const result=f.win.WebStudioPreviewRuntimeAcceptance.run();
+  assert.ok(result.failures>=1,'accessibility/conversion path regression is visible');
+  assert.equal(f.controls[2].dataset.state,'error');
+ }
+});
+test('adversarial HTTPS SVG containing a trusted path substring cannot masquerade as a local SVG',()=>{
+ const f=fixture({fakeWorld:true});
+ const result=f.win.WebStudioPreviewRuntimeAcceptance.run();
+ assert.ok(result.records.some(x=>x.name==='Reviewed first-party SVG world loaded'&&x.state==='FAIL'));
+ assert.match(source,/worldMatch/);
 });
