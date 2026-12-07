@@ -28,6 +28,50 @@
   raf=0;
   if(gl&&program)try{gl.deleteProgram(program)}catch{}
   canvas?.remove();canvas=null;gl=null;program=null;
+  delete body.dataset.wsPreviewShaderBackend;
+ }
+ // Obsidian Glass is static GLSL (u_time is unused). When WebGL2 cannot be
+ // created, render precisely its reviewed fragment maths into Canvas2D once.
+ // This is not a WebGL certification and is labelled separately for inspection.
+ function renderObsidianFallback(ticket,preset){
+  if(ticket!==sequence||!active()||preset?.id!=='obsidian-glass'||
+     !preset.fragment.includes('vec2 q=abs(fract(p*vec2(3.,2.)+.5)-.5)')||
+     !preset.fragment.includes('exp(-38.*abs(max(q.x,q.y)-.40))*.65')||
+     !preset.fragment.includes('vec3(.93,.71,.34)'))return false;
+  const hero=document.querySelector('.hero');
+  if(!hero)return false;
+  const next=document.createElement('canvas');
+  next.id='ws-native-preview-shader';next.width=640;next.height=360;
+  next.setAttribute('aria-hidden','true');
+  const ctx=next.getContext('2d',{alpha:true});
+  if(!ctx)return false;
+  const w=640,h=360,frame=ctx.createImageData(w,h),pixels=frame.data;
+  for(let row=0;row<h;row++){
+   // GLSL gl_FragCoord originates at the bottom-left, Canvas2D at top-left.
+   const py=(h-row-.5-h*.5)/h;
+   for(let col=0;col<w;col++){
+    const px=(col+.5-w*.5)/h;
+    const fract=x=>x-Math.floor(x);
+    const qx=Math.abs(fract(px*3+.5)-.5);
+    const qy=Math.abs(fract(py*2+.5)-.5);
+    const glow=Math.exp(-38*Math.abs(Math.max(qx,qy)-.40))*.65+
+       .3*Math.exp(-9*Math.hypot(px+.3,py-.2));
+    const f=Math.max(0,Math.min(1,glow));
+    const i=(row*w+col)*4;
+    pixels[i]=Math.round(255*(.025+.93*f));
+    pixels[i+1]=Math.round(255*(.045+.71*f));
+    pixels[i+2]=Math.round(255*(.08+.34*f));
+    pixels[i+3]=255;
+   }
+  }
+  ctx.putImageData(frame,0,0);
+  if(ticket!==sequence||!active())return false;
+  if(gl&&program)try{gl.deleteProgram(program)}catch{}
+  canvas?.remove();canvas=next;gl=null;program=null;
+  hero.insertBefore(canvas,hero.firstChild);
+  body.dataset.wsPreviewShaderBackend='canvas2d-static';
+  body.dataset.wsPreviewShaderStatus='rendered-fallback';
+  return true;
  }
  function compile(type,source){
   const shader=gl.createShader(type);
@@ -60,7 +104,10 @@
   canvas.setAttribute('aria-hidden','true');
   hero.insertBefore(canvas,hero.firstChild);
   gl=canvas.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'low-power'});
-  if(!gl)throw Error('WebGL2 unsupported');
+  if(!gl){
+   if(renderObsidianFallback(ticket,preset))return;
+   throw Error('WebGL2 unsupported');
+  }
   const vertex=compile(gl.VERTEX_SHADER,preset.vertex);
   const fragment=compile(gl.FRAGMENT_SHADER,preset.fragment);
   program=gl.createProgram();
@@ -70,6 +117,7 @@
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))
    throw Error('WebGL2 program link failed');
   gl.useProgram(program);gl.viewport(0,0,640,360);
+  body.dataset.wsPreviewShaderBackend='webgl2';
   gl.uniform2f(gl.getUniformLocation(program,'u_resolution'),640,360);
   const time=gl.getUniformLocation(program,'u_time');
   const animate=motion!=='off'&&!reduced();
