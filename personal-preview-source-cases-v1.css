@@ -342,3 +342,23 @@ body.ws-parity[data-ws-preview-only="true"] .ws-case-explorer :is(input,button):
   outline:3px solid Highlight!important;
  }
 }
+
+/* Explicit empty-state visibility and print parity with the live filtered list. */
+body.ws-parity[data-ws-preview-only="true"] .ws-case-search-empty{
+ flex:1 1 100%;margin:0;padding:11px 13px;border:1px dashed var(--lime);
+ border-radius:10px;color:var(--ink);font-size:.85rem;line-height:1.55;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-case-search-empty[hidden]{
+ display:none!important;
+}
+@media print{
+ body.ws-parity[data-ws-preview-only="true"] .ws-source-case-card[hidden]{
+  display:none!important;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-source-case-card:not([hidden]){
+  display:block!important;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-case-search-empty{
+  display:none!important;
+ }
+}
