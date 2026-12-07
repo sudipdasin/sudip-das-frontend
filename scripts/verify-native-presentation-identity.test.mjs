@@ -32,6 +32,23 @@ test('five-engine identity follows the one approved native theme, never Neon fal
  assert.equal(Object.keys(runInNewContext('(()=>{'+block+' return THEMES;})()',sandbox(false))).length,7);
  assert.match(source,/kicker\.textContent=tr\('direction'\)\+' · '\+profile\.name/);
 });
+test('central engine mesh accepts only the single owner-approved native theme',async()=>{
+ const source=await read('webstudio-engine-mesh-v328.js');
+ new Script(source);
+ const registry=extract(source,' const THEMES=Object.freeze({','\n });');
+ const staged=runInNewContext('(()=>{'+registry+' return THEMES;})()',sandbox(true));
+ assert.equal(Object.keys(staged).length,8);
+ assert.equal(staged['velvet-singularity'].id,'velvet-singularity');
+ assert.equal(staged['velvet-singularity'].layout,'native');
+ assert.equal(staged['velvet-singularity'].accent,'#ff6a9a');
+ assert.equal(staged['velvet-singularity'].surface,'#1b061f');
+ assert.equal(Object.hasOwn(staged,'chrono-bloom'),false);
+ const original=runInNewContext('(()=>{'+registry+' return THEMES;})()',sandbox(false));
+ assert.equal(Object.keys(original).length,7);
+ assert.match(source,/body\.dataset\.wsxTheme=id/);
+ assert.match(source,/body\.style\.setProperty\('--wsx-accent',p\.accent\)/);
+});
+
 test('hero display edition and command palette use approved native theme without exposing full catalog',async()=>{
  const hero=await read('hero-display-engine-v327.js'),experience=await read('webstudio-experience-v330.js');
  new Script(hero);new Script(experience);
@@ -60,7 +77,7 @@ test('static readable ticker and full-height hero flow apply only to selected st
   bundle:{...defaultPersonalBundle('velvet-singularity'),effect:'glow',shaderId:'obsidian-glass'}});
  assert.match(preview,/personal-native-preview-effects-v1\.css/);
  assert.match(preview,/personal-native-preview-effects-v1\.css\?v=1\.2\.0/);
- for(const name of ['hero-display-engine-v327','webstudio-five-engine-v329','webstudio-experience-v330']){
+ for(const name of ['webstudio-engine-mesh-v328','hero-display-engine-v327','webstudio-five-engine-v329','webstudio-experience-v330']){
   assert.ok(preview.includes(name+'.js?v=3.74.0'),'staged code must bypass old cached engine '+name);
   assert.ok(original.includes(name+'.js?v=3.62.1'),'original production baseline must be intact');
  }
