@@ -22,7 +22,18 @@
   'aurora-peak':{name:'Aurora Peak',symbol:'△',motif:'alpine',palette:['#dce8ad','#193c33','#f4f7e8']},
   'neon-studio':{name:'Neon Studio',symbol:'✧',motif:'atelier',palette:['#61f5e4','#0d283c','#edfaff']},
   'design-2':{name:'Cosmic',symbol:'✦',motif:'constellation',palette:['#d2c0ff','#171938','#f6f2ff']},
-  bento:{name:'Obsidian Bento',symbol:'▦',motif:'bento-grid',palette:['#91b5ff','#24282d','#f4f0e9']}
+  bento:{name:'Obsidian Bento',symbol:'▦',motif:'bento-grid',palette:['#91b5ff','#24282d','#f4f0e9']},
+  // Only the one D1-approved native theme registered by the portfolio shell
+  // may join the visitor engines. Never expose the other unapproved 9 themes.
+  ...Object.fromEntries((window.WebStudioNativeWorlds?.themes||[])
+   .filter(t=>/^[a-z][a-z0-9-]{1,49}$/.test(t?.id||'')&&
+    typeof t?.label==='string'&&t.label.length<80&&
+    Array.isArray(t.colors)&&t.colors.length===2&&
+    t.colors.every(x=>/^#[a-f0-9]{6}$/i.test(x)))
+   .map(t=>[t.id,{name:t.label,symbol:'✧',motif:'native-world',
+    palette:[t.colors[1],t.colors[0],
+     ['prism-tide','chrono-bloom'].includes(t.id)?'#1d2940':'#fff2e9'],
+    description:String(t.description||'').slice(0,180)}]))
  });
  const IDS=Object.keys(THEMES),MODES=['auto','cinematic','balanced','eco','off'];
  const LOCALES=['en','hi','bn','es','fr','de','pt','ar','zh-CN','ja'];
@@ -65,7 +76,12 @@
   return n;
  };
  const tr=(key)=>{const n=ix[key];return (T[locale]||T.en)?.[n]||T.en[n]||key};
- const desc=(theme)=>{const idx=IDS.indexOf(theme);return (DESCRIPTIONS[locale]||DESCRIPTIONS.en)[idx]||''};
+ const desc=(theme)=>{
+  const legacy=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2'];
+  const idx=legacy.indexOf(theme);
+  return (idx<0?'':(DESCRIPTIONS[locale]||DESCRIPTIONS.en)[idx])||
+   THEMES[theme]?.description||THEMES[theme]?.name||'';
+ };
  const modeLabel=(m)=>{const idx=MODES.indexOf(m);return (MODE_LABEL[locale]||MODE_LABEL.en)[idx]||m};
  function currentTheme(){return THEMES[body.dataset.theme]?body.dataset.theme:(THEMES[picker.value]?picker.value:'neon-studio')}
  const card=e('div','ws29-hero-dossier');
