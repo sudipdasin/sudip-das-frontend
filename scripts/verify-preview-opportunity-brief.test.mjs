@@ -151,6 +151,7 @@ test('late successful clipboard completion cannot certify a changed or cleared v
   written.push(text);
   return new Promise(resolve=>{resolveWrite=resolve;});
  }});
+ f.get('ws-opportunity-kind').value='hiring';
  f.get('ws-opportunity-context').value='First proposal';
  f.get('ws-opportunity-build').click();
  const copied=f.get('ws-opportunity-copy').click();
@@ -166,6 +167,7 @@ test('late successful clipboard completion cannot certify a changed or cleared v
 test('late clipboard permission denial cannot resurrect a cleared private proposal',async()=>{
  let rejectWrite;
  const f=uiFixture({clipboardWrite:()=>new Promise((resolve,reject)=>{rejectWrite=reject;})});
+ f.get('ws-opportunity-kind').value='hiring';
  f.get('ws-opportunity-context').value='Sensitive draft details';
  f.get('ws-opportunity-build').click();
  const pending=f.get('ws-opportunity-copy').click();
@@ -178,6 +180,7 @@ test('late clipboard permission denial cannot resurrect a cleared private propos
 });
 test('current clipboard denial still enables manual local copy without opening email',async()=>{
  const f=uiFixture({clipboardWrite:()=>Promise.reject(Error('No permission'))});
+ f.get('ws-opportunity-kind').value='hiring';
  f.get('ws-opportunity-build').click();
  await f.get('ws-opportunity-copy').click();
  assert.equal(f.get('ws-opportunity-preview').hidden,false);
