@@ -72,7 +72,7 @@
   gl.useProgram(program);gl.viewport(0,0,640,360);
   gl.uniform2f(gl.getUniformLocation(program,'u_resolution'),640,360);
   const time=gl.getUniformLocation(program,'u_time');
-  const animate=motion==='on'||(motion==='system'&&!reduced());
+  const animate=motion!=='off'&&!reduced();
   const began=performance.now();let previous=0;
   function draw(now){
    if(ticket!==sequence||!canvas?.isConnected||!active())return;
@@ -103,7 +103,9 @@
    stop();
   });
  }
- picker.addEventListener('change',sync);
+ // The existing theme engine updates body.dataset.theme in its own change
+ // listener. Check AFTER all synchronous listeners, independent of order.
+ picker.addEventListener('change',()=>queueMicrotask(sync));
  window.addEventListener('pagehide',stop,{once:true});
  window.WebStudioNativePreviewEffects=Object.freeze({
   schema:'webstudio-native-preview-effects/1',
