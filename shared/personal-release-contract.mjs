@@ -49,9 +49,14 @@ export function validatePersonalDesign(d){
 
 export function validatePersonalBundle(b){
  if(!(exact(b,['schema','themeId','backgroundId','effect','shaderId','motion','plugins','elements'])||
-   exact(b,['schema','themeId','backgroundId','effect','shaderId','motion','plugins','elements','design']))||
+   exact(b,['schema','themeId','backgroundId','effect','shaderId','motion','plugins','elements','design'])||
+   exact(b,['schema','themeId','backgroundId','effect','shaderId','motion','plugins','elements','presentationRuntimeSha256'])||
+   exact(b,['schema','themeId','backgroundId','effect','shaderId','motion','plugins','elements','design','presentationRuntimeSha256']))||
     b.schema!==RELEASE_SCHEMA||!own(RELEASE_THEMES,b.themeId))throw Error('Invalid release theme or shape');
  if(!RELEASE_THEMES[b.themeId].includes(b.backgroundId)&&b.backgroundId!=='scene')throw Error('Invalid theme-specific background');
+ if(Object.hasOwn(b,'presentationRuntimeSha256')&&
+  !/^[a-f0-9]{64}$/.test(b.presentationRuntimeSha256||''))
+  throw Error('Invalid pinned presentation renderer SHA');
  if(!RELEASE_EFFECTS.includes(b.effect)||!RELEASE_SHADERS.includes(b.shaderId)&&b.shaderId!=='none'||
    !RELEASE_MOTION.includes(b.motion))throw Error('Unsupported effect or motion');
  if(!Array.isArray(b.plugins)||b.plugins.length>RELEASE_PLUGINS.length||
@@ -60,7 +65,9 @@ export function validatePersonalBundle(b){
    b.elements.some((x,i)=>x!==RELEASE_ELEMENTS[i]))throw Error('Incomplete or unreviewed customer element set');
  const expected={schema:RELEASE_SCHEMA,themeId:b.themeId,backgroundId:b.backgroundId,effect:b.effect,
   shaderId:b.shaderId,motion:b.motion,plugins:[...b.plugins].sort(),elements:[...RELEASE_ELEMENTS],
-  ...(Object.hasOwn(b,'design')?{design:validatePersonalDesign(b.design)}:{})};
+  ...(Object.hasOwn(b,'design')?{design:validatePersonalDesign(b.design)}:{}),
+  ...(Object.hasOwn(b,'presentationRuntimeSha256')?
+   {presentationRuntimeSha256:b.presentationRuntimeSha256}:{})};
  if(JSON.stringify(expected).length>4000)throw Error('Release bundle exceeds size limit');
  return Object.freeze(expected);
 }
