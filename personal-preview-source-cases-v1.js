@@ -68,6 +68,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   comparison.setAttribute('aria-label','Side by side project evidence');
   comparison.hidden=true;
   const comparisonTitle=create('h4','','Source-backed side-by-side comparison');
+  comparisonTitle.tabIndex=-1;
   const comparisonItems=create('div','ws-source-case-comparison-grid');
   comparison.append(comparisonTitle,comparisonItems);
   let verifiedView=false;
@@ -93,7 +94,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     role=id;roleIntro.textContent=summary;
     for(const render of lensRenderers.values())render(id);
     for(const [which,b]of roleButtons)b.setAttribute('aria-pressed',String(which===id));
-    comparison.hidden=true;
+    comparison.hidden=true;comparisonItems.replaceChildren();
     compareStatus.textContent='Viewing the '+label.toLowerCase()+
      ' path. All project facts still come from the same public sources.';
     update();
@@ -152,6 +153,13 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
      compareStatus.textContent='The staged inquiry composer is unavailable. Use the public contact link instead.';
      return;
     }
+    // Match the explicit reader path to the local inquiry's purpose.
+    const purpose=document.getElementById('ws-opportunity-kind');
+    const target=role==='contributor'?'opensource':role;
+    if(purpose&&[...(purpose.options||[])].some(x=>x.value===target)){
+     purpose.value=target;
+     purpose.dispatchEvent(new Event('change',{bubbles:true}));
+    }
     picker.value=option.value;
     picker.dispatchEvent(new Event('change',{bubbles:true}));
     editor.open=true;
@@ -172,7 +180,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     if(input.checked&&selected.size<3)selected.add(source.id);
     else if(!input.checked)selected.delete(source.id);
     input.checked=selected.has(source.id);
-    comparison.hidden=true;
+    comparison.hidden=true;comparisonItems.replaceChildren();
     update();
    });
    checks.set(source.id,input);
@@ -205,6 +213,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
     return article;
    }));
    comparison.hidden=false;
+   comparisonTitle.focus?.();
    compareStatus.textContent='Compared '+ids.length+
     ' projects using reviewed README snapshots. No independent runtime verification implied.';
   }
@@ -242,8 +251,9 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    }
   });
   clear.addEventListener('click',()=>{
-   selected.clear();comparison.hidden=true;
-   document.getElementById('ws-source-case-copy-fallback').hidden=true;
+   selected.clear();comparison.hidden=true;comparisonItems.replaceChildren();
+   const copyFallback=document.getElementById('ws-source-case-copy-fallback');
+   copyFallback.hidden=true;copyFallback.value='';
    update();
   });
   const fallback=create('textarea','ws-source-case-copy-fallback');

@@ -280,3 +280,11 @@ body.ws-parity[data-ws-preview-only="true"] #ws-preview-case-centre .ws-source-c
   border:2px solid CanvasText!important;background:Canvas!important;color:CanvasText!important;
  }
 }
+
+/* Move keyboard focus to the completed, evidence-only comparison. */
+body.ws-parity[data-ws-preview-only="true"] .ws-source-case-comparison h4:focus{
+ outline:3px solid var(--lime);outline-offset:5px;
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-preview-only="true"] .ws-source-case-comparison h4:focus{outline:3px solid Highlight!important;}
+}

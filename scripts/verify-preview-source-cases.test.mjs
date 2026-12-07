@@ -89,6 +89,8 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  const note=new Element('p');
  const section={querySelector:q=>q==='.project-grid'?grid:q==='.project-note'?note:null};
  const editor={open:false,scrollIntoView(){}};
+ const kind={value:'hiring',options:['hiring','client','opensource'].map(value=>({value})),
+  changes:0,handlers:{},dispatchEvent(e){this.changes++;this.handlers[e.type]?.()}};
  const picker={value:'',options:CASE_STUDIES.map((x,i)=>({
   value:String(i),dataset:{publicRepo:x.source}
  })),handlers:{change:()=>{}} ,dispatchEvent(e){this.handlers[e.type]?.()},focus(){}};
@@ -97,6 +99,7 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
    wsPreviewAvailableTheme:stage?'velvet-singularity':''}},
   getElementById:id=>id==='projects'?section:
    inquiry&&id==='ws-preview-opportunity-brief'?editor:
+   inquiry&&id==='ws-opportunity-kind'?kind:
    inquiry&&id==='ws-opportunity-project'?picker:
    nodes.find(x=>x.id===id)||null,
   createElement:tag=>{const e=new Element(tag);nodes.push(e);return e}
@@ -106,7 +109,7 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  runInNewContext(execution,{document:doc,window,navigator,
   location:{hostname:host},Event:class{constructor(type){this.type=type}},
   CASE_STUDIES,CASE_SOURCE_DATE,caseAudienceLens,buildCaseComparison,buildCaseShareText});
- return {nodes,added,clipboard,prints,editor,picker,repoCards,doc,
+ return {nodes,added,clipboard,prints,editor,picker,kind,repoCards,doc,
   find:id=>nodes.find(x=>x.id===id),
   role:id=>nodes.find(x=>x.dataset.audience===id)};
 }
@@ -220,6 +223,34 @@ test('user-initiated case-to-inquiry handoff selects the exact public repo witho
  const missing=fixture();
  missing.nodes.find(x=>x.className==='ws-source-case-discuss').click();
  assert.match(missing.find('ws-source-case-status').textContent,/unavailable/);
+});
+test('case-to-inquiry handoff carries the active review purpose without sending',()=>{
+ for(const [lens,expected] of [['hiring','hiring'],['client','client'],['contributor','opensource']]){
+  const f=fixture({inquiry:true});
+  f.role(lens).click();
+  const action=f.nodes.find(x=>x.className==='ws-source-case-discuss');
+  assert.equal(f.kind.changes,0);
+  action.click();
+  assert.equal(f.kind.value,expected);
+  assert.equal(f.kind.changes,1);
+  assert.equal(f.picker.value,'0');
+  assert.equal(f.editor.open,true);
+ }
+});
+test('stale side-by-side project rows are destroyed on a lens or selection change',()=>{
+ const f=fixture();
+ const boxes=f.nodes.filter(x=>x.tag==='input'&&x.attributes['aria-label']?.startsWith('Compare '));
+ boxes[0].checked=true;boxes[0].handlers.change();
+ boxes[1].checked=true;boxes[1].handlers.change();
+ f.find('ws-source-case-compare').click();
+ const grid=f.nodes.find(x=>x.className==='ws-source-case-comparison-grid');
+ assert.equal(grid.children.length,2);
+ f.role('client').click();
+ assert.equal(grid.children.length,0);
+ boxes[1].checked=false;boxes[1].handlers.change();
+ f.find('ws-source-case-clear').click();
+ assert.equal(grid.children.length,0);
+ assert.equal(f.find('ws-source-case-compare').disabled,true);
 });
 test('printing source dossier requires an explicit user action and does not auto-submit data',()=>{
  const f=fixture();
