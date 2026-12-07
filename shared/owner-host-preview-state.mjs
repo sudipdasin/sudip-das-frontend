@@ -88,7 +88,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
    '<script defer src="/personal-native-preview-world-v1.js?v=1.0.0"></script>'+
    '<script defer src="/personal-native-preview-effects-v1.js"></script>'+
    '<script defer src="/personal-preview-health-v1.js?v=1.0.0"></script>'+ 
-   '<script defer src="/personal-preview-browser-checks-v1.js?v=1.0.0"></script>'+
+   '<script defer src="/personal-preview-browser-checks-v1.js?v=1.1.0"></script>'+
    (requestedThemeId===chosen.themeId?'<script defer src="/personal-preview-staged-open-v1.js?v=1.0.0"></script>':''))+'</head>';
  // Only the verified staged preview HTML selects the updated first-party
  // theme identity engines. New version parameters prevent visitors from
