@@ -127,7 +127,7 @@ export function buildCaseShareText(ids,audience='hiring'){
  return [
   'Public project evidence — '+audience+' review',
   'README sources checked: '+report.sourceCheckedAt,
-  'This summary is derived from public repository README snapshots, not a live runtime verification.',
+  'This summary is derived from public repository README snapshots, not an independent runtime verification.',
   ...report.projects.map(p=>[
    '',p.name+' · '+p.phase,
    'Area: '+p.area,
