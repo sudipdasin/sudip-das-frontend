@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext,Script} from 'node:vm';
 import {CASE_SOURCE_DATE,CASE_STUDIES,validateCaseSource,
- selectCaseStudies,buildCaseComparison,buildCaseShareText,caseAudienceLens}
+ selectCaseStudies,buildCaseComparison,buildCaseShareText,caseAudienceLens,
+ buildCaseMarkdownDossier}
  from '../shared/public-case-study-evidence.mjs';
 
 test('four public README snapshot dossiers have strict provenance and honest limits',()=>{
@@ -63,7 +64,7 @@ const execution=script.slice(script.indexOf('const body=document.body;'));
 new Script(execution);
 function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  stage=true,missingRepo=false,inquiry=false}={}){
- const nodes=[],added=[],clipboard=[],prints=[];
+ const nodes=[],added=[],clipboard=[],prints=[],downloads=[],blobs=[];
  class Element{
   constructor(tag,content=''){this.tag=tag;this.textContent=content;this.children=[];
    this.handlers={};this.attributes={};this.dataset={};this.id='';this.className='';
@@ -77,6 +78,7 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
   focus(){}
   select(){}
   scrollIntoView(){}
+  remove(){}
   after(x){added.push(x)}
  }
  const repoCards=CASE_STUDIES.filter(x=>!(missingRepo&&x.id==='ivivid')).map(x=>{
@@ -96,7 +98,7 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  })),handlers:{change:()=>{}} ,dispatchEvent(e){this.handlers[e.type]?.()},focus(){}};
  const doc={
   body:{dataset:{wsPreviewOnly:stage?'true':'false',
-   wsPreviewAvailableTheme:stage?'velvet-singularity':''}},
+   wsPreviewAvailableTheme:stage?'velvet-singularity':''},append:x=>downloads.push(x)},
   getElementById:id=>id==='projects'?section:
    inquiry&&id==='ws-preview-opportunity-brief'?editor:
    inquiry&&id==='ws-opportunity-kind'?kind:
@@ -106,10 +108,14 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  };
  const window={PORTFOLIO_PREVIEW_MODE:mode,print:()=>{prints.push('print-click')}};
  const navigator={clipboard:{writeText:text=>{clipboard.push(text);return Promise.resolve()}}};
+ const URL={createObjectURL:blob=>{blobs.push(blob);return 'blob:local-preview';},
+  revokeObjectURL:()=>{}};
+ class Blob{constructor(parts,options){this.parts=parts;this.type=options.type}}
  runInNewContext(execution,{document:doc,window,navigator,
   location:{hostname:host},Event:class{constructor(type){this.type=type}},
-  CASE_STUDIES,CASE_SOURCE_DATE,caseAudienceLens,buildCaseComparison,buildCaseShareText});
- return {nodes,added,clipboard,prints,editor,picker,kind,repoCards,doc,
+  CASE_STUDIES,CASE_SOURCE_DATE,caseAudienceLens,buildCaseComparison,
+  buildCaseShareText,buildCaseMarkdownDossier,Blob,URL,setTimeout:fn=>fn()});
+ return {nodes,added,clipboard,prints,editor,picker,kind,repoCards,doc,downloads,blobs,
   find:id=>nodes.find(x=>x.id===id),
   role:id=>nodes.find(x=>x.dataset.audience===id)};
 }
@@ -260,6 +266,78 @@ test('printing source dossier requires an explicit user action and does not auto
  assert.deepEqual(f.prints,['print-click']);
 });
 
+
+test('read-only search filters only validated public evidence and never stores the query',()=>{
+ const f=fixture();
+ const search=f.find('ws-source-case-search');
+ assert.equal(search.type,'search');
+ assert.equal(search.maxLength,80);
+ assert.equal(f.find('ws-source-case-search-status').textContent.startsWith('4 of 4'),true);
+ assert.equal(f.find('ws-source-case-search-reset').disabled,true);
+ search.value='Wayland';search.handlers.input();
+ const visible=f.nodes.filter(x=>x.className==='ws-source-case-card'&&!x.hidden);
+ assert.equal(visible.length,1);
+ assert.equal(visible[0].id,'ws-source-evidence-linwin');
+ assert.equal(f.find('ws-source-case-search-status').textContent.startsWith('1 of 4'),true);
+ assert.equal(f.find('ws-source-case-search-reset').disabled,false);
+ search.value='NoMatchingEvidence';search.handlers.input();
+ assert.equal(f.nodes.filter(x=>x.className==='ws-source-case-card'&&!x.hidden).length,0);
+ assert.equal(f.find('ws-source-case-search-status').textContent.startsWith('0 of 4'),true);
+ f.find('ws-source-case-search-reset').click();
+ assert.equal(search.value,'');
+ assert.equal(f.nodes.filter(x=>x.className==='ws-source-case-card'&&!x.hidden).length,4);
+ assert.equal(f.find('ws-source-case-search-reset').disabled,true);
+});
+test('search drops hidden selections and destroys stale comparison on the same interaction',()=>{
+ const f=fixture();
+ const boxes=f.nodes.filter(x=>x.tag==='input'&&x.attributes['aria-label']?.startsWith('Compare '));
+ for(const box of boxes.slice(0,2)){box.checked=true;box.handlers.change();}
+ f.find('ws-source-case-compare').click();
+ const comparison=f.find('ws-source-case-comparison');
+ const data=f.nodes.find(x=>x.className==='ws-source-case-comparison-grid');
+ assert.equal(data.children.length,2);
+ const search=f.find('ws-source-case-search');
+ search.value='Wayland';search.handlers.input();
+ assert.equal(comparison.hidden,true);
+ assert.equal(data.children.length,0);
+ assert.equal(boxes[0].checked,true);
+ assert.equal(boxes[1].checked,false);
+ assert.equal(f.find('ws-source-case-compare').disabled,true);
+ assert.equal(f.find('ws-source-case-copy').disabled,false);
+});
+test('audience Markdown dossiers use immutable approved sources and reject forged selection',()=>{
+ for(const audience of ['hiring','client','contributor']){
+  const result=buildCaseMarkdownDossier(['linwin','ivivid'],audience);
+  assert.match(result,/^# Public project evidence — /);
+  assert.match(result,/README Git blob SHA:/);
+  assert.match(result,/Wayland/);
+  assert.match(result,/github\.com\/sudipdasin\/LinWin/);
+  assert.match(result,/2026-12-07/);
+  assert.match(result,/Not a runtime test, release certification or commercial commitment/);
+ }
+ assert.throws(()=>buildCaseMarkdownDossier(['linwin','linwin'],'hiring'));
+ assert.throws(()=>buildCaseMarkdownDossier(['linwin'],'wrong'));
+ assert.throws(()=>buildCaseMarkdownDossier(['private-project'],'client'));
+});
+test('Markdown download requires a visitor click, respects current role and never uploads',()=>{
+ const f=fixture();
+ const markdown=f.find('ws-source-case-markdown');
+ assert.equal(markdown.disabled,true);
+ assert.equal(f.blobs.length,0);
+ const box=f.nodes.find(x=>x.tag==='input'&&x.attributes['aria-label']==='Compare LinWin');
+ box.checked=true;box.handlers.change();
+ assert.equal(markdown.disabled,false);
+ f.role('client').click();
+ markdown.click();
+ assert.equal(f.blobs.length,1);
+ assert.equal(f.downloads.length,1);
+ assert.equal(f.downloads[0].download,'public-project-evidence-client.md');
+ assert.equal(f.blobs[0].type,'text/markdown;charset=utf-8');
+ assert.match(f.blobs[0].parts.join(''),/Prospective client/);
+ assert.match(f.blobs[0].parts.join(''),/Wayland/);
+ assert.match(f.find('ws-source-case-status').textContent,/No data was uploaded or submitted/);
+});
+
 test('production source preserved; new read-only Preview assets and accessibility support are present',async()=>{
  const [index,controller,css,gate]=await Promise.all([
   readFile(new URL('../index.html',import.meta.url),'utf8'),
@@ -268,13 +346,15 @@ test('production source preserved; new read-only Preview assets and accessibilit
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(index,/ws-preview-case-centre|personal-preview-source-cases-v1/);
- assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.1\.0/);
- assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.1\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.2\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.2\.0/);
  assert.match(css,/@media\(max-width:820px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/@media\(forced-colors:active\)/);
  assert.match(css,/@media print/);
  assert.match(css,/ws-source-case-discuss/);
+ assert.match(css,/\.ws-source-case-card\[hidden\]/);
+ assert.match(css,/ws-case-explorer/);
  assert.match(gate,/verify-preview-source-cases\.test\.mjs/);
  assert.doesNotMatch(script,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|eval\(/);
 });
