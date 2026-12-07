@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
 import {onRequest as homepage} from '../functions/index.js';
 import {onRequest as liveStatus} from '../functions/api/webstudio-live-status.js';
 import {PREVIEW_HOST,LIVE_HOST,selectedPreview,renderOwnerPreview} from '../shared/owner-host-preview-state.mjs';
@@ -88,4 +89,70 @@ test('preview metadata rejects original shell tampering and attempted live catal
  'data-approved-theme="neon-studio" data-ws-live-native-approved="true">');
  assert.throws(()=>renderOwnerPreview(changed,null),/(?:PREVIEW_SHELL_NOT_PRISTINE|NATIVE_SITE_SHELL_NOT_VERIFIED)/);
  // The native shell's earlier strict marker check is also a valid fail-closed rejection.
+});
+
+const nativeRuntime=await readFile(new URL('../personal-native-worlds-v1.js',import.meta.url),'utf8');
+function executeDeferredNativeSelector(html){
+ // Model the real browser ordering: the late inline document bootstrap runs
+ // before scripts with defer, even though their tags appear earlier.
+ const assignments=[...html.matchAll(/window\\.PORTFOLIO_PREVIEW_MODE=(true|false);/g)];
+ assert.equal(assignments.length,2,'the preview flag must be explicitly set in head and late bootstrap');
+ const actualMode=assignments.at(-1)[1]==='true';
+ const tag=html.match(/<body class="ws-parity"([^>]*)>/)?.[1]||'';
+ const attrs={};
+ for(const a of tag.matchAll(/data-([a-z0-9-]+)="([^"]*)"/g))
+  attrs[a[1].replace(/-([a-z])/g,(_,v)=>v.toUpperCase())]=a[2];
+ const from=html.match(/<select id="theme-select"[^>]*>(.*?)<\\/select>/s)?.[1];
+ assert.ok(from,'original native theme select missing');
+ const initial=[...from.matchAll(/<option value="([^"]+)"/g)].map(a=>({value:a[1]}));
+ const select={options:initial,value:'neon-studio',add(option){this.options.push(option)},
+  dispatchEvent(){throw Error('default theme unexpectedly changed')}};
+ const nativeIds=new Set(['navlinks','language-select','projects','experience',
+  'private-details','ws-visitor-quick-panel','ws-visitor-quick-open']);
+ const document={body:{dataset:attrs,classList:{contains:x=>x==='ws-parity'}},
+  getElementById(id){return id==='theme-select'?select:nativeIds.has(id)?{id}:null},
+  createElement(tag){assert.equal(tag,'option');return {value:'',textContent:''}}};
+ const window={PORTFOLIO_PREVIEW_MODE:actualMode};
+ runInNewContext(nativeRuntime,{window,document,Event:class{}});
+ return {mode:actualMode,options:select.options.map(x=>x.value),
+  registry:window.WebStudioNativeWorlds,theme:document.body.dataset.theme};
+}
+test('REGRESSION: published Velvet Singularity is actually installed after the full preview document bootstraps',async()=>{
+ const currentRevision=1796608850198;
+ const source=await homepage({request:new Request(previewURL),
+  env:{ASSETS:assets,WS_DB:staging('velvet-singularity',currentRevision)}});
+ assert.equal(source.status,200);
+ assert.equal(source.headers.get('X-WebStudio-Preview-Theme'),'velvet-singularity');
+ assert.equal(source.headers.get('X-WebStudio-Preview-Revision'),String(currentRevision));
+ const html=await source.text();
+ assert.match(html,/data-ws-preview-available-theme="velvet-singularity"/);
+ assert.doesNotMatch(html,/window\\.PORTFOLIO_PREVIEW_MODE=false;/);
+ const runtime=executeDeferredNativeSelector(html);
+ assert.equal(runtime.mode,true,'late bootstrap must retain preview mode until deferred script runs');
+ assert.equal(runtime.registry?.ids[0],'velvet-singularity');
+ assert.equal(runtime.options.length,8,'one staged option plus original seven');
+ assert.equal(runtime.options.at(-1),'velvet-singularity');
+ assert.equal(runtime.theme,'neon-studio','original selected/default theme must stay unchanged');
+});
+test('preview no-stage and live original keep all original portfolio choices and never install a random theme',async()=>{
+ const preview=await homepage({request:new Request(previewURL),env:{ASSETS:assets}});
+ const previewRuntime=executeDeferredNativeSelector(await preview.text());
+ assert.equal(previewRuntime.mode,true);
+ assert.equal(previewRuntime.options.length,7);
+ assert.equal(previewRuntime.registry,undefined);
+ const liveDB={prepare(){return {bind(){return {first:async()=>({release_id:'original',generation:2})}}}}};
+ const live=await homepage({request:new Request(liveURL),env:{ASSETS:assets,WS_LIVE_DB:liveDB}});
+ const html=await live.text();
+ assert.equal(html,original,'live source MUST remain byte-identical');
+ const assignments=[...html.matchAll(/window\\.PORTFOLIO_PREVIEW_MODE=(true|false);/g)];
+ assert.deepEqual(assignments.map(a=>a[1]),['false'],'live remains an actual live page');
+});
+test('reject missing, duplicated or altered late inline preview bootstrap instead of claiming published',()=>{
+ assert.throws(()=>renderOwnerPreview(original.replace('window.PORTFOLIO_PREVIEW_MODE=false;', ''),{
+  themeId:'velvet-singularity',revision:1796608850198
+ }),/PREVIEW_BOOTSTRAP_SOURCE_DRIFT/);
+ assert.throws(()=>renderOwnerPreview(original.replace(
+  'window.PORTFOLIO_PREVIEW_MODE=false;',
+  'window.PORTFOLIO_PREVIEW_MODE=false;window.PORTFOLIO_PREVIEW_MODE=false;'
+ ),null),/PREVIEW_BOOTSTRAP_SOURCE_DRIFT/);
 });
