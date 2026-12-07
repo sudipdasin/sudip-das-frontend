@@ -139,3 +139,45 @@ export function buildCaseShareText(ids,audience='hiring'){
   ].join('\n'))
  ].join('\n');
 }
+
+
+/* An audience lens reorganizes the very same verified public README facts,
+ * without altering capabilities, adding outcomes, or inventing proof.
+ */
+export const CASE_AUDIENCES=Object.freeze({
+ hiring:Object.freeze({title:'Hiring team',
+  description:'Architecture, implementation choices, source evidence and engineering constraints.'}),
+ client:Object.freeze({title:'Potential client',
+  description:'Problem context, documented scope, current stage and delivery limitations.'}),
+ contributor:Object.freeze({title:'Open-source contributor',
+  description:'Source orientation, technical stack, documentation and boundaries for experimentation.'})
+});
+export function caseAudienceLens(id,audience='hiring'){
+ const source=CASE_STUDIES.find(x=>x.id===id);
+ if(!source)throw Error('CASE_NOT_FOUND');
+ const role=CASE_AUDIENCES[audience];
+ if(!role)throw Error('CASE_AUDIENCE_INVALID');
+ const rows=audience==='hiring'?[
+  ['Engineering approach',source.approach],
+  ['Implementation stack',source.stack],
+  ['Evidence recorded in README',source.evidence],
+  ['Technical limitations',source.limitation]
+ ]:audience==='client'?[
+  ['Problem being addressed',source.challenge],
+  ['Documented product scope',source.approach],
+  ['Current documented stage',source.phase],
+  ['Delivery limitations',source.limitation]
+ ]:[
+  ['Repository purpose',source.challenge],
+  ['Technology to explore',source.stack],
+  ['Public documentation',source.evidence],
+  ['Experimental boundaries',source.limitation]
+ ];
+ return Object.freeze({
+  caseId:source.id,audience,role:role.title,
+  description:role.description,source:source.source,
+  rows:Object.freeze(rows.map(([label,value])=>Object.freeze({label,value}))),
+  sourceOnly:true,independentRuntimeCertified:false,
+  ownerApproved:false,livePublished:false
+ });
+}
