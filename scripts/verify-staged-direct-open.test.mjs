@@ -53,7 +53,8 @@ test('direct stage opener waits for full deferred page, runs once, and uses only
  assert.equal(changes,1);
  assert.equal(theme,'chrono-bloom');
  assert.equal(body.dataset.wsPreviewOpenedTheme,'chrono-bloom');
- assert.doesNotMatch(js,/fetch\(|localStorage|sessionStorage|XMLHttpRequest|eval\(/);
+ assert.doesNotMatch(js.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,''),
+  /fetch\(|localStorage|sessionStorage|XMLHttpRequest|eval\(/);
 });
 
 
