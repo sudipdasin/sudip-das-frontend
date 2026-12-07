@@ -97,3 +97,33 @@ body.ws-parity[data-ws-preview-only="true"][data-theme="velvet-singularity"] #pr
   border:1px solid CanvasText;background:Canvas;color:CanvasText;
  }
 }
+
+
+/* Local-only, expandable acceptance diagnostics; never a fixed overlay over
+ * the owner's profile, projects, video or Quick Hub controls. */
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics{
+ flex-basis:100%;min-width:0;
+ border-top:1px solid color-mix(in srgb,var(--lime) 25%,transparent);
+ padding:9px 0 0;margin:0;
+ font-size:.78rem;line-height:1.55;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics summary{
+ width:max-content;max-width:100%;cursor:pointer;font-weight:700;
+ color:var(--ink);border-radius:6px;padding:4px 2px;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics summary:focus-visible{
+ outline:2px solid var(--lime);outline-offset:2px;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics output{
+ display:block;overflow-wrap:anywhere;white-space:normal;
+ padding:9px 0 2px;color:var(--muted);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics output[data-state="error"]{
+ color:#ff8291;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics output[data-state="warning"]{
+ color:#e6b76a;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics small{
+ display:block;color:var(--muted);
+}

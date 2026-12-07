@@ -24,7 +24,12 @@ export async function onRequest({request,env}){
   let chosen=null;
   try{chosen=await selectedPreview(env.WS_DB)}catch{chosen=null}
   try{
-   const html=renderOwnerPreview(await source.text(),chosen);
+   // A deep link may auto-select ONLY the currently D1-verified staged ID.
+   // Unrecognized/stale query values never override a visitor selection.
+   const submittedThemes=url.searchParams.getAll('theme');
+   const requested=submittedThemes.length===1?submittedThemes[0]:null;
+   const selected=chosen&&requested===chosen.themeId?chosen.themeId:null;
+   const html=renderOwnerPreview(await source.text(),chosen,selected);
    return new Response(request.method==='HEAD'?null:html,
     {status:200,headers:previewHeaders(chosen)});
   }catch{
