@@ -73,7 +73,11 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
   '<span class="ws-preview-gallery-copy"><strong>10 complete WebStudio designs</strong>'+
   '<small>Original standalone previews · '+galleryStatus+'</small></span>'+
   (stagedPath?'<a href="'+stagedPath+'" aria-label="Activate the selected staged theme on the personal preview">Show staged design ↗</a>':'')+
-  '<a href="/preview-themes">View all 10 original themes ↗</a></nav>';
+  '<a href="/preview-themes">View all 10 original themes ↗</a>'+
+  (chosen?'<details class="ws-preview-diagnostics"><summary>Preview health</summary>'+
+   '<output id="ws-preview-health-report" aria-live="polite">Checking native panels and runtime layers…</output>'+
+   '<small>Shows local browser diagnostics; visual inspection is still required.</small></details>':'')+
+  '</nav>';
  // Register this environment BEFORE the original deferred native theme JS.
  // It prevents visitor/request forms from dispatching production requests.
  const previewHead='<script>'+previewAssignment+'</script>'+
@@ -81,6 +85,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
   (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.3.0">'+
    '<script defer src="/personal-native-preview-world-v1.js?v=1.0.0"></script>'+
    '<script defer src="/personal-native-preview-effects-v1.js"></script>'+
+   '<script defer src="/personal-preview-health-v1.js?v=1.0.0"></script>'+
    (requestedThemeId===chosen.themeId?'<script defer src="/personal-preview-staged-open-v1.js?v=1.0.0"></script>':''))+'</head>';
  // Only the verified staged preview HTML selects the updated first-party
  // theme identity engines. New version parameters prevent visitors from
