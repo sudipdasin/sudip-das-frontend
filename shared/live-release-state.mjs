@@ -151,11 +151,25 @@ export function renderNativePortfolio(html,themeId,bundle=null){
  // visitor's stored choice. Keep both original default theme attributes intact.
  // The existing native plugin/quick-panel can render the approved option when
  // and only when the visitor explicitly chooses it.
+ const chosen=bundle?validatePersonalBundle(bundle):null;
+ if(chosen&&chosen.themeId!==themeId)throw Error('LIVE_BUNDLE_THEME_MISMATCH');
+ const cfg=chosen?
+  ' data-ws-live-world="'+chosen.backgroundId+'"'+
+  ' data-ws-live-effect="'+chosen.effect+'"'+
+  ' data-ws-live-shader="'+chosen.shaderId+'"'+
+  ' data-ws-live-motion="'+chosen.motion+'"'+
+  ' data-ws-live-plugins="'+chosen.plugins.join(',')+'"'+
+  ' data-ws-live-elements="'+chosen.elements.join(',')+'"':'';
  const rendered=html.replace(
   '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
-  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-live-native-approved="true" data-ws-catalog-release="'+themeId+'">'
+  '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-live-native-approved="true" data-ws-catalog-release="'+themeId+'"'+cfg+'>'
  );
- const head=bundle?.design?renderPersonalDesignHead(bundle.design,themeId):'';
+ const sceneHead=chosen?
+  '<link rel="stylesheet" href="/personal-native-live-effects-v1.css?v=1.0.0">'+
+  '<script defer src="/personal-native-live-world-v1.js?v=1.0.0"></script>'+
+  '<script defer src="/personal-native-live-effects-v1.js?v=1.0.0"></script>':'';
+ const designHead=chosen?.design?renderPersonalDesignHead(chosen.design,themeId):'';
+ const head=sceneHead+designHead;
  return head?rendered.replace('</head>',head+'</head>'):rendered;
 }
 export async function verifyNativeLayoutAssets(assets,origin,themeId){
