@@ -72,6 +72,7 @@ test('LIVE owner-selected world/effect/shader/motion attributes are present and 
  }
  assert.match(live,/data-ws-live-native-approved="true"/);
  assert.match(live,/personal-native-live-effects-v1\.css/);
+ assert.match(live,/personal-native-live-effects-v1\\.css\\?v=1\\.0\\.1/);
  assert.match(live,/personal-native-live-world-v1\.js/);
  assert.match(live,/personal-native-live-effects-v1\.js/);
  assert.match(live,/personal-live-default-theme-v1\.js/);
