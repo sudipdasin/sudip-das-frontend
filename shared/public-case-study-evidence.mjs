@@ -1,0 +1,141 @@
+/* Source-backed portfolio case briefs. Static public README snapshots reviewed
+ * 2026-12-07; not release certification or assertions of independent runtime QA.
+ * Public repositories only. No runtime GitHub API, telemetry or visitor storage.
+ */
+export const CASE_SOURCE_DATE='2026-12-07';
+const cases=[
+ {
+  id:'linwin',name:'LinWin',category:'Linux desktop shell',audiences:['hiring','client','contributor'],
+  phase:'Experimental public beta',stack:'C++20 · Qt 6 · Linux / X11',
+  challenge:'Make Linux desktop workflows easier to approach for people familiar with Windows.',
+  approach:'An application-level desktop shell overlay with taskbar, Start-style menu, file and window workflows and setup options.',
+  evidence:'The public README documents the beta .deb/.rpm/Arch packages, shortcut controls, X11 workspace adapter and an independently selectable host desktop.',
+  limitation:'The overlay is not a complete replacement for the display manager or window manager; Wayland shell-session support is not included in this preview.',
+  source:'https://github.com/sudipdasin/LinWin',
+  readme:'https://github.com/sudipdasin/LinWin/blob/main/README.md',
+  readmeBlob:'154ad84418abc72685fe395fb7e5e256578e2802',
+  release:'https://github.com/sudipdasin/LinWin/releases/tag/v1.0.0-beta.8',
+  license:'GPL-3.0-or-later'
+ },
+ {
+  id:'ivivid',name:'iVivid',category:'Linux video enhancement',audiences:['hiring','client','contributor'],
+  phase:'Open-source Free edition',stack:'Python · Tkinter · mpv / SMPlayer',
+  challenge:'Make iGPU video and audio enhancement approachable without requiring a GPU-heavy workflow or manual shader setup.',
+  approach:'A GUI exposing quality presets, mpv filters, upscaling, sharpening, audio controls and iGPU-aware settings.',
+  evidence:'The public README documents LIGHT/BALANCED/MAX presets, the Python entry point, installation requirements and standalone Free-edition boundary.',
+  limitation:'Rendering quality, frame-rate and compatibility depend on hardware and mpv versions; an optional Pro edition is described as future work rather than a released product.',
+  source:'https://github.com/sudipdasin/ivivid',
+  readme:'https://github.com/sudipdasin/ivivid/blob/main/README.md',
+  readmeBlob:'2189a0381f01f6d899736d8779881d577805addd',
+  release:null,
+  license:'MIT'
+ },
+ {
+  id:'syspulse',name:'SysPulse / Tux Steward',category:'Linux system management',audiences:['hiring','client','contributor'],
+  phase:'Experimental public beta',stack:'C++17 · Qt 5 · XFCE',
+  challenge:'Put monitoring, processes, services and reviewed maintenance workflows into an understandable Linux desktop application.',
+  approach:'Native C++/Qt process and service views, 60-second performance histories, reviewed actions and manual release checks.',
+  evidence:'The public README describes the 3.2.0-beta.1 native checkpoint, 34 regression suites and available installable artifacts and review documents.',
+  limitation:'Source reports still mark real Mint hardware, broader kernel/distribution certification and additional maintenance capabilities as unverified or future work.',
+  source:'https://github.com/sudipdasin/tux-steward',
+  readme:'https://github.com/sudipdasin/tux-steward/blob/main/README.md',
+  readmeBlob:'898201512e45f6dfa86f5fa4bf76872a496d9570',
+  release:'https://github.com/sudipdasin/tux-steward/releases/tag/v3.2.0-beta.1',
+  license:'Free and open source; check repository license'
+ },
+ {
+  id:'animation-studio',name:'Animation Studio',category:'Browser-based creative tools',audiences:['hiring','client','contributor'],
+  phase:'Experimental beta',stack:'JavaScript · Three.js · browser WebGL',
+  challenge:'Give the community a browser-based environment for creating and experimenting with 3D scenes and animation.',
+  approach:'A 3D editor covering modeling primitives, mesh sculpting, vertex color painting and keyframe animation.',
+  evidence:'The README documents source-build commands, beta features, limitations and release archives including a standalone web preview.',
+  limitation:'The source explicitly calls it an experimental beta, not a production-certified stable application; hardware and browser tests do not prove overall release readiness.',
+  source:'https://github.com/sudipdasin/animation-studio',
+  readme:'https://github.com/sudipdasin/animation-studio/blob/main/README.md',
+  readmeBlob:'3c1aab4f34c668a34a6c05485e637b308464957f',
+  release:'https://github.com/sudipdasin/animation-studio/releases',
+  license:'GPL-3.0'
+ }
+];
+const keys=['id','name','category','audiences','phase','stack','challenge','approach','evidence','limitation','source','readme','readmeBlob','release','license'];
+const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+function validateHref(href,owner,repo,tail){
+ if(typeof href!=='string')throw Error('CASE_LINK_NOT_STRING');
+ const u=new URL(href);
+ if(u.origin!=='https://github.com'||u.username||u.password||u.port||u.search||u.hash||
+  u.pathname!=='/'+owner+'/'+repo+(tail||''))throw Error('CASE_LINK_NOT_SOURCE_BOUND');
+ return u.href;
+}
+export function validateCaseSource(entry){
+ if(!entry||typeof entry!=='object'||Array.isArray(entry)||
+  Object.keys(entry).sort().join('|')!==keys.slice().sort().join('|'))
+  throw Error('CASE_SCHEMA_INVALID');
+ if(typeof entry.id!=='string'||!/^[a-z][a-z0-9-]{1,32}$/.test(entry.id)||
+  typeof entry.readmeBlob!=='string'||!/^[a-f0-9]{40}$/.test(entry.readmeBlob)||
+  !Array.isArray(entry.audiences)||entry.audiences.length!==3||
+  new Set(entry.audiences).size!==3||
+  entry.audiences.some(x=>!['hiring','client','contributor'].includes(x)))
+  throw Error('CASE_SOURCE_IDENTITY_INVALID');
+ for(const key of ['name','category','phase','stack','challenge','approach','evidence','limitation','license']){
+  if(typeof entry[key]!=='string'||entry[key].length<3||entry[key].length>500||
+   /[\u0000-\u001f<>]/.test(entry[key]))throw Error('CASE_PUBLIC_COPY_INVALID');
+ }
+ const expected={
+  linwin:'LinWin',ivivid:'ivivid',syspulse:'tux-steward','animation-studio':'animation-studio'
+ }[entry.id];
+ if(!expected)throw Error('CASE_NOT_APPROVED');
+ validateHref(entry.source,'sudipdasin',expected,'');
+ validateHref(entry.readme,'sudipdasin',expected,'/blob/main/README.md');
+ if(entry.release!==null){
+  if(typeof entry.release!=='string')throw Error('CASE_RELEASE_INVALID');
+  const u=new URL(entry.release);
+  if(u.origin!=='https://github.com'||u.username||u.password||u.port||u.search||u.hash||
+   !u.pathname.startsWith('/sudipdasin/'+expected+'/releases'))
+   throw Error('CASE_RELEASE_UNTRUSTED');
+ }
+ return Object.freeze({...entry,audiences:Object.freeze([...entry.audiences])});
+}
+export const CASE_STUDIES=Object.freeze(cases.map(validateCaseSource));
+export function selectCaseStudies(ids){
+ if(!Array.isArray(ids)||ids.length===0||ids.length>3||new Set(ids).size!==ids.length)
+  throw Error('CASE_SELECTION_BOUNDS');
+ return Object.freeze(ids.map(id=>{
+  const source=CASE_STUDIES.find(x=>x.id===id);
+  if(!source)throw Error('CASE_NOT_FOUND');
+  return source;
+ }));
+}
+export function buildCaseComparison(ids,audience='hiring'){
+ if(!['hiring','client','contributor'].includes(audience))throw Error('CASE_AUDIENCE_INVALID');
+ const selected=selectCaseStudies(ids);
+ return Object.freeze({
+  schema:'portfolio-public-source-comparison/1',
+  audience,sourceCheckedAt:CASE_SOURCE_DATE,
+  independentRuntimeCertified:false,
+  liveReleaseCertified:false,sourceOnly:true,visitorStored:false,
+  projectCount:selected.length,
+  projects:selected.map(x=>Object.freeze({
+   name:x.name,area:x.category,phase:x.phase,stack:x.stack,
+   challenge:x.challenge,approach:x.approach,evidence:x.evidence,
+   limitations:x.limitation,repo:x.source,readme:x.readme,
+   snapshotGitBlob:x.readmeBlob,license:x.license
+  }))
+ });
+}
+export function buildCaseShareText(ids,audience='hiring'){
+ const report=buildCaseComparison(ids,audience);
+ return [
+  'Public project evidence — '+audience+' review',
+  'README sources checked: '+report.sourceCheckedAt,
+  'This summary is derived from public repository README snapshots, not a live runtime verification.',
+  ...report.projects.map(p=>[
+   '',p.name+' · '+p.phase,
+   'Area: '+p.area,
+   'Technical approach: '+p.approach,
+   'Evidence from README: '+p.evidence,
+   'Known limits: '+p.limitations,
+   'Public source: '+p.repo,
+   'README: '+p.readme
+  ].join('\n'))
+ ].join('\n');
+}
