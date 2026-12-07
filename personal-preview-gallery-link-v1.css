@@ -246,3 +246,97 @@ body.ws-parity[data-ws-preview-only="true"] #ws-preview-viewport-rows li[data-st
   border:2px solid CanvasText;background:Canvas;color:CanvasText;
  }
 }
+
+
+/* Preview-only professional opportunity inquiry. Collapsed by default:
+ * the original Contact section remains unaltered on LIVE. */
+body.ws-parity[data-ws-preview-only="true"] #contact .ws-opportunity-brief{
+ display:block;box-sizing:border-box;
+ width:min(calc(100% - 32px),1120px);
+ margin:clamp(20px,3vw,35px) auto 0;
+ padding:clamp(14px,2vw,24px);
+ border:1px solid color-mix(in srgb,var(--lime) 55%,transparent);
+ border-radius:18px;
+ background:color-mix(in srgb,var(--panel) 90%,var(--bg) 10%);
+ color:var(--ink);box-shadow:0 12px 30px #0002;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-heading{
+ cursor:pointer;font:750 clamp(.95rem,1.3vw,1.2rem)/1.5 var(--sans,system-ui);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-intro,
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-disclaimer{
+ font-size:.86rem;line-height:1.6;color:var(--muted);
+ margin:12px 0;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;margin:14px 0;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form label{
+ display:flex;flex-direction:column;gap:7px;
+ color:var(--ink);font-size:.83rem;line-height:1.45;font-weight:700;min-width:0;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form label:has(textarea){
+ grid-column:1 / -1;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form :is(select,input,textarea),
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-preview-label textarea{
+ box-sizing:border-box;width:100%;min-width:0;min-height:44px;
+ padding:10px 12px;border:1px solid color-mix(in srgb,var(--lime) 55%,transparent);
+ border-radius:9px;background:var(--panel);color:var(--ink);
+ font:500 .85rem/1.5 var(--sans,system-ui);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form textarea,
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-preview-label textarea{
+ resize:vertical;min-height:95px;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-actions{
+ display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-actions button{
+ cursor:pointer;min-height:44px;padding:9px 13px;
+ border-radius:9px;border:1px solid color-mix(in srgb,var(--lime) 65%,transparent);
+ color:var(--ink);background:var(--panel);
+ font:750 .82rem/1.4 var(--sans,system-ui);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-actions button:disabled{
+ opacity:.5;cursor:not-allowed;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-brief :is(summary,button,select,input,textarea):focus-visible{
+ outline:3px solid var(--lime);outline-offset:3px;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-status{
+ display:block;margin:12px 0;padding:9px 12px;
+ border-left:3px solid var(--lime);
+ background:color-mix(in srgb,var(--panel) 80%,var(--bg));
+ color:var(--ink);font-size:.84rem;line-height:1.5;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-preview-label{
+ display:block;font-size:.82rem;line-height:1.5;
+ color:var(--muted);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-preview-label textarea{
+ display:block;margin-top:7px;white-space:pre-wrap;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-preview-label textarea[hidden]{
+ display:none!important;
+}
+@media(max-width:700px){
+ body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form{
+  grid-template-columns:1fr;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form label:has(textarea){
+  grid-column:auto;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-actions button{
+  flex:1 1 100%;
+ }
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-brief,
+ body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-actions button,
+ body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-form :is(select,input,textarea),
+ body.ws-parity[data-ws-preview-only="true"] .ws-opportunity-preview-label textarea{
+  border:2px solid CanvasText;background:Canvas;color:CanvasText;
+ }
+}
