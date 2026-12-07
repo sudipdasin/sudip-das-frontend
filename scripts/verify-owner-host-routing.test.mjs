@@ -23,7 +23,7 @@ test('only the owner-designated Pages root is PREVIEW; custom domain is LIVE',()
  assert.equal(PREVIEW_HOST,'sudip-das-frontend.pages.dev');
  assert.equal(LIVE_HOST,'sudipdas.is-a.dev');
  assert.deepEqual([...HOSTS],['sudipdas.is-a.dev']);
- assert.equal(OWNER_ORIGIN,'https://webstudio-live.webstudio-admin.pages.dev');
+ assert.equal(OWNER_ORIGIN,'https://webstudio-v2.webstudio-admin.pages.dev');
 });
 test('Pages root renders approved preview candidate without touching production D1 or replacing native portfolio',async()=>{
  let liveCalls=0;
@@ -155,4 +155,43 @@ test('reject missing, duplicated or altered late inline preview bootstrap instea
   'window.PORTFOLIO_PREVIEW_MODE=false;',
   'window.PORTFOLIO_PREVIEW_MODE=false;window.PORTFOLIO_PREVIEW_MODE=false;'
  ),null),/PREVIEW_BOOTSTRAP_SOURCE_DRIFT/);
+});
+
+test('unified Theme Manager is the sole cross-origin live-status reader (GET and OPTIONS)',async()=>{
+ const liveDB={prepare(){return {bind(){return {first:async()=>({
+  release_id:'original',generation:2,changed_at_ms:1796597197025
+ })}}}}};
+ const env={WS_LIVE_DB:liveDB};
+ const statusURL=liveURL+'api/webstudio-live-status';
+ for(const method of ['GET','OPTIONS']){
+  const good=await liveStatus({request:new Request(statusURL,{method,
+   headers:{Origin:OWNER_ORIGIN}}),env});
+  assert.equal(good.status,method==='OPTIONS'?204:200);
+  assert.equal(good.headers.get('Access-Control-Allow-Origin'),OWNER_ORIGIN);
+  assert.equal(good.headers.get('Vary'),'Origin');
+ }
+ const oldOwner='https://webstudio-live.webstudio-admin.pages.dev';
+ for(const wrong of [oldOwner,'https://sudip-das-frontend.pages.dev',
+  'https://example.invalid']){
+  const denied=await liveStatus({request:new Request(statusURL,{
+   headers:{Origin:wrong}}),env});
+  assert.equal(denied.status,403,'retired or preview controller cannot read protected live status');
+  assert.equal(denied.headers.get('Access-Control-Allow-Origin'),null);
+  assert.equal((await denied.json()).error,'BAD_ORIGIN');
+ }
+ const preview=await liveStatus({request:new Request(previewURL+'api/webstudio-live-status',{
+  headers:{Origin:OWNER_ORIGIN}}),env});
+ assert.equal(preview.status,403,'the Pages preview is never a live-status endpoint');
+ assert.equal((await preview.json()).error,'NOT_LIVE');
+});
+test('visitor theme gallery validates canonical owner preview URL, never the removed branch alias',async()=>{
+ const library=await readFile(new URL('../personal-theme-library.js',import.meta.url),'utf8');
+ const canonical='https://sudip-das-frontend.pages.dev/';
+ const oldAlias='preview-personalweb.sudip-das-frontend.pages.dev';
+ assert.equal((library.match(/https:\/\/sudip-das-frontend\.pages\.dev\//g)||[]).length,2);
+ assert.ok(library.includes("currentPreview:'"+canonical+"'"));
+ assert.ok(library.includes("data.currentPreview!=='"+canonical+"'"));
+ assert.ok(!library.includes(oldAlias));
+ assert.ok(library.includes('...EXTRA.map(t=>t.id)'),
+  'gallery must consume exactly the staged native registry choices');
 });
