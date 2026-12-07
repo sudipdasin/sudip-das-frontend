@@ -446,8 +446,8 @@ test('production source preserved; new read-only Preview assets and accessibilit
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(index,/ws-preview-case-centre|personal-preview-source-cases-v1/);
- assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.5\.0/);
- assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.5\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.6\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.6\.0/);
  assert.match(css,/@media\(max-width:820px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/@media\(forced-colors:active\)/);
