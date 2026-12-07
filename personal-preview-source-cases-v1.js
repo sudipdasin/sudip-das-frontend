@@ -2,7 +2,7 @@
  * Human-curated source summaries, not fabricated benchmark/outcome claims.
  */
 import {CASE_STUDIES,CASE_SOURCE_DATE,buildCaseComparison,buildCaseShareText,
- caseAudienceLens,buildCaseMarkdownDossier}
+ caseAudienceLens,buildCaseMarkdownDossier,buildCaseComparisonCsv}
  from './shared/public-case-study-evidence.mjs';
 const body=document.body;
 if(location.hostname==='sudip-das-frontend.pages.dev'&&
@@ -80,13 +80,15 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   copy.id='ws-source-case-copy';copy.type='button';
   const download=create('button','','Export source comparison (JSON)');
   download.id='ws-source-case-export';download.type='button';
+  const csv=create('button','','Export evidence matrix (CSV)');
+  csv.id='ws-source-case-csv';csv.type='button';
   const markdown=create('button','','Download evidence dossier (.md)');
   markdown.id='ws-source-case-markdown';markdown.type='button';
   const clear=create('button','','Clear selection');
   clear.id='ws-source-case-clear';clear.type='button';
   const print=create('button','','Print / Save evidence as PDF');
   print.id='ws-source-case-print';print.type='button';
-  compareTools.append(compare,copy,download,markdown,print,clear);
+  compareTools.append(compare,copy,download,csv,markdown,print,clear);
   const comparison=create('section','ws-source-case-comparison');
   comparison.id='ws-source-case-comparison';
   comparison.setAttribute('aria-label','Side by side project evidence');
@@ -95,8 +97,13 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   comparisonTitle.tabIndex=-1;
   const comparisonItems=create('div','ws-source-case-comparison-grid');
   comparison.append(comparisonTitle,comparisonItems);
-  let verifiedView=false;
+  let verifiedView=false,copyEpoch=0;
+  // Any source selection / reader lens / search edit renders a previous
+  // async clipboard response stale, including a late permission rejection.
   function update(){
+   copyEpoch++;
+   const old=document.getElementById('ws-source-case-copy-fallback');
+   if(old){old.value='';old.hidden=true;}
    const size=selected.size;
    for(const [id,input]of checks){
     input.checked=selected.has(id);
@@ -105,6 +112,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    compare.disabled=size<2;
    copy.disabled=size===0;
    download.disabled=size===0;
+   csv.disabled=size===0;
    markdown.disabled=size===0;
    clear.disabled=size===0;
    compareStatus.textContent=size+
@@ -248,6 +256,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   });
   const currentIds=()=>CASE_STUDIES.filter(x=>selected.has(x.id)).map(x=>x.id);
   function showComparison(){
+   copyEpoch++;
    const ids=currentIds();
    if(ids.length<2)return;
    const data=buildCaseComparison(ids,role);
@@ -280,12 +289,14 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   });
   copy.addEventListener('click',async()=>{
    if(!selected.size)return;
-   const text=buildCaseShareText(currentIds(),role);
+   const text=buildCaseShareText(currentIds(),role),epoch=copyEpoch;
    try{
     if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
     await navigator.clipboard.writeText(text);
+    if(epoch!==copyEpoch)return;
     compareStatus.textContent='Copied public-source briefing. No tracking or submission.';
    }catch{
+    if(epoch!==copyEpoch)return;
     const fallback=document.getElementById('ws-source-case-copy-fallback');
     fallback.value=text;fallback.hidden=false;
     fallback.focus();fallback.select();
@@ -305,6 +316,20 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    }
    compareStatus.textContent='Downloaded a local source-only '+role+
     ' dossier. No data was uploaded or submitted.';
+  });
+  csv.addEventListener('click',()=>{
+   if(!selected.size)return;
+   const text=buildCaseComparisonCsv(currentIds(),role);
+   const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
+   const url=URL.createObjectURL(blob);
+   const a=create('a');a.href=url;
+   a.download='public-project-source-comparison-'+role+'.csv';
+   a.rel='noopener';document.body.append(a);
+   try{a.click()}finally{
+    a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   }
+   compareStatus.textContent='Downloaded a local '+role+
+    ' CSV source matrix, not a performance or release certificate.';
   });
   download.addEventListener('click',()=>{
    if(!selected.size)return;
