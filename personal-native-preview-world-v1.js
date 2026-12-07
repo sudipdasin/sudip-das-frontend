@@ -25,13 +25,14 @@
  function sync(){
   reset();
   if(!active())return;
-  if(world==='scene'){
-   body.dataset.wsPreviewWorldStatus='default-scene';
-   return;
+  const actualWorld=world==='scene'?THEMES[theme][0]:world;
+  if(!THEMES[theme].includes(actualWorld)){
+   body.dataset.wsPreviewWorldStatus='unavailable';return;
   }
   const token=serial;
-  // Only a fixed first-party SVG already extracted from the original package.
-  const url='/webstudio/native-preview-worlds/'+theme+'/'+world+'.svg';
+  // "scene" resolves to the FIRST original theme world, never a blank stage.
+  // Only a fixed first-party SVG extracted from the original package.
+  const url='/webstudio/native-preview-worlds/'+theme+'/'+actualWorld+'.svg';
   body.dataset.wsPreviewWorldStatus='loading';
   const img=new Image();
   img.decoding='async';
