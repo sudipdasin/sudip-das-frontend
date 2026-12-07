@@ -1,0 +1,99 @@
+/* PREVIEW HOST ONLY. Original index.html and LIVE theme controls are not changed.
+ * The personal screenshot exposed 3 independent filter/status panels for the
+ * same four projects. Keep the real native search/filter/sort/count controls,
+ * suppress only the two duplicate presentation layers on preview.
+ */
+body.ws-parity[data-ws-preview-only="true"] #projects .ws29-project-summary,
+body.ws-parity[data-ws-preview-only="true"] #projects .ws30-project-pathways{
+ display:none!important;
+}
+body.ws-parity[data-ws-preview-only="true"] #projects .project-discovery{
+ align-items:end;
+ row-gap:clamp(8px,1.25vw,16px);
+}
+body.ws-parity[data-ws-preview-only="true"] #projects .project-discovery-status{
+ flex-basis:100%;
+ margin-block:5px 0!important;
+ font-size:.8rem;
+ line-height:1.45;
+}
+body.ws-parity[data-ws-preview-only="true"] #projects .project-filter-reset:disabled{
+ opacity:.54;
+ cursor:default;
+}
+/* A compact gallery navigation strip belongs to PREVIEW only, never LIVE.
+ * It distinguishes the one D1-staged homepage theme from ten immutable
+ * original standalone WebStudio design packages. */
+body.ws-parity[data-ws-preview-only="true"] main#top>.ws-preview-gallery-banner{
+ box-sizing:border-box;
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px 22px;
+ width:min(100% - 40px,1500px);
+ margin:clamp(14px,2vw,25px) auto 0;
+ padding:12px clamp(14px,2vw,23px);
+ border:1px solid color-mix(in srgb,var(--lime) 43%,transparent);
+ border-radius:14px;
+ background:color-mix(in srgb,var(--panel) 83%,var(--bg) 17%);
+ box-shadow:0 8px 24px #0002;
+ color:var(--ink);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-copy{
+ display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center;
+ min-width:0;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-copy strong{
+ font:750 clamp(.83rem,1vw,.95rem)/1.4 var(--sans,system-ui);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-copy small{
+ color:var(--muted);font-size:.76rem;line-height:1.5;
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-banner>a{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:42px;padding:9px 15px;border-radius:10px;
+ text-decoration:none;text-align:center;
+ border:1px solid color-mix(in srgb,var(--lime) 65%,transparent);
+ color:var(--ink);
+ font-size:.82rem;font-weight:750;
+ background:color-mix(in srgb,var(--lime) 14%,transparent);
+}
+body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-banner>a:hover{
+ background:color-mix(in srgb,var(--lime) 24%,transparent);
+}
+/* Velvet screenshot: inherited legacy discovery border, project backdrop
+ * and half-height cyan edge were from incompatible base theme layers. */
+body.ws-parity[data-ws-preview-only="true"][data-theme="velvet-singularity"] #projects{
+ background:linear-gradient(180deg,#1b061f,#251127 54%,#18071d)!important;
+}
+body.ws-parity[data-ws-preview-only="true"][data-theme="velvet-singularity"] #projects .project-discovery{
+ border:1px solid #ff6a9a78!important;
+ background:linear-gradient(130deg,#30122c,#1f0c25)!important;
+ border-radius:20px!important;
+}
+body.ws-parity[data-ws-preview-only="true"][data-theme="velvet-singularity"] #projects .project-discovery :is(input,select){
+ border-color:#ff6a9a73!important;
+ color:#fff2e9!important;
+ background:#3b1732!important;
+}
+body.ws-parity[data-ws-preview-only="true"][data-theme="velvet-singularity"] #projects .project-discovery :is(input,select):focus-visible{
+ outline:3px solid #ff6a9a!important;outline-offset:2px;
+}
+@media(max-width:760px){
+ body.ws-parity[data-ws-preview-only="true"] main#top>.ws-preview-gallery-banner{
+  flex-direction:column;align-items:stretch;width:calc(100% - 28px);
+  margin-top:12px;padding:13px;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-copy{
+  flex-direction:column;align-items:start;gap:4px;
+ }
+ body.ws-parity[data-ws-preview-only="true"] #projects .project-discovery{
+  gap:10px!important;
+ }
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-preview-only="true"] main#top>.ws-preview-gallery-banner{
+  border:1px solid CanvasText;background:Canvas;color:CanvasText;
+ }
+}

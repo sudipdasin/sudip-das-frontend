@@ -58,9 +58,20 @@ export function renderOwnerPreview(html,chosen=null){
    ' data-ws-preview-motion="'+bundle.motion+'"'+
    ' data-ws-preview-world="'+bundle.backgroundId+'"';
  }
+ // A separate preview-host-only showroom exposes all ten original complete
+ // packages for read-only inspection. It does NOT create extra D1 staged
+ // releases or grant any of them LIVE publication authority.
+ const galleryStatus=chosen===null?'No homepage theme staged':
+  'Homepage stage: '+chosen.themeId.split('-').map(x=>
+   x.charAt(0).toUpperCase()+x.slice(1)).join(' ');
+ const galleryBanner='<nav class="ws-preview-gallery-banner" aria-label="Original WebStudio theme previews">'+
+  '<span class="ws-preview-gallery-copy"><strong>10 complete WebStudio designs</strong>'+
+  '<small>Original standalone previews · '+galleryStatus+'</small></span>'+
+  '<a href="/preview-themes">View all 10 original themes ↗</a></nav>';
  // Register this environment BEFORE the original deferred native theme JS.
  // It prevents visitor/request forms from dispatching production requests.
  const previewHead='<script>'+previewAssignment+'</script>'+
+  '<link rel="stylesheet" href="/personal-preview-gallery-link-v1.css?v=1.0.0">'+
   (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.2.0">'+
    '<script defer src="/personal-native-preview-effects-v1.js"></script>')+'</head>';
  // Only the verified staged preview HTML selects the updated first-party
@@ -68,16 +79,17 @@ export function renderOwnerPreview(html,chosen=null){
  // running old cached Neon-fallback scripts after a Cloudflare Pages deploy.
  // The production index and approved homepage are not modified.
  const nativeScriptRefs=[
-  ['webstudio-engine-mesh-v328.js?v=3.62.1','webstudio-engine-mesh-v328.js?v=3.74.0'],
-  ['hero-display-engine-v327.js?v=3.62.1','hero-display-engine-v327.js?v=3.74.0'],
-  ['webstudio-five-engine-v329.js?v=3.62.1','webstudio-five-engine-v329.js?v=3.74.0'],
-  ['webstudio-experience-v330.js?v=3.62.1','webstudio-experience-v330.js?v=3.74.0']
+  ['webstudio-engine-mesh-v328.js?v=3.62.1','webstudio-engine-mesh-v328.js?v=3.75.0'],
+  ['hero-display-engine-v327.js?v=3.62.1','hero-display-engine-v327.js?v=3.75.0'],
+  ['webstudio-five-engine-v329.js?v=3.62.1','webstudio-five-engine-v329.js?v=3.75.0'],
+  ['webstudio-experience-v330.js?v=3.62.1','webstudio-experience-v330.js?v=3.75.0']
  ];
  if(chosen!==null&&nativeScriptRefs.some(([oldName])=>!html.includes(oldName)))
   throw Error('NATIVE_PREVIEW_SCRIPT_REFERENCE_DRIFT');
  let previewHtml=html.replace('</head>',previewHead)
   .replace(original,original.slice(0,-1)+attrs+'>')
-  .replace(sourcePreviewAssignment,previewAssignment);
+  .replace(sourcePreviewAssignment,previewAssignment)
+  .replace('<main id="top">','<main id="top">'+galleryBanner);
  if(chosen!==null){
   for(const [before,after] of nativeScriptRefs)
    previewHtml=previewHtml.replace(before,after);
