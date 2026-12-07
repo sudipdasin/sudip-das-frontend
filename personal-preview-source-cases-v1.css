@@ -372,3 +372,7 @@ body.ws-parity[data-ws-preview-only="true"] #ws-source-case-csv:focus-visible{
   outline:3px solid Highlight!important;
  }
 }
+
+/* Immutable reviewed-commit links wrap cleanly even on narrow mobile screens. */
+body.ws-parity[data-ws-preview-only="true"] .ws-source-case-links a{overflow-wrap:anywhere;word-break:normal;}
+@media(forced-colors:active){body.ws-parity[data-ws-preview-only="true"] .ws-source-case-links a:focus-visible{outline:3px solid Highlight!important;}}
