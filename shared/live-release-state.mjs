@@ -167,7 +167,8 @@ export function renderNativePortfolio(html,themeId,bundle=null){
  const sceneHead=chosen?
   '<link rel="stylesheet" href="/personal-native-live-effects-v1.css?v=1.0.0">'+
   '<script defer src="/personal-native-live-world-v1.js?v=1.0.0"></script>'+
-  '<script defer src="/personal-native-live-effects-v1.js?v=1.0.0"></script>':'';
+  '<script defer src="/personal-native-live-effects-v1.js?v=1.0.0"></script>'+
+  '<script defer src="/personal-live-default-theme-v1.js?v=1.0.0"></script>':'';
  const designHead=chosen?.design?renderPersonalDesignHead(chosen.design,themeId):'';
  const head=sceneHead+designHead;
  return head?rendered.replace('</head>',head+'</head>'):rendered;
