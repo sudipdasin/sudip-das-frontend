@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext,Script} from 'node:vm';
 import {CASE_SOURCE_DATE,CASE_COMMIT_PIN_DATE,CASE_STUDIES,validateCaseSource,immutableReadmeUrl,
  selectCaseStudies,buildCaseComparison,buildCaseShareText,caseAudienceLens,
- buildCaseMarkdownDossier,buildCaseComparisonCsv}
+ buildCaseMarkdownDossier,buildCaseComparisonCsv,buildCaseVerificationPlan,buildCaseVerificationMarkdown}
  from '../shared/public-case-study-evidence.mjs';
 
 test('four public README snapshot dossiers have strict provenance and honest limits',()=>{
@@ -120,7 +120,7 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  runInNewContext(execution,{document:doc,window,navigator,
   location:{hostname:host},Event:class{constructor(type){this.type=type}},
   CASE_STUDIES,CASE_SOURCE_DATE,CASE_COMMIT_PIN_DATE,immutableReadmeUrl,caseAudienceLens,buildCaseComparison,
-  buildCaseShareText,buildCaseMarkdownDossier,buildCaseComparisonCsv,Blob,URL,setTimeout:fn=>fn()});
+  buildCaseShareText,buildCaseMarkdownDossier,buildCaseComparisonCsv,buildCaseVerificationMarkdown,Blob,URL,setTimeout:fn=>fn()});
  return {nodes,added,clipboard,prints,editor,picker,kind,repoCards,doc,downloads,blobs,
   find:id=>nodes.find(x=>x.id===id),
   role:id=>nodes.find(x=>x.dataset.audience===id)};
@@ -446,8 +446,8 @@ test('production source preserved; new read-only Preview assets and accessibilit
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(index,/ws-preview-case-centre|personal-preview-source-cases-v1/);
- assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.5\.0/);
- assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.5\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.6\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.6\.0/);
  assert.match(css,/@media\(max-width:820px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/@media\(forced-colors:active\)/);
@@ -459,4 +459,52 @@ test('production source preserved; new read-only Preview assets and accessibilit
  assert.match(css,/\.ws-case-search-empty\[hidden\]/);
  assert.match(gate,/verify-preview-source-cases\.test\.mjs/);
  assert.doesNotMatch(script,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|eval\(/);
+});
+
+test('reviewer verification plan pins immutable sources and never forges test completion',()=>{
+ for(const audience of ['hiring','client','contributor']){
+  const plan=buildCaseVerificationPlan(['linwin','ivivid'],audience);
+  assert.equal(plan.schema,'portfolio-public-verification-plan/1');
+  assert.equal(plan.status,'NOT_PERFORMED');
+  assert.equal(plan.projects.length,2);
+  assert.equal(plan.visitorDataSaved,false);
+  assert.equal(plan.independentRuntimeVerified,false);
+  assert.equal(plan.ownerVisualAccepted,false);
+  assert.equal(plan.releaseReadinessCertified,false);
+  assert.equal(plan.commercialOutcomesVerified,false);
+  for(const [i,p]of plan.projects.entries()){
+   assert.equal(p.immutableReviewedReadme,immutableReadmeUrl(CASE_STUDIES[i]));
+   assert.equal(p.reviewedCommit,CASE_STUDIES[i].readmeCommit);
+   assert.equal(p.reviewedReadmeBlob,CASE_STUDIES[i].readmeBlob);
+   assert.equal(p.verifiedCurrentMain,false);
+   assert.equal(p.checks.length,6);
+   assert.ok(p.checks.every(c=>c.status==='NOT_PERFORMED'));
+  }
+  const md=buildCaseVerificationMarkdown(['linwin','ivivid'],audience);
+  assert.match(md,/Immutable reviewed README:/);
+  assert.match(md,/NOT PERFORMED/);
+  assert.match(md,/\- \[ \] Independently build or run the project/);
+  assert.match(md,/\- \[ \] Check keyboard access/);
+  assert.ok(md.includes(CASE_STUDIES[0].readmeCommit));
+ }
+ for(const bad of [[],['linwin','linwin'],['nonexistent'],
+ ['linwin','ivivid','syspulse','animation-studio']])
+  assert.throws(()=>buildCaseVerificationPlan(bad,'hiring'));
+ assert.throws(()=>buildCaseVerificationMarkdown(['linwin'],'unknown'));
+});
+test('verification checklist UI remains source-only, role-aware and requires visitor selection/click',()=>{
+ const f=fixture();
+ const button=f.find('ws-source-case-verification-plan');
+ assert.ok(button);assert.equal(button.disabled,true);
+ const box=f.nodes.find(x=>x.tag==='input'&&x.attributes['aria-label']==='Compare LinWin');
+ box.checked=true;box.handlers.change();
+ assert.equal(button.disabled,false);
+ f.role('client').click();button.click();
+ assert.equal(f.downloads.length,1);
+ assert.equal(f.downloads[0].download,'public-project-verification-checklist-client.md');
+ const content=f.blobs[0].parts.join('');
+ assert.match(content,/NOT PERFORMED/);
+ assert.ok(content.includes(CASE_STUDIES[0].readmeCommit));
+ f.find('ws-source-case-clear').click();
+ assert.equal(button.disabled,true);
 });

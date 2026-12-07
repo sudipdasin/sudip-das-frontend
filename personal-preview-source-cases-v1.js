@@ -2,7 +2,7 @@
  * Human-curated source summaries, not fabricated benchmark/outcome claims.
  */
 import {CASE_STUDIES,CASE_SOURCE_DATE,CASE_COMMIT_PIN_DATE,immutableReadmeUrl,buildCaseComparison,buildCaseShareText,
- caseAudienceLens,buildCaseMarkdownDossier,buildCaseComparisonCsv}
+ caseAudienceLens,buildCaseMarkdownDossier,buildCaseComparisonCsv,buildCaseVerificationMarkdown}
  from './shared/public-case-study-evidence.mjs';
 const body=document.body;
 if(location.hostname==='sudip-das-frontend.pages.dev'&&
@@ -84,11 +84,13 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   csv.id='ws-source-case-csv';csv.type='button';
   const markdown=create('button','','Download evidence dossier (.md)');
   markdown.id='ws-source-case-markdown';markdown.type='button';
+  const reviewPlan=create('button','','Download independent verification checklist');
+  reviewPlan.id='ws-source-case-verification-plan';reviewPlan.type='button';
   const clear=create('button','','Clear selection');
   clear.id='ws-source-case-clear';clear.type='button';
   const print=create('button','','Print / Save evidence as PDF');
   print.id='ws-source-case-print';print.type='button';
-  compareTools.append(compare,copy,download,csv,markdown,print,clear);
+  compareTools.append(compare,copy,download,csv,markdown,reviewPlan,print,clear);
   const comparison=create('section','ws-source-case-comparison');
   comparison.id='ws-source-case-comparison';
   comparison.setAttribute('aria-label','Side by side project evidence');
@@ -114,6 +116,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    download.disabled=size===0;
    csv.disabled=size===0;
    markdown.disabled=size===0;
+   reviewPlan.disabled=size===0;
    clear.disabled=size===0;
    compareStatus.textContent=size+
     ' of 3 selected. '+(size<2?'Choose at least two to compare side by side.':
@@ -319,6 +322,17 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
    }
    compareStatus.textContent='Downloaded a local source-only '+role+
     ' dossier. No data was uploaded or submitted.';
+  });
+  reviewPlan.addEventListener('click',()=>{
+   if(!selected.size)return;
+   const text=buildCaseVerificationMarkdown(currentIds(),role);
+   const blob=new Blob([text],{type:'text/markdown;charset=utf-8'});
+   const url=URL.createObjectURL(blob);
+   const a=create('a');a.href=url;
+   a.download='public-project-verification-checklist-'+role+'.md';
+   a.rel='noopener';document.body.append(a);
+   try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+   compareStatus.textContent='Downloaded an independent review checklist. All tasks remain NOT PERFORMED; no site testing or submission occurred.';
   });
   csv.addEventListener('click',()=>{
    if(!selected.size)return;
