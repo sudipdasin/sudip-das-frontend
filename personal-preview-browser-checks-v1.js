@@ -76,16 +76,49 @@
    Boolean(document.getElementById('ws-tour-start')&&
     document.getElementById('ws-shortlist-clear')),
    'Original tour or shortlist controls have not been created.');
+  // Visitor-facing accessibility and conversion pathways must remain useful
+  // after styling changes. This is a read-only DOM contract, not a click test.
+  const navAnchors=[...document.querySelectorAll('.navlinks a[href^="#"]')];
+  const invalidAnchors=navAnchors.filter(a=>{
+   const href=a.getAttribute?.('href')||'';
+   return !/^#[a-z][a-z0-9-]*$/.test(href)||
+    !document.getElementById(href.slice(1));
+  });
+  add('Original section navigation reaches real content',
+   navAnchors.length>=4&&invalidAnchors.length===0,
+   'A visible section link has no matching target, or main navigation was removed.');
+  const contact=document.getElementById('contact');
+  const email=document.querySelector('a[href^="mailto:"]');
+  const emailHref=email?.getAttribute?.('href')||'';
+  add('Hiring and client email contact remains reachable',
+   Boolean(contact&&/^mailto:[^@\s?]+@[^@\s?]+\.[^@\s?]+(?:\?.*)?$/.test(emailHref)),
+   'The public contact section or functional email enquiry link is missing.');
+  const portrait=document.querySelector('.core img');
+  const alt=portrait?.getAttribute?.('alt')||'';
+  add('Professional portrait includes descriptive alternative text',
+   Boolean(portrait&&alt.trim().length>=12),
+   'The original hero portrait or its accessible description is missing.');
+  if(portrait&&portrait.complete===true)
+   add('Portrait image decoded or available',
+    Number(portrait.naturalWidth)>0,
+    'The loaded portrait reports zero natural width.');
+  else add('Portrait still loading',false,
+   'The browser has not yet confirmed the original portrait image.', 'warning');
+
   if(staged){
    const world=document.getElementById('ws-native-preview-world');
    const artUrl=world?.style?.backgroundImage||'';
-   const firstParty=typeof artUrl==='string'&&
-    artUrl.includes('/webstudio/native-preview-worlds/'+selected+'/')&&
-    /\.svg(?=["')]|$)/.test(artUrl)&&
-    !artUrl.includes('javascript:')&&!artUrl.includes('http:');
+   // Require a ROOT-RELATIVE path only: an HTTPS adversarial URL can
+   // contain the same /webstudio/... substring and must never count as
+   // the genuine first-party visual world.
+   const worldMatch=typeof artUrl==='string'?
+    /^url\(["']?(\/webstudio\/native-preview-worlds\/([a-z][a-z0-9-]+)\/([a-z][a-z0-9-]+)\.svg)["']?\)$/.exec(artUrl):null;
+   const runtimeWorld=window.WebStudioNativePreviewWorld;
+   const firstParty=Boolean(worldMatch&&worldMatch[2]===selected&&
+    runtimeWorld?.theme===selected&&runtimeWorld?.world===body.dataset.wsPreviewWorld);
    add('Reviewed first-party SVG world loaded',
     body.dataset.wsPreviewWorldStatus==='applied'&&Boolean(world)&&firstParty&&
-    window.WebStudioNativePreviewWorld?.active?.()===true,
+    runtimeWorld?.active?.()===true,
     'Original SVG did not load or the applied world does not come from its vetted theme asset path.');
    const configured=body.dataset.wsPreviewShader;
    const state=body.dataset.wsPreviewShaderStatus;
