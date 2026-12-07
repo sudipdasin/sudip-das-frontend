@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext,Script} from 'node:vm';
-import {CASE_SOURCE_DATE,CASE_STUDIES,validateCaseSource,
+import {CASE_SOURCE_DATE,CASE_COMMIT_PIN_DATE,CASE_STUDIES,validateCaseSource,immutableReadmeUrl,
  selectCaseStudies,buildCaseComparison,buildCaseShareText,caseAudienceLens,
  buildCaseMarkdownDossier,buildCaseComparisonCsv}
  from '../shared/public-case-study-evidence.mjs';
@@ -16,6 +16,8 @@ test('four public README snapshot dossiers have strict provenance and honest lim
   assert.match(x.source,/^https:\/\/github\.com\/sudipdasin\//);
   assert.match(x.readme,/\/blob\/main\/README\.md$/);
   assert.match(x.readmeBlob,/^[0-9a-f]{40}$/);
+  assert.match(x.readmeCommit,/^[0-9a-f]{40}$/);
+  assert.equal(immutableReadmeUrl(x),x.source+'/blob/'+x.readmeCommit+'/README.md');
   assert.ok(x.limitation.length>30);
   assert.ok(x.evidence.length>40);
   assert.ok(x.approach.length>40);
@@ -37,6 +39,8 @@ test('case-source validator rejects off-origin, forged, credentialed, mismatched
   {...x,name:'<script>alert(1)</script>'},
   {...x,phase:'OK\nINJECTED'},
   {...x,readmeBlob:'f'.repeat(63)},
+  {...x,readmeCommit:'e'.repeat(40)},
+  {...x,readmeCommit:'INVALID'},
   {...x,trackingKey:'private'},
   {...x,audiences:['hiring','client','client']}
  ])assert.throws(()=>validateCaseSource(data));
@@ -54,6 +58,8 @@ test('at most three unique public projects can be compared without inventing acc
  assert.equal(r.liveReleaseCertified,false);
  assert.equal(r.projects[0].name,'LinWin');
  assert.ok(r.projects[1].repo.includes('sudipdasin/ivivid'));
+ assert.equal(r.projects[1].snapshotGitCommit,CASE_STUDIES[1].readmeCommit);
+ assert.equal(r.projects[1].immutableReadme,immutableReadmeUrl(CASE_STUDIES[1]));
  assert.match(buildCaseShareText(ids),/Known limits: /);
  for(const bad of [[],['linwin','linwin'],['linwin','ivivid','syspulse','animation-studio'],
   ['nonexistent']])assert.throws(()=>selectCaseStudies(bad));
@@ -113,12 +119,24 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  class Blob{constructor(parts,options){this.parts=parts;this.type=options.type}}
  runInNewContext(execution,{document:doc,window,navigator,
   location:{hostname:host},Event:class{constructor(type){this.type=type}},
-  CASE_STUDIES,CASE_SOURCE_DATE,caseAudienceLens,buildCaseComparison,
+  CASE_STUDIES,CASE_SOURCE_DATE,CASE_COMMIT_PIN_DATE,immutableReadmeUrl,caseAudienceLens,buildCaseComparison,
   buildCaseShareText,buildCaseMarkdownDossier,buildCaseComparisonCsv,Blob,URL,setTimeout:fn=>fn()});
  return {nodes,added,clipboard,prints,editor,picker,kind,repoCards,doc,downloads,blobs,
   find:id=>nodes.find(x=>x.id===id),
   role:id=>nodes.find(x=>x.dataset.audience===id)};
 }
+test('immutable README proof links enforce exact Git commit identities',()=>{
+ const pins={linwin:'75e365d9e53da99079ef0890a3ea7cc4c4d748d2',
+ ivivid:'ee73829d5c63a53dba858c5cfdfbbe793863dae2',
+ syspulse:'0bdeaf375735aee5d453f46d3e1fd72371ed7619',
+ 'animation-studio':'e9775a63788a30531a691a2e73d12fb14a00a97d'};
+ assert.equal(CASE_COMMIT_PIN_DATE,'2026-12-08');
+ for(const entry of CASE_STUDIES){
+  assert.equal(entry.readmeCommit,pins[entry.id]);
+  assert.equal(immutableReadmeUrl(entry),
+   entry.source+'/blob/'+pins[entry.id]+'/README.md');
+ }
+});
 test('source evidence centre is strictly absent from LIVE, foreign hosts, or unstaged Preview',()=>{
  for(const opts of [
   {host:'sudipdas.is-a.dev'},{host:'attacker.invalid'},
@@ -138,6 +156,8 @@ test('public case cards appear only for actual published project links and inclu
  assert.equal(f.nodes.filter(n=>n.id.startsWith('ws-source-evidence-')).length,4);
  assert.equal(f.nodes.filter(n=>n.className==='ws-source-case-jump').length,4);
  assert.equal(f.nodes.filter(n=>n.className==='ws-source-case-provenance').length,4);
+ assert.equal(f.nodes.filter(n=>n.tag==='a'&&n.textContent==='Reviewed README · immutable').length,4);
+ assert.ok(f.nodes.some(n=>n.tag==='a'&&n.href===immutableReadmeUrl(CASE_STUDIES[0])));
  assert.equal(f.nodes.filter(n=>n.className==='ws-source-case-fact').length,16);
  const missing=fixture({missingRepo:true});
  assert.equal(missing.nodes.filter(n=>n.id.startsWith('ws-source-evidence-')).length,3);
@@ -313,6 +333,9 @@ test('audience Markdown dossiers use immutable approved sources and reject forge
   const result=buildCaseMarkdownDossier(['linwin','ivivid'],audience);
   assert.match(result,/^# Public project evidence — /);
   assert.match(result,/README Git blob SHA:/);
+  assert.match(result,/Reviewed commit SHA:/);
+  assert.match(result,/Immutable README at reviewed commit:/);
+  assert.ok(result.includes(immutableReadmeUrl(CASE_STUDIES[0])));
   assert.match(result,/Wayland/);
   assert.match(result,/github\.com\/sudipdasin\/LinWin/);
   assert.match(result,/2026-12-07/);
@@ -351,6 +374,9 @@ test('CSV source matrix is human-readable, fixed-schema and contains explicit no
  assert.ok(csv.includes('"LinWin"'));
  assert.ok(csv.includes("https://github.com/sudipdasin/tux-steward"));
  assert.ok(csv.includes('"no","no"'));
+ assert.ok(csv.includes('"Immutable README"'));
+ assert.ok(csv.includes('"Git commit SHA"'));
+ assert.ok(csv.includes(immutableReadmeUrl(CASE_STUDIES[0])));
  assert.ok(csv.endsWith('\r\n'));
  assert.equal(csv.trimEnd().split('\r\n').length,3);
  assert.throws(()=>buildCaseComparisonCsv([]));
@@ -371,6 +397,7 @@ test('CSV download is visitor-initiated, role-specific, memory-only and includes
  const exported=f.blobs[0].parts.join('');
  assert.ok(exported.includes('"client","LinWin"'));
  assert.ok(exported.includes(CASE_STUDIES[0].readmeBlob));
+ assert.ok(exported.includes(CASE_STUDIES[0].readmeCommit));
  assert.ok(exported.includes('"no","no"'));
  assert.match(f.find('ws-source-case-status').textContent,/not a performance or release certificate/);
 });
@@ -419,8 +446,8 @@ test('production source preserved; new read-only Preview assets and accessibilit
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(index,/ws-preview-case-centre|personal-preview-source-cases-v1/);
- assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.4\.0/);
- assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.4\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.5\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.5\.0/);
  assert.match(css,/@media\(max-width:820px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/@media\(forced-colors:active\)/);
