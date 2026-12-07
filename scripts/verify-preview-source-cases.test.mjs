@@ -279,14 +279,17 @@ test('read-only search filters only validated public evidence and never stores t
  assert.equal(visible.length,1);
  assert.equal(visible[0].id,'ws-source-evidence-linwin');
  assert.equal(f.find('ws-source-case-search-status').textContent.startsWith('1 of 4'),true);
+ assert.equal(f.find('ws-source-case-no-match').hidden,true);
  assert.equal(f.find('ws-source-case-search-reset').disabled,false);
  search.value='NoMatchingEvidence';search.handlers.input();
  assert.equal(f.nodes.filter(x=>x.className==='ws-source-case-card'&&!x.hidden).length,0);
  assert.equal(f.find('ws-source-case-search-status').textContent.startsWith('0 of 4'),true);
+ assert.equal(f.find('ws-source-case-no-match').hidden,false);
  f.find('ws-source-case-search-reset').click();
  assert.equal(search.value,'');
  assert.equal(f.nodes.filter(x=>x.className==='ws-source-case-card'&&!x.hidden).length,4);
  assert.equal(f.find('ws-source-case-search-reset').disabled,true);
+ assert.equal(f.find('ws-source-case-no-match').hidden,true);
 });
 test('search drops hidden selections and destroys stale comparison on the same interaction',()=>{
  const f=fixture();
@@ -346,8 +349,8 @@ test('production source preserved; new read-only Preview assets and accessibilit
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(index,/ws-preview-case-centre|personal-preview-source-cases-v1/);
- assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.2\.0/);
- assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.2\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.3\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.3\.0/);
  assert.match(css,/@media\(max-width:820px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/@media\(forced-colors:active\)/);
@@ -355,6 +358,8 @@ test('production source preserved; new read-only Preview assets and accessibilit
  assert.match(css,/ws-source-case-discuss/);
  assert.match(css,/\.ws-source-case-card\[hidden\]/);
  assert.match(css,/ws-case-explorer/);
+ assert.match(css,/\.ws-source-case-card\[hidden\]\{\s*display:none!important/);
+ assert.match(css,/\.ws-case-search-empty\[hidden\]/);
  assert.match(gate,/verify-preview-source-cases\.test\.mjs/);
  assert.doesNotMatch(script,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|eval\(/);
 });
