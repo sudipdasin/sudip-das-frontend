@@ -6,6 +6,7 @@
  */
 import {validatePersonalBundle,defaultPersonalBundle} from './personal-release-contract.mjs';
 import {assertNativeShell,NATIVE_LAYOUT_IDS} from './live-release-state.mjs';
+import {renderPersonalDesignHead} from './personal-design-bridge.mjs';
 export const PREVIEW_HOST='sudip-das-frontend.pages.dev';
 export const LIVE_HOST='sudipdas.is-a.dev';
 export const PREVIEW_SCOPE='webstudio:owner:preview';
@@ -80,7 +81,8 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
   '</nav>';
  // Register this environment BEFORE the original deferred native theme JS.
  // It prevents visitor/request forms from dispatching production requests.
- const previewHead='<script>'+previewAssignment+'</script>'+
+ const designHead=chosen?.bundle?.design?renderPersonalDesignHead(chosen.bundle.design,chosen.themeId):'';
+ const previewHead=designHead+'<script>'+previewAssignment+'</script>'+
   '<link rel="stylesheet" href="/personal-preview-gallery-link-v1.css?v=1.1.0">'+
   (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.3.0">'+
    '<script defer src="/personal-native-preview-world-v1.js?v=1.0.0"></script>'+

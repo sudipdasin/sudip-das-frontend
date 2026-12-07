@@ -1,0 +1,127 @@
+/* Strictly LIVE-approved stage preset layer; original seven themes and live shell untouched. */
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-preview-effect="glow"] .hero-art{
+ filter:drop-shadow(0 0 32px color-mix(in srgb,var(--lime) 38%,transparent));
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-preview-effect="glow"] .core{
+ box-shadow:0 0 68px color-mix(in srgb,var(--lime) 34%,transparent),0 20px 50px #0004;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-ws-preview-effect="gradient"] .hero{
+ background:radial-gradient(ellipse at 75% 45%,color-mix(in srgb,var(--lime) 14%,transparent),transparent 67%);
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .hero{
+ position:relative;isolation:isolate;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .hero > :not(#ws-native-preview-shader):not(#ws-native-preview-world){
+ position:relative;z-index:2;
+}
+/* The selected original WebStudio world is decorative, noninteractive.
+ * Canvas effects remain ABOVE it; all original portfolio controls and content
+ * remain above both. No stand-alone document replaces the real site.
+ */
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .hero > #ws-native-preview-world{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ display:block;width:100%;height:100%;min-height:100%;
+ pointer-events:none!important;user-select:none;
+ background-position:center;background-repeat:no-repeat;background-size:cover;
+ border-radius:inherit;opacity:.28;
+ mix-blend-mode:screen;
+ -webkit-mask-image:linear-gradient(90deg,#0009,#000e 50%,#0009);
+ mask-image:linear-gradient(90deg,#0009,#000e 50%,#0009);
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-theme="prism-tide"] .hero > #ws-native-preview-world,
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"][data-theme="chrono-bloom"] .hero > #ws-native-preview-world{
+ opacity:.18;mix-blend-mode:multiply;
+}
+@media(max-width:640px){
+ body.ws-parity[data-ws-live-native-approved="true"] .hero > #ws-native-preview-world{opacity:.17}
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-live-native-approved="true"] .hero > #ws-native-preview-world{display:none!important}
+}
+body.ws-parity[data-ws-live-native-approved="true"] #ws-native-preview-shader{
+ position:absolute;inset:0;z-index:1;width:100%;height:100%;
+ pointer-events:none;opacity:.23;mix-blend-mode:screen;
+}
+@media(max-width:640px){
+ body.ws-parity[data-ws-live-native-approved="true"] #ws-native-preview-shader{opacity:.12}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-ws-live-native-approved="true"] #ws-native-preview-shader{opacity:.1}
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-live-native-approved="true"] #ws-native-preview-shader{display:none}
+}
+
+/* LIVE-approved screenshot acceptance repair, 2026-12-07.
+ * The legacy short-viewport "fit" engine compresses a taller signature
+ * panel and the following skills ticker into one fold. A real portfolio
+ * must scroll naturally instead of hiding usable hero content behind it.
+ * Scope only the selected owner-staged theme on the preview hostname;
+ * never alter the original LIVE shell or seven original visitor themes.
+ */
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] main#top > .hero.hd-hero{
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ box-sizing:border-box;
+ align-items:center!important;
+ padding-block:clamp(28px,3vw,56px) clamp(38px,4vw,68px)!important;
+ row-gap:clamp(20px,2.4vw,42px)!important;
+ overflow:visible!important;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] main#top > .hero.hd-hero > .hero-text{
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ max-height:none!important;
+ overflow:visible!important;
+ align-self:center!important;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] main#top > .ticker{
+ position:relative!important;
+ clear:both;
+ z-index:1;
+ margin-block-start:clamp(14px,1.8vw,28px)!important;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .ticker-window{
+ overflow:visible!important;
+ -webkit-mask-image:none!important;
+ mask-image:none!important;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .ticker-in{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ animation:none!important;
+ transform:none!important;
+ will-change:auto!important;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .ticker-group:first-child{
+ display:flex!important;
+ width:100%!important;
+ min-width:0!important;
+ flex-wrap:wrap!important;
+ justify-content:center!important;
+ gap:clamp(10px,1.8vw,24px)!important;
+ padding:14px clamp(16px,3vw,32px)!important;
+ white-space:normal!important;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .ticker-group:first-child > span{
+ white-space:normal!important;
+ min-width:0!important;
+ line-height:1.45!important;
+ color:var(--ink)!important;
+}
+body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .ticker-group:nth-child(2){
+ display:none!important;
+}
+@media(max-width:900px){
+ body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] main#top > .hero.hd-hero{
+  grid-template-columns:minmax(0,1fr)!important;
+  padding-block:24px 36px!important;
+ }
+ body.ws-parity[data-ws-live-native-approved="true"][data-ws-preview-active="true"] .ticker-group:first-child{
+  justify-content:flex-start!important;
+  padding-block:12px!important;
+ }
+}

@@ -1,0 +1,76 @@
+/* Personal WebStudio design-parity adapter: identical first-party design
+ * values from the approved preview/LIVE release. Original DOM/data remain.
+ * No active styles until browser validates the approved theme selection. */
+body.ws-parity[data-ws-personal-design-active="true"]{
+ --bg:var(--ws-design-bg);--panel:var(--ws-design-surface);
+ --panel2:var(--ws-design-surface);
+ --ink:var(--ws-design-ink);--muted:var(--ws-design-muted);
+ --lime:var(--ws-design-accent);--orange:var(--ws-design-accent2);
+ --ws-accent:var(--ws-design-accent);--wsp-accent:var(--ws-design-accent);
+ --ci-accent:var(--ws-design-accent);--ci-bg:var(--ws-design-surface);
+ --ci-ink:var(--ws-design-ink);--xf-accent:var(--ws-design-accent);
+ background:var(--ws-design-bg)!important;
+ color:var(--ws-design-ink)!important;
+ font-family:var(--ws-design-font)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"] :is(
+ .hero,.topbar,.project,.contact-card,.private-access,.navlinks,
+ #experience .work-grid>*,.section-head,.project-discovery){
+ font-family:var(--ws-design-font)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"] .hero{
+ grid-template-columns:var(--ws-design-hero-cols)!important;
+ background:radial-gradient(ellipse at 72% 36%,
+  color-mix(in srgb,var(--ws-design-accent2),transparent 80%),
+  transparent 58%),var(--ws-design-bg)!important;
+ color:var(--ws-design-ink)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"][data-ws-personal-design-layout="centered"] .hero{
+ text-align:center!important;justify-items:center!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"] :is(
+ .project,.contact-card,.private-access,#experience .work-grid>*,
+ .project-discovery,.core,.hero-art){
+ border-radius:var(--ws-design-radius)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"] :is(
+ .project,.contact-card,.private-access,#experience .work-grid>*,
+ .project-discovery){
+ background:var(--ws-design-surface)!important;
+ color:var(--ws-design-ink)!important;
+ border-color:color-mix(in srgb,var(--ws-design-accent),transparent 65%)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"] :is(
+ .hero h1,.section-head h2,.project h3,.navlinks a){
+ color:var(--ws-design-ink)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"] :is(
+ .eyebrow,.kicker,.section-label,.nav-cta){
+ color:var(--ws-design-accent)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"] .topbar{
+ background:color-mix(in srgb,var(--ws-design-bg) 92%,transparent)!important;
+ border-color:color-mix(in srgb,var(--ws-design-accent),transparent 72%)!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"][data-ws-personal-design-motion="off"] :is(
+ .hero-art,.hero-art::before,.hero-art::after,.core,.orbit,.orbital-ring){
+ animation:none!important;transition:none!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"][data-ws-personal-design-motion="subtle"] :is(
+ .core,.orbit,.orbital-ring){
+ animation-duration:18s!important;
+}
+body.ws-parity[data-ws-personal-design-active="true"][data-ws-personal-design-motion="vivid"] :is(
+ .core,.orbit,.orbital-ring){
+ animation-duration:7s!important;
+}
+@media(max-width:760px){
+ body.ws-parity[data-ws-personal-design-active="true"] .hero{
+  grid-template-columns:minmax(0,1fr)!important;text-align:left!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-ws-personal-design-active="true"] :is(.hero-art,.core,.orbit,.orbital-ring){
+  animation:none!important;transition:none!important;
+ }
+}
