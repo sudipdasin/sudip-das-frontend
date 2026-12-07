@@ -81,6 +81,58 @@
    }
   }else add('World/shader inspection skipped',false,
    'Select the staged theme before checking its visual layers.','warning');
+
+  // Milestone: validate the actual browser-applied custom design instead of
+  // treating a parsed D1 bundle or static source marker as a visual success.
+  // This is entirely read-only and has no effect on theme selection.
+  const embedded=document.getElementById('ws-personal-design-spec');
+  if(embedded){
+   let declared=null;
+   try{declared=JSON.parse(embedded.textContent||'null')}catch{}
+   const runtime=window.WebStudioPersonalDesignV1?.getStatus?.();
+   const correct=Boolean(declared&&runtime&&
+    embedded.dataset.designTheme===selected&&
+    declared.schema==='webstudio-personal-design/1'&&
+    declared.id===runtime.designId&&declared.version===runtime.version&&
+    declared.runtimeSha256===runtime.runtimeSha256&&
+    declared.layout===runtime.layout&&declared.font===runtime.font&&
+    declared.radius===runtime.radius&&
+    declared.motion===runtime.motion&&
+    JSON.stringify(declared.colors)===JSON.stringify(runtime.colors));
+   add('Exact approved design snapshot bound to browser',correct,
+    'The canonical palette, layout, font, radius, motion or adapter SHA differs from the approved embedded design.');
+   if(staged&&correct){
+    add('Selected design adapter active',runtime.active===true&&
+     body.dataset.wsPersonalDesignActive==='true'&&
+     body.dataset.wsPersonalDesignId===declared.id&&
+     body.dataset.wsPersonalDesignLayout===declared.layout,
+     'The selected edited theme is not actually active on this website.');
+    if(typeof window.getComputedStyle==='function'){
+     const style=window.getComputedStyle(body);
+     const bg=style?.getPropertyValue?.('--ws-design-bg')?.trim().toLowerCase();
+     const radius=style?.getPropertyValue?.('--ws-design-radius')?.trim();
+     add('Applied palette and radius CSS variables',
+      bg===declared.colors.background.toLowerCase()&&radius===declared.radius+'px',
+      'The browser-computed palette or corner radius differs from the release snapshot.');
+    }else add('Computed CSS inspection unavailable',false,
+     'A browser that exposes getComputedStyle is needed for live CSS verification.','warning');
+   }else if(!staged)add('Design application inspection skipped',false,
+    'Select the owner-staged theme before verifying its computed appearance.','warning');
+  }else add('Custom design not requested',true,
+   'This release uses its original first-party theme design.');
+  // Milestone: distinguish a functional effect from a mere selector attribute.
+  if(staged&&body.dataset.wsPreviewEffect!=='none'&&
+     typeof window.getComputedStyle==='function'){
+   const target=body.dataset.wsPreviewEffect==='glow'?
+    document.querySelector('.hero-art'):document.querySelector('.hero');
+   const style=target&&window.getComputedStyle(target);
+   const applied=body.dataset.wsPreviewEffect==='glow'?
+    style?.filter&&style.filter!=='none':
+    style?.backgroundImage?.includes('gradient');
+   add('Rendered visual effect style',Boolean(applied),
+    'The CSS effect selected in the release was not applied to the rendered hero.',
+    target?'fail':'warning');
+  }
   const root=document.documentElement;
   add('No horizontal document overflow',
    Boolean(root)&&root.scrollWidth<=root.clientWidth+4,
