@@ -2,8 +2,8 @@
  * validated, data-only design snapshot. Never inserts arbitrary HTML/JS/CSS. */
 import {validatePersonalDesign} from './personal-release-contract.mjs';
 export const PERSONAL_DESIGN_ASSETS=Object.freeze([
- '/personal-design-parity-v1.css',
- '/personal-design-parity-v1.js'
+ '/personal-design-parity-v1.js',
+ '/personal-design-parity-v1.css'
 ]);
 export function renderPersonalDesignHead(raw,themeId){
  if(!raw)return '';
