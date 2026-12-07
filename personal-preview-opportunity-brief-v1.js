@@ -65,7 +65,7 @@ if(location.hostname==='sudip-das-frontend.pages.dev'&&
   projectPick.append(none);
   projects.forEach((p,i)=>{
    const o=el('option','',p.name+' · '+p.status);
-   o.value=String(i);projectPick.append(o);
+   o.value=String(i);o.dataset.publicRepo=p.href;projectPick.append(o);
   });
   projectLabel.append(projectPick);
   form.append(kindLabel,nameLabel,contextLabel,projectLabel);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext,Script} from 'node:vm';
 import {CASE_SOURCE_DATE,CASE_STUDIES,validateCaseSource,
- selectCaseStudies,buildCaseComparison,buildCaseShareText}
+ selectCaseStudies,buildCaseComparison,buildCaseShareText,caseAudienceLens}
  from '../shared/public-case-study-evidence.mjs';
 
 test('four public README snapshot dossiers have strict provenance and honest limits',()=>{
@@ -62,8 +62,8 @@ const script=await readFile(new URL('../personal-preview-source-cases-v1.js',imp
 const execution=script.slice(script.indexOf('const body=document.body;'));
 new Script(execution);
 function fixture({host='sudip-das-frontend.pages.dev',mode=true,
- stage=true,missingRepo=false}={}){
- const nodes=[],added=[],clipboard=[];
+ stage=true,missingRepo=false,inquiry=false}={}){
+ const nodes=[],added=[],clipboard=[],prints=[];
  class Element{
   constructor(tag,content=''){this.tag=tag;this.textContent=content;this.children=[];
    this.handlers={};this.attributes={};this.dataset={};this.id='';this.className='';
@@ -72,9 +72,11 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
   setAttribute(k,v){this.attributes[k]=v}
   addEventListener(k,f){this.handlers[k]=f}
   click(){return this.handlers.click?.()}
+  dispatchEvent(e){return this.handlers[e.type]?.(e)}
   replaceChildren(...items){this.children=[...items]}
   focus(){}
   select(){}
+  scrollIntoView(){}
   after(x){added.push(x)}
  }
  const repoCards=CASE_STUDIES.filter(x=>!(missingRepo&&x.id==='ivivid')).map(x=>{
@@ -86,17 +88,25 @@ function fixture({host='sudip-das-frontend.pages.dev',mode=true,
  const grid={querySelectorAll:q=>q==='article.project'?repoCards:[],after:x=>added.push(x)};
  const note=new Element('p');
  const section={querySelector:q=>q==='.project-grid'?grid:q==='.project-note'?note:null};
+ const editor={open:false,scrollIntoView(){}};
+ const picker={value:'',options:CASE_STUDIES.map((x,i)=>({
+  value:String(i),dataset:{publicRepo:x.source}
+ })),handlers:{change:()=>{}} ,dispatchEvent(e){this.handlers[e.type]?.()},focus(){}};
  const doc={
   body:{dataset:{wsPreviewOnly:stage?'true':'false',
    wsPreviewAvailableTheme:stage?'velvet-singularity':''}},
-  getElementById:id=>id==='projects'?section:nodes.find(x=>x.id===id)||null,
+  getElementById:id=>id==='projects'?section:
+   inquiry&&id==='ws-preview-opportunity-brief'?editor:
+   inquiry&&id==='ws-opportunity-project'?picker:
+   nodes.find(x=>x.id===id)||null,
   createElement:tag=>{const e=new Element(tag);nodes.push(e);return e}
  };
- const window={PORTFOLIO_PREVIEW_MODE:mode};
+ const window={PORTFOLIO_PREVIEW_MODE:mode,print:()=>{prints.push('print-click')}};
  const navigator={clipboard:{writeText:text=>{clipboard.push(text);return Promise.resolve()}}};
  runInNewContext(execution,{document:doc,window,navigator,
-  location:{hostname:host},CASE_STUDIES,CASE_SOURCE_DATE,buildCaseComparison,buildCaseShareText});
- return {nodes,added,clipboard,repoCards,doc,
+  location:{hostname:host},Event:class{constructor(type){this.type=type}},
+  CASE_STUDIES,CASE_SOURCE_DATE,caseAudienceLens,buildCaseComparison,buildCaseShareText});
+ return {nodes,added,clipboard,prints,editor,picker,repoCards,doc,
   find:id=>nodes.find(x=>x.id===id),
   role:id=>nodes.find(x=>x.dataset.audience===id)};
 }
@@ -159,6 +169,66 @@ test('copy public evidence uses explicit intent and never requests or stores pri
  assert.match(f.clipboard[0],/independent runtime verification/);
  assert.match(f.clipboard[0],/github\.com\/sudipdasin\/LinWin/);
 });
+
+test('audience switch changes real public-source evidence labels and values, not just introductory text',()=>{
+ const f=fixture();
+ const facts=()=>f.nodes.find(x=>x.id==='ws-source-evidence-linwin')?.children
+  .find(x=>x.className==='ws-source-case-facts');
+ const panel=f.find('ws-source-evidence-linwin');
+ const current=()=>panel.children.find(x=>x.className==='ws-source-case-facts').children
+  .map(x=>x.children.map(c=>c.textContent));
+ assert.equal(current()[0][0],'Engineering approach');
+ assert.match(current()[0][1],/application-level desktop shell/);
+ f.role('client').click();
+ assert.equal(current()[0][0],'Problem being addressed');
+ assert.match(current()[0][1],/Linux desktop/);
+ assert.equal(current()[2][0],'Current documented stage');
+ f.role('contributor').click();
+ assert.equal(current()[0][0],'Repository purpose');
+ assert.equal(current()[1][0],'Technology to explore');
+ assert.match(current()[3][1],/Wayland/);
+ assert.equal(f.find('ws-source-evidence-linwin').dataset.audience,'contributor');
+});
+test('pure audience lens disallows unknown repository or visitor role and preserves source truth flags',()=>{
+ for(const source of CASE_STUDIES){
+  for(const role of ['hiring','client','contributor']){
+   const out=caseAudienceLens(source.id,role);
+   assert.equal(out.rows.length,4);
+   assert.equal(out.source,source.source);
+   assert.equal(out.audience,role);
+   assert.equal(out.independentRuntimeCertified,false);
+   assert.equal(out.livePublished,false);
+   assert.ok(out.rows.some(x=>x.value===source.limitation));
+  }
+ }
+ assert.throws(()=>caseAudienceLens('unknown','client'),/CASE_NOT_FOUND/);
+ assert.throws(()=>caseAudienceLens('linwin','executive'),/CASE_AUDIENCE_INVALID/);
+});
+test('user-initiated case-to-inquiry handoff selects the exact public repo without submitting email',()=>{
+ const f=fixture({inquiry:true});
+ const actions=f.nodes.filter(x=>x.className==='ws-source-case-discuss');
+ assert.equal(actions.length,4);
+ assert.equal(f.editor.open,false);
+ assert.equal(f.picker.value,'');
+ actions[0].click();
+ assert.equal(f.editor.open,true);
+ assert.equal(f.picker.value,'0');
+ assert.match(f.find('ws-source-case-status').textContent,/No email has been sent/);
+ f.picker.value='';
+ actions[2].click();
+ assert.equal(f.picker.value,'2');
+ const missing=fixture();
+ missing.nodes.find(x=>x.className==='ws-source-case-discuss').click();
+ assert.match(missing.find('ws-source-case-status').textContent,/unavailable/);
+});
+test('printing source dossier requires an explicit user action and does not auto-submit data',()=>{
+ const f=fixture();
+ assert.deepEqual(f.prints,[]);
+ assert.ok(f.find('ws-source-case-print'));
+ f.find('ws-source-case-print').click();
+ assert.deepEqual(f.prints,['print-click']);
+});
+
 test('production source preserved; new read-only Preview assets and accessibility support are present',async()=>{
  const [index,controller,css,gate]=await Promise.all([
   readFile(new URL('../index.html',import.meta.url),'utf8'),
@@ -167,11 +237,13 @@ test('production source preserved; new read-only Preview assets and accessibilit
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(index,/ws-preview-case-centre|personal-preview-source-cases-v1/);
- assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.0\.0/);
- assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.0\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.js\?v=1\.1\.0/);
+ assert.match(controller,/personal-preview-source-cases-v1\.css\?v=1\.1\.0/);
  assert.match(css,/@media\(max-width:820px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/@media\(forced-colors:active\)/);
+ assert.match(css,/@media print/);
+ assert.match(css,/ws-source-case-discuss/);
  assert.match(gate,/verify-preview-source-cases\.test\.mjs/);
  assert.doesNotMatch(script,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|eval\(/);
 });

@@ -152,7 +152,7 @@ test('original LIVE HTML is not edited and Preview styling is versioned, respons
   readFile(new URL('./verify-webstudio-live-release.test.mjs',import.meta.url),'utf8')
  ]);
  assert.doesNotMatch(html,/ws-preview-opportunity-brief/);
- assert.match(state,/personal-preview-opportunity-brief-v1\.js\?v=1\.0\.0/);
+ assert.match(state,/personal-preview-opportunity-brief-v1\.js\?v=1\.1\.0/);
  assert.match(state,/personal-preview-gallery-link-v1\.css\?v=1\.4\.0/);
  assert.match(css,/#contact \.ws-opportunity-brief/);
  assert.match(css,/@media\(max-width:700px\)/);
