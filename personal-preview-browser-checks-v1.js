@@ -24,7 +24,21 @@
  report.style.display='block';
  report.style.whiteSpace='pre-wrap';
  report.textContent='Not run. Checks read the current page without saving or publishing.';
- details.append(button,report);
+ const exportButton=document.createElement('button');
+ exportButton.type='button';
+ exportButton.id='ws-preview-check-export';
+ exportButton.textContent='Export browser QA evidence (JSON)';
+ exportButton.disabled=true;
+ exportButton.setAttribute('aria-controls','ws-preview-check-results');
+ details.append(button,exportButton,report);
+ let lastResult=null,epoch=0;
+ const reset=()=>{
+  epoch++;
+  lastResult=null;
+  exportButton.disabled=true;
+  report.dataset.state='informational';
+  report.textContent='Theme or visual settings changed. Run browser checks again; the prior receipt has expired.';
+ };
  const panelIds=['navlinks','language-select','theme-select','projects','experience','private-details'];
  const moduleIds=['theme','hero','atmosphere','quick-menu','portfolio'];
  function run(){
@@ -63,19 +77,33 @@
     document.getElementById('ws-shortlist-clear')),
    'Original tour or shortlist controls have not been created.');
   if(staged){
-   add('Reviewed world artwork',
-    body.dataset.wsPreviewWorldStatus==='applied'&&
-    Boolean(document.getElementById('ws-native-preview-world')),
-    'World layer not applied or its image was unavailable.');
+   const world=document.getElementById('ws-native-preview-world');
+   const artUrl=world?.style?.backgroundImage||'';
+   const firstParty=typeof artUrl==='string'&&
+    artUrl.includes('/webstudio/native-preview-worlds/'+selected+'/')&&
+    /\.svg(?=["')]|$)/.test(artUrl)&&
+    !artUrl.includes('javascript:')&&!artUrl.includes('http:');
+   add('Reviewed first-party SVG world loaded',
+    body.dataset.wsPreviewWorldStatus==='applied'&&Boolean(world)&&firstParty&&
+    window.WebStudioNativePreviewWorld?.active?.()===true,
+    'Original SVG did not load or the applied world does not come from its vetted theme asset path.');
    const configured=body.dataset.wsPreviewShader;
    const state=body.dataset.wsPreviewShaderStatus;
    if(configured==='none')add('Shader intentionally disabled',state==='not-selected',
      'Shader status disagrees with the selected none preset.');
    else {
-    add('Selected shader visible',
+    const canvas=document.getElementById('ws-native-preview-shader');
+    const bounds=canvas?.getBoundingClientRect?.();
+    const visible=canvas?.isConnected===true&&
+     canvas.width>0&&canvas.height>0&&
+     bounds?.width>2&&bounds?.height>2;
+    const backend=body.dataset.wsPreviewShaderBackend;
+    const declared=window.WebStudioNativePreviewEffects;
+    add('Selected shader canvas drawn and visible',
      ['rendered','rendered-fallback'].includes(state)&&
-     Boolean(document.getElementById('ws-native-preview-shader')),
-     'Shader has not rendered a canvas; check WebGL2 availability or selected fallback.');
+     (backend==='webgl2'||backend==='canvas2d-static')&&
+     visible&&declared?.shaderId===configured&&declared.active?.()===true,
+     'Shader is not a visible drawn first-party canvas, or runtime backend disagrees with its status.');
     if(state==='rendered-fallback')add('WebGL2 acceleration',false,
      'Verified Canvas2D static fallback is being used.', 'warning');
    }
@@ -149,7 +177,20 @@
    x.state+' — '+x.name+(x.detail?' · '+x.detail:'')).join('\n')+
    '\nIndependent desktop/mobile screenshots and interactive owner approval are still required.';
   report.dataset.state=failures?'error':warnings?'warning':'informational';
-  return Object.freeze({passes,failures,warnings,records});
+  const result=Object.freeze({passes,failures,warnings,records});
+  lastResult=Object.freeze({
+   schema:'webstudio-preview-local-browser-qa/1',
+   checkedAt:new Date().toISOString(),
+   previewOnly:true,stageTheme:selected,
+   viewportCssPx:Math.max(0,Math.round(document.documentElement?.clientWidth||0)),
+   passes,failures,warnings,
+   checks:records.map(x=>Object.freeze({name:x.name,state:x.state,detail:x.detail})),
+   browserScreenshotCertified:false,
+   ownerInteractionCertified:false,
+   livePublished:false
+  });
+  exportButton.disabled=false;
+  return result;
  }
  button.addEventListener('click',async()=>{
   button.disabled=true;
@@ -161,5 +202,33 @@
    report.textContent='Browser readiness check could not complete; reload preview and try again.';
   }finally{button.disabled=false}
  });
- window.WebStudioPreviewRuntimeAcceptance=Object.freeze({run});
+ exportButton.addEventListener('click',()=>{
+  if(!lastResult||exportButton.disabled)return;
+  const blob=new Blob([JSON.stringify(lastResult,null,2)+'\n'],
+   {type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.download='webstudio-preview-browser-qa.json';
+  a.href=url;a.rel='noopener';
+  document.body.append(a);
+  try{a.click()}finally{
+   a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+ });
+ const picker=document.getElementById('theme-select');
+ picker?.addEventListener('change',reset);
+ const observer=typeof MutationObserver==='function'?
+  new MutationObserver(m=>{if(m.some(x=>[
+   'data-theme','data-ws-preview-shader-status',
+   'data-ws-preview-world-status','data-ws-preview-active'
+  ].includes(x.attributeName)))reset()}):null;
+ observer?.observe(body,{attributes:true,attributeFilter:[
+  'data-theme','data-ws-preview-world-status',
+  'data-ws-preview-shader-status','data-ws-preview-active'
+ ]});
+ window.addEventListener('pagehide',()=>observer?.disconnect(),{once:true});
+ window.WebStudioPreviewRuntimeAcceptance=Object.freeze({
+  run,getLastReceipt:()=>lastResult
+ });
 })();

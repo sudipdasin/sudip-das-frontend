@@ -164,3 +164,29 @@ body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-results{
   background:Canvas;color:CanvasText;border-color:CanvasText;
  }
 }
+
+/* On-device QA evidence: adjacent to diagnostics, never overlays the portfolio. */
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-export{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:42px;margin:10px 8px 7px 0;padding:9px 15px;
+ font:700 .81rem/1.4 var(--sans,system-ui);text-align:center;
+ color:var(--ink);background:var(--panel);
+ border:1px solid color-mix(in srgb,var(--lime) 60%,transparent);
+ border-radius:10px;cursor:pointer;
+}
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-export:focus-visible{
+ outline:3px solid var(--lime);outline-offset:2px;
+}
+body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-export:disabled{
+ opacity:.5;cursor:not-allowed;
+}
+@media(max-width:760px){
+ body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-export{
+  width:100%;margin:4px 0 9px;white-space:normal;
+ }
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-preview-only="true"] #ws-preview-check-export{
+  background:Canvas;color:CanvasText;border-color:CanvasText;
+ }
+}
