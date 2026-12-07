@@ -195,3 +195,74 @@ test('visitor theme gallery validates canonical owner preview URL, never the rem
  assert.ok(library.includes('...EXTRA.map(t=>t.id)'),
   'gallery must consume exactly the staged native registry choices');
 });
+
+// Full native integration: the first-party library must render the ONE
+// D1-staged theme alongside the seven originals, and selecting it must
+// remain local to the visitor. This previously fell outside source-only tests.
+test('visitor Theme Library opens eight native cards and can locally choose Velvet without remote writes',async()=>{
+ const gallery=await readFile(new URL('../personal-theme-library.js',import.meta.url),'utf8');
+ const originalNames=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento'];
+ const objects=[];
+ class Node{
+  constructor(tag='div'){
+   this.tag=tag;this.children=[];this.dataset={};this.events={};this.attrs={};
+   this.style={setProperty(){}};
+   this.hidden=false;this.disabled=false;this.value='';this.textContent='';
+   this.classList={contains:x=>x==='ws-parity'};
+  }
+  append(...items){this.children.push(...items)}
+  replaceChildren(...items){this.children=[...items]}
+  setAttribute(k,v){this.attrs[k]=String(v)}
+  getAttribute(k){return this.attrs[k]}
+  addEventListener(k,fn){(this.events[k]??=[]).push(fn)}
+  dispatchEvent(ev){for(const fn of this.events[ev.type]||[])fn(ev)}
+  focus(){}
+  click(){this.dispatchEvent({type:'click'})}
+  querySelectorAll(){return []}
+ }
+ const body=new Node('body');
+ body.dataset={theme:'neon-studio',approvedTheme:'neon-studio',
+  wsPreviewAvailableTheme:'velvet-singularity',wsReleaseRevision:'1796608850198'};
+ const picker=new Node('select');
+ picker.options=originalNames.map(value=>({value}));
+ picker.value='neon-studio';
+ picker.add=x=>picker.options.push(x);
+ const originalDispatch=picker.dispatchEvent.bind(picker);
+ picker.dispatchEvent=event=>{body.dataset.theme=picker.value;originalDispatch(event)};
+ const quick=new Node('aside');quick.hidden=true;
+ const quickButton=new Node('button');
+ const nav=new Node('nav');
+ const available={
+  'theme-select':picker,'ws-visitor-quick-panel':quick,
+  'ws-visitor-quick-open':quickButton
+ };
+ for(const id of ['navlinks','language-select','projects','experience','private-details'])
+  available[id]=new Node(id);
+ const document={body,activeElement:null,
+  getElementById:id=>available[id]||objects.find(x=>x.id===id)||null,
+  createElement:tag=>{const element=new Node(tag);objects.push(element);return element},
+  querySelector:selector=>selector==='.topbar .nav'?nav:
+   selector==='.topbar'?new Node('header'):null};
+ const window={PORTFOLIO_PREVIEW_MODE:true,PORTFOLIO_VISITOR_FEATURES:false};
+ const Event=class{constructor(type,opts){this.type=type;this.opts=opts}};
+ runInNewContext(nativeRuntime,{window,document,Event});
+ runInNewContext(gallery,{window,document,Event});
+ assert.deepEqual(picker.options.map(o=>o.value),[...originalNames,'velvet-singularity']);
+ assert.equal(picker.value,'neon-studio','preview defaults to the original selected theme');
+ const launch=objects.find(x=>x.id==='pv-theme-launch');
+ const overlay=objects.find(x=>x.id==='pv-theme-library');
+ const grid=objects.find(x=>x.className==='pv-theme-grid');
+ assert.ok(launch&&!launch.disabled,'visitor gallery is enabled');
+ assert.equal(launch.attrs['aria-label'],'Explore 8 portfolio themes');
+ assert.ok(overlay.hidden,'gallery does not take over original homepage');
+ launch.click();
+ assert.equal(grid.children.length,8);
+ const velvet=grid.children.find(x=>x.dataset.themeId==='velvet-singularity');
+ assert.ok(velvet,'selected published preview theme is in actual gallery cards');
+ velvet.children.at(-1).click();
+ assert.equal(picker.value,'velvet-singularity','visitor can choose registered preview theme');
+ assert.equal(body.dataset.theme,'velvet-singularity','local theme change is applied');
+ assert.equal(window.PORTFOLIO_PREVIEW_MODE,true);
+ assert.ok(gallery.includes('https://sudip-das-frontend.pages.dev/'));
+ assert.ok(!gallery.includes('preview-personalweb.sudip-das-frontend.pages.dev'));
+});
