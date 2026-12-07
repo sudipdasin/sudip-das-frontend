@@ -4,7 +4,7 @@
  * release authorization or database state. No D1 writes, no preview
  * auto-publish and no separate invented preview-personalweb hostname.
  */
-import {validatePersonalBundle} from './personal-release-contract.mjs';
+import {validatePersonalBundle,defaultPersonalBundle} from './personal-release-contract.mjs';
 import {assertNativeShell,NATIVE_LAYOUT_IDS} from './live-release-state.mjs';
 export const PREVIEW_HOST='sudip-das-frontend.pages.dev';
 export const LIVE_HOST='sudipdas.is-a.dev';
@@ -27,7 +27,7 @@ export async function selectedPreview(db){
  let bundle;try{bundle=validatePersonalBundle(JSON.parse(staged.bundle_json))}
  catch{return null}
  if(!validThemes.has(bundle.themeId)||bundle.themeId!==selected.theme_id)return null;
- return {themeId:bundle.themeId,revision:staged.revision};
+ return {themeId:bundle.themeId,revision:staged.revision,bundle};
 }
 export function renderOwnerPreview(html,chosen=null){
  assertNativeShell(html);
@@ -47,14 +47,23 @@ export function renderOwnerPreview(html,chosen=null){
  if(chosen!==null){
   if(!validThemes.has(chosen.themeId)||!Number.isSafeInteger(chosen.revision)||chosen.revision<1)
    throw Error('PREVIEW_STAGE_NOT_VERIFIED');
+  const bundle=chosen.bundle?validatePersonalBundle(chosen.bundle):
+   defaultPersonalBundle(chosen.themeId);
+  if(bundle.themeId!==chosen.themeId)throw Error('PREVIEW_STAGE_NOT_VERIFIED');
   attrs+=' data-ws-preview-available-theme="'+chosen.themeId+'"'+
    ' data-ws-release-revision="'+chosen.revision+'"'+
-   ' data-ws-release-state="verified"';
+   ' data-ws-release-state="verified"'+
+   ' data-ws-preview-effect="'+bundle.effect+'"'+
+   ' data-ws-preview-shader="'+bundle.shaderId+'"'+
+   ' data-ws-preview-motion="'+bundle.motion+'"'+
+   ' data-ws-preview-world="'+bundle.backgroundId+'"';
  }
  // Register this environment BEFORE the original deferred native theme JS.
  // It prevents visitor/request forms from dispatching production requests.
- const previewHtml=html.replace('</head>',
-  '<script>'+previewAssignment+'</script></head>')
+ const previewHead='<script>'+previewAssignment+'</script>'+
+  (chosen===null?'':'<link rel="stylesheet" href="/personal-native-preview-effects-v1.css">'+
+   '<script defer src="/personal-native-preview-effects-v1.js"></script>')+'</head>';
+ const previewHtml=html.replace('</head>',previewHead)
   .replace(original,original.slice(0,-1)+attrs+'>')
   .replace(sourcePreviewAssignment,previewAssignment);
  if(previewHtml.includes(sourcePreviewAssignment)||
