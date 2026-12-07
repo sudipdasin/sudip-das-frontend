@@ -13,7 +13,6 @@ const ids=Object.keys(RELEASE_THEMES);
 const REV=1796627325289;
 const mustKeep=['id="navlinks"','id="language-select"','id="theme-select"',
  'id="projects"','id="experience"','id="private-details"',
- 'id="ws-visitor-quick-panel"','id="ws-visitor-quick-open"',
  'sudip-das-portrait.jpg','LinWin','Tux Steward',
  'portfolio-discovery-v328.js','personal-quick-hub-v2.js',
  'personal-theme-library.js','webstudio-parity.js'];
@@ -71,6 +70,12 @@ test('TRIPLE CHECK 2: all 10 D1-staged bundles select exactly one native theme a
  }
  assert.equal(RELEASE_PLUGINS.length,5);
  assert.equal(RELEASE_ELEMENTS.length,15);
+ // Quick-menu elements are inserted at runtime; static source must preserve
+ // their real first-party modules rather than asserting dynamic DOM IDs exist.
+ for(const module of ['plugins/modules/theme-v331.js','plugins/modules/hero-v331.js',
+  'plugins/modules/atmosphere-v331.js','plugins/modules/quick-menu-v331.js',
+  'plugins/modules/portfolio-v331.js','webstudio-visitor-hub.js'])
+  assert.ok(original.includes(module),'missing shipped plugin module '+module);
  assert.ok(!original.includes('personal-native-preview-world-v1.js'));
 });
 test('TRIPLE CHECK 3: world renderer loads the staged exact background and removes it on theme switch',async()=>{
