@@ -264,3 +264,59 @@ export function buildCaseComparisonCsv(ids,audience='hiring'){
  ]);
  return [columns,...rows].map(row=>row.map(caseCsvCell).join(',')).join('\r\n')+'\r\n';
 }
+
+/* Recruiter/client-facing verification work order. A to-do list, NOT proof of
+ * completed runtime testing, access, hiring outcomes or live publication.
+ */
+export function buildCaseVerificationPlan(ids,audience='hiring'){
+ const compare=buildCaseComparison(ids,audience);
+ const stages=Object.freeze([
+  Object.freeze({id:'source',label:'Open the immutable reviewed README and read documented scope'}),
+  Object.freeze({id:'freshness',label:'Compare the current main README with the pinned snapshot for changes'}),
+  Object.freeze({id:'build',label:'Independently build or run the project on a supported environment'}),
+  Object.freeze({id:'function',label:'Exercise the described functionality and document failed cases'}),
+  Object.freeze({id:'accessibility',label:'Check keyboard access, contrast and responsive layout where applicable'}),
+  Object.freeze({id:'license',label:'Verify source and dependency licensing against the current repository'})
+ ]);
+ return Object.freeze({
+  schema:'portfolio-public-verification-plan/1',audience,
+  snapshotReviewedAt:compare.sourceCheckedAt,
+  pinnedSourceReadbackAt:CASE_COMMIT_PIN_DATE,
+  status:'NOT_PERFORMED',visitorDataSaved:false,independentRuntimeVerified:false,
+  ownerVisualAccepted:false,releaseReadinessCertified:false,commercialOutcomesVerified:false,
+  projects:Object.freeze(compare.projects.map(p=>Object.freeze({
+   name:p.name,phase:p.phase,publicRepository:p.repo,
+   immutableReviewedReadme:p.immutableReadme,
+   reviewedCommit:p.snapshotGitCommit,reviewedReadmeBlob:p.snapshotGitBlob,
+   knownLimits:p.limitations,verifiedCurrentMain:false,
+   checks:Object.freeze(stages.map(check=>Object.freeze({
+    id:check.id,label:check.label,status:'NOT_PERFORMED'
+   })))
+  })))
+ });
+}
+export function buildCaseVerificationMarkdown(ids,audience='hiring'){
+ const plan=buildCaseVerificationPlan(ids,audience);
+ const roles={hiring:'Hiring team',client:'Potential client',contributor:'Open-source contributor'};
+ const lines=[
+  '# Independent project verification checklist — '+roles[audience],
+  '',
+  'Public README source review: '+plan.snapshotReviewedAt,
+  'Pinned README commit readback: '+plan.pinnedSourceReadbackAt,
+  '**Status: NOT PERFORMED.** This work order does not certify a build, production deployment, license, visual quality, or commercial outcome.',
+  'No customer data, login, screenshots or credentials are required by this source-only checklist.',''
+ ];
+ for(const p of plan.projects){
+  lines.push('## '+p.name+' — '+p.phase,'',
+   'Public repository: '+p.publicRepository,
+   'Immutable reviewed README: '+p.immutableReviewedReadme,
+   'Reviewed commit: `'+p.reviewedCommit+'`',
+   'Reviewed README Git blob: `'+p.reviewedReadmeBlob+'`',
+   'Documented limitation: '+p.knownLimits,'');
+  for(const check of p.checks)lines.push('- [ ] '+check.label+' — NOT PERFORMED');
+  lines.push('');
+ }
+ lines.push('---','',
+  'Source evidence is not a substitute for independent technical tests or current product verification.','');
+ return lines.join('\n');
+}
