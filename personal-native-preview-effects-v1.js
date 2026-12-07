@@ -8,6 +8,7 @@
     body.dataset.wsPreviewOnly!=='true'||
     location.hostname!=='sudip-das-frontend.pages.dev'||
     window.PORTFOLIO_PREVIEW_MODE!==true)return;
+ const pinnedObsidianFragment="#version 300 es\nprecision highp float;uniform vec2 u_resolution;uniform float u_time;out vec4 fragColor;void main(){vec2 p=(gl_FragCoord.xy-.5*u_resolution)/u_resolution.y;float t=u_time;vec2 q=abs(fract(p*vec2(3.,2.)+.5)-.5);float f=exp(-38.*abs(max(q.x,q.y)-.40))*.65+.3*exp(-9.*length(p-vec2(-.3,.2)));vec3 c=vec3(.025,.045,.08)+vec3(.93,.71,.34)*clamp(f,0.,1.);fragColor=vec4(c,1.);}";
  const theme=body.dataset.wsPreviewAvailableTheme;
  const effect=body.dataset.wsPreviewEffect;
  const shaderId=body.dataset.wsPreviewShader;
@@ -35,9 +36,7 @@
  // This is not a WebGL certification and is labelled separately for inspection.
  function renderObsidianFallback(ticket,preset){
   if(ticket!==sequence||!active()||preset?.id!=='obsidian-glass'||
-     !preset.fragment.includes('vec2 q=abs(fract(p*vec2(3.,2.)+.5)-.5)')||
-     !preset.fragment.includes('exp(-38.*abs(max(q.x,q.y)-.40))*.65')||
-     !preset.fragment.includes('vec3(.93,.71,.34)'))return false;
+     preset.fragment!==pinnedObsidianFragment)return false;
   const hero=document.querySelector('.hero');
   if(!hero)return false;
   const next=document.createElement('canvas');
