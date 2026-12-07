@@ -64,7 +64,7 @@ function runAdapter(host='sudip-das-frontend.pages.dev',mode=true){
  const window={PORTFOLIO_PREVIEW_MODE:mode,addEventListener(){}};
  const document={body,getElementById:id=>id==='theme-select'?select:null};
  const context={window,document,location:{hostname:host},
-  cancelAnimationFrame(){},performance:{now:()=>0}};
+  queueMicrotask:fn=>fn(),cancelAnimationFrame(){},performance:{now:()=>0}};
  runInNewContext(javascript,context);
  return {window,body,select,change:()=>handlers.change?.()};
 }
