@@ -15,7 +15,18 @@
   'aurora-peak':Object.freeze({id:'aurora-peak',layout:'alpine',tone:'sunrise',accent:'#dce8ad',surface:'#173b35',contrast:'#f4f7e8',motion:'mist',shape:'arch'}),
   'neon-studio':Object.freeze({id:'neon-studio',layout:'atelier',tone:'neon',accent:'#61f5e4',surface:'#0d283c',contrast:'#edfaff',motion:'glow',shape:'glass'}),
   'design-2':Object.freeze({id:'design-2',layout:'observatory',tone:'cosmos',accent:'#d2c0ff',surface:'#16173c',contrast:'#f5f2ff',motion:'stars',shape:'prism'}),
-  bento:Object.freeze({id:'bento',layout:'bento',tone:'obsidian',accent:'#91b5ff',surface:'#24282d',contrast:'#f4f0e9',motion:'card-light',shape:'bento'})
+  bento:Object.freeze({id:'bento',layout:'bento',tone:'obsidian',accent:'#91b5ff',surface:'#24282d',contrast:'#f4f0e9',motion:'card-light',shape:'bento'}),
+  // Exactly one eligible owner-staged or live-authorized native theme. The
+  // native registry is loaded before this engine and never exposes all 10.
+  ...Object.fromEntries((window.WebStudioNativeWorlds?.themes||[])
+   .filter(t=>/^[a-z][a-z0-9-]{1,49}$/.test(t?.id||'')&&
+    typeof t?.label==='string'&&t.label.length<80&&
+    Array.isArray(t.colors)&&t.colors.length===2&&
+    t.colors.every(c=>/^#[a-f0-9]{6}$/i.test(c)))
+   .map(t=>[t.id,Object.freeze({id:t.id,layout:'native',tone:'native',
+    accent:t.colors[1],surface:t.colors[0],
+    contrast:['prism-tide','chrono-bloom'].includes(t.id)?'#1d2940':'#fff2e9',
+    motion:'native',shape:'native'})]))
  });
  const KEYS=Object.keys(THEMES);
  const reduced=window.matchMedia?.('(prefers-reduced-motion:reduce)');
