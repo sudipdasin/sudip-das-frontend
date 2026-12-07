@@ -16,3 +16,7 @@ MasterCI fleet policy version 1.0.0, initial central commit `98af8c63c3327899335
 
 ## Runtime acceptance
 Cloudflare Pages build/test and deployment must match exact merged main SHA and be read back before calling this deployed. No automatic live theme publication or D1 change. Original LIVE release stays `original` generation 2 and owner approval remains separate. Real latest-build desktop/mobile screenshot pixel comparison and animated shader visual review remain pending until Cloudflare Browser Run quota becomes available, or the owner supplies subsequent screenshots.
+
+
+## Follow-up central mesh repair (final scope)
+[Portfolio PR #129](https://github.com/sudipdasin/sudip-das-frontend/pull/129) merged `237b8e9f1e85b13c9f667857826c054656840a0b` after a second source audit found that `webstudio-engine-mesh-v328.js` still treated the owner-approved native theme as unknown and selected `neon-studio`. It now derives **only** the one approved theme from `window.WebStudioNativeWorlds.themes`, preserving original seven themes and fixed owner acceptance. The staged preview HTML alone cache-busts `webstudio-engine-mesh-v328.js?v=3.74.0` without modifying the production source `index.html`. Added build-gated regression testing for exact Velvet identity, pink/plum engine palette, false Neon fallback and exclusion of the remaining nine unapproved worlds. Previous PR #128 covered three visible presentation engines. The combined repair covers all four.
