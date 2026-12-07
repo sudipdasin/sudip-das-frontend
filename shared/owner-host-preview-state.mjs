@@ -87,7 +87,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
  const designHead=chosen?.bundle?.design?renderPersonalDesignHead(chosen.bundle.design,chosen.themeId):'';
  const previewHead=designHead+'<script>'+previewAssignment+'</script>'+
   '<link rel="stylesheet" href="/personal-preview-gallery-link-v1.css?v=1.4.0">'+
-  (chosen===null?'':'<link rel="stylesheet" href="/personal-preview-source-cases-v1.css?v=1.3.0">'+
+  (chosen===null?'':'<link rel="stylesheet" href="/personal-preview-source-cases-v1.css?v=1.4.0">'+
    '<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.3.0">'+
    '<script defer src="/personal-native-preview-world-v1.js?v=1.0.0"></script>'+
    '<script defer src="/personal-native-preview-effects-v1.js"></script>'+
@@ -95,7 +95,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
    '<script defer src="/personal-preview-browser-checks-v1.js?v=1.3.0"></script>'+
    '<script defer src="/personal-preview-viewport-matrix-v1.js?v=1.0.0"></script>'+
    '<script type="module" src="/personal-preview-opportunity-brief-v1.js?v=1.2.0"></script>'+
-   '<script type="module" src="/personal-preview-source-cases-v1.js?v=1.3.0"></script>'+
+   '<script type="module" src="/personal-preview-source-cases-v1.js?v=1.4.0"></script>'+
    (requestedThemeId===chosen.themeId?'<script defer src="/personal-preview-staged-open-v1.js?v=1.0.0"></script>':''))+'</head>';
  // Only the verified staged preview HTML selects the updated first-party
  // theme identity engines. New version parameters prevent visitors from
