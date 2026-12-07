@@ -3,6 +3,8 @@
  * Public repositories only. No runtime GitHub API, telemetry or visitor storage.
  */
 export const CASE_SOURCE_DATE='2026-12-07';
+export const CASE_COMMIT_PIN_DATE='2026-12-08';
+const reviewedCommits=Object.freeze({"linwin":"75e365d9e53da99079ef0890a3ea7cc4c4d748d2","ivivid":"ee73829d5c63a53dba858c5cfdfbbe793863dae2","syspulse":"0bdeaf375735aee5d453f46d3e1fd72371ed7619","animation-studio":"e9775a63788a30531a691a2e73d12fb14a00a97d"});
 const cases=[
  {
   id:'linwin',name:'LinWin',category:'Linux desktop shell',audiences:['hiring','client','contributor'],
@@ -14,6 +16,7 @@ const cases=[
   source:'https://github.com/sudipdasin/LinWin',
   readme:'https://github.com/sudipdasin/LinWin/blob/main/README.md',
   readmeBlob:'154ad84418abc72685fe395fb7e5e256578e2802',
+  readmeCommit:'75e365d9e53da99079ef0890a3ea7cc4c4d748d2',
   release:'https://github.com/sudipdasin/LinWin/releases/tag/v1.0.0-beta.8',
   license:'GPL-3.0-or-later'
  },
@@ -27,6 +30,7 @@ const cases=[
   source:'https://github.com/sudipdasin/ivivid',
   readme:'https://github.com/sudipdasin/ivivid/blob/main/README.md',
   readmeBlob:'2189a0381f01f6d899736d8779881d577805addd',
+  readmeCommit:'ee73829d5c63a53dba858c5cfdfbbe793863dae2',
   release:null,
   license:'MIT'
  },
@@ -40,6 +44,7 @@ const cases=[
   source:'https://github.com/sudipdasin/tux-steward',
   readme:'https://github.com/sudipdasin/tux-steward/blob/main/README.md',
   readmeBlob:'898201512e45f6dfa86f5fa4bf76872a496d9570',
+  readmeCommit:'0bdeaf375735aee5d453f46d3e1fd72371ed7619',
   release:'https://github.com/sudipdasin/tux-steward/releases/tag/v3.2.0-beta.1',
   license:'Free and open source; check repository license'
  },
@@ -53,11 +58,12 @@ const cases=[
   source:'https://github.com/sudipdasin/animation-studio',
   readme:'https://github.com/sudipdasin/animation-studio/blob/main/README.md',
   readmeBlob:'3c1aab4f34c668a34a6c05485e637b308464957f',
+  readmeCommit:'e9775a63788a30531a691a2e73d12fb14a00a97d',
   release:'https://github.com/sudipdasin/animation-studio/releases',
   license:'GPL-3.0'
  }
 ];
-const keys=['id','name','category','audiences','phase','stack','challenge','approach','evidence','limitation','source','readme','readmeBlob','release','license'];
+const keys=['id','name','category','audiences','phase','stack','challenge','approach','evidence','limitation','source','readme','readmeBlob','readmeCommit','release','license'];
 const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
 function validateHref(href,owner,repo,tail){
  if(typeof href!=='string')throw Error('CASE_LINK_NOT_STRING');
@@ -72,6 +78,8 @@ export function validateCaseSource(entry){
   throw Error('CASE_SCHEMA_INVALID');
  if(typeof entry.id!=='string'||!/^[a-z][a-z0-9-]{1,32}$/.test(entry.id)||
   typeof entry.readmeBlob!=='string'||!/^[a-f0-9]{40}$/.test(entry.readmeBlob)||
+  typeof entry.readmeCommit!=='string'||!/^[a-f0-9]{40}$/.test(entry.readmeCommit)||
+  entry.readmeCommit!==reviewedCommits[entry.id]||
   !Array.isArray(entry.audiences)||entry.audiences.length!==3||
   new Set(entry.audiences).size!==3||
   entry.audiences.some(x=>!['hiring','client','contributor'].includes(x)))
@@ -96,6 +104,10 @@ export function validateCaseSource(entry){
  return Object.freeze({...entry,audiences:Object.freeze([...entry.audiences])});
 }
 export const CASE_STUDIES=Object.freeze(cases.map(validateCaseSource));
+export function immutableReadmeUrl(entry){
+ const source=validateCaseSource(entry);
+ return source.source+'/blob/'+source.readmeCommit+'/README.md';
+}
 export function selectCaseStudies(ids){
  if(!Array.isArray(ids)||ids.length===0||ids.length>3||new Set(ids).size!==ids.length)
   throw Error('CASE_SELECTION_BOUNDS');
@@ -118,7 +130,8 @@ export function buildCaseComparison(ids,audience='hiring'){
    name:x.name,area:x.category,phase:x.phase,stack:x.stack,
    challenge:x.challenge,approach:x.approach,evidence:x.evidence,
    limitations:x.limitation,repo:x.source,readme:x.readme,
-   snapshotGitBlob:x.readmeBlob,license:x.license
+   snapshotGitBlob:x.readmeBlob,snapshotGitCommit:x.readmeCommit,
+   immutableReadme:immutableReadmeUrl(x),license:x.license
   }))
  });
 }
@@ -135,7 +148,9 @@ export function buildCaseShareText(ids,audience='hiring'){
    'Evidence from README: '+p.evidence,
    'Known limits: '+p.limitations,
    'Public source: '+p.repo,
-   'README: '+p.readme
+   'README: '+p.readme,
+   'Immutable reviewed README: '+p.immutableReadme,
+   'Git commit: '+p.snapshotGitCommit
   ].join('\n'))
  ].join('\n');
 }
@@ -212,6 +227,8 @@ export function buildCaseMarkdownDossier(ids,audience='hiring'){
    '**Public repository:** '+p.repo,
    '**Reviewed README:** '+p.readme,
    '**README Git blob SHA:** `'+p.snapshotGitBlob+'`',
+   '**Reviewed commit SHA:** `'+p.snapshotGitCommit+'`',
+   '**Immutable README at reviewed commit:** '+p.immutableReadme,
    '**Documented license:** '+p.license,
    ''
   );
@@ -237,11 +254,12 @@ export function buildCaseComparisonCsv(ids,audience='hiring'){
  const report=buildCaseComparison(ids,audience);
  const columns=['Audience','Project','Area','Stage','Technology','Challenge',
   'Implementation approach','README evidence','Documented limitations',
-  'Public repository','Reviewed README','Git blob SHA','Source checked',
+  'Public repository','Reviewed README','Immutable README','Git commit SHA','Git blob SHA','Source checked',
   'Source only','Independent runtime certified','LIVE release certified'];
  const rows=report.projects.map(p=>[
   report.audience,p.name,p.area,p.phase,p.stack,p.challenge,p.approach,
-  p.evidence,p.limitations,p.repo,p.readme,p.snapshotGitBlob,
+  p.evidence,p.limitations,p.repo,p.readme,p.immutableReadme,
+  p.snapshotGitCommit,p.snapshotGitBlob,
   report.sourceCheckedAt,'yes','no','no'
  ]);
  return [columns,...rows].map(row=>row.map(caseCsvCell).join(',')).join('\r\n')+'\r\n';
