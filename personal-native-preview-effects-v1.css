@@ -11,11 +11,35 @@ body.ws-parity[data-ws-preview-only="true"][data-ws-preview-active="true"][data-
 body.ws-parity[data-ws-preview-only="true"][data-ws-preview-active="true"] .hero{
  position:relative;isolation:isolate;
 }
-body.ws-parity[data-ws-preview-only="true"][data-ws-preview-active="true"] .hero > :not(#ws-native-preview-shader){
- position:relative;z-index:1;
+body.ws-parity[data-ws-preview-only="true"][data-ws-preview-active="true"] .hero > :not(#ws-native-preview-shader):not(#ws-native-preview-world){
+ position:relative;z-index:2;
+}
+/* The selected original WebStudio world is decorative, noninteractive.
+ * Canvas effects remain ABOVE it; all original portfolio controls and content
+ * remain above both. No stand-alone document replaces the real site.
+ */
+body.ws-parity[data-ws-preview-only="true"][data-ws-preview-active="true"] .hero > #ws-native-preview-world{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ display:block;width:100%;height:100%;min-height:100%;
+ pointer-events:none!important;user-select:none;
+ background-position:center;background-repeat:no-repeat;background-size:cover;
+ border-radius:inherit;opacity:.28;
+ mix-blend-mode:screen;
+ -webkit-mask-image:linear-gradient(90deg,#0009,#000e 50%,#0009);
+ mask-image:linear-gradient(90deg,#0009,#000e 50%,#0009);
+}
+body.ws-parity[data-ws-preview-only="true"][data-ws-preview-active="true"][data-theme="prism-tide"] .hero > #ws-native-preview-world,
+body.ws-parity[data-ws-preview-only="true"][data-ws-preview-active="true"][data-theme="chrono-bloom"] .hero > #ws-native-preview-world{
+ opacity:.18;mix-blend-mode:multiply;
+}
+@media(max-width:640px){
+ body.ws-parity[data-ws-preview-only="true"] .hero > #ws-native-preview-world{opacity:.17}
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-preview-only="true"] .hero > #ws-native-preview-world{display:none!important}
 }
 body.ws-parity[data-ws-preview-only="true"] #ws-native-preview-shader{
- position:absolute;inset:0;z-index:0;width:100%;height:100%;
+ position:absolute;inset:0;z-index:1;width:100%;height:100%;
  pointer-events:none;opacity:.23;mix-blend-mode:screen;
 }
 @media(max-width:640px){
