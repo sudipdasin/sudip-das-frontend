@@ -1,16 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {validatePersonalDesign,validatePersonalBundle,defaultPersonalBundle}
  from '../shared/personal-release-contract.mjs';
-import {renderPersonalDesignHead} from '../shared/personal-design-bridge.mjs';
+import {renderPersonalDesignHead,verifyPersonalDesignAssets} from '../shared/personal-design-bridge.mjs';
 import {renderOwnerPreview} from '../shared/owner-host-preview-state.mjs';
 import {renderNativePortfolio} from '../shared/live-release-state.mjs';
 
 const design=Object.freeze({
  schema:'webstudio-personal-design/1',
  id:'velvet-custom',title:'Velvet Custom',description:'Cinematic reviewable styling',
- version:'1.0.0',font:'serif',layout:'editorial',motion:'subtle',radius:18,
+ version:'1.0.0',runtimeSha256:'a'.repeat(64),font:'serif',layout:'editorial',motion:'subtle',radius:18,
  colors:{background:'#160a20',surface:'#30203a',ink:'#fff2e8',muted:'#cfbccb',
   accent:'#ff7aab',accent2:'#b493ff'}
 });
@@ -73,4 +74,21 @@ test('design runtime remains scoped to approved theme and supports mobile and re
  assert.match(css,/@media\(max-width:760px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/--ws-design-hero-cols/);
+});
+
+test('pinned adapter proof accepts exact JS/CSS bytes and fails changed runtime',async()=>{
+ const js=await readFile(new URL('../personal-design-parity-v1.js',import.meta.url),'utf8');
+ const css=await readFile(new URL('../personal-design-parity-v1.css',import.meta.url),'utf8');
+ const sha=createHash('sha256').update(js+'\n'+css).digest('hex');
+ const assets={fetch:async(req)=>{
+  const body=new URL(req.url).pathname.endsWith('.js')?js:css;
+  return new Response(body,{headers:{'Content-Type':req.url.endsWith('.js')?
+   'application/javascript':'text/css'}});
+ }};
+ assert.equal(await verifyPersonalDesignAssets(assets,'https://sudipdas.is-a.dev',sha),true);
+ await assert.rejects(verifyPersonalDesignAssets(assets,'https://sudipdas.is-a.dev','f'.repeat(64)),
+  /DESIGN_ADAPTER_SHA_MISMATCH/);
+ const broken={fetch:async(req)=>new Response('not installed',{status:404})};
+ await assert.rejects(verifyPersonalDesignAssets(broken,'https://sudipdas.is-a.dev',sha),
+  /DESIGN_ADAPTER_MISSING/);
 });
