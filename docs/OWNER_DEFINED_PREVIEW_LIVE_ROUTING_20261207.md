@@ -20,7 +20,7 @@ The same static native portfolio is the immutable source for both hosts. Host-sp
 ## Required gated rollout
 1. Verify Cloudflare Pages automated test build for this PR and independent source review; no GitHub Actions or CircleCI.
 2. Back up and compare existing Cloudflare Pages production configuration, project source SHA and both domains.
-3. **After owner acceptance of this routing change**, add the existing preview D1 binding `WS_DB` (database id `87cd6668-d8ec-448a-ae07-464cc85f8fd9`) *alongside* existing `WS_LIVE_DB` in the Pages project's **production environment**. Never remove or overwrite `WS_LIVE_DB`, source/branch, domains or visitor credentials.
+3. **After owner acceptance of this routing change**, add the existing preview D1 binding `WS_DB` (use the existing preview database ID obtained from the private Cloudflare project configuration) *alongside* existing `WS_LIVE_DB` in the Pages project's **production environment**. Never remove or overwrite `WS_LIVE_DB`, source/branch, domains or visitor credentials.
 4. **After owner acceptance**, merge this protected PR to `main`, causing a real production build on the shared Pages project. No staged theme D1 pointer is changed and no theme receives live approval.
 5. Validate both real hostnames with the owner session: Pages preview must carry preview-only markers and must never report a live release; custom live must remain byte-identical to its original document, with the original selected/default theme, navigation, details, Quick Hub and controls. Confirm separate browser desktop/mobile interactions.
 6. If anything fails, restore the previously verified Pages production deployment and bindings, while preserving live `original` pointer, generation 2, and all immutable release history.
