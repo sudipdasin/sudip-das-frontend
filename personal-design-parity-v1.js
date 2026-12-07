@@ -14,11 +14,12 @@
  let spec;
  try{
   spec=JSON.parse(meta.textContent||'null');
-  const fields=['schema','id','title','description','version','font','layout','motion','radius','colors'];
+  const fields=['schema','id','title','description','version','font','layout','motion','radius','colors','runtimeSha256'];
   const colors=['background','surface','ink','muted','accent','accent2'];
   const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&
    Object.keys(x).sort().join('|')===keys.slice().sort().join('|');
   if(!exact(spec,fields)||spec.schema!=='webstudio-personal-design/1'||
+   !/^[a-f0-9]{64}$/.test(spec.runtimeSha256||'')||
    !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(spec.id)||
    !['split','centered','editorial'].includes(spec.layout)||
    !['subtle','vivid','off'].includes(spec.motion)||
@@ -66,7 +67,7 @@
  window.WebStudioPersonalDesignV1=Object.freeze({
   version:'1.0.0',
   getStatus:()=>Object.freeze({
-   schema:spec.schema,themeId:key,designId:spec.id,version:spec.version,
+   schema:spec.schema,themeId:key,designId:spec.id,version:spec.version,runtimeSha256:spec.runtimeSha256,
    layout:spec.layout,motion:spec.motion,font:spec.font,radius:spec.radius,
    colors:Object.freeze({...spec.colors}),
    active:body.dataset.wsPersonalDesignActive==='true',
