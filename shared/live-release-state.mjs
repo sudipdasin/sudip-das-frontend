@@ -1,5 +1,6 @@
 /* Read-only public production state; no active release leaves original site unchanged. */
 import {validatePersonalBundle} from './personal-release-contract.mjs';
+import {renderPersonalDesignHead} from './personal-design-bridge.mjs';
 export const SCOPE='personal:production',ORIGINAL='original';
 // The single owner-only Theme Manager handles preview stage and both live
 // confirmations; its origin is the only allowed cross-origin status reader.
@@ -142,7 +143,7 @@ export function assertNativeShell(html){
   throw Error('NATIVE_SITE_SHELL_NOT_VERIFIED');
  return true;
 }
-export function renderNativePortfolio(html,themeId){
+export function renderNativePortfolio(html,themeId,bundle=null){
  assertNativeShell(html);
  if(!nativeSet.has(themeId))throw Error('UNKNOWN_NATIVE_LAYOUT');
  // A reviewed live release publishes an option into the existing theme
@@ -150,10 +151,12 @@ export function renderNativePortfolio(html,themeId){
  // visitor's stored choice. Keep both original default theme attributes intact.
  // The existing native plugin/quick-panel can render the approved option when
  // and only when the visitor explicitly chooses it.
- return html.replace(
+ const rendered=html.replace(
   '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">',
   '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-live-native-approved="true" data-ws-catalog-release="'+themeId+'">'
  );
+ const head=bundle?.design?renderPersonalDesignHead(bundle.design,themeId):'';
+ return head?rendered.replace('</head>',head+'</head>'):rendered;
 }
 export async function verifyNativeLayoutAssets(assets,origin,themeId){
  if(!nativeSet.has(themeId))throw Error('UNKNOWN_NATIVE_LAYOUT');
