@@ -12,11 +12,11 @@ const liveURL='https://sudipdas.is-a.dev/';
 const content=()=>new Response(original,{headers:{'Content-Type':'text/html; charset=utf-8'}});
 const assets={fetch:async()=>content()};
 const revision=1796595271085;
-const staging=(theme='enchanted-forest',rev=revision)=>({
+const staging=(theme='enchanted-forest',rev=revision,selectedRevision=rev)=>({
  prepare(sql){return {bind(scope){assert.equal(scope,'webstudio:owner:preview');
   return {first:async()=>sql.includes('ws_owner_personal_release_v1')?
    {bundle_json:JSON.stringify(defaultPersonalBundle(theme)),revision:rev,approval_state:'staged'}:
-   {theme_id:theme,updated_at_ms:rev}}}}}
+   {theme_id:theme,updated_at_ms:selectedRevision}}}}}
 });
 test('only the owner-designated Pages root is PREVIEW; custom domain is LIVE',()=>{
  assert.equal(PREVIEW_HOST,'sudip-das-frontend.pages.dev');
@@ -49,7 +49,7 @@ test('Pages root renders approved preview candidate without touching production 
  assert.equal(head.status,200);assert.equal(await head.text(),'');
 });
 test('without valid staging binding or matching D1 revisions Pages stays a safe preview of original content',async()=>{
- for(const db of [undefined,staging('enchanted-forest',revision+1),{
+ for(const db of [undefined,staging('enchanted-forest',revision+1,revision),{
   prepare(sql){return {bind(){return {first:async()=>sql.includes('ws_owner_personal_release_v1')?
    {revision,approval_state:'staged',bundle_json:'not-json'}:
    {theme_id:'enchanted-forest',updated_at_ms:revision}}}}}
