@@ -165,7 +165,7 @@ export function renderNativePortfolio(html,themeId,bundle=null){
   '<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio" data-ws-live-native-approved="true" data-ws-catalog-release="'+themeId+'"'+cfg+'>'
  );
  const sceneHead=chosen?
-  '<link rel="stylesheet" href="/personal-native-live-effects-v1.css?v=1.0.0">'+
+  '<link rel="stylesheet" href="/personal-native-live-effects-v1.css?v=1.0.1">'+
   '<script defer src="/personal-native-live-world-v1.js?v=1.0.0"></script>'+
   '<script defer src="/personal-native-live-effects-v1.js?v=1.0.0"></script>'+
   '<script defer src="/personal-live-default-theme-v1.js?v=1.0.0"></script>':'';
