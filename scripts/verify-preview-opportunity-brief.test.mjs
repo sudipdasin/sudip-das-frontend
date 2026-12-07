@@ -62,7 +62,7 @@ const raw=await readFile(new URL('../personal-preview-opportunity-brief-v1.js',i
 const executable=raw.slice(raw.indexOf('const body=document.body;'));
 new Script(executable);
 function uiFixture({host='sudip-das-frontend.pages.dev',preview=true,
- verified=true,contactHref=contact,projects=true}={}){
+ verified=true,contactHref=contact,projects=true,clipboardWrite=null}={}){
  const nodes=[],navigation=[];
  class Node{
   constructor(tag,text=''){this.tag=tag;this.textContent=text;this.value='';
@@ -72,7 +72,7 @@ function uiFixture({host='sudip-das-frontend.pages.dev',preview=true,
   append(...items){this.children.push(...items)}
   setAttribute(k,v){this.attributes[k]=v}
   addEventListener(k,fn){this.handlers[k]=fn}
-  click(){this.handlers.click?.()}
+  click(){return this.handlers.click?.()}
   focus(){}
   select(){}
  }
@@ -98,7 +98,8 @@ function uiFixture({host='sudip-das-frontend.pages.dev',preview=true,
  };
  const win={PORTFOLIO_PREVIEW_MODE:preview,location:{assign:x=>navigation.push(x)}};
  runInNewContext(executable,{document:doc,window:win,location:{hostname:host},
-  navigator:{},validatePublicContact,validatePublicProject,buildPublicOpportunityBrief});
+  navigator:clipboardWrite?{clipboard:{writeText:clipboardWrite}}:{},
+  validatePublicContact,validatePublicProject,buildPublicOpportunityBrief});
  return {doc,win,contactNode,nodes,navigation,
   get:id=>nodes.find(x=>x.id===id)};
 }
@@ -143,6 +144,45 @@ test('client brief reset and no-project option retain source-based, non-tracking
  assert.equal(f.navigation.length,0);
  assert.match(raw,/type='module'|import \{/);
  assert.doesNotMatch(raw,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
+});
+test('late successful clipboard completion cannot certify a changed or cleared visitor draft',async()=>{
+ let resolveWrite;const written=[];
+ const f=uiFixture({clipboardWrite:text=>{
+  written.push(text);
+  return new Promise(resolve=>{resolveWrite=resolve;});
+ }});
+ f.get('ws-opportunity-context').value='First proposal';
+ f.get('ws-opportunity-build').click();
+ const copied=f.get('ws-opportunity-copy').click();
+ assert.equal(written.length,1);
+ f.get('ws-opportunity-context').value='New proposal';
+ f.get('ws-opportunity-context').handlers.input();
+ assert.equal(f.get('ws-opportunity-preview').hidden,true);
+ resolveWrite();await copied;
+ assert.equal(f.get('ws-opportunity-preview').hidden,true);
+ assert.equal(f.get('ws-opportunity-copy').disabled,true);
+ assert.match(f.get('ws-opportunity-status').textContent,/Draft changed/);
+});
+test('late clipboard permission denial cannot resurrect a cleared private proposal',async()=>{
+ let rejectWrite;
+ const f=uiFixture({clipboardWrite:()=>new Promise((resolve,reject)=>{rejectWrite=reject;})});
+ f.get('ws-opportunity-context').value='Sensitive draft details';
+ f.get('ws-opportunity-build').click();
+ const pending=f.get('ws-opportunity-copy').click();
+ f.get('ws-opportunity-reset').click();
+ rejectWrite(new Error('Clipboard permission denied'));await pending;
+ assert.equal(f.get('ws-opportunity-preview').value,'');
+ assert.equal(f.get('ws-opportunity-preview').hidden,true);
+ assert.equal(f.get('ws-opportunity-email').disabled,true);
+ assert.match(f.get('ws-opportunity-status').textContent,/Cleared the local inquiry/);
+});
+test('current clipboard denial still enables manual local copy without opening email',async()=>{
+ const f=uiFixture({clipboardWrite:()=>Promise.reject(Error('No permission'))});
+ f.get('ws-opportunity-build').click();
+ await f.get('ws-opportunity-copy').click();
+ assert.equal(f.get('ws-opportunity-preview').hidden,false);
+ assert.match(f.get('ws-opportunity-status').textContent,/manual/);
+ assert.equal(f.navigation.length,0);
 });
 test('original LIVE HTML is not edited and Preview styling is versioned, responsive, accessible',async()=>{
  const [html,state,css,runner]=await Promise.all([
