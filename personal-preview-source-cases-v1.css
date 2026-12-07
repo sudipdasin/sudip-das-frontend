@@ -362,3 +362,13 @@ body.ws-parity[data-ws-preview-only="true"] .ws-case-search-empty[hidden]{
   display:none!important;
  }
 }
+
+/* Opt-in portable CSV export matches accessible staged evidence action styling. */
+body.ws-parity[data-ws-preview-only="true"] #ws-source-case-csv:focus-visible{
+ outline:3px solid var(--lime);outline-offset:3px;
+}
+@media(forced-colors:active){
+ body.ws-parity[data-ws-preview-only="true"] #ws-source-case-csv:focus-visible{
+  outline:3px solid Highlight!important;
+ }
+}
