@@ -72,8 +72,16 @@
  launcher.append(launcherSymbol,launcherText,launcherKey);
  const launcherMount=quickTools||document.querySelector('.topbar .nav')||document.body;
  launcherMount.append(launcher);
- // The existing Project Discovery select is the only discipline filter.
- // Additional "Project pathways" cards duplicated it and wasted a full row.
+ const facets=el('div','ws30-project-pathways');facets.id='ws30-project-pathways';
+ facets.setAttribute('role','group');
+ const facetTitle=el('strong','ws30-facet-title');
+ const chips=el('div','ws30-facet-chips');
+ const facetKeys=['all','linux','ai','web'];
+ const facetValues=['all','linux','ai','web'];
+ const facetButtons=facetKeys.map((key,i)=>{const b=el('button','ws30-facet');b.type='button';b.dataset.focus=facetValues[i];chips.append(b);return b});
+ const facetCount=el('p','ws30-facet-count');facetCount.setAttribute('role','status');facetCount.setAttribute('aria-live','polite');
+ facets.append(facetTitle,chips,facetCount);
+ discovery.append(facets);
  const focusSelect=discovery.querySelector('select[aria-label="Filter projects by focus"]')||
   discovery.querySelector('select:not(.project-sort)');
  const projectInput=projectSearch||discovery.querySelector('input[type=search]');
@@ -175,6 +183,15 @@
   close.setAttribute('aria-label',tr('close'));
   input.placeholder=tr('search');input.setAttribute('aria-label',tr('search'));
   hint.textContent=tr('hint')+' · '+tr('arrowHint');
+  facetTitle.textContent=tr('pathways');
+  facets.setAttribute('aria-label',tr('pathways'));
+  const selected=focusSelect?.value||'all';
+  facetButtons.forEach((b,i)=>{
+   b.textContent=tr(facetKeys[i]);b.setAttribute('aria-pressed',String(selected===facetValues[i]));
+   b.setAttribute('aria-label',tr(facetKeys[i]));
+  });
+  const count=window.__wsPortfolio328?.getStatus?.();
+  facetCount.textContent=count?tr('showing')+' '+count.shown+' '+tr('of')+' '+count.total+' '+tr('projectsCount'):'';
   if(!overlay.hidden)updateResults();
  }
  function schedule(){
@@ -205,6 +222,14 @@
   if(e.target?.isContentEditable)return;
   e.preventDefault();if(overlay.hidden)openPalette();else closePalette();
  });
+ facetButtons.forEach(b=>b.addEventListener('click',()=>{
+  if(!focusSelect)return;
+  if(!window.__wsPortfolio328?.setFocus?.(b.dataset.focus)){
+   focusSelect.value=b.dataset.focus;
+   focusSelect.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  schedule();
+ }));
  focusSelect?.addEventListener('change',schedule);
  picker.addEventListener('change',schedule);
  document.addEventListener('profile-language-change',schedule);
