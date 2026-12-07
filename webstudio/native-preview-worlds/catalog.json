@@ -1,0 +1,69 @@
+{
+  "schema": "webstudio-native-preview-world-art/1",
+  "version": "1.0.0",
+  "sources": {
+    "repository": "sudipdasin/sudip-das-frontend",
+    "commit": "8f3108d1bf22652787ec19330ba9cc8cba9fcd97",
+    "originalPackages": "webstudio/complete-themes/<theme>/index.html"
+  },
+  "assetRoot": "/webstudio/native-preview-worlds/",
+  "defaultWorld": "scene maps to first original theme background",
+  "declaredWorlds": {
+    "cosmic-aurora": [
+      "nebula-sanctuary",
+      "orbital-dawn",
+      "starlight-voyage"
+    ],
+    "noir-atelier": [
+      "gilded-gallery",
+      "midnight-atelier",
+      "monograph-hall"
+    ],
+    "prism-tide": [
+      "opal-tides",
+      "glass-bloom",
+      "morning-caustics"
+    ],
+    "kinetic-pop": [
+      "electric-play",
+      "signal-geometry",
+      "neon-rhythm"
+    ],
+    "emerald-sanctuary": [
+      "botanical-arcade",
+      "sunroom-estate",
+      "verdant-terrace"
+    ],
+    "holo-future": [
+      "quantum-grid",
+      "neon-portal",
+      "data-constellation"
+    ],
+    "aether-canvas": [
+      "paper-atlas",
+      "soft-assemblage",
+      "atelier-notebook"
+    ],
+    "enchanted-forest": [
+      "moonriver",
+      "firefly-glade",
+      "moonlit-hills",
+      "lotus-lagoon",
+      "violet-dreamwood",
+      "azure-whispers"
+    ],
+    "chrono-bloom": [
+      "hourglass-orchard",
+      "meridian-bloomfield",
+      "eclipse-conservatory"
+    ],
+    "velvet-singularity": [
+      "obsidian-pulse",
+      "mercury-drapery",
+      "gravity-silk-stage"
+    ]
+  },
+  "total": 33,
+  "usage": "PREVIEW-only static original SVG backgrounds, decorative behind native portfolio shell; no standalone HTML injection or D1 change",
+  "visualAcceptance": "NOT_CERTIFIED"
+}
