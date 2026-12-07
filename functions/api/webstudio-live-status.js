@@ -4,6 +4,7 @@
 import {HOSTS,OWNER_ORIGIN,STATUS_SCHEMA,active,verifiedPackage,verifyDependencies,renderNativePortfolio,verifyNativeLayoutAssets}
  from '../../shared/live-release-state.mjs';
 import {verifyPersonalDesignAssets} from '../../shared/personal-design-bridge.mjs';
+import {verifyPersonalPresentationAssets} from '../../shared/personal-presentation-runtime.mjs';
 const headers=origin=>{
  const h=new Headers({'Content-Type':'application/json; charset=utf-8',
   'Cache-Control':'no-store, max-age=0','Vary':'Origin',
@@ -30,6 +31,8 @@ export async function onRequest({request,env}){
   const dependencies=await verifyDependencies(env.ASSETS,u.origin,x);
   await verifyNativeLayoutAssets(env.ASSETS,u.origin,x.bundle.themeId);
   if(x.bundle.design)await verifyPersonalDesignAssets(env.ASSETS,u.origin,x.bundle.design.runtimeSha256);
+  if(x.bundle.presentationRuntimeSha256)
+   await verifyPersonalPresentationAssets(env.ASSETS,u.origin,x.bundle.presentationRuntimeSha256);
   const source=await env.ASSETS.fetch(new Request(u.origin+'/'));
   if(!source.ok||!(source.headers.get('content-type')||'').includes('text/html'))throw Error('ORIGINAL_SITE_UNAVAILABLE');
   renderNativePortfolio(await source.text(),x.bundle.themeId,x.bundle);
@@ -40,6 +43,8 @@ export async function onRequest({request,env}){
    runtimeSha256:x.runtimeSha256,
    originalHomepage:false,
    designRuntimeSha256:x.bundle.design?.runtimeSha256||null,
-   designParityVerified:x.bundle.design?true:null});
+   designParityVerified:x.bundle.design?true:null,
+   presentationRuntimeSha256:x.bundle.presentationRuntimeSha256||null,
+   presentationParityVerified:x.bundle.presentationRuntimeSha256?true:null});
  }catch{return respond(503,{livePublished:false,error:'LIVE_VERIFY_UNAVAILABLE'})}
 }
