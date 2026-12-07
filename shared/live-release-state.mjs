@@ -1,7 +1,10 @@
 /* Read-only public production state; no active release leaves original site unchanged. */
 import {validatePersonalBundle} from './personal-release-contract.mjs';
 export const SCOPE='personal:production',ORIGINAL='original';
-export const OWNER_ORIGIN='https://webstudio-live.webstudio-admin.pages.dev';
+// The single owner-only Theme Manager handles preview stage and both live
+// confirmations; its origin is the only allowed cross-origin status reader.
+// The retired webstudio-live branch is a redirect, NOT an authorization client.
+export const OWNER_ORIGIN='https://webstudio-v2.webstudio-admin.pages.dev';
 // A public Pages project may serve two hostnames from the same Git build;
 // only the owner's custom domain may read and render the LIVE D1 pointer.
 export const HOSTS=new Set(['sudipdas.is-a.dev']);
