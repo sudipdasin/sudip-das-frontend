@@ -33,7 +33,7 @@ test('all ten themes receive a final shared component palette and responsive lay
   '.actions.ws-signature-actions','.gh-hero-trigger','.pv-intro-hero-cta',
   'main>.hero.hd-hero .hero-text.ws-signature-host','--ci-edge:var(--line)',
   '--pj-accent:var(--pv-accent)','--atmo-accent:var(--pv-accent)',
-  '--pv-radius:var(--xf-radius,16px)','--pv-shadow:0 16px 40px #0003',
+  '--pv-accent:var(--lime)','--pv-radius:var(--xf-radius,16px)','--pv-shadow:0 16px 40px #0003',
   '#projects .project{border-color:var(--line)!important;}',
   '#capabilities .cap{border-color:var(--line)!important;}',
   '#projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}',
@@ -47,4 +47,5 @@ test('all ten themes receive a final shared component palette and responsive lay
  assert.ok(!css.includes('[data-theme="aether-canvas]'),'malformed theme selector');
  assert.ok(!css.includes('--ci-shadow:var(--pv-shadow)'),'theme shadow aliases must not be circular');
  assert.ok(!css.includes('--ci-round:var(--pv-radius)'),'theme radius aliases must not be circular');
+ assert.ok(!css.includes('--pv-accent:var(--ws-accent'),'theme accent aliases must not be circular');
 });
