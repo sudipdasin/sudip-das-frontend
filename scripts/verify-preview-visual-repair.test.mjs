@@ -27,6 +27,7 @@ test('all ten themes receive a final shared component palette and responsive lay
   '.work-aside','.foundation-summary','.private-access','.contact-card',
   '.project-discovery','.human-ci-panel','#project-shortlist','.pv-theme-panel',
   '--sig-accent:var(--pv-accent)','--gh-accent:var(--pv-accent)',
+  '--ws-accent:var(--pv-accent)!important','--xf-border:var(--pv-edge)!important',
   '--hd-accent:var(--pv-accent)','--wsx-accent:var(--pv-accent)',
   '--ws29-accent:var(--pv-accent)','--ws30-accent:var(--pv-accent)',
   '.actions.ws-signature-actions','.gh-hero-trigger','.pv-intro-hero-cta',
