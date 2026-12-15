@@ -1,0 +1,9 @@
+/* Live portfolio cards and theme-safe continuous marquee. */
+#projects .project-grid .live-project{animation:profile-live-enter .45s both;animation-delay:calc(var(--live-index,0)*45ms)}
+#projects .project-grid .live-project:nth-child(1){--live-index:0}#projects .project-grid .live-project:nth-child(2){--live-index:1}#projects .project-grid .live-project:nth-child(3){--live-index:2}#projects .project-grid .live-project:nth-child(4){--live-index:3}#projects .project-grid .live-project:nth-child(5){--live-index:4}#projects .project-grid .live-project:nth-child(6){--live-index:5}
+@keyframes profile-live-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.live-project-status{margin-top:16px}.ticker{display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden;position:relative;z-index:1}
+body[data-theme="neon-studio"] .ticker{display:block!important;visibility:visible!important;opacity:1!important;background:rgba(5,12,35,.88)!important;border-color:rgba(8,238,234,.24)!important}
+body[data-theme="neon-studio"] .ticker-in{display:flex!important;visibility:visible!important;opacity:1!important;gap:34px!important;animation:marquee 32s linear infinite!important}
+body[data-theme="neon-studio"] .ticker span{color:#c5faff!important;white-space:nowrap}body[data-theme="neon-studio"] .ticker b{color:#08eefa!important}
+@media(prefers-reduced-motion:reduce){#projects .project-grid .live-project{animation:none!important}.ticker-in{animation:none!important;transform:none!important;flex-wrap:wrap;width:100%;justify-content:center}}
