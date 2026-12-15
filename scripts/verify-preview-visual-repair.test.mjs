@@ -39,6 +39,7 @@ test('all ten themes receive a final shared component palette and responsive lay
   '#projects .project{border-color:var(--line)!important;}',
   '#capabilities .cap{border-color:var(--line)!important;}',
   '#projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}',
+  '--wsx-edge:var(--pv-edge)!important;','--ci-edge:var(--pv-edge)!important;',
   '.hero .pv-intro-expand','.ws-utility','.pv-mobile-tools-docked','.pv-mobile-tools-launch','grid-template-columns:repeat(2,minmax(0,1fr))!important',
   '@media(max-width:920px)','@media(max-width:600px)','prefers-reduced-motion']){
   assert.ok(css.includes(selector),'missing shared component or viewport rule '+selector);
