@@ -142,7 +142,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
  const nativeScriptRefs=[
   ['personal-native-worlds-v1.js?v=1.1.0','personal-native-preview-registry-v1.js?v=1.0.0'],
   ['personal-theme-library.js?v=1.0.0','personal-theme-library.js?v=1.1.0'],
-  ['personal-theme-library.css?v=1.0.0','personal-theme-library.css?v=1.2.0'],
+  ['personal-theme-library.css?v=1.0.0','personal-theme-library.css?v=1.1.0'],
   ['webstudio-engine-mesh-v328.js?v=3.62.1','webstudio-engine-mesh-v328.js?v=3.75.0'],
   ['hero-display-engine-v327.js?v=3.62.1','hero-display-engine-v327.js?v=3.75.0'],
   ['webstudio-five-engine-v329.js?v=3.62.1','webstudio-five-engine-v329.js?v=3.75.0'],
