@@ -156,7 +156,7 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
 }
 body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
  [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
- [data-theme="aether-canvas], [data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
  [data-theme="velvet-singularity"]) .hero-art{min-width:0}
 @media(max-width:920px){
  body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
