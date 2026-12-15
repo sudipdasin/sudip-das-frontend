@@ -43,6 +43,7 @@ test('all ten themes receive a final shared component palette and responsive lay
   '--wsx-edge:var(--pv-edge)!important;','--ci-edge:var(--pv-edge)!important;',
   '--pv-accent:#d36bff!important','--pv-accent:#e9c078!important',
   'body.ws-parity[data-theme="cosmic-aurora"] #projects .project{--pv-accent:#d36bff!important;',
+  'body.ws-parity[data-theme="cosmic-aurora"] .pv-intro-hero-cta{--pv-accent:#d36bff!important;',
   '.hero .pv-intro-expand','.ws-utility','.pv-mobile-tools-docked','.pv-mobile-tools-launch','grid-template-columns:repeat(2,minmax(0,1fr))!important',
   '@media(max-width:920px)','@media(max-width:600px)','prefers-reduced-motion']){
   assert.ok(css.includes(selector),'missing shared component or viewport rule '+selector);
