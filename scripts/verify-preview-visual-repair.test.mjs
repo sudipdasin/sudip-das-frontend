@@ -18,6 +18,7 @@ test('preview visual repair is loaded only in the owner preview after the existi
  assert.ok(loader.includes("link.href='/personal-preview-visual-repair-v1.css?v=1.0.2'"));
  assert.ok(loader.includes("window.addEventListener('load',append"));
  assert.ok(loader.includes('new MutationObserver'),'final palette must be reapplied after theme selection');
+ assert.ok(loader.includes('setTimeout(append,900)'),'final palette must wait for legacy theme CSS to settle');
  assert.ok(loader.includes("attributeFilter:['data-theme']"));
  assert.ok(!index.includes('personal-preview-visual-repair-v1.css'),'preview repair must never be linked by the shared production HTML');
  assert.ok(!state.includes('personal-preview-visual-repair-v1.css')||previewHead.includes('personal-preview-visual-repair-v1.css'));
