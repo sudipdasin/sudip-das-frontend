@@ -443,3 +443,22 @@ body.ws-parity[data-theme="velvet-singularity"] .hero .actions .pv-intro-tile .p
  }
  body.ws-parity .navlinks .pv-mobile-tools-launch[hidden]{display:none!important}
 }
+
+/* Keep the owner-only preview toolbar compact on phones; its four actions
+   become a two-column control grid instead of pushing the hero below the fold. */
+@media(max-width:600px){
+ body.ws-parity[data-ws-preview-only="true"] main#top>.ws-preview-gallery-banner{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;width:calc(100% - 24px)!important;margin:10px auto 0!important;
+  padding:11px!important;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-copy{
+  grid-column:1/-1;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;gap:3px!important;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-preview-gallery-banner>a{
+  min-width:0;min-height:38px;padding:7px 8px!important;
+  font-size:.72rem!important;line-height:1.25!important;
+ }
+ body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics{grid-column:1/-1}
+}
