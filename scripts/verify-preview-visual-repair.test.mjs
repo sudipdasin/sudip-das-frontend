@@ -13,6 +13,7 @@ test('preview visual repair is loaded only in the owner preview after the existi
  const start=state.indexOf('const previewHead='),end=state.indexOf("+'</head>'",start);
  const previewHead=state.slice(start,end);
  assert.ok(previewHead.includes('/personal-preview-visual-repair-v1.css?v=1.0.0'));
+ assert.ok(previewHead.includes('/personal-preview-mobile-quick-hub-v1.js?v=1.0.0'));
  assert.ok(previewHead.indexOf('personal-native-preview-effects-v1.css')<previewHead.indexOf('personal-preview-visual-repair-v1.css'));
  assert.ok(!index.includes('personal-preview-visual-repair-v1.css'),'preview repair must never be linked by the shared production HTML');
  assert.ok(!state.includes('personal-preview-visual-repair-v1.css')||previewHead.includes('personal-preview-visual-repair-v1.css'));
@@ -31,7 +32,7 @@ test('all ten themes receive a final shared component palette and responsive lay
   '--pj-accent:var(--pv-accent)','--atmo-accent:var(--pv-accent)',
   '#projects .project{border-color:var(--line)!important;}',
   '#capabilities .cap{border-color:var(--line)!important;}',
-  '.hero .pv-intro-expand','.ws-utility',
+  '.hero .pv-intro-expand','.ws-utility','.pv-mobile-tools-docked','.pv-mobile-tools-launch',
   '@media(max-width:920px)','@media(max-width:600px)','prefers-reduced-motion']){
   assert.ok(css.includes(selector),'missing shared component or viewport rule '+selector);
  }
