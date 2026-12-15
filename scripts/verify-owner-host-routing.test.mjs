@@ -23,7 +23,7 @@ const staging=(theme='enchanted-forest',rev=revision,selectedRevision=rev)=>({
   return {first:async()=>sql.includes('ws_owner_personal_release_v1')?
    {bundle_json:JSON.stringify(defaultPersonalBundle(theme)),revision:rev,approval_state:'staged'}:
    {theme_id:theme,updated_at_ms:selectedRevision}};
- }}}}
+ }}}
 });
 test('only the owner-designated Pages root is PREVIEW; custom domain is LIVE',()=>{
  assert.equal(PREVIEW_HOST,'sudip-das-frontend.pages.dev');
