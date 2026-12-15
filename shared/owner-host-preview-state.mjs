@@ -127,6 +127,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
   '<link rel="stylesheet" href="/personal-preview-gallery-link-v1.css?v=1.4.0">'+
   (chosen===null?'':'<link rel="stylesheet" href="/personal-preview-source-cases-v1.css?v=1.6.0">'+
    '<link rel="stylesheet" href="/personal-native-preview-effects-v1.css?v=1.3.0">'+
+   '<link rel="stylesheet" href="/personal-preview-visual-repair-v1.css?v=1.0.0">'+
    '<script defer src="/personal-native-preview-world-v1.js?v=1.0.0"></script>'+
    '<script defer src="/personal-native-preview-effects-v1.js"></script>'+
    '<script defer src="/personal-preview-health-v1.js?v=1.0.0"></script>'+ 
