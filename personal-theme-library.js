@@ -14,8 +14,11 @@ const EXTRA=window.WebStudioNativeWorlds?.themes||[];
 const NATIVE_IDS=['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
  'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom',
  'velvet-singularity'];
-if(EXTRA.length>1||EXTRA.some(t=>!NATIVE_IDS.includes(t.id)||
- !Array.isArray(t.colors)||t.colors.length!==2))return;
+if(EXTRA.length!==NATIVE_IDS.length||
+ NATIVE_IDS.some(id=>!EXTRA.some(t=>t.id===id))||
+ EXTRA.some(t=>!NATIVE_IDS.includes(t.id)||
+ !Array.isArray(t.colors)||t.colors.length!==2||
+ t.colors.some(color=>typeof color!=='string'||!/^#[0-9a-f]{6}$/i.test(color))))return;
 const IDS=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento',...EXTRA.map(t=>t.id)];
 const EXPECTED_SOURCE='c5383df1ebda7a0e5f05d9f59048a136dc99dac5';
 const PALETTES={
