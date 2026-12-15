@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {resolve,dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const file=p=>readFile(join(root,p),'utf8');
+const ids=['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop','emerald-sanctuary',
+ 'holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity'];
+test('preview visual repair is loaded only in the owner preview after the existing theme layers',async()=>{
+ const [state,index,css]=await Promise.all([
+  file('shared/owner-host-preview-state.mjs'),file('index.html'),file('personal-preview-visual-repair-v1.css')]);
+ const start=state.indexOf('const previewHead='),end=state.indexOf("+'</head>'",start);
+ const previewHead=state.slice(start,end);
+ assert.ok(previewHead.includes('/personal-preview-visual-repair-v1.css?v=1.0.0'));
+ assert.ok(previewHead.indexOf('personal-native-preview-effects-v1.css')<previewHead.indexOf('personal-preview-visual-repair-v1.css'));
+ assert.ok(!index.includes('personal-preview-visual-repair-v1.css'),'preview repair must never be linked by the shared production HTML');
+ assert.ok(!state.includes('personal-preview-visual-repair-v1.css')||previewHead.includes('personal-preview-visual-repair-v1.css'));
+});
+test('all ten themes receive a final shared component palette and responsive layout repair',async()=>{
+ const css=await file('personal-preview-visual-repair-v1.css');
+ for(const id of ids)assert.ok(css.includes('[data-theme="'+id+'"]'),'missing theme selector '+id);
+ for(const selector of ['.hero{','.hero-art','.projects,.capabilities','.project,','.cap,',
+  '.work-aside','.foundation-summary','.private-access','.contact-card',
+  '.project-discovery','.human-ci-panel','#project-shortlist','.pv-theme-panel',
+  '@media(max-width:920px)','@media(max-width:600px)','prefers-reduced-motion']){
+  assert.ok(css.includes(selector),'missing shared component or viewport rule '+selector);
+ }
+ let depth=0;
+ for(const ch of css){if(ch==='{')depth++;if(ch==='}')depth--;assert.ok(depth>=0,'CSS has an unmatched closing brace');}
+ assert.equal(depth,0,'CSS has unclosed blocks');
+ assert.ok(!css.includes('[data-theme="aether-canvas]'),'malformed theme selector');
+});
