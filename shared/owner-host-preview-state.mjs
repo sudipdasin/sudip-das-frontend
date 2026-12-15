@@ -29,31 +29,36 @@ const THEME_PACKAGE_SHA256=Object.freeze({
 });
 export async function selectedPreview(db){
  if(!db?.prepare)return null;
- let staged,selected,catalog;
+ let staged,selected;
  try{
-  [staged,selected,catalog]=await Promise.all([
+  [staged,selected]=await Promise.all([
    db.prepare('SELECT bundle_json,revision,approval_state FROM ws_owner_personal_release_v1 WHERE site_scope=?')
     .bind(PREVIEW_SCOPE).first(),
    db.prepare('SELECT theme_id,updated_at_ms FROM ws_owner_theme_preview_selection_v2 WHERE site_scope=?')
-    .bind(PREVIEW_SCOPE).first(),
-   db.prepare('SELECT theme_id,package_sha256,approval_state FROM ws_owner_theme_preview_catalog_v1 WHERE site_scope=? ORDER BY theme_id')
-    .bind(PREVIEW_SCOPE).all()
+    .bind(PREVIEW_SCOPE).first()
   ]);
  }catch{return null;}
  if(!staged||!selected||staged.revision!==selected.updated_at_ms||
   !Number.isSafeInteger(staged.revision)||staged.revision<1||
-  !['staged','requested'].includes(staged.approval_state))return null;
- const rows=Array.isArray(catalog?.results)?catalog.results:[];
- const approvedThemes=rows.filter(row=>row?.approval_state==='preview-approved'&&
-  validThemes.has(row.theme_id)&&row.package_sha256===THEME_PACKAGE_SHA256[row.theme_id])
-  .map(row=>row.theme_id);
- if(approvedThemes.length!==NATIVE_LAYOUT_IDS.length||
-  NATIVE_LAYOUT_IDS.some(id=>!approvedThemes.includes(id))||
-  new Set(approvedThemes).size!==NATIVE_LAYOUT_IDS.length)return null;
+  !['staged','requested'].includes(staged.approval_state)||!validThemes.has(selected.theme_id))return null;
+ // If the catalog is unavailable or incomplete, fail closed to the existing
+ // single D1-staged theme. Only an exact ten-package hash match unlocks all ten.
+ let approvedThemes=[selected.theme_id];
+ try{
+  const catalog=await db.prepare('SELECT theme_id,package_sha256,approval_state FROM ws_owner_theme_preview_catalog_v1 WHERE site_scope=? ORDER BY theme_id')
+   .bind(PREVIEW_SCOPE).all();
+  const rows=Array.isArray(catalog?.results)?catalog.results:[];
+  const complete=rows.filter(row=>row?.approval_state==='preview-approved'&&
+   validThemes.has(row.theme_id)&&row.package_sha256===THEME_PACKAGE_SHA256[row.theme_id])
+   .map(row=>row.theme_id);
+  if(complete.length===NATIVE_LAYOUT_IDS.length&&
+   NATIVE_LAYOUT_IDS.every(id=>complete.includes(id))&&
+   new Set(complete).size===NATIVE_LAYOUT_IDS.length)approvedThemes=NATIVE_LAYOUT_IDS;
+ }catch{}
  let bundle;try{bundle=validatePersonalBundle(JSON.parse(staged.bundle_json))}
  catch{return null}
  if(!validThemes.has(bundle.themeId)||bundle.themeId!==selected.theme_id)return null;
- return {themeId:bundle.themeId,revision:staged.revision,bundle,approvedThemes:NATIVE_LAYOUT_IDS};
+ return {themeId:bundle.themeId,revision:staged.revision,bundle,approvedThemes};
 }
 export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
  assertNativeShell(html);
@@ -78,10 +83,13 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
   if(bundle.themeId!==chosen.themeId)throw Error('PREVIEW_STAGE_NOT_VERIFIED');
   if(requestedThemeId!==null&&requestedThemeId!==chosen.themeId)throw Error('PREVIEW_LINK_STAGE_MISMATCH');
   if(requestedThemeId===chosen.themeId)attrs+=' data-ws-preview-open-theme="'+chosen.themeId+'"';
-  const approvedThemes=Array.isArray(chosen.approvedThemes)?chosen.approvedThemes.filter(id=>validThemes.has(id)):[];
-  if(approvedThemes.length!==NATIVE_LAYOUT_IDS.length||
-   NATIVE_LAYOUT_IDS.some(id=>!approvedThemes.includes(id)))
-   throw Error('PREVIEW_THEME_CATALOG_NOT_VERIFIED');
+  const approvedThemes=Array.isArray(chosen.approvedThemes)?
+   chosen.approvedThemes.filter(id=>validThemes.has(id)):[chosen.themeId];
+  const fullCatalog=approvedThemes.length===NATIVE_LAYOUT_IDS.length&&
+   NATIVE_LAYOUT_IDS.every(id=>approvedThemes.includes(id))&&
+   new Set(approvedThemes).size===NATIVE_LAYOUT_IDS.length;
+  const singleStage=approvedThemes.length===1&&approvedThemes[0]===chosen.themeId;
+  if(!fullCatalog&&!singleStage)throw Error('PREVIEW_THEME_CATALOG_NOT_VERIFIED');
   attrs+=' data-ws-preview-available-theme="'+chosen.themeId+'"'+
    ' data-ws-preview-available-themes="'+approvedThemes.join(',')+'"'+
    ' data-ws-release-revision="'+chosen.revision+'"'+
