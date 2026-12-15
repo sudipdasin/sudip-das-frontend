@@ -101,7 +101,7 @@
  const body=document.body;
  // Preview Pages deployments receive all ten verified native themes.
  // The public custom domain remains limited to its separately approved release.
- const previewHost=/(^|\.)sudip-das-frontend\.pages\.dev$/i.test(location.hostname);
+ const previewHost=/^[a-z0-9-]+\.sudip-das-frontend\.pages\.dev$/i.test(location.hostname);
  const previewCollection=previewHost&&window.PORTFOLIO_PUBLIC_READ_ONLY===true;
  const candidate=window.PORTFOLIO_PREVIEW_MODE===true?
   body?.dataset.wsPreviewAvailableTheme:
