@@ -5,7 +5,7 @@
   const old=document.querySelector('link[data-preview-visual-repair="true"]');
   if(old)old.remove();
   const link=document.createElement('link');
-  link.rel='stylesheet';link.href='/personal-preview-visual-repair-v1.css?v=1.0.2';
+  link.rel='stylesheet';link.href='/personal-preview-visual-repair-v1.css?v=1.0.3';
   link.dataset.previewVisualRepair='true';document.head.append(link);
  };
  const queue=()=>setTimeout(append,900);
