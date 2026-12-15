@@ -462,3 +462,35 @@ body.ws-parity[data-theme="velvet-singularity"] .hero .actions .pv-intro-tile .p
  }
  body.ws-parity[data-ws-preview-only="true"] .ws-preview-diagnostics{grid-column:1/-1}
 }
+
+/* Remove Neon-only cyan inset glows from native cards as well as their borders. */
+body.ws-parity[data-theme="cosmic-aurora"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="cosmic-aurora"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="cosmic-aurora"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="noir-atelier"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="noir-atelier"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="noir-atelier"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="prism-tide"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="prism-tide"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="prism-tide"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="kinetic-pop"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="kinetic-pop"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="kinetic-pop"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="emerald-sanctuary"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="emerald-sanctuary"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="emerald-sanctuary"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="holo-future"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="holo-future"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="holo-future"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="aether-canvas"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="aether-canvas"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="aether-canvas"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="enchanted-forest"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="enchanted-forest"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="enchanted-forest"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="chrono-bloom"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="chrono-bloom"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="chrono-bloom"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="velvet-singularity"] #projects .project{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="velvet-singularity"] #capabilities .cap{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
+body.ws-parity[data-theme="velvet-singularity"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border:1px solid var(--line)!important;box-shadow:var(--pv-shadow)!important;}
