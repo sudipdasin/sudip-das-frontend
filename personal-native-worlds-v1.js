@@ -102,11 +102,15 @@
  // A staged preview or approved public release adds ONLY the one explicitly
  // selected first-party theme to the existing seven choices. Installing source
  // assets is never permission to expose all ten in the visitor-facing menu.
+ const previewHost=/(^|\\.)sudip-das-frontend\\.pages\\.dev$/i.test(location.hostname);
+ const previewCollection=previewHost&&window.PORTFOLIO_PUBLIC_READ_ONLY===true;
  const candidate=window.PORTFOLIO_PREVIEW_MODE===true?
   body?.dataset.wsPreviewAvailableTheme:
   body?.dataset.wsLiveNativeApproved==='true'?body.dataset.wsCatalogRelease:null;
- const eligible=definitions.filter(theme=>theme.id===candidate);
- if(eligible.length!==1||!body?.classList.contains('ws-parity')||!select||
+ // Preview deployments receive the complete ten-theme collection. The
+ // production custom domain remains locked to its explicitly approved release.
+ const eligible=previewCollection?definitions:definitions.filter(theme=>theme.id===candidate);
+ if(!eligible.length||!body?.classList.contains('ws-parity')||!select||
     !original.every(id=>[...select.options].some(o=>o.value===id))||
     !['navlinks','language-select','projects','experience','private-details'].every(id=>document.getElementById(id)))return;
  for(const theme of eligible){
