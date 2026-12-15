@@ -99,18 +99,14 @@
  const allowed=new Set(definitions.map(t=>t.id));
  const select=document.getElementById('theme-select');
  const body=document.body;
- // The official PREVIEW host receives the complete D1 owner-approved
- // collection. LIVE still exposes only its one immutable approved release.
- const previewApproved=body?.dataset.wsPreviewOnly==='true'&&
-  window.PORTFOLIO_PREVIEW_MODE===true?
-  (body.dataset.wsPreviewAvailableThemes||'').split(',').filter(id=>allowed.has(id)):[];
+ // A staged preview or approved public release adds ONLY the one explicitly
+ // selected first-party theme to the existing seven choices. Installing source
+ // assets is never permission to expose all ten in the visitor-facing menu.
  const candidate=window.PORTFOLIO_PREVIEW_MODE===true?
   body?.dataset.wsPreviewAvailableTheme:
   body?.dataset.wsLiveNativeApproved==='true'?body.dataset.wsCatalogRelease:null;
- const eligible=previewApproved.length?
-  definitions.filter(theme=>previewApproved.includes(theme.id)):
-  definitions.filter(theme=>theme.id===candidate);
- if(!eligible.length||!body?.classList.contains('ws-parity')||!select||
+ const eligible=definitions.filter(theme=>theme.id===candidate);
+ if(eligible.length!==1||!body?.classList.contains('ws-parity')||!select||
     !original.every(id=>[...select.options].some(o=>o.value===id))||
     !['navlinks','language-select','projects','experience','private-details'].every(id=>document.getElementById(id)))return;
  for(const theme of eligible){
