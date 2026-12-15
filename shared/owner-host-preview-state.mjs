@@ -1,8 +1,9 @@
 /* Owner-authoritative environment map.
  * The Pages root hostname is PREVIEW. Only sudipdas.is-a.dev is LIVE.
  * Hostname-specific Pages Functions share immutable static assets, not
- * release authorization or database state. No D1 writes, no preview
- * auto-publish and no separate invented preview-personalweb hostname.
+ * release authorization or database state. The read-only D1 preview catalog
+ * allows ten native themes; one D1 bundle remains the active staged default.
+ * No preview-to-LIVE publication or separate preview-personalweb hostname.
  */
 import {validatePersonalBundle,defaultPersonalBundle} from './personal-release-contract.mjs';
 import {assertNativeShell,NATIVE_LAYOUT_IDS} from './live-release-state.mjs';
@@ -128,6 +129,7 @@ export function renderOwnerPreview(html,chosen=null,requestedThemeId=null){
  // running old cached Neon-fallback scripts after a Cloudflare Pages deploy.
  // The production index and approved homepage are not modified.
  const nativeScriptRefs=[
+  ['personal-native-worlds-v1.js?v=1.1.0','personal-native-preview-registry-v1.js?v=1.0.0'],
   ['webstudio-engine-mesh-v328.js?v=3.62.1','webstudio-engine-mesh-v328.js?v=3.75.0'],
   ['hero-display-engine-v327.js?v=3.62.1','hero-display-engine-v327.js?v=3.75.0'],
   ['webstudio-five-engine-v329.js?v=3.62.1','webstudio-five-engine-v329.js?v=3.75.0'],
