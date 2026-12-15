@@ -137,7 +137,8 @@ function executeDeferredNativeSelector(html){
   getElementById(id){return id==='theme-select'?select:nativeIds.has(id)?{id}:null},
   createElement(tag){assert.equal(tag,'option');return {value:'',textContent:''}}};
  const window={PORTFOLIO_PREVIEW_MODE:actualMode};
- runInNewContext(nativeRuntime,{window,document,Event:class{}});
+ runInNewContext(html.includes('personal-native-preview-registry-v1.js')?
+  previewNativeRuntime:nativeRuntime,{window,document,Event:class{}});
  return {mode:actualMode,options:select.options.map(x=>x.value),
   registry:window.WebStudioNativeWorlds,theme:document.body.dataset.theme};
 }
