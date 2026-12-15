@@ -421,3 +421,25 @@ body.ws-parity[data-theme="velvet-singularity"] #projects .project{border-color:
 body.ws-parity[data-theme="velvet-singularity"] #capabilities .cap{border-color:var(--line)!important;}
 body.ws-parity[data-theme="velvet-singularity"] .hero .actions .pv-intro-tile>.pv-intro-hero-cta{border-color:var(--line)!important;background:var(--panel)!important;color:var(--ink)!important;}
 body.ws-parity[data-theme="velvet-singularity"] .hero .actions .pv-intro-tile .pv-intro-expand{background:var(--lime)!important;border-color:var(--lime)!important;color:var(--ws-native-on-accent,#101713)!important;}
+
+/* Mobile floating tools control is docked into the existing menu. */
+.pv-mobile-tools-launch{display:none}
+@media(max-width:600px){
+ body.ws-parity>.pv-smart-float.pv-mobile-tools-docked{
+  position:static!important;width:0!important;height:0!important;max-width:0!important;
+  min-width:0!important;overflow:visible!important;z-index:0!important;
+ }
+ body.ws-parity>.pv-smart-float.pv-mobile-tools-docked .ws-visitor-quick-toggle{display:none!important}
+ body.ws-parity>.pv-smart-float.pv-mobile-tools-docked .ws-visitor-quick-panel:not([hidden]){
+  position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;
+  width:auto!important;max-width:none!important;max-height:calc(100dvh - 100px)!important;
+  z-index:9999!important;
+ }
+ body.ws-parity .navlinks .pv-mobile-tools-launch{
+  display:block;width:100%;min-height:44px;padding:11px 13px;
+  text-align:left;color:var(--ink);background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--xf-radius,var(--ci-round,12px));
+  font:650 .88rem var(--sans,system-ui);cursor:pointer;
+ }
+ body.ws-parity .navlinks .pv-mobile-tools-launch[hidden]{display:none!important}
+}
