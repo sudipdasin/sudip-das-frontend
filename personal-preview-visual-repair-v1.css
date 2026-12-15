@@ -330,3 +330,52 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
  [data-theme="velvet-singularity"]) .hero .pv-intro-hero-cta :is(strong,small){
  color:var(--ink)!important;text-shadow:none!important;
 }
+
+/* Independent first-party widgets keep their own palette variables. */
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]){
+ --pj-bg:var(--panel)!important;--pj-ink:var(--ink)!important;
+ --pj-muted:var(--muted)!important;--pj-accent:var(--pv-accent)!important;
+ --pj-alt:var(--orange)!important;--pj-edge:var(--line)!important;
+ --pj-radius:var(--pv-radius)!important;
+ --atmo-ink:var(--ink)!important;--atmo-panel:var(--panel)!important;
+ --atmo-edge:var(--line)!important;--atmo-accent:var(--pv-accent)!important;
+ --atmo-on:var(--ws-native-on-accent,#101713)!important;
+ --atmo-radius:var(--pv-radius)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .ws-utility{
+ color:var(--ink)!important;background:var(--pv-surface)!important;
+ border:1px solid var(--pv-edge)!important;border-radius:var(--pv-radius)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .ws-utility :is(.ws-atmo-icon,.ws-atmo-label,.ws-atmo-mode){
+ color:var(--pv-accent)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero .pv-intro-tile>.pv-intro-hero-cta{
+ background:var(--pv-surface)!important;border:1px solid var(--pv-edge)!important;
+ color:var(--ink)!important;border-radius:var(--pv-radius)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero .pv-intro-expand{
+ color:var(--ws-native-on-accent,#101713)!important;
+ background:var(--pv-accent)!important;border:1px solid var(--pv-accent)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .pj-launch{
+ color:var(--pj-ink)!important;background:var(--pj-bg)!important;
+ border-color:var(--pj-edge)!important;
+}
