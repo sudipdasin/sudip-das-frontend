@@ -10,13 +10,17 @@
     location.hostname!=='sudip-das-frontend.pages.dev'||
     window.PORTFOLIO_PREVIEW_MODE!==true)return;
  const THEMES=Object.freeze({"cosmic-aurora":["nebula-sanctuary","orbital-dawn","starlight-voyage"],"noir-atelier":["gilded-gallery","midnight-atelier","monograph-hall"],"prism-tide":["opal-tides","glass-bloom","morning-caustics"],"kinetic-pop":["electric-play","signal-geometry","neon-rhythm"],"emerald-sanctuary":["botanical-arcade","sunroom-estate","verdant-terrace"],"holo-future":["quantum-grid","neon-portal","data-constellation"],"aether-canvas":["paper-atlas","soft-assemblage","atelier-notebook"],"enchanted-forest":["moonriver","firefly-glade","moonlit-hills","lotus-lagoon","violet-dreamwood","azure-whispers"],"chrono-bloom":["hourglass-orchard","meridian-bloomfield","eclipse-conservatory"],"velvet-singularity":["obsidian-pulse","mercury-drapery","gravity-silk-stage"]});
- const theme=body.dataset.wsPreviewAvailableTheme;
- const world=body.dataset.wsPreviewWorld;
+ const stagedTheme=body.dataset.wsPreviewAvailableTheme;
+ const stagedWorld=body.dataset.wsPreviewWorld;
+ const approvedThemes=(body.dataset.wsPreviewAvailableThemes||'').split(',')
+  .filter(id=>Object.prototype.hasOwnProperty.call(THEMES,id));
  const picker=document.getElementById('theme-select');
- if(!picker||!Object.prototype.hasOwnProperty.call(THEMES,theme)||
-    world!=='scene'&&!THEMES[theme].includes(world))return;
+ if(!picker||!Object.prototype.hasOwnProperty.call(THEMES,stagedTheme)||
+    stagedWorld!=='scene'&&!THEMES[stagedTheme].includes(stagedWorld)||
+    approvedThemes.length!==10)return;
  let layer=null,serial=0;
- const active=()=>body.dataset.theme===theme&&picker.value===theme;
+ const activeTheme=()=>body.dataset.theme;
+ const active=()=>approvedThemes.includes(activeTheme())&&picker.value===activeTheme();
  function reset(){
   serial++;
   layer?.remove();layer=null;
@@ -25,13 +29,15 @@
  function sync(){
   reset();
   if(!active())return;
+  const theme=activeTheme();
+  const world=theme===stagedTheme?stagedWorld:'scene';
   const actualWorld=world==='scene'?THEMES[theme][0]:world;
   if(!THEMES[theme].includes(actualWorld)){
    body.dataset.wsPreviewWorldStatus='unavailable';return;
   }
   const token=serial;
-  // "scene" resolves to the FIRST original theme world, never a blank stage.
-  // Only a fixed first-party SVG extracted from the original package.
+  // The currently staged theme uses its owner-selected scene. Other themes
+  // use their first exact source scene from the approved original package.
   const url='/webstudio/native-preview-worlds/'+theme+'/'+actualWorld+'.svg';
   body.dataset.wsPreviewWorldStatus='loading';
   const img=new Image();
@@ -56,7 +62,7 @@
  picker.addEventListener('change',()=>queueMicrotask(sync));
  window.addEventListener('pagehide',reset,{once:true});
  window.WebStudioNativePreviewWorld=Object.freeze({
-  schema:'webstudio-native-world-preview/1',theme,world,source:'first-party-extracted-svg',
+  schema:'webstudio-native-world-preview/1',themes:approvedThemes,stagedTheme,source:'first-party-extracted-svg',
   active:()=>active()&&body.dataset.wsPreviewWorldStatus==='applied'
  });
  sync();
