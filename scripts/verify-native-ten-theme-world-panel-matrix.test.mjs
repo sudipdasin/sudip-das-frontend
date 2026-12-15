@@ -136,4 +136,6 @@ test('ten native themes restyle the actual portfolio hero and all major content 
   '#projects .ws30-project-pathways','#contact .pv-connect-primary-link','.ticker-in',
   '.cap','.project','.contact-card'])assert.ok(css.includes(selector),`missing actual component style: ${selector}`);
  assert.ok(css.includes('prefers-reduced-motion'),'theme motion must respect reduced-motion');
+ assert.ok(css.includes('background:linear-gradient(145deg,var(--panel),var(--bg))!important;'),
+  'project discovery surface must use the active theme palette');
 });
