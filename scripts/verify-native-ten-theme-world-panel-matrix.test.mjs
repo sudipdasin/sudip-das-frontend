@@ -128,3 +128,12 @@ test('preview-only world/shader layering cannot cover original interactive portf
  assert.equal(live,original);
  assert.doesNotMatch(live,/personal-native-preview-world-v1.js/);
 });
+
+test('ten native themes restyle the actual portfolio hero and all major content areas',async()=>{
+ const css=await read('personal-theme-library.css');
+ for(const id of NATIVE_LAYOUT_IDS)assert.ok(css.includes(`data-theme="${id}"`),`missing theme style: ${id}`);
+ for(const selector of ['#gh-hero-panel','#experience .work-grid','#projects .project-discovery',
+  '#projects .ws30-project-pathways','#contact .pv-connect-primary-link','.ticker-in',
+  '.cap','.project','.contact-card'])assert.ok(css.includes(selector),`missing actual component style: ${selector}`);
+ assert.ok(css.includes('prefers-reduced-motion'),'theme motion must respect reduced-motion');
+});
