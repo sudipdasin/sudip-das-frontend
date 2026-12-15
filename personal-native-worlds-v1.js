@@ -99,10 +99,9 @@
  const allowed=new Set(definitions.map(t=>t.id));
  const select=document.getElementById('theme-select');
  const body=document.body;
- // A staged preview or approved public release adds ONLY the one explicitly
- // selected first-party theme to the existing seven choices. Installing source
- // assets is never permission to expose all ten in the visitor-facing menu.
- const previewHost=/(^|\\.)sudip-das-frontend\\.pages\\.dev$/i.test(location.hostname);
+ // Preview Pages deployments receive all ten verified native themes.
+ // The public custom domain remains limited to its separately approved release.
+ const previewHost=/(^|\.)sudip-das-frontend\.pages\.dev$/i.test(location.hostname);
  const previewCollection=previewHost&&window.PORTFOLIO_PUBLIC_READ_ONLY===true;
  const candidate=window.PORTFOLIO_PREVIEW_MODE===true?
   body?.dataset.wsPreviewAvailableTheme:
