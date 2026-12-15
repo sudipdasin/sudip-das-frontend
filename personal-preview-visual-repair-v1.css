@@ -9,9 +9,9 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
  --pv-surface:var(--panel);
  --pv-edge:var(--line);
  --pv-accent:var(--ws-accent,var(--lime));
- --pv-radius:var(--xf-radius,var(--ci-round,16px));
+ --pv-radius:var(--xf-radius,16px);
  --pv-muted:var(--xf-muted,var(--muted));
- --pv-shadow:var(--ci-shadow,0 16px 40px #0003);
+ --pv-shadow:0 16px 40px #0003;
  /* Bridge every legacy/plugin engine to the currently selected native theme.
     These were previously hard-coded to the original Neon Studio cyan palette. */
  --sig-accent:var(--pv-accent);--sig-ink:var(--ink);--sig-muted:var(--muted);
@@ -293,7 +293,7 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
  [data-theme="velvet-singularity"]){
  --ci-accent:var(--pv-accent)!important;--ci-bg:var(--panel)!important;
  --ci-ink:var(--ink)!important;--ci-edge:var(--line)!important;
- --ci-round:var(--pv-radius)!important;--ci-shadow:var(--pv-shadow)!important;
+ --ci-round:var(--xf-radius,16px)!important;--ci-shadow:0 16px 40px #0003!important;
 }
 body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
  [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
