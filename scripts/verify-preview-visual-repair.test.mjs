@@ -23,6 +23,10 @@ test('all ten themes receive a final shared component palette and responsive lay
  for(const selector of ['.hero{','.hero-art','.projects,.capabilities','.project,','.cap,',
   '.work-aside','.foundation-summary','.private-access','.contact-card',
   '.project-discovery','.human-ci-panel','#project-shortlist','.pv-theme-panel',
+  '--sig-accent:var(--pv-accent)','--gh-accent:var(--pv-accent)',
+  '--hd-accent:var(--pv-accent)','--wsx-accent:var(--pv-accent)',
+  '--ws29-accent:var(--pv-accent)','--ws30-accent:var(--pv-accent)',
+  '.actions.ws-signature-actions','.gh-hero-trigger','.pv-intro-hero-cta',
   '@media(max-width:920px)','@media(max-width:600px)','prefers-reduced-motion']){
   assert.ok(css.includes(selector),'missing shared component or viewport rule '+selector);
  }
