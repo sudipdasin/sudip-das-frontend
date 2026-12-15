@@ -17,7 +17,8 @@
  const picker=document.getElementById('theme-select');
  if(!picker||!Object.prototype.hasOwnProperty.call(THEMES,stagedTheme)||
     stagedWorld!=='scene'&&!THEMES[stagedTheme].includes(stagedWorld)||
-    approvedThemes.length!==10)return;
+    !approvedThemes.includes(stagedTheme)||
+    (approvedThemes.length!==1&&approvedThemes.length!==10))return;
  let layer=null,serial=0;
  const activeTheme=()=>body.dataset.theme;
  const active=()=>approvedThemes.includes(activeTheme())&&picker.value===activeTheme();
