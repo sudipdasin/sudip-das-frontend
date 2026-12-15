@@ -29,14 +29,17 @@ const THEME_PACKAGE_SHA256=Object.freeze({
 });
 export async function selectedPreview(db){
  if(!db?.prepare)return null;
- const [staged,selected,catalog]=await Promise.all([
-  db.prepare('SELECT bundle_json,revision,approval_state FROM ws_owner_personal_release_v1 WHERE site_scope=?')
-   .bind(PREVIEW_SCOPE).first(),
-  db.prepare('SELECT theme_id,updated_at_ms FROM ws_owner_theme_preview_selection_v2 WHERE site_scope=?')
-   .bind(PREVIEW_SCOPE).first(),
-  db.prepare('SELECT theme_id,package_sha256,approval_state FROM ws_owner_theme_preview_catalog_v1 WHERE site_scope=? ORDER BY theme_id')
-   .bind(PREVIEW_SCOPE).all()
- ]);
+ let staged,selected,catalog;
+ try{
+  [staged,selected,catalog]=await Promise.all([
+   db.prepare('SELECT bundle_json,revision,approval_state FROM ws_owner_personal_release_v1 WHERE site_scope=?')
+    .bind(PREVIEW_SCOPE).first(),
+   db.prepare('SELECT theme_id,updated_at_ms FROM ws_owner_theme_preview_selection_v2 WHERE site_scope=?')
+    .bind(PREVIEW_SCOPE).first(),
+   db.prepare('SELECT theme_id,package_sha256,approval_state FROM ws_owner_theme_preview_catalog_v1 WHERE site_scope=? ORDER BY theme_id')
+    .bind(PREVIEW_SCOPE).all()
+  ]);
+ }catch{return null;}
  if(!staged||!selected||staged.revision!==selected.updated_at_ms||
   !Number.isSafeInteger(staged.revision)||staged.revision<1||
   !['staged','requested'].includes(staged.approval_state))return null;
