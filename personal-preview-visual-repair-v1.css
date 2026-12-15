@@ -8,7 +8,7 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
  color:var(--ink)!important;background:var(--bg)!important;
  --pv-surface:var(--panel);
  --pv-edge:var(--line);
- --pv-accent:var(--ws-accent,var(--lime));
+ --pv-accent:var(--lime);
  --pv-radius:var(--xf-radius,16px);
  --pv-muted:var(--xf-muted,var(--muted));
  --pv-shadow:0 16px 40px #0003;
