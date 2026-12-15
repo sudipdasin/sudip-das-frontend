@@ -12,6 +12,30 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
  --pv-radius:var(--xf-radius,var(--ci-round,16px));
  --pv-muted:var(--xf-muted,var(--muted));
  --pv-shadow:var(--ci-shadow,0 16px 40px #0003);
+ /* Bridge every legacy/plugin engine to the currently selected native theme.
+    These were previously hard-coded to the original Neon Studio cyan palette. */
+ --sig-accent:var(--pv-accent);--sig-ink:var(--ink);--sig-muted:var(--muted);
+ --sig-panel:var(--panel);--sig-panel-edge:var(--line);
+ --sig-card:color-mix(in srgb,var(--panel) 88%,var(--bg));
+ --sig-label-bg:color-mix(in srgb,var(--panel) 82%,var(--bg));
+ --sig-primary:var(--pv-accent);--sig-primary-ink:var(--ws-native-on-accent,#101713);
+ --sig-type:var(--sans,system-ui);
+ --gh-ink:var(--ink);--gh-muted:var(--muted);--gh-edge:var(--line);
+ --gh-accent:var(--pv-accent);--gh-surface:var(--panel);
+ --hd-accent:var(--pv-accent);--hd-secondary:var(--orange);
+ --hd-surface:var(--panel);--hd-ink:var(--ink);--hd-muted:var(--muted);
+ --hd-edge:var(--line);--hd-spot:color-mix(in srgb,var(--pv-accent) 18%,transparent);
+ --wsx-accent:var(--pv-accent);--wsx-surface:var(--panel);--wsx-ink:var(--ink);
+ --wsx-muted:var(--muted);--wsx-edge:var(--line);--wsx-stroke:solid;
+ --wsx-highlight:color-mix(in srgb,var(--pv-accent) 10%,transparent);
+ --ws29-accent:var(--pv-accent);--ws29-panel:var(--panel);--ws29-ink:var(--ink);
+ --ws29-muted:var(--muted);--ws29-edge:var(--line);
+ --ws29-soft:color-mix(in srgb,var(--panel) 82%,var(--bg));
+ --ws29-radius:var(--pv-radius);--ws29-body:var(--sans,system-ui);
+ --ws30-panel:var(--panel);--ws30-ink:var(--ink);--ws30-accent:var(--pv-accent);
+ --ws30-edge:var(--line);--ws30-soft:color-mix(in srgb,var(--panel) 82%,var(--bg));
+ --ws30-radius:var(--pv-radius);--ws30-font:var(--sans,system-ui);
+ --pv-hub-accent:var(--pv-accent);
 }
 body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
  [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
@@ -183,4 +207,58 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
   [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
   [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
   [data-theme="velvet-singularity"]) *{animation:none!important;transition:none!important}
+}
+/* Legacy visual engines, signature hero, intro tiles and portaled panels. */
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(.ws-signature-heading-mark,.ws-signature-heading-title,
+ .ws-signature-heading-hint,.actions.ws-signature-actions,.gh-hero-trigger,.gh-hero-icon,
+ .gh-hero-words,.hd-hero-label,.hd-hero-chip,.wsx-engine-panel,.ws29-engine-panel,
+ .ws30-engine-panel,.pv-intro-hero-cta,.pv-intro-tile,.portfolio-gallery-hero-launch,
+ .ws-utility,.ws-visitor-quick,.ws-visitor-hub,.ws-preview-gallery-banner,
+ .ws-preview-diagnostics,.ws-preview-health,.ws-preview-viewport-matrix){
+ color:var(--ink)!important;border-color:var(--pv-edge)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(.actions.ws-signature-actions,.gh-hero-trigger,
+ .pv-intro-hero-cta,.pv-intro-tile,.wsx-engine-panel,.ws29-engine-panel,.ws30-engine-panel){
+ background:var(--pv-surface)!important;box-shadow:var(--pv-shadow)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(.ws-signature-heading-mark,.ws-signature-heading-title,
+ .gh-hero-icon,.hd-hero-label,.hd-hero-chip,.project-type,.project-link,.cap-num){
+ color:var(--pv-accent)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(.gh-hero-trigger,.portfolio-gallery-hero-launch,
+ .pv-intro-hero-cta,.ws-utility,.ws-visitor-quick,.ws-preview-gallery-banner a){
+ border:1px solid var(--pv-edge)!important;border-radius:var(--pv-radius)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(.actions.ws-signature-actions .button.primary,
+ .pv-intro-hero-cta .button.primary,.gh-hero-trigger[aria-expanded="true"]){
+ background:var(--pv-accent)!important;color:var(--ws-native-on-accent,#101713)!important;
+ border-color:var(--pv-accent)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .gh-hero-panel{
+ color:var(--ink)!important;background:var(--panel)!important;
+ border:1px solid var(--line)!important;border-radius:var(--pv-radius)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(.wsx-engine-panel,.ws29-engine-panel,.ws30-engine-panel) *{
+ color:var(--ink);
 }
