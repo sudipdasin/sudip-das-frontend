@@ -149,6 +149,7 @@ function render(){
   card.dataset.themeId=t.id;
   card.dataset.selected=String(t.id===active);
   const swatch=el('div','pv-theme-swatch');
+  swatch.dataset.themeId=t.id;
   swatch.style.setProperty('--pv-chip-base',t.colors[0]);
   swatch.style.setProperty('--pv-chip-highlight',t.colors[1]);
   swatch.setAttribute('aria-hidden','true');
