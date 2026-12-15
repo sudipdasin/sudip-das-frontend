@@ -7,7 +7,7 @@ const excluded=new Set(['sudip-das-frontend','sudip-das-profile','sudip-das-admi
 async function get(url){const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'},credentials:'omit'});if(!r.ok)throw Error('GitHub API '+r.status);return r.json()}
 async function repos(){try{const c=JSON.parse(sessionStorage.getItem(cacheKey)||'null');if(c&&Date.now()-c.at<3600000&&Array.isArray(c.items))return c.items}catch{}
  const all=await get(API+'/users/'+OWNER+'/repos?type=public&sort=pushed&direction=desc&per_page=100');
- const candidates=all.filter(r=>!r.fork&&!r.archived&&!r.disabled&&r.size>0&&!excluded.has(r.name.toLowerCase())).slice(0,18);
+ const candidates=all.filter(r=>!r.fork&&!r.archived&&!r.disabled&&r.size>0&&!excluded.has(r.name.toLowerCase())).slice(0,10);
  const ranked=await Promise.all(candidates.map(async r=>{try{const s=await get(API+'/repos/'+OWNER+'/'+encodeURIComponent(r.name)+'/stats/participation');const weeks=Array.isArray(s.all)?s.all:[];return {...r,commitActivity:weeks.reduce((a,n)=>a+(Number(n)||0),0),activityKnown:weeks.length>0}}catch{return {...r,commitActivity:0,activityKnown:false}}}));
  const now=Date.now();ranked.sort((a,b)=>{const score=r=>{const age=Math.max(0,(now-new Date(r.pushed_at).getTime())/86400000),recent=1/(1+age/45),work=r.activityKnown?Math.log1p(r.commitActivity):Math.log1p(r.size/100);return work*.72+recent*.28};return score(b)-score(a)||new Date(b.pushed_at)-new Date(a.pushed_at)});
  const result=ranked.slice(0,Math.max(1,grid?.querySelectorAll('article.project').length||6));try{sessionStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),items:result}))}catch{}return result;
