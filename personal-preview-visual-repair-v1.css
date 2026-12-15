@@ -12,6 +12,14 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
  --pv-radius:var(--xf-radius,16px);
  --pv-muted:var(--xf-muted,var(--muted));
  --pv-shadow:0 16px 40px #0003;
+ /* Bridge the original WebStudio and XF token names too; legacy cards,
+    capability panels and video controls read these rather than --line. */
+ --ws-accent:var(--pv-accent)!important;--ws-edge:var(--pv-edge)!important;
+ --ws-surface:var(--panel)!important;--ws-shadow:var(--pv-shadow)!important;
+ --ws-radius:var(--pv-radius)!important;--ws-on-accent:var(--ws-native-on-accent,#101713)!important;
+ --xf-accent:var(--pv-accent)!important;--xf-panel:var(--panel)!important;
+ --xf-ink:var(--ink)!important;--xf-border:var(--pv-edge)!important;
+ --xf-on:var(--ws-native-on-accent,#101713)!important;
  /* Bridge every legacy/plugin engine to the currently selected native theme.
     These were previously hard-coded to the original Neon Studio cyan palette. */
  --sig-accent:var(--pv-accent);--sig-ink:var(--ink);--sig-muted:var(--muted);
