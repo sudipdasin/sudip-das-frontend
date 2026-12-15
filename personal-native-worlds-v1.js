@@ -99,16 +99,17 @@
  const allowed=new Set(definitions.map(t=>t.id));
  const select=document.getElementById('theme-select');
  const body=document.body;
- // Preview Pages deployments receive all ten verified native themes.
- // The public custom domain remains limited to its separately approved release.
- const previewHost=/^[a-z0-9-]+\.sudip-das-frontend\.pages\.dev$/i.test(location.hostname);
- const previewCollection=previewHost&&window.PORTFOLIO_PUBLIC_READ_ONLY===true;
+ // The official PREVIEW host receives the complete D1 owner-approved
+ // collection. LIVE still exposes only its one immutable approved release.
+ const previewApproved=body?.dataset.wsPreviewOnly==='true'&&
+  window.PORTFOLIO_PREVIEW_MODE===true?
+  (body.dataset.wsPreviewAvailableThemes||'').split(',').filter(id=>allowed.has(id)):[];
  const candidate=window.PORTFOLIO_PREVIEW_MODE===true?
   body?.dataset.wsPreviewAvailableTheme:
   body?.dataset.wsLiveNativeApproved==='true'?body.dataset.wsCatalogRelease:null;
- // Preview deployments receive the complete ten-theme collection. The
- // production custom domain remains locked to its explicitly approved release.
- const eligible=previewCollection?definitions:definitions.filter(theme=>theme.id===candidate);
+ const eligible=previewApproved.length?
+  definitions.filter(theme=>previewApproved.includes(theme.id)):
+  definitions.filter(theme=>theme.id===candidate);
  if(!eligible.length||!body?.classList.contains('ws-parity')||!select||
     !original.every(id=>[...select.options].some(o=>o.value===id))||
     !['navlinks','language-select','projects','experience','private-details'].every(id=>document.getElementById(id)))return;
