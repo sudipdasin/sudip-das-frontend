@@ -262,3 +262,71 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
  [data-theme="velvet-singularity"]) :is(.wsx-engine-panel,.ws29-engine-panel,.ws30-engine-panel) *{
  color:var(--ink);
 }
+
+/* Specificity bridge: the original Neon signature/hero components define
+   local cyan defaults on their own wrappers, so inherit the active palette
+   explicitly at those wrapper levels as well. */
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero.hd-hero{
+ --hd-accent:var(--pv-accent)!important;--hd-secondary:var(--orange)!important;
+ --hd-surface:var(--panel)!important;--hd-ink:var(--ink)!important;
+ --hd-muted:var(--muted)!important;--hd-edge:var(--line)!important;
+ --hd-spot:color-mix(in srgb,var(--pv-accent) 18%,transparent)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) main>.hero.hd-hero .hero-text.ws-signature-host{
+ --sig-accent:var(--pv-accent)!important;--sig-ink:var(--ink)!important;
+ --sig-muted:var(--muted)!important;--sig-panel:var(--panel)!important;
+ --sig-panel-edge:var(--line)!important;
+ --sig-card:color-mix(in srgb,var(--panel) 88%,var(--bg))!important;
+ --sig-label-bg:color-mix(in srgb,var(--panel) 82%,var(--bg))!important;
+ --sig-primary:var(--pv-accent)!important;
+ --sig-primary-ink:var(--ws-native-on-accent,#101713)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]){
+ --ci-accent:var(--pv-accent)!important;--ci-bg:var(--panel)!important;
+ --ci-ink:var(--ink)!important;--ci-edge:var(--line)!important;
+ --ci-round:var(--pv-radius)!important;--ci-shadow:var(--pv-shadow)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero .actions.ws-signature-actions{
+ background:var(--pv-surface)!important;border:1px solid var(--pv-edge)!important;
+ border-radius:var(--pv-radius)!important;box-shadow:var(--pv-shadow)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero .actions.ws-signature-actions .gh-hero-trigger{
+ background:var(--pv-surface)!important;color:var(--ink)!important;
+ border:1px solid var(--pv-edge)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero .actions.ws-signature-actions .gh-hero-icon{
+ color:var(--pv-accent)!important;background:color-mix(in srgb,var(--pv-accent) 12%,var(--panel))!important;
+ border-color:var(--pv-edge)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero .pv-intro-hero-cta{
+ background:var(--pv-surface)!important;color:var(--ink)!important;
+ border:1px solid var(--pv-edge)!important;border-radius:var(--pv-radius)!important;
+ box-shadow:var(--pv-shadow)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) .hero .pv-intro-hero-cta :is(strong,small){
+ color:var(--ink)!important;text-shadow:none!important;
+}
