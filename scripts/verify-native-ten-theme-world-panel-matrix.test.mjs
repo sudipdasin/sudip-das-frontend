@@ -93,7 +93,7 @@ test('TRIPLE CHECK 3: world renderer loads the staged exact background and remov
   for(const world of variants){
    const listeners={},created=[];
    const body={dataset:{wsPreviewOnly:'true',wsPreviewAvailableTheme:id,
-    wsPreviewWorld:world,theme:id},classList:{contains:()=>true}};
+    wsPreviewAvailableThemes:ids.join(','),wsPreviewWorld:world,theme:id},classList:{contains:()=>true}};
    const picker={value:id,addEventListener:(type,fn)=>listeners[type]=fn};
    const hero={firstChild:null,insertBefore(el){created.push(el)},};
    const document={body,getElementById:k=>k==='theme-select'?picker:null,
