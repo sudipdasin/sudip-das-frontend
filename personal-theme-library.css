@@ -430,3 +430,29 @@ body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data
 body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],[data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],[data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],[data-theme="velvet-singularity"]) :is(#projects .project-discovery input,#projects .project-discovery select,#projects .project-discovery button,#projects .ws30-facet-chips button){color:var(--ink);background:var(--panel);border-color:var(--line)}
 body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],[data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],[data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],[data-theme="velvet-singularity"]) #contact :is(.pv-connect-primary-link,.pv-connect-secondary-link){border:1px solid var(--line);padding:12px 14px}
 @media(prefers-reduced-motion:reduce){body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="prism-tide"],[data-theme="kinetic-pop"],[data-theme="holo-future"],[data-theme="enchanted-forest"],[data-theme="velvet-singularity"]) #gh-hero-panel:before{animation:none!important}}
+
+/* The discovery/filter surface is a first-class part of each theme too. */
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) #projects .project-discovery{
+ background:linear-gradient(145deg,var(--panel),var(--bg))!important;
+ border:1px solid var(--line)!important;color:var(--ink)!important;
+ box-shadow:0 14px 36px #0002!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(#projects .project-discovery input,#projects .project-discovery select,
+ #projects .project-discovery button,#projects .ws30-facet-chips button){
+ background:var(--panel)!important;color:var(--ink)!important;
+ border-color:var(--line)!important;
+}
+body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],
+ [data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],
+ [data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],
+ [data-theme="velvet-singularity"]) :is(#projects .ws29-project-summary,#projects .ws30-project-pathways,
+ #projects .ws30-facet-chips,#project-shortlist){
+ background:linear-gradient(145deg,var(--panel),var(--bg))!important;
+ border-color:var(--line)!important;color:var(--ink)!important;
+}
