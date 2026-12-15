@@ -175,7 +175,7 @@ test('public site keeps the original seven themes until owner D1 authorizes new 
  assert.ok(script.includes("body.dataset.wsCatalogRelease:null"));
  assert.ok(script.includes("eligible.length!==1"));
  assert.ok(gallery.includes("...EXTRA.map(t=>t.id)"));
- assert.ok(gallery.includes("EXTRA.length>1"));
+ assert.ok(gallery.includes("EXTRA.length>NATIVE_IDS.length"));
  assert.ok(gallery.includes("String(IDS.length)"));
  const on=renderNativePortfolio(markup,'enchanted-forest');
  assert.ok(on.includes('data-ws-live-native-approved="true"'));
@@ -202,21 +202,24 @@ test('all ten catalog approvals preserve original visitor HTML, quick hub, data 
  }
 });
 
-test('only exactly one owner-approved theme may be exposed in public native registry',async()=>{
- const js=(await file('personal-native-worlds-v1.js')).toString();
+test('all ten catalog-approved themes are exposed only in preview; LIVE remains one-release gated',async()=>{
+ const preview=(await file('personal-native-preview-registry-v1.js')).toString();
+ const live=(await file('personal-native-worlds-v1.js')).toString();
  const gallery=(await file('personal-theme-library.js')).toString();
- assert.match(js,/body\?\.dataset\.wsLiveNativeApproved==='true'\?body\.dataset\.wsCatalogRelease:null/);
- assert.match(js,/const eligible=definitions\.filter\(theme=>theme\.id===candidate\)/);
- assert.match(js,/eligible\.length!==1/);
- assert.match(js,/themes:Object\.freeze\(eligible\)/);
- assert.match(gallery,/EXTRA\.length>1/);
+ assert.match(live,/body\?\.dataset\.wsLiveNativeApproved==='true'\?body\.dataset\.wsCatalogRelease:null/);
+ assert.match(live,/eligible\.length!==1/);
+ assert.match(preview,/body\?\.dataset\.wsPreviewOnly==='true'/);
+ assert.match(preview,/definitions\.filter\(theme=>previewApproved\.includes\(theme\.id\)\)/);
+ assert.match(preview,/themes:Object\.freeze\(eligible\)/);
+ assert.match(gallery,/EXTRA\.length>NATIVE_IDS\.length/);
  assert.match(gallery,/\.\.\.EXTRA\.map\(t=>t\.id\)/);
 });
 
-test('runtime: seven original options persist; exactly one D1-approved native theme is added',async()=>{
- const script=(await file('personal-native-worlds-v1.js')).toString();
+test('runtime: seven original options persist; preview catalog adds all ten; LIVE adds only one',async()=>{
+ const liveScript=(await file('personal-native-worlds-v1.js')).toString();
+ const previewScript=(await file('personal-native-preview-registry-v1.js')).toString();
  const legacy=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento'];
- const run=(dataset,preview=false)=>{
+ const run=(script,dataset,preview=false)=>{
   const events=[];
   const select={
    value:'neon-studio',options:legacy.map(value=>({value})),
@@ -236,22 +239,28 @@ test('runtime: seven original options persist; exactly one D1-approved native th
   return {list:select.options.map(x=>x.value),selected:select.value,
    registered:window.WebStudioNativeWorlds?.ids||[],events};
  };
- const original=run({});
+ const original=run(liveScript,{});
  assert.deepEqual(original.list,legacy);assert.deepEqual(original.registered,[]);
- const unapproved=run({wsCatalogRelease:'enchanted-forest'});
+ const unapproved=run(liveScript,{wsCatalogRelease:'enchanted-forest'});
  assert.deepEqual(unapproved.list,legacy);
- const approved=run({wsLiveNativeApproved:'true',wsCatalogRelease:'enchanted-forest'});
+ const approved=run(liveScript,{wsLiveNativeApproved:'true',wsCatalogRelease:'enchanted-forest'});
  assert.deepEqual(approved.list,[...legacy,'enchanted-forest']);
  assert.deepEqual([...approved.registered],['enchanted-forest']);
- assert.equal(approved.selected,'neon-studio','new approved theme never takes over homepage');
+ assert.equal(approved.selected,'neon-studio');
  assert.deepEqual(approved.events,[]);
- const forged=run({wsLiveNativeApproved:'true',wsCatalogRelease:'../../invalid'});
+ const forged=run(liveScript,{wsLiveNativeApproved:'true',wsCatalogRelease:'../../invalid'});
  assert.deepEqual(forged.list,legacy);
- const staged=run({wsPreviewAvailableTheme:'prism-tide'},true);
+ const staged=run(liveScript,{wsPreviewAvailableTheme:'prism-tide'},true);
  assert.deepEqual(staged.list,[...legacy,'prism-tide']);
- assert.equal(staged.selected,'neon-studio');
+ const all=run(previewScript,{wsPreviewOnly:'true',
+  wsPreviewAvailableThemes:'cosmic-aurora,noir-atelier,prism-tide,kinetic-pop,emerald-sanctuary,holo-future,aether-canvas,enchanted-forest,chrono-bloom,velvet-singularity',
+  wsPreviewAvailableTheme:'velvet-singularity'},true);
+ assert.deepEqual(all.list,[...legacy,'cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
+  'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity']);
+ assert.deepEqual([...all.registered],['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
+  'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity']);
+ assert.equal(all.selected,'neon-studio','approved homepage default is never silently replaced');
 });
-
 // Guard against deployment with an unchanged URL and stale cached native registry.
 test('native layout manifest version and loaded JS are synchronized after theme approval',async()=>{
  const html=await file('index.html');

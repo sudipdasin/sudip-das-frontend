@@ -13,11 +13,17 @@ const liveURL='https://sudipdas.is-a.dev/';
 const content=()=>new Response(original,{headers:{'Content-Type':'text/html; charset=utf-8'}});
 const assets={fetch:async()=>content()};
 const revision=1796595271085;
+const themeCatalog=JSON.parse(await readFile(new URL('../webstudio/complete-themes/catalog.json',import.meta.url),'utf8'));
 const staging=(theme='enchanted-forest',rev=revision,selectedRevision=rev)=>({
  prepare(sql){return {bind(scope){assert.equal(scope,'webstudio:owner:preview');
+  if(sql.includes('ws_owner_theme_preview_catalog_v1'))return {all:async()=>({
+   results:themeCatalog.packages.map(item=>({theme_id:item.id,package_sha256:item.sha256,
+    approval_state:'preview-approved'}))
+  })};
   return {first:async()=>sql.includes('ws_owner_personal_release_v1')?
    {bundle_json:JSON.stringify(defaultPersonalBundle(theme)),revision:rev,approval_state:'staged'}:
-   {theme_id:theme,updated_at_ms:selectedRevision}}}}}
+   {theme_id:theme,updated_at_ms:selectedRevision}};
+ }}}
 });
 test('only the owner-designated Pages root is PREVIEW; custom domain is LIVE',()=>{
  assert.equal(PREVIEW_HOST,'sudip-das-frontend.pages.dev');
@@ -35,14 +41,15 @@ test('Pages root renders approved preview candidate without touching production 
  const html=await r.text();
  for(const marker of ['id="navlinks"','id="language-select"','id="theme-select"',
  'id="projects"','id="experience"','id="private-details"',
- 'personal-quick-hub-v2.js','personal-native-worlds-v1.js']){
+ 'personal-quick-hub-v2.js','personal-native-preview-registry-v1.js']){
   assert.ok(html.includes(marker),'native portfolio lost '+marker);
  }
  assert.match(html,/data-ws-preview-only="true"/);
  assert.match(html,/data-ws-preview-available-theme="enchanted-forest"/);
+ assert.match(html,/data-ws-preview-available-themes="cosmic-aurora,noir-atelier,prism-tide,kinetic-pop,emerald-sanctuary,holo-future,aether-canvas,enchanted-forest,chrono-bloom,velvet-singularity"/);
  assert.match(html,/window\.PORTFOLIO_PREVIEW_MODE=true/);
  assert.ok(html.indexOf('window.PORTFOLIO_PREVIEW_MODE=true')<
-  html.indexOf('personal-native-worlds-v1.js'));
+  html.indexOf('personal-native-preview-registry-v1.js'));
  assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
  assert.doesNotMatch(html,/data-ws-live-native-approved|data-ws-catalog-release/);
  assert.equal(liveCalls,0,'the Pages preview cannot read the live registry');
@@ -108,6 +115,7 @@ test('preview metadata rejects original shell tampering and attempted live catal
 });
 
 const nativeRuntime=await readFile(new URL('../personal-native-worlds-v1.js',import.meta.url),'utf8');
+const previewNativeRuntime=await readFile(new URL('../personal-native-preview-registry-v1.js',import.meta.url),'utf8');
 function executeDeferredNativeSelector(html){
  // Model the real browser ordering: the late inline document bootstrap runs
  // before scripts with defer, even though their tags appear earlier.
@@ -129,7 +137,8 @@ function executeDeferredNativeSelector(html){
   getElementById(id){return id==='theme-select'?select:nativeIds.has(id)?{id}:null},
   createElement(tag){assert.equal(tag,'option');return {value:'',textContent:''}}};
  const window={PORTFOLIO_PREVIEW_MODE:actualMode};
- runInNewContext(nativeRuntime,{window,document,Event:class{}});
+ runInNewContext(html.includes('personal-native-preview-registry-v1.js')?
+  previewNativeRuntime:nativeRuntime,{window,document,Event:class{}});
  return {mode:actualMode,options:select.options.map(x=>x.value),
   registry:window.WebStudioNativeWorlds,theme:document.body.dataset.theme};
 }
@@ -145,8 +154,8 @@ test('REGRESSION: published Velvet Singularity is actually installed after the f
  assert.doesNotMatch(html,/window\.PORTFOLIO_PREVIEW_MODE=false;/);
  const runtime=executeDeferredNativeSelector(html);
  assert.equal(runtime.mode,true,'late bootstrap must retain preview mode until deferred script runs');
- assert.equal(runtime.registry?.ids[0],'velvet-singularity');
- assert.equal(runtime.options.length,8,'one staged option plus original seven');
+ assert.equal(runtime.registry?.ids.length,10,'all ten D1-approved preview themes are registered');
+ assert.equal(runtime.options.length,17,'ten approved themes plus original seven');
  assert.equal(runtime.options.at(-1),'velvet-singularity');
  assert.equal(runtime.theme,'neon-studio','original selected/default theme must stay unchanged');
 });

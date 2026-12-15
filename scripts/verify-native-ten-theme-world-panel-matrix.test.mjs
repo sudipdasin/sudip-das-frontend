@@ -16,9 +16,14 @@ const mustKeep=['id="navlinks"','id="language-select"','id="theme-select"',
  'sudip-das-portrait.jpg','LinWin','Tux Steward',
  'portfolio-discovery-v328.js','personal-quick-hub-v2.js',
  'personal-theme-library.js','webstudio-parity.js'];
+const packageCatalog=JSON.parse(await read('webstudio/complete-themes/catalog.json'));
 function memoryDb(bundle,revision=REV){
  return {prepare(sql){return {bind(scope){
   assert.equal(scope,'webstudio:owner:preview');
+  if(sql.includes('ws_owner_theme_preview_catalog_v1'))return {all:async()=>({
+   results:packageCatalog.packages.map(item=>({theme_id:item.id,package_sha256:item.sha256,
+    approval_state:'preview-approved'}))
+  })};
   return {first:async()=>sql.includes('ws_owner_personal_release_v1')?
    {bundle_json:JSON.stringify(bundle),revision,approval_state:'staged'}:
    {theme_id:bundle.themeId,updated_at_ms:revision}};
@@ -56,8 +61,10 @@ test('TRIPLE CHECK 2: all 10 D1-staged bundles select exactly one native theme a
    const chosen=await selectedPreview(memoryDb(bundle));
    assert.equal(chosen.themeId,id);
    assert.equal(chosen.revision,REV);
+    assert.deepEqual(chosen.approvedThemes,NATIVE_LAYOUT_IDS);
    const rendered=renderOwnerPreview(original,chosen);
    assert.match(rendered,new RegExp('data-ws-preview-available-theme="'+id+'"'));
+    assert.match(rendered,/data-ws-preview-available-themes="cosmic-aurora,noir-atelier,prism-tide,kinetic-pop,emerald-sanctuary,holo-future,aether-canvas,enchanted-forest,chrono-bloom,velvet-singularity"/);
    assert.match(rendered,new RegExp('data-ws-preview-world="'+world+'"'));
    assert.match(rendered,/data-ws-preview-plugins="atmosphere,hero,portfolio,quick-menu,theme"/);
    assert.match(rendered,/data-ws-preview-elements="image,background,button,smart-button,smart-panel,header,footer,navigation,typography,icon,card,form,badge,divider,link"/);
@@ -86,7 +93,7 @@ test('TRIPLE CHECK 3: world renderer loads the staged exact background and remov
   for(const world of variants){
    const listeners={},created=[];
    const body={dataset:{wsPreviewOnly:'true',wsPreviewAvailableTheme:id,
-    wsPreviewWorld:world,theme:id},classList:{contains:()=>true}};
+    wsPreviewAvailableThemes:ids.join(','),wsPreviewWorld:world,theme:id},classList:{contains:()=>true}};
    const picker={value:id,addEventListener:(type,fn)=>listeners[type]=fn};
    const hero={firstChild:null,insertBefore(el){created.push(el)},};
    const document={body,getElementById:k=>k==='theme-select'?picker:null,
