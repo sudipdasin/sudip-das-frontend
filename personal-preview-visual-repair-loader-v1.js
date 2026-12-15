@@ -8,7 +8,7 @@
   link.rel='stylesheet';link.href='/personal-preview-visual-repair-v1.css?v=1.0.2';
   link.dataset.previewVisualRepair='true';document.head.append(link);
  };
- const queue=()=>requestAnimationFrame(()=>requestAnimationFrame(append));
+ const queue=()=>setTimeout(append,900);
  if(document.readyState==='complete')append();
  else window.addEventListener('load',append,{once:true});
  const observer=new MutationObserver(records=>{
