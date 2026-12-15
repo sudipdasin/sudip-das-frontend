@@ -8,13 +8,15 @@ const file=p=>readFile(join(root,p),'utf8');
 const ids=['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop','emerald-sanctuary',
  'holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity'];
 test('preview visual repair is loaded only in the owner preview after the existing theme layers',async()=>{
- const [state,index,css]=await Promise.all([
-  file('shared/owner-host-preview-state.mjs'),file('index.html'),file('personal-preview-visual-repair-v1.css')]);
+ const [state,index,css,loader]=await Promise.all([
+  file('shared/owner-host-preview-state.mjs'),file('index.html'),file('personal-preview-visual-repair-v1.css'),file('personal-preview-visual-repair-loader-v1.js')]);
  const start=state.indexOf('const previewHead='),end=state.indexOf("+'</head>'",start);
  const previewHead=state.slice(start,end);
- assert.ok(previewHead.includes('/personal-preview-visual-repair-v1.css?v=1.0.0'));
  assert.ok(previewHead.includes('/personal-preview-mobile-quick-hub-v1.js?v=1.0.0'));
- assert.ok(previewHead.indexOf('personal-native-preview-effects-v1.css')<previewHead.indexOf('personal-preview-visual-repair-v1.css'));
+ assert.ok(previewHead.includes('/personal-preview-visual-repair-loader-v1.js?v=1.0.0'));
+ assert.ok(previewHead.indexOf('personal-preview-mobile-quick-hub-v1.js')<previewHead.indexOf('personal-preview-visual-repair-loader-v1.js'));
+ assert.ok(loader.includes("link.href='/personal-preview-visual-repair-v1.css?v=1.0.1'"));
+ assert.ok(loader.includes("window.addEventListener('load',append"));
  assert.ok(!index.includes('personal-preview-visual-repair-v1.css'),'preview repair must never be linked by the shared production HTML');
  assert.ok(!state.includes('personal-preview-visual-repair-v1.css')||previewHead.includes('personal-preview-visual-repair-v1.css'));
 });
