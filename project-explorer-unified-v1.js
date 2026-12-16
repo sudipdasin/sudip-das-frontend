@@ -18,6 +18,13 @@ import {
     location.hostname !== 'sudip-das-frontend.pages.dev';
   const trigger = document.getElementById('project-explorer-open');
   if (!trigger) return;
+  // Preserve the original portfolio placement: beside the professional introduction,
+  // in the hero action row immediately below the role and introduction copy.
+  const heroActions = document.querySelector('.hero-text .actions');
+  if (heroActions) {
+    trigger.classList.add('button');
+    heroActions.append(trigger);
+  }
   if (!isPreview) { trigger.hidden = true; return; }
 
   const create = (tag, cls, text) => {
@@ -137,7 +144,7 @@ import {
     const title = section.querySelector('.section-head h2');
     if (title) title.textContent = 'One catalogue. Every public project.';
     const note = section.querySelector('.project-note');
-    if (note) note.textContent = 'Use Project Explorer in the top navigation to browse the full public GitHub catalogue and the four integrated source-evidence dossiers.';
+    if (note) note.textContent = 'Use Project Explorer beside the professional introduction to browse the full public GitHub catalogue and the four integrated source-evidence dossiers.';
   }
 
   let repos = [];
