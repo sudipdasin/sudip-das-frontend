@@ -7,9 +7,11 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFile(join(root,p),'utf8');
 test('DayWrap leads the public featured project hierarchy in the exact requested order',async()=>{
  const html=await read('index.html');
- const grid=html.match(/<div class="project-grid" data-github-project-list="featured">([\s\S]*?)<\/div>\s*<p class="project-note">/);
- assert.ok(grid,'featured project grid is present');
- const names=[...grid[1].matchAll(/data-repo="([^"]+)"/g)].map(m=>m[1]);
+ const start=html.indexOf('<div class="project-grid" data-github-project-list="featured">');
+ const end=html.indexOf('<p class="project-note">',start);
+ assert.ok(start>=0&&end>start,'featured project grid is present');
+ const grid=html.slice(start,end);
+ const names=[...grid.matchAll(/data-repo="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(names,['DayWrap','SysPulse','LinWin','animation-studio']);
  assert.match(html,/02 \/ REAL PROJECTS \/ LIVE EXPERIENCES/);
  assert.match(html,/id="projects"/);
