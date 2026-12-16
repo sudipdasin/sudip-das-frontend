@@ -162,7 +162,7 @@
     else if(repos.length)brief.textContent=formatNumber(repos.length)+' recently listed';
     if(typeof profile.bio==='string'&&profile.bio.trim())
       description.textContent=profile.bio.slice(0,170);
-    const favNames=['linwin','ivivid','tux-steward','animation-studio'];
+    const favNames=['daywrap','syspulse','linwin','animation-studio'];
     const popular=repos.slice().sort((a,b)=>(Date.parse(b.pushed)||0)-(Date.parse(a.pushed)||0)||b.stars-a.stars);
     const featured=favNames.map(n=>repos.find(repo=>repo.name.toLowerCase()===n)).filter(Boolean).slice(0,2);
     const selected=[...featured,...popular.filter(r=>!featured.some(f=>f.name===r.name))].slice(0,4);
