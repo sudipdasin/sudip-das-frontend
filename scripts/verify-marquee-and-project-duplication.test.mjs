@@ -21,7 +21,7 @@ test('Selected Work contains one clean featured GitHub project grid only',async(
 });
 test('Neon Studio marquee is restored at its original hero-following position',async()=>{
  const html=await read('index.html');
- const hero=html.indexOf('<div class="hero">');
+ const hero=html.indexOf('<div class="hero');
  const ticker=html.indexOf('<div class="ticker" role="region" aria-label="Areas of experience">');
  const about=html.indexOf('<section id="about">');
  assert.ok(hero>=0&&ticker>hero&&ticker<about);

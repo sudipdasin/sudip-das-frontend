@@ -92,7 +92,7 @@ test('pinned original theme package validates and renders independently of previ
  for(const marker of ['id="navlinks"','id="theme-select"','id="language-select"',
   'id="projects"','id="experience"','id="private-details"',
   'personal-quick-hub-v2.js','personal-theme-library.js','webstudio-visitor-hub.js',
-  'sudip-das-portrait.jpg','LinWin','Tux Steward']){
+  'sudip-das-portrait.jpg','DayWrap','SysPulse','LinWin','animation-studio']){
   assert.ok(html.includes(marker),'native site lost '+marker);
  }
  assert.ok(!html.includes('<body class="ws-portable"'));
