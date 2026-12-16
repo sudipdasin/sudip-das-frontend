@@ -159,7 +159,15 @@ import {
       const value = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
       if (!value || !Number.isFinite(value.at) || Date.now() - value.at > CACHE_TTL ||
           !Array.isArray(value.repos)) return null;
-      return value.repos.map(normalizeRepo).filter(Boolean);
+      return value.repos.filter(repo =>
+        repo && safeName(repo.name) && repo.slug === repo.name.toLowerCase() &&
+        repo.url === PROFILE + '/' + encodeURIComponent(repo.name) &&
+        Number.isSafeInteger(repo.stars) && repo.stars >= 0 &&
+        Array.isArray(repo.topics) && typeof repo.description === 'string' &&
+        typeof repo.language === 'string' && typeof repo.fork === 'boolean' &&
+        typeof repo.archived === 'boolean' &&
+        (!repo.pushed || Number.isFinite(Date.parse(repo.pushed)))
+      ).map(repo => Object.freeze({...repo}));
     } catch { return null; }
   };
   const saveCache = rows => {
@@ -222,7 +230,7 @@ import {
     });
     if (sort.value === 'name') rows.sort((a,b) => a.name.localeCompare(b.name));
     else if (sort.value === 'stars') rows.sort((a,b) => b.stars-a.stars || a.name.localeCompare(b.name));
-    else rows.sort((a,b) => Date.parse(b.pushed || 0)-Date.parse(a.pushed || 0) || a.name.localeCompare(b.name));
+    else rows.sort((a,b) => (Date.parse(b.pushed || '') || 0)-(Date.parse(a.pushed || '') || 0) || a.name.localeCompare(b.name));
     list.replaceChildren();
     for (const repo of rows) {
       const card = create('article', 'project-explorer-card');
