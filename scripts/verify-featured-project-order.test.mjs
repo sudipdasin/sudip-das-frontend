@@ -13,7 +13,7 @@ test('DayWrap leads the public featured project hierarchy in the exact requested
  const grid=html.slice(start,end);
  const names=[...grid.matchAll(/data-repo="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(names,['DayWrap','SysPulse','LinWin','animation-studio']);
- assert.match(html,/02 \/ REAL PROJECTS \/ LIVE EXPERIENCES/);
+ assert.match(html,/02 \/ SELECTED PROJECTS/);
  assert.match(html,/id="projects"/);
  assert.match(html,/profile-live-content-v2\.js/);
  assert.match(html,/profile-live-content-v2\.css/);
