@@ -25,7 +25,7 @@ for(const [value,name] of [['all','All disciplines'],['linux','Linux & desktop']
  const o=el('option','',name);o.value=value;focus.append(o);
 }
 const sort=el('select','project-sort');sort.setAttribute('aria-label','Sort projects');
-for(const [value,name] of [['original','Featured order'],['az','Name A–Z']]){
+for(const [value,name] of [['original','Featured order']]){
  const o=el('option','',name);o.value=value;sort.append(o);
 }
 const reset=el('button','project-filter-reset','Clear filters');reset.type='button';

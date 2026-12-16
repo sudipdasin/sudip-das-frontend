@@ -1,0 +1,27 @@
+/* Neon Studio marquee restoration: preserve the original ticker markup, placement and motion. */
+body[data-theme="neon-studio"] .ticker,
+body.ws-parity[data-theme="neon-studio"] .ticker{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ height:auto!important;max-height:none!important;overflow:hidden!important;
+ border-block:1px solid rgba(8,238,234,.28)!important;
+ background:rgba(5,12,35,.88)!important;
+}
+body[data-theme="neon-studio"] .ticker-window,
+body.ws-parity[data-theme="neon-studio"] .ticker-window{display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important}
+body[data-theme="neon-studio"] .ticker-in,
+body.ws-parity[data-theme="neon-studio"] .ticker-in{
+ display:flex!important;width:max-content!important;gap:0!important;align-items:center!important;
+ padding:17px 0!important;animation:marquee 36s linear infinite!important;
+}
+body[data-theme="neon-studio"] .ticker-group,
+body.ws-parity[data-theme="neon-studio"] .ticker-group{display:flex!important;align-items:center!important;gap:38px!important;flex:none!important}
+body[data-theme="neon-studio"] .ticker span,
+body.ws-parity[data-theme="neon-studio"] .ticker span{display:inline-block!important;color:#c5faff!important;white-space:nowrap!important}
+body[data-theme="neon-studio"] .ticker b,
+body.ws-parity[data-theme="neon-studio"] .ticker b{color:#08eefa!important;font-size:.8rem!important;margin-right:38px!important}
+body[data-theme="neon-studio"] .ticker-screenreader,
+body.ws-parity[data-theme="neon-studio"] .ticker-screenreader{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#projects [data-github-project-list="featured"] .featured-project{min-height:274px}
+#projects [data-github-project-list="featured"] .featured-project:first-child{border-color:rgba(8,238,234,.42)}
+@media(max-width:600px){body[data-theme="neon-studio"] .ticker-group{gap:22px!important}body[data-theme="neon-studio"] .ticker b{margin-right:22px!important}}
+@media(prefers-reduced-motion:reduce){body[data-theme="neon-studio"] .ticker-in{animation:none!important;transform:none!important}}
