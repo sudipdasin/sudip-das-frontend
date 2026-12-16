@@ -18,6 +18,9 @@ test('Selected Work contains one clean featured GitHub project grid only',async(
   assert.equal(links.length,1,'one project link for '+repo);
  }
  assert.equal((section.match(/Build a focused project shortlist/g)||[]).length,0);
+ for(const script of ['portfolio-shortlist-v317.js','webstudio-portfolio-gallery.js','webstudio-visitor-hub.js'])
+  assert.equal(html.includes(script),false,'duplicate project UI script still loaded: '+script);
+ assert.equal((html.match(/data-github-project-list="featured"/g)||[]).length,1);
 });
 test('Neon Studio marquee is restored at its original hero-following position',async()=>{
  const html=await read('index.html');
