@@ -175,8 +175,7 @@ import {
     catch { /* Storage is optional; the catalogue remains usable without it. */ }
   };
   const fallbackFromApprovedCards = () => {
-    if (!grid) return [];
-    return [...grid.querySelectorAll('article.project')].map(card => {
+    const rows = grid ? [...grid.querySelectorAll('article.project')].map(card => {
       const link = card.querySelector('a.project-link[href]');
       const slug = repoPath(link?.href || '');
       if (!slug) return null;
@@ -186,7 +185,19 @@ import {
         description: card.querySelector('p')?.textContent?.trim().slice(0,240) || '',
         language: '', stars: 0, pushed: '', fork: false, archived: false, topics: []
       });
-    }).filter(Boolean);
+    }).filter(Boolean) : [];
+    // Keep the four reviewed case-study repositories available even when the
+    // public GitHub API is rate-limited; merge, never create a second list.
+    for (const source of CASE_STUDIES) {
+      const slug = repoPath(source.source);
+      if (!slug || rows.some(repo => repo.slug === slug)) continue;
+      rows.push(Object.freeze({
+        name: slug, slug, url: source.source,
+        description: source.approach.slice(0,240), language: source.stack,
+        stars: 0, pushed: '', fork: false, archived: false, topics: []
+      }));
+    }
+    return rows;
   };
   const renderEvidence = (repo, host) => {
     const source = evidenceByRepo.get(repo.slug);
