@@ -17,6 +17,10 @@ test('DayWrap leads the public featured project hierarchy in the exact requested
  assert.match(html,/id="projects"/);
  assert.match(html,/profile-live-content-v2\.js/);
  assert.match(html,/profile-live-content-v2\.css/);
+ const hero=await read('github-hero-explorer-v324.js');
+ assert.match(hero,/favNames=\['daywrap','syspulse','linwin','animation-studio'\]/);
+ const discovery=await read('portfolio-discovery-v328.js');
+ assert.doesNotMatch(discovery,/Name A–Z/);
 });
 test('the original Neon Studio marquee stays in its original hero-to-about position',async()=>{
  const html=await read('index.html');
