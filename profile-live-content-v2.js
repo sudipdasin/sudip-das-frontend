@@ -4,7 +4,7 @@
  const OWNER='sudipdasin',ORDER=['daywrap','syspulse','linwin','animation-studio'];
  const API='https://api.github.com/repos/'+OWNER+'/';
  const rank=href=>{try{const u=new URL(href,location.href);const m=u.pathname.match(/^\/([^/]+)\/([^/]+)\/?$/);return m&&m[1].toLowerCase()===OWNER?ORDER.indexOf(m[2].toLowerCase()):-1}catch{return -1}};
- const sortList=list=>{const children=[...list.children],matched=children.filter(el=>el.querySelector('a[href*="github.com/'+OWNER+'/"]'));if(matched.length<2)return;const sorted=[...matched].sort((a,b)=>{const aa=a.querySelector('a[href*="github.com/'+OWNER+'/"]'),bb=b.querySelector('a[href*="github.com/'+OWNER+'/"]');const ar=rank(aa?.href||''),br=rank(bb?.href||'');return (ar<0?99:ar)-(br<0?99:br)});if(sorted.every((el,i)=>el===matched[i]))return;let n=0;for(const child of children){if(matched.includes(child))list.insertBefore(sorted[n++],child)}};
+ const sortList=list=>{const children=[...list.children],matched=children.filter(el=>el.querySelector('a[href*="github.com/'+OWNER+'/"]'));if(matched.length<2)return;const sorted=[...matched].sort((a,b)=>{const aa=a.querySelector('a[href*="github.com/'+OWNER+'/"]'),bb=b.querySelector('a[href*="github.com/'+OWNER+'/"]');const ar=rank(aa?.href||''),br=rank(bb?.href||'');return (ar<0?99:ar)-(br<0?99:br)});if(sorted.every((el,i)=>el===matched[i]))return;let n=0;list.replaceChildren(...children.map(child=>matched.includes(child)?sorted[n++]:child))};
  const sortAll=()=>document.querySelectorAll('.project-grid,.github-project-grid,[data-github-project-list]').forEach(sortList);
  const update=async()=>{const grid=document.querySelector('#projects [data-github-project-list="featured"]');if(!grid)return;
   const cards=[...grid.querySelectorAll('[data-repo]')];
