@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {CASE_STUDIES, immutableReadmeUrl} from '../shared/public-case-study-evidence.mjs';
+
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const js = await readFile(new URL('../project-explorer-unified-v1.js', import.meta.url), 'utf8');
+const css = await readFile(new URL('../project-explorer-unified-v1.css', import.meta.url), 'utf8');
+
+test('top navigation exposes one preview-only Project Explorer entry point', () => {
+  assert.match(html, /id="project-explorer-open"/);
+  assert.match(html, /aria-controls="project-explorer-dialog"/);
+  assert.match(html, /project-explorer-unified-v1\.js/);
+  assert.equal((html.match(/id="project-explorer-open"/g) || []).length, 1);
+  assert.doesNotMatch(html, /github-hero-explorer-v324\.js/);
+});
+
+test('one catalogue covers all public owner repositories without private credentials', () => {
+  assert.match(js, /api\.github\.com\/users\/sudipdasin\/repos/);
+  assert.match(js, /type=owner/);
+  assert.match(js, /entry\.private === true/);
+  assert.match(js, /entry\.owner\?\.login\?\.toLowerCase\(\) !== OWNER/);
+  assert.match(js, /per_page=100/);
+  assert.match(js, /No sign-in/);
+  assert.doesNotMatch(js, /Authorization\s*:/);
+  assert.doesNotMatch(js, /gh[pousr]_[A-Za-z0-9_]{20,}/);
+});
+
+test('the four immutable PROJECT EVIDENCE / 04 dossiers are embedded in matching repository entries', () => {
+  assert.equal(CASE_STUDIES.length, 4);
+  assert.match(js, /PROJECT EVIDENCE \/ 04/);
+  assert.match(js, /caseAudienceLens/);
+  assert.match(js, /immutableReadmeUrl/);
+  for (const item of CASE_STUDIES) {
+    assert.match(item.readmeCommit, /^[a-f0-9]{40}$/);
+    assert.match(item.readmeBlob, /^[a-f0-9]{40}$/);
+    assert.equal(immutableReadmeUrl(item), item.source + '/blob/' + item.readmeCommit + '/README.md');
+    assert.ok(js.includes(item.id) || js.includes('CASE_STUDIES'));
+  }
+});
+
+test('preview host gate prevents the new explorer from appearing on the LIVE domain', () => {
+  assert.match(js, /endsWith\('\.sudip-das-frontend\.pages\.dev'\)/);
+  assert.match(js, /if \(!isPreview\) \{ trigger\.hidden = true; return; \}/);
+  assert.match(css, /body\.project-explorer-active #projects \.project-grid/);
+});
+
+test('the old independent project generators are not reintroduced', () => {
+  for (const name of ['portfolio-shortlist-v317.js','webstudio-portfolio-gallery.js','webstudio-visitor-hub.js']) {
+    assert.equal(html.includes(name), false);
+  }
+  assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /forced-colors/);
+});
