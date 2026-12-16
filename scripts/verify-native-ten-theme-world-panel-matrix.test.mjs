@@ -13,7 +13,7 @@ const ids=Object.keys(RELEASE_THEMES);
 const REV=1796627325289;
 const mustKeep=['id="navlinks"','id="language-select"','id="theme-select"',
  'id="projects"','id="experience"','id="private-details"',
- 'sudip-das-portrait.jpg','LinWin','Tux Steward',
+ 'sudip-das-portrait.jpg','DayWrap','SysPulse','LinWin','animation-studio',
  'portfolio-discovery-v328.js','personal-quick-hub-v2.js',
  'personal-theme-library.js','webstudio-parity.js'];
 const packageCatalog=JSON.parse(await read('webstudio/complete-themes/catalog.json'));
