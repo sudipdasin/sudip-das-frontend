@@ -1,3 +1,4 @@
+import './verify-featured-project-order.test.mjs';
 import './verify-preview-visual-repair.test.mjs';
 import test from 'node:test';
 // Included in the configured Cloudflare Pages build gate (no GitHub Actions).
