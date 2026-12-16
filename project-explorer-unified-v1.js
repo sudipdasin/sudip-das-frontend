@@ -11,7 +11,7 @@ import {
   'use strict';
   const OWNER = 'sudipdasin';
   const PROFILE = 'https://github.com/' + OWNER;
-  const API = 'https://api.github.com/users/' + OWNER + '/repos';
+  const API = 'https://api.github.com/users/sudipdasin/repos';
   const CACHE_KEY = 'sd-unified-public-projects-v1';
   const CACHE_TTL = 10 * 60 * 1000;
   const isPreview = location.hostname.endsWith('.sudip-das-frontend.pages.dev') &&
