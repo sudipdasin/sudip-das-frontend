@@ -21,7 +21,7 @@ test('one catalogue covers all public owner repositories without private credent
   assert.match(js, /entry\.private === true/);
   assert.match(js, /entry\.owner\?\.login\?\.toLowerCase\(\) !== OWNER/);
   assert.match(js, /per_page=100/);
-  assert.match(js, /No sign-in/);
+  assert.match(js, /no sign-in/i);
   assert.doesNotMatch(js, /Authorization\s*:/);
   assert.doesNotMatch(js, /gh[pousr]_[A-Za-z0-9_]{20,}/);
 });
