@@ -25,3 +25,55 @@ body.ws-parity[data-theme="neon-studio"] .ticker-screenreader{position:absolute!
 #projects [data-github-project-list="featured"] .featured-project:first-child{border-color:rgba(8,238,234,.42)}
 @media(max-width:600px){body[data-theme="neon-studio"] .ticker-group{gap:22px!important}body[data-theme="neon-studio"] .ticker b{margin-right:22px!important}}
 @media(prefers-reduced-motion:reduce){body[data-theme="neon-studio"] .ticker-in{animation:none!important;transform:none!important}}
+
+/* Neon Studio visibility override.
+   neon-studio-reference-lock-v1.css intentionally hid this exact original
+   hero-following ticker; this later, equal-specificity rule restores it. */
+body.ws-parity[data-theme="neon-studio"] main>.ticker{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ height:auto!important;
+ max-height:none!important;
+ min-height:0!important;
+ overflow:hidden!important;
+ position:relative!important;
+ z-index:3!important;
+ margin:0!important;
+ border-block:1px solid rgba(8,238,234,.28)!important;
+ background:linear-gradient(90deg,rgba(5,12,35,.98),rgba(7,19,48,.96),rgba(5,12,35,.98))!important;
+}
+body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-window{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ overflow:hidden!important;height:auto!important;max-height:none!important;
+}
+body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-in{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ width:max-content!important;max-width:none!important;
+ align-items:center!important;gap:38px!important;
+ padding:17px 0!important;
+ animation:marquee 36s linear infinite!important;
+ transform:translate3d(0,0,0);
+}
+body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-group{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex:0 0 auto!important;align-items:center!important;gap:38px!important;
+}
+body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-group span{
+ display:inline-block!important;visibility:visible!important;opacity:1!important;
+ color:#c5faff!important;white-space:nowrap!important;
+}
+body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-group b{
+ color:#08eefa!important;font-size:.8rem!important;margin-right:38px!important;
+ text-shadow:0 0 12px rgba(8,238,250,.45);
+}
+@media(max-width:600px){
+ body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-in{gap:22px!important}
+ body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-group{gap:22px!important}
+ body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-group b{margin-right:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="neon-studio"] main>.ticker .ticker-in{
+  animation:none!important;transform:none!important;
+ }
+}
