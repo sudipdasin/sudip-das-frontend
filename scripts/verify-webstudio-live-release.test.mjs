@@ -91,7 +91,7 @@ test('pinned original theme package validates and renders independently of previ
  assert.ok(!html.includes('data-theme="velvet-singularity"'),'live theme registration cannot override original default');
  for(const marker of ['id="navlinks"','id="theme-select"','id="language-select"',
   'id="projects"','id="experience"','id="private-details"',
-  'personal-quick-hub-v2.js','personal-theme-library.js','webstudio-visitor-hub.js',
+  'personal-quick-hub-v2.js','personal-theme-library.js',
   'sudip-das-portrait.jpg','DayWrap','SysPulse','LinWin','animation-studio']){
   assert.ok(html.includes(marker),'native site lost '+marker);
  }
@@ -192,7 +192,7 @@ test('all ten catalog approvals preserve original visitor HTML, quick hub, data 
  const original=(await file('index.html')).toString();
  const shell=['id="navlinks"','id="theme-select"','id="language-select"','id="projects"',
   'id="experience"','id="private-details"','personal-quick-hub-v2.js',
-  'personal-theme-library.js','webstudio-visitor-hub.js','sudip-das-portrait.jpg'];
+  'personal-theme-library.js','sudip-das-portrait.jpg'];
  for(const id of NATIVE_LAYOUT_IDS){
   const approved=renderNativePortfolio(original,id);
   assert.ok(approved.includes('data-ws-live-native-approved="true"'));

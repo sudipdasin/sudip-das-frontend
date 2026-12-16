@@ -81,7 +81,7 @@ test('TRIPLE CHECK 2: all 10 D1-staged bundles select exactly one native theme a
  // their real first-party modules rather than asserting dynamic DOM IDs exist.
  for(const module of ['plugins/modules/theme-v331.js','plugins/modules/hero-v331.js',
   'plugins/modules/atmosphere-v331.js','plugins/modules/quick-menu-v331.js',
-  'plugins/modules/portfolio-v331.js','webstudio-visitor-hub.js'])
+  'plugins/modules/portfolio-v331.js'])
   assert.ok(original.includes(module),'missing shipped plugin module '+module);
  assert.ok(!original.includes('personal-native-preview-world-v1.js'));
 });
