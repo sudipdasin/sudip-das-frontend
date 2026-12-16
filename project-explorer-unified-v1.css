@@ -1,0 +1,87 @@
+/* Single Project Explorer — theme-token driven and preview-only. */
+.project-explorer-trigger{
+  display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:9px 13px;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent);
+  color:var(--ink);font:600 .82rem var(--sans,inherit);cursor:pointer;white-space:nowrap;
+}
+.project-explorer-trigger:hover,.project-explorer-trigger:focus-visible{
+  border-color:var(--lime,var(--accent,currentColor));transform:translateY(-1px);
+}
+.project-explorer-trigger[hidden]{display:none!important}
+.project-explorer-dialog{
+  width:min(1040px,calc(100vw - 28px));max-width:1040px;max-height:min(90dvh,900px);
+  padding:0;border:1px solid var(--line);border-radius:18px;
+  color:var(--ink);background:var(--panel,#17211b);box-shadow:0 28px 100px #0009;
+}
+.project-explorer-dialog::backdrop{background:rgba(3,8,6,.76);backdrop-filter:blur(7px)}
+.project-explorer-frame{padding:clamp(18px,3vw,32px);max-height:min(90dvh,900px);overflow:auto}
+.project-explorer-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.project-explorer-kicker,.project-evidence-kicker{
+  margin:0 0 8px;color:var(--lime,var(--accent,currentColor));font:500 .7rem var(--mono,monospace);
+  letter-spacing:.14em;text-transform:uppercase
+}
+.project-explorer-heading h2{margin:0;font:600 clamp(1.7rem,4vw,2.5rem)/1.08 var(--display,var(--sans,sans-serif));letter-spacing:-.05em}
+.project-explorer-close{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;color:inherit;font-size:1.6rem;cursor:pointer}
+.project-explorer-description{max-width:760px;color:var(--muted);margin:13px 0 18px}
+.project-evidence-heading{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel2,var(--panel)) 72%,transparent)}
+.project-evidence-kicker{margin:0}
+.project-evidence-caption{color:var(--muted);font-size:.8rem}
+.project-explorer-toolbar{display:grid;grid-template-columns:minmax(190px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:9px;align-items:end;margin:17px 0}
+.project-explorer-toolbar label{display:grid;gap:5px;color:var(--muted);font-size:.76rem}
+.project-explorer-toolbar input,.project-explorer-toolbar select,.project-explorer-refresh{
+  width:100%;min-height:43px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);background:var(--bg,var(--panel));font:inherit
+}
+.project-explorer-refresh{width:auto;cursor:pointer}
+.project-explorer-stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.project-explorer-stats span,.project-explorer-badges span{
+  display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:99px;
+  color:var(--muted);font-size:.72rem
+}
+.project-explorer-status{min-height:1.5em;color:var(--muted);font-size:.84rem}
+.project-explorer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.project-explorer-card{min-width:0;padding:17px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--panel2,var(--panel)) 58%,transparent)}
+.project-explorer-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.project-explorer-card h3{margin:0;font:600 1.1rem var(--display,var(--sans,sans-serif));overflow-wrap:anywhere}
+.project-explorer-badges{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px}
+.project-explorer-badges span{font-size:.65rem;padding:3px 7px}
+.project-explorer-card-description{color:var(--muted);font-size:.88rem;line-height:1.55}
+.project-explorer-card-meta{color:var(--muted);font: .7rem var(--mono,monospace)}
+.project-explorer-card-actions a,.project-evidence-links a,.project-explorer-footer a{
+  color:var(--lime,var(--accent,currentColor));font-weight:600;font-size:.82rem;text-decoration:underline;text-underline-offset:3px
+}
+.project-evidence-inline{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.project-evidence-inline summary{cursor:pointer;color:var(--lime,var(--accent,currentColor));font-size:.8rem;font-weight:700}
+.project-evidence-facts{display:grid;gap:9px;margin:13px 0}
+.project-evidence-fact dt{font-size:.73rem;font-weight:700}
+.project-evidence-fact dd{margin:3px 0 0;color:var(--muted);font-size:.82rem;line-height:1.5}
+.project-evidence-links{display:flex;flex-wrap:wrap;gap:12px}
+.project-evidence-provenance{color:var(--muted);font-size:.68rem;line-height:1.55;overflow-wrap:anywhere}
+.project-explorer-footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.project-explorer-footer span{color:var(--muted);font-size:.72rem}
+body.project-explorer-active #projects .project-grid,
+body.project-explorer-active #projects .project-discovery{display:none!important}
+body.project-explorer-active #projects .project-note{color:var(--muted);font-size:.84rem}
+@media(max-width:850px){
+  .project-explorer-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-explorer-search-label{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .project-explorer-trigger{padding:8px 10px;font-size:.72rem}
+  .project-explorer-dialog{width:calc(100vw - 12px);max-height:94dvh;border-radius:13px}
+  .project-explorer-frame{padding:16px;max-height:94dvh}
+  .project-explorer-list{grid-template-columns:1fr}
+  .project-explorer-card-top{display:block}
+  .project-explorer-badges{justify-content:flex-start;margin-top:8px}
+  .project-explorer-toolbar{grid-template-columns:1fr 1fr}
+  .project-explorer-search-label{grid-column:1/-1}
+  .project-explorer-refresh{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-explorer-trigger{transform:none!important;transition:none!important}
+}
+@media(forced-colors:active){
+  .project-explorer-dialog,.project-explorer-card,.project-evidence-heading{border:1px solid CanvasText}
+  .project-explorer-trigger,.project-explorer-close,.project-explorer-toolbar input,.project-explorer-toolbar select{border:1px solid ButtonText}
+  .project-explorer-dialog::backdrop{background:Canvas}
+}
