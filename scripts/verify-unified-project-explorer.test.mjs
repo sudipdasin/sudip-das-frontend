@@ -7,8 +7,11 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const js = await readFile(new URL('../project-explorer-unified-v1.js', import.meta.url), 'utf8');
 const css = await readFile(new URL('../project-explorer-unified-v1.css', import.meta.url), 'utf8');
 
-test('top navigation exposes one preview-only Project Explorer entry point', () => {
+test('professional-introduction hero action row exposes the single Project Explorer entry point', () => {
   assert.match(html, /id="project-explorer-open"/);
+  assert.match(js, /document\.querySelector\('\.hero-text \.actions'\)/);
+  assert.match(js, /heroActions\.append\(trigger\)/);
+  assert.match(js, /trigger\.classList\.add\('button'\)/);
   assert.match(html, /aria-controls="project-explorer-dialog"/);
   assert.match(html, /project-explorer-unified-v1\.js/);
   assert.equal((html.match(/id="project-explorer-open"/g) || []).length, 1);
