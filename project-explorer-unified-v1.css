@@ -1,11 +1,10 @@
 /* Single Project Explorer — theme-token driven and preview-only. */
 .project-explorer-trigger{
-  display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:9px 13px;
-  border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent);
-  color:var(--ink);font:600 .82rem var(--sans,inherit);cursor:pointer;white-space:nowrap;
+  /* Reuse the exact hero CTA geometry, typography and theme tokens. */
+  border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;
 }
 .project-explorer-trigger:hover,.project-explorer-trigger:focus-visible{
-  border-color:var(--lime,var(--accent,currentColor));transform:translateY(-1px);
+  border-color:var(--lime,var(--accent,currentColor));transform:translateY(-2px);
 }
 .project-explorer-trigger[hidden]{display:none!important}
 .project-explorer-dialog{
@@ -67,7 +66,6 @@ body.project-explorer-active #projects .project-note{color:var(--muted);font-siz
   .project-explorer-search-label{grid-column:1/-1}
 }
 @media(max-width:620px){
-  .project-explorer-trigger{padding:8px 10px;font-size:.72rem}
   .project-explorer-dialog{width:calc(100vw - 12px);max-height:94dvh;border-radius:13px}
   .project-explorer-frame{padding:16px;max-height:94dvh}
   .project-explorer-list{grid-template-columns:1fr}
