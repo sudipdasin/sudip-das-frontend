@@ -1,3 +1,4 @@
+import './verify-marquee-and-project-duplication.test.mjs';
 import './verify-featured-project-order.test.mjs';
 import './verify-preview-visual-repair.test.mjs';
 import test from 'node:test';
