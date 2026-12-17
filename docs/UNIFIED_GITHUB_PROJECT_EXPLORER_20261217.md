@@ -2,7 +2,7 @@
 
 ## Decision
 
-Restore one top-navigation **Project Explorer** entry point and one project catalogue panel. The panel is the only project discovery surface in the owner Pages preview. Do not reintroduce independent shortlist, project-gallery/story-carousel, or visitor-hub project lists.
+Restore one hero-action-row **Project Explorer** entry point beside the professional introduction and one project catalogue panel. The panel is the only project discovery surface in the owner-designated Pages preview. Do not reintroduce independent shortlist, project-gallery/story-carousel, or visitor-hub project lists.
 
 ## Catalogue source
 
@@ -28,9 +28,11 @@ Each matching entry exposes the existing hiring, client and contributor evidence
 
 ## Preview and LIVE boundary
 
-- The Explorer trigger is visible only on Cloudflare Pages branch-preview subdomains under `*.sudip-das-frontend.pages.dev`.
-- The apex Pages host and the custom LIVE domain do not show the Explorer button.
-- On the preview host, the old featured grid is hidden while the unified Explorer is active; the existing grid remains the LIVE fallback and remains available if the preview script does not initialize.
+- The only owner-designated Preview URL is `https://sudip-das-frontend.pages.dev/`.
+- The Explorer trigger is visible on that exact apex Pages host, in the original hero action row beside the professional introduction.
+- Branch-specific deployment URLs are not user-facing Preview URLs.
+- The custom LIVE domain `sudipdas.is-a.dev` does not show the Explorer button.
+- On the designated Preview host, the old featured grid is hidden while the unified Explorer is active; the existing grid remains the LIVE fallback and remains available if the preview script does not initialize.
 - No production HTML, production D1 pointer, DNS, Access policy, or LIVE release state is modified.
 - No credentials, private repository access, write APIs, user profile mutations, or automated publishing are introduced.
 
@@ -44,7 +46,7 @@ Latest qualified Preview deployment:
 - Branch: `feat/unified-github-project-explorer-20261217`
 - Commit at qualification: `c0ae152947bc04f39da9d12efe457b0218ae0547`
 - Deployment: `13ab852e-369c-445a-8a9f-438fbca3226d`
-- Preview URL: https://feat-unified-github-project.sudip-das-frontend.pages.dev
+- Owner-designated Preview URL: https://sudip-das-frontend.pages.dev/
 - Cloudflare Pages build: **130 passed, 0 failed**; deployment stage SUCCESS.
 
 Actual owner-authenticated browser and pixel-level visual acceptance remains pending. A successful source build is not a visual approval or production-release authorization.
