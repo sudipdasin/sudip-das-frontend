@@ -5,7 +5,7 @@ import {runInNewContext,Script} from 'node:vm';
 
 const source=await readFile(new URL('../personal-preview-browser-checks-v1.js',import.meta.url),'utf8');
 new Script(source);
-function fixture({broken=false,preview=true,host='sudip-das-frontend.pages.dev',
+function fixture({broken=false,preview=true,host='sudip-das-preview.pages.dev',
  design=false,styleDrift=false,designDrift=false,
  fakeWorld=false,emptyCanvas=false,brokenNav=false,missingContact=false,missingAlt=false}={}){
  const nodes=new Map(),listeners={};
