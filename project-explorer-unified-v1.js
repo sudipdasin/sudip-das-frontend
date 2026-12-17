@@ -14,8 +14,9 @@ import {
   const API = 'https://api.github.com/users/sudipdasin/repos';
   const CACHE_KEY = 'sd-unified-public-projects-v1';
   const CACHE_TTL = 10 * 60 * 1000;
-  const isPreview = location.hostname.endsWith('.sudip-das-frontend.pages.dev') &&
-    location.hostname !== 'sudip-das-frontend.pages.dev';
+  // The owner-designated preview is the stable apex Pages URL. Do not use
+  // per-commit/branch deployment URLs as the preview entry point.
+  const isPreview = location.hostname === 'sudip-das-frontend.pages.dev';
   const trigger = document.getElementById('project-explorer-open');
   if (!trigger) return;
   // Preserve the original portfolio placement: beside the professional introduction,
