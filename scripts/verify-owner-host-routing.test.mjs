@@ -213,7 +213,7 @@ test('visitor theme gallery validates canonical owner preview URL, never the rem
  const library=await readFile(new URL('../personal-theme-library.js',import.meta.url),'utf8');
  const canonical='https://sudip-das-preview.pages.dev/';
  const oldAlias='preview-personalweb.sudip-das-frontend.pages.dev';
- assert.equal((library.match(/https:\/\/sudip-das-frontend\.pages\.dev\//g)||[]).length,2);
+ assert.equal((library.match(/https:\/\/sudip-das-preview\.pages\.dev\//g)||[]).length,2);
  assert.ok(library.includes("currentPreview:'"+canonical+"'"));
  assert.ok(library.includes("data.currentPreview!=='"+canonical+"'"));
  assert.ok(!library.includes(oldAlias));
