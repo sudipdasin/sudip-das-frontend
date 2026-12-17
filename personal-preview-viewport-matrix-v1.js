@@ -4,7 +4,7 @@
  */
 (()=>{'use strict';
  const body=document.body;
- if(location.hostname!=='sudip-das-frontend.pages.dev'||
+ if(location.hostname!=='sudip-das-preview.pages.dev'||
   window.PORTFOLIO_PREVIEW_MODE!==true||
   body?.dataset.wsPreviewOnly!=='true'||!body.dataset.wsPreviewAvailableTheme)return;
  const details=document.querySelector('details.ws-preview-diagnostics');
