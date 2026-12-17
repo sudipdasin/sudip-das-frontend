@@ -16,7 +16,7 @@ import {
   const CACHE_TTL = 10 * 60 * 1000;
   // The owner-designated preview is the stable apex Pages URL. Do not use
   // per-commit/branch deployment URLs as the preview entry point.
-  const isPreview = location.hostname === 'sudip-das-frontend.pages.dev';
+  const isPreview = location.hostname === 'sudip-das-preview.pages.dev';
   const trigger = document.getElementById('project-explorer-open');
   if (!trigger) return;
   // Preserve the original portfolio placement: beside the professional introduction,
