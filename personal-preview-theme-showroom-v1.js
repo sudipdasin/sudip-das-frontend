@@ -3,7 +3,7 @@
  */
 (()=>{'use strict';
  if(document.body?.dataset.wsGallery!=='true'||
-    location.hostname!=='sudip-das-frontend.pages.dev')return;
+    location.hostname!=='sudip-das-preview.pages.dev')return;
  const ids=['cosmic-aurora','noir-atelier','prism-tide','kinetic-pop',
   'emerald-sanctuary','holo-future','aether-canvas','enchanted-forest',
   'chrono-bloom','velvet-singularity'];
