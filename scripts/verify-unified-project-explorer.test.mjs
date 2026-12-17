@@ -15,7 +15,7 @@ test('professional-introduction hero action row exposes the single Project Explo
   assert.match(html, /aria-controls="project-explorer-dialog"/);
   assert.match(html, /project-explorer-unified-v1\.js/);
   assert.equal((html.match(/id="project-explorer-open"/g) || []).length, 1);
-  assert.doesNotMatch(html, /github-hero-explorer-v324\.js/);
+  assert.match(html, /github-hero-explorer-v324\.js\?v=3\.24\.0/);
 });
 
 test('one catalogue covers all public owner repositories without private credentials', () => {
