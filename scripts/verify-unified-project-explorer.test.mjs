@@ -42,8 +42,9 @@ test('the four immutable PROJECT EVIDENCE / 04 dossiers are embedded in matching
   }
 });
 
-test('preview host gate prevents the new explorer from appearing on the LIVE domain', () => {
-  assert.match(js, /endsWith\('\.sudip-das-frontend\.pages\.dev'\)/);
+test('only the owner-designated apex Pages preview exposes the Explorer; LIVE stays unchanged', () => {
+  assert.match(js, /location\.hostname === 'sudip-das-frontend\.pages\.dev'/);
+  assert.doesNotMatch(js, /endsWith\('\.sudip-das-frontend\.pages\.dev'\)/);
   assert.match(js, /if \(!isPreview\) \{ trigger\.hidden = true; return; \}/);
   assert.match(css, /body\.project-explorer-active #projects \.project-grid/);
 });
