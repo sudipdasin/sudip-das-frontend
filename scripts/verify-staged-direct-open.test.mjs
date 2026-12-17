@@ -6,7 +6,7 @@ import {onRequest as homepage} from '../functions/index.js';
 import {defaultPersonalBundle} from '../shared/personal-release-contract.mjs';
 
 const original=await readFile(new URL('../index.html',import.meta.url),'utf8');
-const root='https://sudip-das-frontend.pages.dev/';
+const root='https://sudip-das-preview.pages.dev/';
 const db=(theme='chrono-bloom',revision=1796627325289)=>({
  prepare(sql){return {bind(){return {first:async()=>sql.includes('ws_owner_personal_release_v1')?
   {bundle_json:JSON.stringify(defaultPersonalBundle(theme)),revision,approval_state:'staged'}:
@@ -46,7 +46,7 @@ test('direct stage opener waits for full deferred page, runs once, and uses only
  const document={body,readyState:'loading',addEventListener(t,fn){assert.equal(t,'DOMContentLoaded');listener=fn},
   getElementById:id=>id==='theme-select'?picker:null};
  runInNewContext(js,{document,window:{PORTFOLIO_PREVIEW_MODE:true},
-  location:{hostname:'sudip-das-frontend.pages.dev'},
+  location:{hostname:'sudip-das-preview.pages.dev'},
   Event:class{constructor(type){this.type=type}}});
  assert.equal(changes,0);
  listener();listener();
@@ -81,7 +81,7 @@ test('read-only preview health reports real panel DOM presence and selected worl
  const handlers={};
  runInNewContext(source,{document,window:{
   PORTFOLIO_PREVIEW_MODE:true,addEventListener(name,fn){handlers[name]=fn}},
-  location:{hostname:'sudip-das-frontend.pages.dev'},
+  location:{hostname:'sudip-das-preview.pages.dev'},
   MutationObserver:Observer,queueMicrotask:fn=>fn()});
  listener();
  assert.match(report.textContent,/Original panels: 6\/6/);
