@@ -43,7 +43,7 @@ test('the four immutable PROJECT EVIDENCE / 04 dossiers are embedded in matching
 });
 
 test('only the owner-designated apex Pages preview exposes the Explorer; LIVE stays unchanged', () => {
-  assert.match(js, /location\.hostname === 'sudip-das-frontend\.pages\.dev'/);
+  assert.match(js, /location\.hostname === 'sudip-das-preview\.pages\.dev'/);
   assert.doesNotMatch(js, /endsWith\('\.sudip-das-frontend\.pages\.dev'\)/);
   assert.match(js, /if \(!isPreview\) \{ trigger\.hidden = true; return; \}/);
   assert.match(css, /body\.project-explorer-active #projects \.project-grid/);
