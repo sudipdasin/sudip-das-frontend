@@ -79,7 +79,8 @@ body.ws-parity[data-theme="enchanted-forest"] .hero h1{max-width:10ch}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{width:clamp(108px,18vw,145px)}
 }
 @media(max-width:560px){
- body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-height:470px!important;margin:4px -8px 0;width:calc(100% + 16px)}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art{grid-row:1;min-height:430px!important;margin:4px -8px 0;width:calc(100% + 16px)}
+ body.ws-parity[data-theme="enchanted-forest"] .hero>:not(.hero-art){grid-row:2}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:min(74vw,360px)!important;max-width:none!important}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{width:98px;min-height:58px;padding:9px 10px 9px 13px}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf small{font-size:.48rem}
