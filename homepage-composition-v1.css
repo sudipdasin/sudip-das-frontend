@@ -238,3 +238,52 @@ body.ws-parity[data-theme="neon-studio"] main#top>section#experience{
     width:clamp(325px,30vw,430px)!important;
   }
 }
+
+
+/* v1.2 — push the portrait/orbit composition farther right and scale it up.
+   Overrides the short-viewport fallback above so the artwork remains the visual anchor. */
+@media (min-width:1200px){
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero{
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;
+    column-gap:clamp(12px,1.5vw,26px)!important;
+    overflow:visible!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text{
+    max-width:100%!important;
+    transform:translateY(-5px)!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art{
+    position:relative!important;
+    width:calc(100% + clamp(70px,9vw,150px))!important;
+    max-width:none!important;
+    min-height:clamp(540px,54vw,700px)!important;
+    justify-self:end!important;
+    margin-right:calc(-1 * clamp(70px,9vw,150px))!important;
+    margin-top:clamp(-22px,-2vw,-10px)!important;
+    transform:translateX(clamp(18px,3vw,52px))!important;
+    overflow:visible!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .core{
+    width:clamp(370px,34vw,510px)!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .orbit{
+    width:clamp(540px,52vw,780px)!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .orbit.two{
+    width:clamp(440px,43vw,640px)!important;
+  }
+}
+@media (min-width:1200px) and (max-height:900px){
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art{
+    min-height:clamp(520px,62vh,640px)!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .core{
+    width:clamp(350px,32vw,470px)!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .orbit{
+    width:clamp(510px,49vw,720px)!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .orbit.two{
+    width:clamp(420px,40vw,590px)!important;
+  }
+}
