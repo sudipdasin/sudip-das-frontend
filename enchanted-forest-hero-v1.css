@@ -26,7 +26,7 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .orbit,
 body.ws-parity[data-theme="enchanted-forest"] .hero-art .float-card,
 body.ws-parity[data-theme="enchanted-forest"] .hero>#ws-native-preview-world{display:none!important}
 body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
-  position:relative!important;z-index:2;width:min(78%,520px)!important;
+  position:relative!important;z-index:2;width:min(70%,470px)!important;
   max-width:none!important;aspect-ratio:4/4.45!important;height:auto!important;
   border-radius:46% 46% 24px 24px!important;overflow:hidden;
   border:2px solid #caff91a8!important;
@@ -44,7 +44,7 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .portrait-caption{
 }
 body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{
   position:absolute;z-index:3;display:grid;gap:3px;align-content:center;
-  width:clamp(112px,12vw,158px);min-height:66px;padding:11px 14px 12px 18px;
+  width:clamp(104px,8.5vw,122px);min-height:62px;padding:10px 12px 11px 15px;
   color:#f4f8e8;background:linear-gradient(145deg,#235c3fF2,#0d3025F2);
   border:1px solid #c5ff8c8c;border-radius:52% 12% 52% 12% / 50% 12% 50% 12%;
   box-shadow:0 14px 32px #0007,0 0 22px #bdff8518;
@@ -63,24 +63,25 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-leaf strong{
   color:#f5f7e9;font:600 clamp(.72rem,.9vw,.88rem)/1.2 Georgia,serif;
   letter-spacing:-.01em;
 }
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(1){top:11%;left:0;--leaf-tilt:-8deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(2){top:11%;right:0;--leaf-tilt:8deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(3){top:43%;left:0;--leaf-tilt:6deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(4){top:43%;right:0;--leaf-tilt:-6deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(5){bottom:13%;left:1%;--leaf-tilt:-7deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(6){bottom:13%;right:1%;--leaf-tilt:7deg}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="1"]{top:10%;left:0;--leaf-tilt:-8deg}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="2"]{top:10%;right:0;--leaf-tilt:8deg}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="3"]{top:43%;left:0;--leaf-tilt:6deg}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="4"]{top:43%;right:0;--leaf-tilt:-6deg}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="5"]{bottom:13%;left:1%;--leaf-tilt:-7deg}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="6"]{bottom:13%;right:1%;--leaf-tilt:7deg}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>:not(.core):not(.portrait-caption):not(.forest-leaf){display:none!important}
 body.ws-parity[data-theme="enchanted-forest"] .hero-copy{max-width:54ch}
 body.ws-parity[data-theme="enchanted-forest"] .hero h1{max-width:10ch}
 @media(max-width:900px){
  body.ws-parity[data-theme="enchanted-forest"] main>.hero{grid-template-columns:1fr!important;gap:12px!important;min-height:0!important}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-height:clamp(470px,78vw,620px)!important}
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:min(78%,480px)!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:min(72%,460px)!important}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{width:clamp(108px,18vw,145px)}
 }
 @media(max-width:560px){
  body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-height:470px!important;margin:4px -8px 0;width:calc(100% + 16px)}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:min(74vw,360px)!important;max-width:none!important}
- body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{width:108px;min-height:58px;padding:9px 10px 9px 13px}
+ body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{width:98px;min-height:58px;padding:9px 10px 9px 13px}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf small{font-size:.48rem}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf strong{font-size:.68rem}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(1){top:3%;left:1%}
