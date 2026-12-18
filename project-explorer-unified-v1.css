@@ -1,7 +1,8 @@
 /* Preview Project Explorer v2 — linked section + horizontal slide cards. */
 .project-explorer-trigger{cursor:pointer;white-space:nowrap}
 .project-explorer-trigger[hidden]{display:none!important}
-#projects{scroll-margin-top:92px}\n#projects .project-grid[hidden],#projects .project-note[hidden]{display:none!important}
+#projects{scroll-margin-top:92px}
+#projects .project-grid[hidden],#projects .project-note[hidden]{display:none!important}
 .project-explorer-panel{margin-top:34px;padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 94%,var(--lime) 6%),var(--panel));box-shadow:0 22px 70px #0003}
 .project-explorer-panel-intro{max-width:760px}
 .project-explorer-eyebrow,.project-explorer-card-index{margin:0 0 8px;color:var(--lime);font:500 .7rem var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase}
@@ -15,7 +16,9 @@
 .project-explorer-slider{overflow:hidden}
 .project-explorer-track{min-width:0}
 .project-explorer-card{min-width:0;padding:clamp(18px,3vw,30px);border:1px solid color-mix(in srgb,var(--lime) 36%,var(--line));border-radius:15px;background:linear-gradient(145deg,var(--panel2,var(--panel)),var(--panel));box-shadow:0 14px 42px #0002}
-.project-explorer-card[hidden]{display:none!important}\n.project-explorer-card:not([hidden]){animation:project-card-arrive .28s cubic-bezier(.2,.7,.2,1) both}\n@keyframes project-card-arrive{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.project-explorer-card[hidden]{display:none!important}
+.project-explorer-card:not([hidden]){animation:project-card-arrive .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes project-card-arrive{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
 .project-explorer-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
 .project-explorer-card-identity{min-width:0}
 .project-explorer-card-index{font-size:.64rem}
