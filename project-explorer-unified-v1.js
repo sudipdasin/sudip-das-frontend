@@ -235,13 +235,15 @@ import {
     renderEvidence(repo,card);
     return card;
   };
+  const FEATURED_ORDER = ['daywrap','syspulse','linwin','animation-studio'];
+  const priority = repo => { const rank=FEATURED_ORDER.indexOf(repo.slug); return rank<0?FEATURED_ORDER.length:rank; };
   const render = () => {
     const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     visible=repos.filter(repo=>{
       const hay=[repo.name,repo.description,repo.language,...repo.topics].join(' ').toLowerCase();
       return terms.every(term=>hay.includes(term))&&(filter.value==='all'||category(repo)===filter.value);
     });
-    visible.sort((a,b)=>(Date.parse(b.pushed)||0)-(Date.parse(a.pushed)||0)||a.name.localeCompare(b.name));
+    visible.sort((a,b)=>priority(a)-priority(b)||(Date.parse(b.pushed)||0)-(Date.parse(a.pushed)||0)||a.name.localeCompare(b.name));
     index=Math.min(index,Math.max(0,visible.length-1));
     track.replaceChildren();
     dots.replaceChildren();
