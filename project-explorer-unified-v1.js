@@ -14,7 +14,6 @@ import {
   const API = 'https://api.github.com/users/sudipdasin/repos';
   const CACHE_KEY = 'sd-unified-public-projects-v2';
   const CACHE_TTL = 10 * 60 * 1000;
-  const isPreview = location.hostname === 'sudip-das-preview.pages.dev' || location.hostname.endsWith('.sudip-das-preview.pages.dev');
   const trigger = document.getElementById('project-explorer-open');
   const section = document.getElementById('projects');
   if (!trigger || !section) return;
@@ -25,7 +24,6 @@ import {
     trigger.setAttribute('aria-haspopup', 'false');
     heroActions.append(trigger);
   }
-  if (!isPreview) { trigger.hidden = true; return; }
 
   const $ = (tag, cls, value) => {
     const node = document.createElement(tag);
@@ -302,6 +300,7 @@ import {
   audience.addEventListener('change',render);
   refresh.addEventListener('click',()=>{try{sessionStorage.removeItem(CACHE_KEY);}catch{}loaded=false;load(true);});
   trigger.hidden=false;
+  trigger.textContent='Project Explorer ↗';
   trigger.setAttribute('aria-expanded','false');
   trigger.addEventListener('click',()=>{
     panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
