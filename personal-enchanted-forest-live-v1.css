@@ -261,3 +261,10 @@ body.ws-parity[data-theme="enchanted-forest"] .ws-forest-controls button[aria-pr
  body.ws-parity[data-theme="enchanted-forest"] .hero > #ws-native-preview-world,
  body.ws-parity[data-theme="enchanted-forest"] #ws-enchanted-fireflies{display:none!important}
 }
+
+/* Original forest's editorial split carries into the native About section. */
+body.ws-parity[data-theme="enchanted-forest"] .intro-grid{
+ display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+ gap:clamp(28px,7vw,96px);align-items:start;
+}
+@media(max-width:760px){body.ws-parity[data-theme="enchanted-forest"] .intro-grid{grid-template-columns:1fr;gap:22px}}
