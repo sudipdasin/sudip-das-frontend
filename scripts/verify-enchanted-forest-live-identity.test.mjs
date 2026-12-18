@@ -32,7 +32,11 @@ test('the visual identity covers the native portfolio, panels and Project Explor
  assert.match(css,/Georgia/);
  assert.match(css,/border-radius:999px/);
  assert.match(css,/prefers-reduced-motion/);
- assert.match(css,/forced-colors/);\n assert.match(css,/\.ws29-hero-dossier\\{display:none!important\\}/);\n assert.match(css,/--ws-accent:#bdff85/);\n assert.match(css,/\.ws-visitor-quick-panel/);\n assert.doesNotMatch((await read('webstudio-parity.js')),/INTERACTIVE PORTFOLIO|Verified requests available/);
+ assert.match(css,/forced-colors/);
+ assert.match(css,/\.ws29-hero-dossier\{display:none!important\}/);
+ assert.match(css,/--ws-accent:#bdff85/);
+ assert.match(css,/\.ws-visitor-quick-panel/);
+ assert.doesNotMatch((await read('webstudio-parity.js')),/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
 
 test('forest ambience is lightweight, optional and respects browser motion preferences',()=>{
