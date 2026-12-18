@@ -20,7 +20,7 @@ import {
   if (!trigger || !section) return;
   const heroActions = document.querySelector('.hero-text .actions');
   if (heroActions) {
-    trigger.classList.add('button', 'project-explorer-trigger');
+    trigger.classList.add('button', 'primary', 'project-explorer-trigger');
     trigger.setAttribute('aria-controls', 'project-explorer-panel');
     trigger.setAttribute('aria-haspopup', 'false');
     heroActions.append(trigger);
@@ -127,7 +127,8 @@ import {
   const evidenceNote = $('p','project-explorer-source-note',
     'PROJECT EVIDENCE / 04 · Four source-pinned README dossiers. Evidence is source documentation, not independent runtime or release certification.');
   panel.append(intro,toolbar,status,slider,navigation,dots,evidenceNote);
-  section.append(panel);
+  const panelHost = section.querySelector(':scope > .wrap') || section;
+  panelHost.append(panel);
 
   let repos=[];
   let visible=[];
@@ -303,7 +304,7 @@ import {
   trigger.hidden=false;
   trigger.setAttribute('aria-expanded','false');
   trigger.addEventListener('click',()=>{
-    section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     trigger.setAttribute('aria-expanded','true');
     window.setTimeout(()=>search.focus({preventScroll:true}),450);
   });
