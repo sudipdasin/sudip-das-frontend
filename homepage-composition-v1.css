@@ -1,0 +1,141 @@
+/* WebStudio home composition v1 — cleaner hero hierarchy and balanced first fold.
+   Scoped to the active Neon Studio theme; other theme systems remain unchanged. */
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero{
+  align-items:center!important;
+  grid-template-columns:minmax(0,1.06fr) minmax(360px,.94fr)!important;
+  column-gap:clamp(28px,4.2vw,76px)!important;
+  padding-block:clamp(28px,3.2vw,48px)!important;
+  min-height:0!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text{
+  padding:clamp(22px,2.5vw,36px)!important;
+  border-radius:22px!important;
+  background:linear-gradient(132deg,rgba(4,24,42,.97),rgba(8,43,64,.88) 72%,rgba(8,54,72,.78))!important;
+  border:1px solid rgba(54,218,231,.34)!important;
+  box-shadow:0 24px 62px rgba(0,8,25,.27),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text>.eyebrow{
+  margin-bottom:15px!important;
+  font-size:.68rem!important;
+  letter-spacing:.13em!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text h1{
+  margin-bottom:5px!important;
+  font-size:clamp(3.15rem,5.4vw,5.7rem)!important;
+  line-height:.99!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text .hero-role{
+  margin:9px 0 10px!important;
+  font-size:clamp(1.15rem,1.8vw,1.55rem)!important;
+  line-height:1.25!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text .hero-copy{
+  max-width:62ch!important;
+  margin:10px 0 16px!important;
+  font-size:clamp(.94rem,1.08vw,1.04rem)!important;
+  line-height:1.65!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-heading{
+  max-width:none!important;
+  margin:13px 0 7px!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-heading-hint{
+  font-size:.64rem!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions{
+  max-width:none!important;
+  grid-auto-rows:minmax(72px,auto)!important;
+  gap:9px!important;
+  padding:10px!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(10,39,59,.96),rgba(9,31,52,.96))!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions>*,
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions>.gh-hero-shell,
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions .gh-hero-trigger,
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions .pv-intro-tile,
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions .pv-intro-hero-cta,
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions>a.button.primary{
+  min-height:72px!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-dossier,
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws29-hero-dossier{
+  display:none!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-availability{
+  margin-top:15px!important;
+  padding:0 3px!important;
+  font-size:.84rem!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art{
+  min-height:clamp(390px,38vw,510px)!important;
+  width:100%!important;
+  max-width:650px!important;
+  justify-self:center!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .core{
+  width:clamp(235px,22vw,330px)!important;
+  box-shadow:0 0 0 9px rgba(34,218,235,.055),0 0 70px rgba(36,195,237,.2),0 24px 65px rgba(0,0,0,.34)!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .orbit{
+  width:min(38vw,460px)!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .orbit.two{
+  width:min(31vw,370px)!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>.ticker{
+  margin-top:0!important;
+  border-block:1px solid rgba(63,211,225,.2)!important;
+  background:linear-gradient(90deg,rgba(5,25,43,.9),rgba(9,45,65,.74),rgba(5,25,43,.9))!important;
+}
+body.ws-parity[data-theme="neon-studio"] main#top>section#about,
+body.ws-parity[data-theme="neon-studio"] main#top>section#projects,
+body.ws-parity[data-theme="neon-studio"] main#top>section#experience{
+  padding-block:clamp(58px,6vw,86px)!important;
+}
+@media(max-width:1199px){
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:18px!important;
+    padding-block:24px 30px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text{
+    max-width:860px!important;
+    margin-inline:auto!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art{
+    min-height:clamp(340px,46vw,460px)!important;
+  }
+}
+@media(max-width:600px){
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-text{
+    padding:19px 16px!important;
+    border-radius:16px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions{
+    grid-auto-rows:minmax(68px,auto)!important;
+    gap:7px!important;
+    padding:8px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions>*,
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions .gh-hero-trigger,
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions .pv-intro-tile,
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions .pv-intro-hero-cta,
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero .ws-signature-actions>a.button.primary{
+    min-height:68px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art{
+    min-height:340px!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .core{
+    width:min(58vw,235px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero *{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
