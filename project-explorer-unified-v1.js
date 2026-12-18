@@ -1,4 +1,4 @@
-/* Unified Project Explorer v2 — Preview-only horizontal project showcase.
+/* Unified Project Explorer v2 — unified LIVE and Preview project showcase.
  * Dynamic public GitHub catalogue, slide navigation, source/docs/release links,
  * and the four source-pinned PROJECT EVIDENCE / 04 dossiers.
  */
@@ -14,7 +14,6 @@ import {
   const API = 'https://api.github.com/users/sudipdasin/repos';
   const CACHE_KEY = 'sd-unified-public-projects-v2';
   const CACHE_TTL = 10 * 60 * 1000;
-  const isPreview = location.hostname === 'sudip-das-preview.pages.dev' || location.hostname.endsWith('.sudip-das-preview.pages.dev');
   const trigger = document.getElementById('project-explorer-open');
   const section = document.getElementById('projects');
   if (!trigger || !section) return;
@@ -25,7 +24,6 @@ import {
     trigger.setAttribute('aria-haspopup', 'false');
     heroActions.append(trigger);
   }
-  if (!isPreview) { trigger.hidden = true; return; }
 
   const $ = (tag, cls, value) => {
     const node = document.createElement(tag);
