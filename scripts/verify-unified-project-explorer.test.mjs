@@ -53,7 +53,8 @@ test('only the owner-designated apex Pages preview exposes the Explorer; LIVE st
   assert.match(js, /location\.hostname === 'sudip-das-preview\.pages\.dev'/);
   assert.doesNotMatch(js, /endsWith\('\.sudip-das-frontend\.pages\.dev'\)/);
   assert.match(js, /if \(!isPreview\) \{ trigger\.hidden = true; return; \}/);
-  assert.match(css, /\.project-explorer-panel/);\n  assert.match(css, /\.project-explorer-dot/);
+  assert.match(css, /\.project-explorer-panel/);
+  assert.match(css, /\.project-explorer-dot/);
 });
 
 test('the old independent project generators are not reintroduced', () => {
