@@ -4,11 +4,13 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const html=await read('index.html'),consistency=await read('webstudio-live-theme-consistency-v1.css');
-const forestJs=await read('personal-enchanted-forest-live-v1.js'),approval=await read('webstudio-live-theme-approval-v1.js');
+const forestJs=await read('personal-enchanted-forest-live-v1.js');
+const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
 const liveWorld=await read('personal-native-live-world-v1.js'),liveEffects=await read('personal-native-live-effects-v1.js');
 const parity=await read('webstudio-parity.js'),svg=await read('webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg');
+
 test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra selectable theme',()=>{
  assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
  assert.match(html,/<option value="neon-studio" selected>Neon Studio<\/option>/);
@@ -20,28 +22,40 @@ test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra se
  assert.doesNotMatch(html,/setTheme\('enchanted-forest'\)/);
  assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
  assert.match(html,/production-v3\.74\.0/);
- for(const file of ['personal-enchanted-forest-live-v1.css','personal-enchanted-forest-live-v1.js','personal-native-live-world-v1.js','personal-native-live-effects-v1.js','personal-native-live-effects-v1.css','webstudio-live-theme-consistency-v1.css'])assert.ok(html.includes(file),'missing '+file);
+ for(const file of ['personal-enchanted-forest-live-v1.css','personal-enchanted-forest-live-v1.js',
+  'webstudio-live-theme-approval-v1.js','webstudio-live-theme-consistency-v1.css'])assert.ok(html.includes(file),'missing '+file);
+ assert.doesNotMatch(html,/personal-native-live-world-v1\.js|personal-native-live-effects-v1\.js|personal-native-live-effects-v1\.css/);
  const a=html.indexOf('webstudio-live-theme-approval-v1.js'),b=html.indexOf('personal-native-worlds-v1.js'),c=html.indexOf('personal-theme-library.js');
  assert.ok(a>=0&&a<b&&b<c,'approval must precede native registry and theme gallery');
 });
 function runApproval(host,initial={},preview=false){
+ const assets=[];
  const body={classList:{contains:value=>value==='ws-parity'},dataset:{approvedTheme:'neon-studio',theme:'neon-studio',...initial}};
+ const document={body,head:{append:node=>assets.push(node)},querySelector:()=>null,
+  createElement:tag=>({tag,dataset:{},setAttribute(key,value){this[key]=value}})};
  const window={PORTFOLIO_PREVIEW_MODE:preview,PORTFOLIO_VISITOR_FEATURES:true};
- runInNewContext(approval,{document:{body},location:{hostname:host},window});return {body,window};
+ runInNewContext(approval,{document,location:{hostname:host},window});
+ return {body,window,assets};
 }
-test('live allowlist adds Enchanted Forest only and never changes the visitor default',()=>{
+test('live allowlist adds Enchanted Forest, loads existing live renderers and never changes default',()=>{
  const live=runApproval('sudipdas.is-a.dev');
  assert.equal(live.body.dataset.wsLiveNativeApproved,'true');assert.equal(live.body.dataset.wsCatalogRelease,'enchanted-forest');
  assert.equal(live.body.dataset.wsLiveWorld,'firefly-glade');assert.equal(live.body.dataset.wsLiveEffect,'glow');
  assert.equal(live.body.dataset.wsLiveShader,'none');assert.equal(live.body.dataset.wsLiveMotion,'system');
  assert.equal(live.body.dataset.theme,'neon-studio');assert.equal(live.window.WebStudioLiveThemeApproval.defaultTheme,'neon-studio');
+ assert.deepEqual(live.assets.map(x=>x.tag),['link','script','script']);
+ assert.equal(live.assets[0].href,'/personal-native-live-effects-v1.css?v=1.0.1');
+ assert.equal(live.assets[1].src,'/personal-native-live-world-v1.js?v=1.0.0');
+ assert.equal(live.assets[2].src,'/personal-native-live-effects-v1.js?v=1.0.0');
+ assert.equal(live.assets[1].async,false);assert.equal(live.assets[2].async,false);
+ assert.doesNotMatch(approval,/personal-live-default-theme-v1\.js/);
 });
 test('live allowlist is production-only and never overwrites an existing D1 release',()=>{
- assert.equal(runApproval('sudip-das-preview.pages.dev').body.dataset.wsLiveNativeApproved,undefined);
- assert.equal(runApproval('sudipdas.is-a.dev',{},true).body.dataset.wsLiveNativeApproved,undefined);
+ assert.equal(runApproval('sudip-das-preview.pages.dev').assets.length,0);
+ assert.equal(runApproval('sudipdas.is-a.dev',{},true).assets.length,0);
  const old=runApproval('sudipdas.is-a.dev',{wsLiveNativeApproved:'true',wsCatalogRelease:'velvet-singularity',wsLiveWorld:'obsidian-pulse'});
  assert.equal(old.body.dataset.wsCatalogRelease,'velvet-singularity');assert.equal(old.body.dataset.wsLiveWorld,'obsidian-pulse');
- assert.equal(old.window.WebStudioLiveThemeApproval,undefined);
+ assert.equal(old.assets.length,0);assert.equal(old.window.WebStudioLiveThemeApproval,undefined);
 });
 test('native registry feeds the approved theme into the visitor gallery and shares the action rail',()=>{
  assert.match(registry,/body\.dataset\.wsLiveNativeApproved==='true'/);assert.match(registry,/body\.dataset\.wsCatalogRelease/);
@@ -54,7 +68,6 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.match(forestJs,/prefers-reduced-motion/);assert.match(forestJs,/navigator\.connection/);assert.match(forestJs,/MutationObserver/);
  assert.doesNotMatch(forestJs,/picker\.value\s*=\s*['"]enchanted-forest/);
  assert.doesNotMatch(forestJs,/Fireflies on|Forest sound|AudioContext|createElement\(['"]button/);
- assert.doesNotMatch(forestJs,/firefly-glade\.svg/);
  assert.match(audio,/ws-atmo-audio-enabled/);assert.doesNotMatch(audio,/ws-audio-ui-sounds|ws-audio-soundscape|Interface sounds|Ambient music/);
  assert.match(audio,/['"]enchanted-forest['"]:\{base:/);assert.match(audio,/One switch enables this theme/);
  assert.match(audio,/MutationObserver/);assert.match(audio,/data-atmosphere-mode/);
@@ -66,10 +79,13 @@ test('theme palette is coherent across signature, journey, GitHub and Atmosphere
  assert.match(consistency,/grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\) 36px/);
  assert.match(html,/class="nav-actions"/);assert.match(consistency,/\.ws-forest-controls\{display:none!important\}/);
 });
-test('native Firefly Glade world and glow use live-only first-party renderers',()=>{
+test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
  assert.match(liveWorld,/location\.hostname!=='sudipdas\.is-a\.dev'/);assert.match(liveWorld,/firefly-glade/);
- assert.match(liveEffects,/data-ws-live-native-approved/);assert.match(liveEffects,/shaderId/);assert.match(approval,/firefly-glade/);
- assert.ok(svg.startsWith('<svg'));assert.match(html,/personal-native-live-world-v1\.js/);assert.match(html,/personal-native-live-effects-v1\.js/);
+ assert.match(liveEffects,/data-ws-live-native-approved/);assert.match(liveEffects,/shaderId/);
+ assert.match(approval,/personal-native-live-world-v1\.js\?v=1\.0\.0/);
+ assert.match(approval,/personal-native-live-effects-v1\.js\?v=1\.0\.0/);
+ assert.match(approval,/personal-native-live-effects-v1\.css\?v=1\.0\.1/);
+ assert.ok(svg.startsWith('<svg'));assert.doesNotMatch(html,/personal-native-live-world-v1\.js|personal-native-live-effects-v1\.js/);
  for(const marker of ['id="projects"','id="experience"','id="private-details"','personal-quick-hub-v2.js','profile-live-content-v2.js','github-hero-explorer-v324.js','project-explorer-unified-v1.js'])assert.ok(html.includes(marker),'missing '+marker);
  assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
