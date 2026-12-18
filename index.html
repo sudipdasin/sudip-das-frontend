@@ -3,15 +3,15 @@
 <head>
 
   <meta name="portfolio-environment" content="production">
-  <meta name="portfolio-visual-build" content="production-v3.73.0">
+  <meta name="portfolio-visual-build" content="production-v3.74.0">
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071c18">
-  <meta name="description" content="Step into a moonlit forest of living fireflies, luminous woodland scenes and the work of Sudip Das.">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Professional portfolio of Sudip Das.">
   <link rel="canonical" href="https://sudipdas.is-a.dev/">
   <meta property="og:url" content="https://sudipdas.is-a.dev/">
-  <title>Enchanted Forest · Sudip Das Portfolio</title>
+  <title>Professional portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -136,6 +136,7 @@
   <link rel="stylesheet" href="github-hero-opaque-v3313.css?v=3.31.3">
   <link rel="stylesheet" href="project-explorer-unified-v1.css?v=1.0.0">
   <link rel="stylesheet" href="homepage-composition-v1.css?v=1.0.0">
+  <link rel="stylesheet" href="webstudio-live-theme-consistency-v1.css?v=1.0.0">
 </head>
 <body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">
   <a class="skip-to-content" href="#top">Skip to main content</a>
@@ -145,8 +146,10 @@
       <button class="project-explorer-trigger" id="project-explorer-open" type="button" aria-haspopup="false" aria-controls="project-explorer-panel" hidden>Project Explorer <span aria-hidden="true">↗</span></button>
       <button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#capabilities">Strengths</a><a class="nav-cta" href="#contact">Let’s connect <span aria-hidden="true">></span></a></div>
+      <div class="nav-actions" aria-label="Site controls">
       <label class="language-control"><span data-i18n="language">Language</span><select id="language-select" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option></select></label>
-      <label class="theme-control"><span data-i18n="themeLabel">Theme</span><select id="theme-select" aria-label="Choose site theme"><option value="orbit">Orbit · Portfolio</option><option value="editorial">Editorial · Profile</option><option value="terminal">Terminal · Explorer</option><option value="aurora-peak">Aurora Peak</option><option value="neon-studio">Neon Studio</option><option value="design-2">Cosmic</option><option value="bento">Obsidian Bento</option><option value="enchanted-forest" selected>Enchanted Forest</option></select></label>
+      <label class="theme-control"><span data-i18n="themeLabel">Theme</span><select id="theme-select" aria-label="Choose site theme"><option value="orbit">Orbit · Portfolio</option><option value="editorial">Editorial · Profile</option><option value="terminal">Terminal · Explorer</option><option value="aurora-peak">Aurora Peak</option><option value="neon-studio" selected>Neon Studio</option><option value="design-2">Cosmic</option><option value="bento">Obsidian Bento</option><option value="enchanted-forest">Enchanted Forest</option></select></label>
+      </div>
     </nav>
   </header>
   <main id="top">
@@ -499,9 +502,9 @@
     const renderTerminalFlow=()=>{terminalSections.forEach((section,index)=>{let flow=section.querySelector('.terminal-flow');if(!flow){flow=document.createElement('nav');flow.className='terminal-flow';flow.setAttribute('aria-label',i18n.get('aria.terminal'));flow.innerHTML='<span class="flow-status"></span><span class="flow-actions"><button type="button" data-flow="previous"></button><button type="button" data-flow="next"></button></span>';section.append(flow);}flow.setAttribute('aria-label',i18n.get('aria.terminal'));const number=new Intl.NumberFormat(i18n.locale,{minimumIntegerDigits:2,useGrouping:false});flow.querySelector('.flow-status').textContent=i18n.format(i18n.get('section'),{current:number.format(index+1),total:number.format(terminalSections.length)});flow.querySelector('[data-flow="previous"]').textContent=`← ${i18n.get('aria.previous')}`;flow.querySelector('[data-flow="next"]').textContent=`${i18n.get('aria.next')} →`;flow.querySelector('[data-flow="previous"]').disabled=index===0;flow.querySelector('[data-flow="next"]').disabled=index===terminalSections.length-1;});};
     const setTerminalSection=(id,{scroll=true,updateUrl=true}={})=>{const section=terminalSections.find(item=>item.id===id)||terminalSections[0];if(!section)return;terminalSections.forEach(item=>{const active=item===section;item.classList.toggle('terminal-active',active);item.querySelectorAll('.reveal').forEach(node=>node.classList.toggle('in',active));});document.body.dataset.terminalSection=section.id;nav.querySelectorAll('a[href^="#"]').forEach(link=>{const active=link.hash===`#${section.id}`;link.setAttribute('aria-current',String(active));link.setAttribute('aria-selected',String(active));});if(updateUrl)history.replaceState(null,'',`#${section.id}`);if(scroll)section.scrollIntoView({behavior:'smooth',block:'start'});};
     const setTheme=(theme)=>{const value=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento','cosmic-aurora','noir-atelier','prism-tide','kinetic-pop','emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity'].includes(theme)?theme:'neon-studio';document.body.dataset.theme=value;themeSelect.value=value;try{localStorage.setItem('sudip-profile-theme',value)}catch{};if(value==='terminal'){renderTerminalFlow();nav.querySelectorAll('a[href^="#"]').forEach(link=>link.setAttribute('role','tab'));setTerminalSection(location.hash.slice(1)||document.body.dataset.terminalSection||'about',{scroll:false,updateUrl:false});}else{nav.querySelectorAll('a').forEach(link=>{link.removeAttribute('role');link.removeAttribute('aria-current');link.removeAttribute('aria-selected')});terminalSections.forEach(section=>section.classList.remove('terminal-active'));delete document.body.dataset.terminalSection;}};
-    // Production default: launch the selected Enchanted Forest identity consistently.
-    // Visitors may still choose another theme from the existing theme selector.
-    try{setTheme('enchanted-forest')}catch{document.body.dataset.theme='enchanted-forest';themeSelect.value='enchanted-forest';}themeSelect.addEventListener('change',()=>setTheme(themeSelect.value));
+    // Production default remains Neon Studio; Enchanted Forest is an additional visitor-selectable theme.
+    // The approved default is applied from the body attribute, never forced by a theme asset.
+    try{setTheme(document.body.dataset.approvedTheme||'neon-studio')}catch{document.body.dataset.theme='neon-studio';themeSelect.value='neon-studio';}themeSelect.addEventListener('change',()=>setTheme(themeSelect.value));
     nav.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{if(document.body.dataset.theme!=='terminal')return;event.preventDefault();setTerminalSection(link.hash.slice(1));nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
     document.addEventListener('click',event=>{const button=event.target.closest('.terminal-flow button[data-flow]');if(!button||document.body.dataset.theme!=='terminal')return;const current=terminalSections.findIndex(section=>section.classList.contains('terminal-active'));const next=current+(button.dataset.flow==='next'?1:-1);if(terminalSections[next])setTerminalSection(terminalSections[next].id);});
 
@@ -529,9 +532,10 @@
   </script>
   <!-- Advanced appearance/editor code is not loaded for public visitors. -->
   <script src="portfolio-discovery-v328.js?v=3.30.0" defer></script>
+  <script src="webstudio-live-theme-approval-v1.js?v=1.0.0" defer></script>
   <script src="personal-native-worlds-v1.js?v=1.1.0" defer></script>
   <script src="webstudio-parity.js?v=3.67.0" defer></script>
-  <script src="personal-theme-library.js?v=3.73.0" defer></script>
+  <script src="personal-theme-library.js?v=3.74.0" defer></script>
   <script src="webstudio-footer.js?v=1.2.0" defer></script>
   <script src="personal-smart-navigation-v1.js?v=3.16.0" defer></script>
   <script src="aurora-peak-scene-v318.js?v=3.62.1" defer></script>
@@ -545,9 +549,9 @@
   <script src="atmosphere-shaders-v325.js?v=3.62.1" defer></script>
   <script src="hero-shape-registry-v352.js?v=3.59.0" defer></script>
   <script src="atmosphere-matrix-v356.js?v=3.62.0" defer></script>
-  <script src="atmosphere-engine-v328.js?v=3.62.1" defer></script>
+  <script src="atmosphere-engine-v328.js?v=3.74.0" defer></script>
   <script src="hero-display-engine-v327.js?v=3.62.1" defer></script>
-  <script src="atmosphere-audio-v328.js?v=3.62.1" defer></script>
+  <script src="atmosphere-audio-v328.js?v=3.74.0" defer></script>
   <script src="webstudio-engine-mesh-v328.js?v=3.62.1" defer></script>
 
   <script src="webstudio-five-engine-v329.js?v=3.62.1" defer></script>
@@ -569,6 +573,6 @@
   <script src="profile-live-content-v2.js?v=2.0.0" defer></script>
   <script src="github-hero-explorer-v324.js?v=3.24.0" defer></script>
   <script type="module" src="project-explorer-unified-v1.js?v=1.0.0"></script>
-  <script src="personal-enchanted-forest-live-v1.js?v=1.0.0" defer></script>
+  <script src="personal-enchanted-forest-live-v1.js?v=1.1.0" defer></script>
 </body>
 </html>

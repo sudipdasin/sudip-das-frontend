@@ -81,7 +81,7 @@
   const help=create('p','ws-atmo-safety',
     'Automatic safety caps protect low-power devices. Reduced motion and data-saver preferences override animation.');
   menu.append(choices,output,help);control.append(summary,menu);
-  header.after(control);
+  const actions=document.querySelector('.topbar .nav-actions');if(actions)actions.append(control);else header.after(control);
   layer=create('div','ws-atmo-layer');
   layer.setAttribute('aria-hidden','true');
   // One fixed viewport canvas serves the entire page; never allocate a canvas per section.
