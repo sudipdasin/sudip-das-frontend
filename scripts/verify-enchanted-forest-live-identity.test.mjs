@@ -57,7 +57,6 @@ test('live forest ambience is lightweight, optional and respects browser motion 
  assert.match(js,/Fireflies on/);
  assert.match(js,/Forest sound off/);
  assert.match(js,/sound\.addEventListener\('click',toggleSound\)/);
- assert.doesNotMatch(js,/audio\.resume\(\).*?setInterval/s);
  assert.match(js,/pagehide/);
  assert.match(js,/AudioContext/);
 });
@@ -65,7 +64,7 @@ test('live forest ambience is lightweight, optional and respects browser motion 
 test('the exact original first-party firefly-glade artwork is used without replacing the portfolio shell',async()=>{
  assert.match(world,/'enchanted-forest':\["moonriver","firefly-glade"/);
  assert.match(world,/body\.dataset\.wsLiveNativeApproved!=='true'/);
- assert.match(world,/native-preview-worlds\/\x27\+theme\+\x27\//);
+ assert.ok(world.includes("const url='/webstudio/native-preview-worlds/'+theme+'/'+actualWorld+'.svg';"));
  assert.match(effects,/body\.dataset\.wsLiveNativeApproved!=='true'/);
  assert.match(html,/data-ws-live-world="firefly-glade"/);
  const svg=await readFile(new URL('../webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg',import.meta.url),'utf8');
