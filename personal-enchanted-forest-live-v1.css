@@ -349,3 +349,39 @@ body.ws-parity[data-theme="enchanted-forest"] :is(.pv-theme-close,.pv-theme-rest
 body.ws-parity[data-theme="enchanted-forest"] :is(.ws-visitor-quick-toggle,.pv-theme-launch,.ws29-engine-action,.ws29-audit-button,.ws29-audit-export):focus-visible{
  outline:3px solid #bdff85!important;outline-offset:3px;
 }
+
+
+/* Override legacy Neon Studio text treatments that remain attached to native markup. */
+body.ws-parity[data-theme="enchanted-forest"] .hero h1 .neon-name-gradient{
+ color:#f3f5df!important;background:none!important;background-image:none!important;
+ -webkit-background-clip:border-box!important;background-clip:border-box!important;
+ -webkit-text-fill-color:#f3f5df!important;text-shadow:0 0 30px #bdff851c;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero h1 .neon-name-dot{
+ color:#bdff85!important;-webkit-text-fill-color:#bdff85!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero .hero-role{
+ color:#d8e9dc!important;font-family:Georgia,"Times New Roman",serif!important;
+ letter-spacing:-.025em;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .language-control select,.theme-control select,.menu
+){
+ background:#0b281f!important;color:#f3f5df!important;
+ border:1px solid #bdff8566!important;border-radius:999px!important;
+ box-shadow:0 6px 18px #0003!important;color-scheme:dark;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .language-control select,.theme-control select,.menu
+):hover{border-color:#bdff85!important;box-shadow:0 0 0 3px #bdff8518!important}
+body.ws-parity[data-theme="enchanted-forest"] .pv-theme-launch{
+ background:#bdff85!important;color:#071c18!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-theme-card,.ws29-engine-action,.project-discovery,
+ .human-ci-panel #human-ci-content,.pv-hub-panel-v2
+){border-radius:18px!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-theme-card,.ws29-engine-action,.project-discovery,
+ .human-ci-panel #human-ci-content,.pv-hub-panel-v2
+) :is(h1,h2,h3,h4,strong){font-family:Georgia,"Times New Roman",serif!important}
