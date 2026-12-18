@@ -1,5 +1,5 @@
 /* Preview Project Explorer v2 — linked section + horizontal slide cards. */
-.project-explorer-trigger{cursor:pointer;white-space:nowrap}
+.project-explorer-trigger{cursor:pointer;white-space:nowrap;color:var(--ink)!important;background:var(--panel2,var(--panel))!important;border:1px solid var(--lime)!important;text-shadow:none!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lime) 18%,transparent),0 8px 24px #0003!important}.project-explorer-trigger:hover{color:var(--ink)!important;background:color-mix(in srgb,var(--panel2,var(--panel)) 82%,var(--lime) 18%)!important;border-color:var(--lime)!important}.project-explorer-trigger:focus-visible{color:var(--ink)!important}
 .project-explorer-trigger[hidden]{display:none!important}
 #projects{scroll-margin-top:92px}
 #projects .project-grid[hidden],#projects .project-note[hidden]{display:none!important}
