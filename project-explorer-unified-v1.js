@@ -1,4 +1,4 @@
-/* Unified Project Explorer v2 — Preview-only horizontal project showcase.
+/* Unified Project Explorer v2 — unified LIVE and Preview project showcase.
  * Dynamic public GitHub catalogue, slide navigation, source/docs/release links,
  * and the four source-pinned PROJECT EVIDENCE / 04 dossiers.
  */
@@ -300,7 +300,6 @@ import {
   audience.addEventListener('change',render);
   refresh.addEventListener('click',()=>{try{sessionStorage.removeItem(CACHE_KEY);}catch{}loaded=false;load(true);});
   trigger.hidden=false;
-  trigger.textContent='Project Explorer ↗';
   trigger.setAttribute('aria-expanded','false');
   trigger.addEventListener('click',()=>{
     panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
