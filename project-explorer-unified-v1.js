@@ -14,7 +14,7 @@ import {
   const API = 'https://api.github.com/users/sudipdasin/repos';
   const CACHE_KEY = 'sd-unified-public-projects-v2';
   const CACHE_TTL = 10 * 60 * 1000;
-  const isPreview = location.hostname === 'sudip-das-preview.pages.dev';
+  const isPreview = location.hostname === 'sudip-das-preview.pages.dev' || location.hostname.endsWith('.sudip-das-preview.pages.dev');
   const trigger = document.getElementById('project-explorer-open');
   const section = document.getElementById('projects');
   if (!trigger || !section) return;
