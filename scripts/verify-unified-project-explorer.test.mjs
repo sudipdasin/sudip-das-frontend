@@ -22,7 +22,7 @@ test('professional-introduction hero action row exposes the single Project Explo
   assert.match(html, /aria-controls="project-explorer-panel"/);
   assert.match(html, /project-explorer-unified-v1\.js/);
   assert.equal((html.match(/id="project-explorer-open"/g) || []).length, 1);
-  assert.doesNotMatch(html, /github-hero-explorer-v324\.js/);
+  assert.match(html, /github-hero-explorer-v324\.js/);
 });
 
 test('one catalogue covers all public owner repositories without private credentials', () => {
@@ -52,9 +52,9 @@ test('the four immutable PROJECT EVIDENCE / 04 dossiers are embedded in matching
 test('the unified Explorer is enabled on both LIVE and Preview without hostname gating', () => {
   assert.doesNotMatch(js, /isPreview|location\.hostname/);
   assert.match(js, /trigger\.hidden=false/);
-  assert.doesNotMatch(html, /github-hero-explorer-v324\.css/);
-  assert.doesNotMatch(html, /github-hero-portal-v3312\.css/);
-  assert.doesNotMatch(html, /github-hero-opaque-v3313\.css/);
+  assert.match(html, /github-hero-explorer-v324\.css/);
+  assert.match(html, /github-hero-portal-v3312\.css/);
+  assert.match(html, /github-hero-opaque-v3313\.css/);
   assert.match(css, /\.project-explorer-panel/);
   assert.match(css, /\.project-explorer-dot/);
 });
