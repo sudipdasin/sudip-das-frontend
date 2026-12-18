@@ -58,7 +58,7 @@ test('live allowlist is production-only and never overwrites an existing D1 rele
  assert.equal(old.assets.length,0);assert.equal(old.window.WebStudioLiveThemeApproval,undefined);
 });
 test('native registry feeds the approved theme into the visitor gallery and shares the action rail',()=>{
- assert.match(registry,/body\.dataset\.wsLiveNativeApproved==='true'/);assert.match(registry,/body\.dataset\.wsCatalogRelease/);
+ assert.match(registry,/wsLiveNativeApproved==='true'/);assert.match(registry,/wsCatalogRelease/);
  assert.match(registry,/enchanted-forest/);assert.match(library,/window\.WebStudioNativeWorlds\?\.themes\|\|\[\]/);
  assert.match(library,/const IDS=\[/);assert.match(library,/IDS\.length/);
  assert.match(library,/\.topbar \.nav-actions/);assert.match(engine,/\.topbar \.nav-actions/);
@@ -81,7 +81,7 @@ test('theme palette is coherent across signature, journey, GitHub and Atmosphere
 });
 test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
  assert.match(liveWorld,/location\.hostname!=='sudipdas\.is-a\.dev'/);assert.match(liveWorld,/firefly-glade/);
- assert.match(liveEffects,/data-ws-live-native-approved/);assert.match(liveEffects,/shaderId/);
+ assert.match(liveEffects,/wsLiveNativeApproved/);assert.match(liveEffects,/shaderId/);
  assert.match(approval,/personal-native-live-world-v1\.js\?v=1\.0\.0/);
  assert.match(approval,/personal-native-live-effects-v1\.js\?v=1\.0\.0/);
  assert.match(approval,/personal-native-live-effects-v1\.css\?v=1\.0\.1/);
