@@ -1,4 +1,4 @@
-/* Atmosphere Audio v3.74 — one integrated, opt-in theme soundscape.
+/* Atmosphere Audio v3.75 — one integrated, opt-in theme soundscape.
  * The single Atmosphere audio switch controls both ambient tones and interface cues.
  * No external tracks, copyrighted melodies, microphones, recording or network.
  */
@@ -14,14 +14,14 @@
  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
  const root=make('fieldset','ws-atmo-audio');root.id='ws-atmosphere-audio';
  const title=make('legend','ws-atmo-audio-title','Atmosphere soundscape');
- const note=make('p','ws-atmo-audio-info','One switch enables this theme’s ambient soundscape and subtle interaction tones. Silent until enabled.');
+ const noteText=make('p','ws-atmo-audio-info','One switch enables this theme’s ambient soundscape and subtle interaction tones. Silent until enabled.');
  const label=make('label','ws-atmo-audio-toggle'),atmosphere=make('input');
  atmosphere.type='checkbox';atmosphere.id='ws-atmo-audio-enabled';label.append(atmosphere,make('span','','Atmosphere audio'));
  const volumeLabel=make('label','ws-atmo-audio-volume'),volumeText=make('span','','Volume'),volume=make('input');
  volume.type='range';volume.min='0';volume.max='100';volume.step='5';volume.value='30';volume.id='ws-audio-volume';
  volume.setAttribute('aria-label','Volume');volumeLabel.append(volumeText,volume);
  const status=make('p','ws-atmo-audio-status','Atmosphere audio off');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- root.append(title,note,label,volumeLabel,status);host.append(root);
+ root.append(title,noteText,label,volumeLabel,status);host.append(root);
  let ctx=null,master=null,step=0,timer=0,sessionConsent=false,lastFx=0;
  const creator=window.AudioContext||window.webkitAudioContext,body=document.body;
  const state=()=>window.__wsAtmosphere328?.getStatus?.()||{};

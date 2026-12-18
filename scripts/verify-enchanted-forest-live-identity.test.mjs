@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {runInNewContext} from 'node:vm';
+import {runInNewContext, Script} from 'node:vm';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const html=await read('index.html'),consistency=await read('webstudio-live-theme-consistency-v1.css');
 const forestJs=await read('personal-enchanted-forest-live-v1.js');
@@ -21,7 +21,7 @@ test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra se
  assert.match(html,/setTheme\(document\.body\.dataset\.approvedTheme\|\|'neon-studio'\)/);
  assert.doesNotMatch(html,/setTheme\('enchanted-forest'\)/);
  assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
- assert.match(html,/production-v3\.74\.0/);
+ assert.match(html,/production-v3\.75\.0/);
  for(const file of ['personal-enchanted-forest-live-v1.css','personal-enchanted-forest-live-v1.js',
   'webstudio-live-theme-approval-v1.js','webstudio-live-theme-consistency-v1.css'])assert.ok(html.includes(file),'missing '+file);
  assert.doesNotMatch(html,/personal-native-live-world-v1\.js|personal-native-live-effects-v1\.js|personal-native-live-effects-v1\.css/);
@@ -78,6 +78,11 @@ test('theme palette is coherent across signature, journey, GitHub and Atmosphere
  assert.match(consistency,/@media\(max-width:1300px\)/);assert.match(consistency,/@media\(max-width:920px\)/);
  assert.match(consistency,/grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\) 36px/);
  assert.match(html,/class="nav-actions"/);assert.match(consistency,/\.ws-forest-controls\{display:none!important\}/);
+});
+test('live browser scripts parse without syntax errors',()=>{
+ assert.doesNotThrow(()=>new Script(approval));
+ assert.doesNotThrow(()=>new Script(forestJs));
+ assert.doesNotThrow(()=>new Script(audio));
 });
 test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
  assert.match(liveWorld,/location\.hostname!=='sudipdas\.is-a\.dev'/);assert.match(liveWorld,/firefly-glade/);
