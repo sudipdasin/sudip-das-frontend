@@ -1,6 +1,7 @@
 import './verify-marquee-and-project-duplication.test.mjs';
 import './verify-featured-project-order.test.mjs';
 import './verify-preview-visual-repair.test.mjs';
+import './verify-enchanted-forest-live-identity.test.mjs';
 import test from 'node:test';
 // Included in the configured Cloudflare Pages build gate (no GitHub Actions).
 import './verify-owner-host-routing.test.mjs';
