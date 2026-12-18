@@ -15,14 +15,7 @@
     if (content !== undefined) el.textContent = content;
     return el;
   };
-  const banner = node('div', 'ws-utility');
-  banner.setAttribute('role', 'region');
-  banner.setAttribute('aria-label', 'Personal portfolio information');
-  banner.append(
-    node('strong', '', 'SUDIP DAS / INTERACTIVE PORTFOLIO'),
-    node('span', 'ws-utility-right', (window.PORTFOLIO_PREVIEW_MODE ? 'CURRENT PERSONAL PREVIEW · Private requests disabled' : 'LIVE PORTFOLIO · Verified requests available'))
-  );
-  document.querySelector('.topbar')?.before(banner);
+  // The old utility banner was removed: the portfolio header is the identity.
   // Visitor Quick Actions: local theme choice and read-only section navigation ONLY.
   // No settings, uploads, exports, server writes, or owner management.
   const quick = node('div', 'ws-visitor-quick');
