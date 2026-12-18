@@ -25,6 +25,19 @@
    'M617 152C565 158 548 193 520 231M608 218C637 242 641 275 642 300'
   ];
   trunks.forEach((d,i)=>svg.append(svgNode('path',{d,class:'trunk'})));
+  const branches=[
+   'M22 282C75 250 103 211 132 164C149 137 176 124 202 119',
+   'M38 329C91 309 121 280 148 246C172 216 197 205 224 207',
+   'M618 282C565 250 537 211 508 164C491 137 464 124 438 119',
+   'M602 329C549 309 519 280 492 246C468 216 443 205 416 207',
+   'M75 410C118 385 144 359 166 326M565 410C522 385 496 359 474 326'
+  ];
+  branches.forEach(d=>svg.append(svgNode('path',{d,class:'branch'})));
+  const branchHighlights=[
+   'M24 279C78 247 105 208 134 162','M40 326C93 306 123 277 150 243',
+   'M616 279C562 247 535 208 506 162','M600 326C547 306 517 277 490 243'
+  ];
+  branchHighlights.forEach(d=>svg.append(svgNode('path',{d,class:'branch-highlight'})));
   const highlights=['M-5 10C30 111 13 169 40 237','M644 4C609 99 625 169 591 239'];
   highlights.forEach(d=>svg.append(svgNode('path',{d,class:'trunk-highlight'})));
   const vines=[
