@@ -11,7 +11,7 @@ test('professional-introduction hero action row exposes the single Project Explo
   assert.match(html, /id="project-explorer-open"/);
   assert.match(js, /document\.querySelector\('\.hero-text \.actions'\)/);
   assert.match(js, /heroActions\.append\(trigger\)/);
-  assert.match(js, /section\.scrollIntoView/);
+  assert.match(js, /panel\.scrollIntoView/);
   assert.match(js, /project-explorer-slider/);
   assert.match(js, /project-explorer-navigation/);
   assert.match(js, /Releases & downloads/);
