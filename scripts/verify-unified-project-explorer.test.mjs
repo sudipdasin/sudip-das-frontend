@@ -11,8 +11,15 @@ test('professional-introduction hero action row exposes the single Project Explo
   assert.match(html, /id="project-explorer-open"/);
   assert.match(js, /document\.querySelector\('\.hero-text \.actions'\)/);
   assert.match(js, /heroActions\.append\(trigger\)/);
+  assert.match(js, /section\.scrollIntoView/);
+  assert.match(js, /project-explorer-slider/);
+  assert.match(js, /project-explorer-navigation/);
+  assert.match(js, /Releases & downloads/);
+  assert.match(js, /README \/ documentation/);
+  assert.match(js, /Issues & roadmap/);
+  assert.doesNotMatch(js, /create\('dialog'/);
   assert.match(js, /trigger\.classList\.add\('button'\)/);
-  assert.match(html, /aria-controls="project-explorer-dialog"/);
+  assert.match(html, /aria-controls="project-explorer-panel"/);
   assert.match(html, /project-explorer-unified-v1\.js/);
   assert.equal((html.match(/id="project-explorer-open"/g) || []).length, 1);
   assert.match(html, /github-hero-explorer-v324\.js\?v=3\.24\.0/);
