@@ -137,7 +137,7 @@
   <link rel="stylesheet" href="project-explorer-unified-v1.css?v=1.0.0">
   <link rel="stylesheet" href="homepage-composition-v1.css?v=1.0.0">
 </head>
-<body class="ws-parity" data-theme="enchanted-forest" data-approved-theme="enchanted-forest">
+<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">
   <a class="skip-to-content" href="#top">Skip to main content</a>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
@@ -501,7 +501,7 @@
     const setTheme=(theme)=>{const value=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento','cosmic-aurora','noir-atelier','prism-tide','kinetic-pop','emerald-sanctuary','holo-future','aether-canvas','enchanted-forest','chrono-bloom','velvet-singularity'].includes(theme)?theme:'neon-studio';document.body.dataset.theme=value;themeSelect.value=value;try{localStorage.setItem('sudip-profile-theme',value)}catch{};if(value==='terminal'){renderTerminalFlow();nav.querySelectorAll('a[href^="#"]').forEach(link=>link.setAttribute('role','tab'));setTerminalSection(location.hash.slice(1)||document.body.dataset.terminalSection||'about',{scroll:false,updateUrl:false});}else{nav.querySelectorAll('a').forEach(link=>{link.removeAttribute('role');link.removeAttribute('aria-current');link.removeAttribute('aria-selected')});terminalSections.forEach(section=>section.classList.remove('terminal-active'));delete document.body.dataset.terminalSection;}};
     // Production default: launch the selected Enchanted Forest identity consistently.
     // Visitors may still choose another theme from the existing theme selector.
-    try{setTheme(document.body.dataset.approvedTheme||'enchanted-forest')}catch{document.body.dataset.theme='enchanted-forest';themeSelect.value='enchanted-forest';}themeSelect.addEventListener('change',()=>setTheme(themeSelect.value));
+    try{setTheme('enchanted-forest')}catch{document.body.dataset.theme='enchanted-forest';themeSelect.value='enchanted-forest';}themeSelect.addEventListener('change',()=>setTheme(themeSelect.value));
     nav.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{if(document.body.dataset.theme!=='terminal')return;event.preventDefault();setTerminalSection(link.hash.slice(1));nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
     document.addEventListener('click',event=>{const button=event.target.closest('.terminal-flow button[data-flow]');if(!button||document.body.dataset.theme!=='terminal')return;const current=terminalSections.findIndex(section=>section.classList.contains('terminal-active'));const next=current+(button.dataset.flow==='next'?1:-1);if(terminalSections[next])setTerminalSection(terminalSections[next].id);});
 
