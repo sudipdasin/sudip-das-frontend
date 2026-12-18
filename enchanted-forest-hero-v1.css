@@ -1,6 +1,6 @@
 /* Enchanted Forest — botanical portrait hero and restrained leaf annotations. */
 body.ws-parity[data-theme="enchanted-forest"] main>.hero{
-  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;
   gap:clamp(22px,4vw,64px)!important;
   min-height:clamp(650px,82vh,850px)!important;
   padding-block:clamp(48px,6vw,82px)!important;
@@ -23,10 +23,11 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art:after{
   box-shadow:inset 0 0 55px #bdff850b,0 0 50px #bdff850d;
 }
 body.ws-parity[data-theme="enchanted-forest"] .hero-art .orbit,
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .float-card{display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .float-card,
+body.ws-parity[data-theme="enchanted-forest"] .hero>#ws-native-preview-world{display:none!important}
 body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
-  position:relative!important;z-index:2;width:clamp(330px,37vw,540px)!important;
-  max-width:78%!important;aspect-ratio:4/4.45!important;height:auto!important;
+  position:relative!important;z-index:2;width:min(78%,520px)!important;
+  max-width:none!important;aspect-ratio:4/4.45!important;height:auto!important;
   border-radius:46% 46% 24px 24px!important;overflow:hidden;
   border:2px solid #caff91a8!important;
   background:#102f25!important;
@@ -62,23 +63,23 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-leaf strong{
   color:#f5f7e9;font:600 clamp(.72rem,.9vw,.88rem)/1.2 Georgia,serif;
   letter-spacing:-.01em;
 }
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(1){top:10%;left:1%;--leaf-tilt:-12deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(2){top:8%;right:0;--leaf-tilt:10deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(3){top:43%;left:-3%;--leaf-tilt:8deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(4){top:42%;right:-3%;--leaf-tilt:-9deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(5){bottom:12%;left:5%;--leaf-tilt:-7deg}
-body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(6){bottom:10%;right:3%;--leaf-tilt:8deg}
+body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(1){top:11%;left:0;--leaf-tilt:-8deg}
+body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(2){top:11%;right:0;--leaf-tilt:8deg}
+body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(3){top:43%;left:0;--leaf-tilt:6deg}
+body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(4){top:43%;right:0;--leaf-tilt:-6deg}
+body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(5){bottom:13%;left:1%;--leaf-tilt:-7deg}
+body.ws-parity[data-theme="enchanted-forest"] .forest-leaf:nth-of-type(6){bottom:13%;right:1%;--leaf-tilt:7deg}
 body.ws-parity[data-theme="enchanted-forest"] .hero-copy{max-width:54ch}
 body.ws-parity[data-theme="enchanted-forest"] .hero h1{max-width:10ch}
 @media(max-width:900px){
  body.ws-parity[data-theme="enchanted-forest"] main>.hero{grid-template-columns:1fr!important;gap:12px!important;min-height:0!important}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-height:clamp(470px,78vw,620px)!important}
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(320px,58vw,490px)!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:min(78%,480px)!important}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{width:clamp(108px,18vw,145px)}
 }
 @media(max-width:560px){
  body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-height:470px!important;margin:4px -8px 0;width:calc(100% + 16px)}
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:min(76vw,350px)!important;max-width:76%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:min(74vw,360px)!important;max-width:none!important}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{width:108px;min-height:58px;padding:9px 10px 9px 13px}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf small{font-size:.48rem}
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf strong{font-size:.68rem}
