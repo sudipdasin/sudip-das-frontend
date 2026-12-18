@@ -11,7 +11,7 @@ import {
   'use strict';
   const OWNER = 'sudipdasin';
   const PROFILE = 'https://github.com/' + OWNER;
-  const API = 'https://api.github.com/users/' + OWNER + '/repos';
+  const API = 'https://api.github.com/users/sudipdasin/repos';
   const CACHE_KEY = 'sd-unified-public-projects-v2';
   const CACHE_TTL = 10 * 60 * 1000;
   const isPreview = location.hostname === 'sudip-das-preview.pages.dev';
@@ -82,7 +82,7 @@ import {
     const title = head.querySelector('h2');
     if (title) title.textContent = 'Explore the work. Go deeper.';
     const copy = head.querySelector('p');
-    if (copy) copy.textContent = 'A living catalogue of public projects, with direct paths to source code, documentation, releases and reviewed project evidence.';
+    if (copy) copy.textContent = 'A living catalogue of public projects, with direct paths to source code, documentation, releases and reviewed project evidence. Public data only; no sign-in required.';
   }
   if (originalGrid) originalGrid.hidden = true;
   if (note) note.hidden = true;
