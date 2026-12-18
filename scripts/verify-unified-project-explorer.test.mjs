@@ -66,3 +66,8 @@ test('the old independent project generators are not reintroduced', () => {
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /forced-colors/);
 });
+
+test('featured projects appear first in the requested order before recency sorting', () => {
+  assert.match(js, /const FEATURED_ORDER = \['daywrap','syspulse','linwin','animation-studio'\]/);
+  assert.match(js, /priority\(a\)-priority\(b\)/);
+});
