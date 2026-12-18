@@ -8,7 +8,7 @@ import {PREVIEW_HOST,LIVE_HOST,selectedPreview,renderOwnerPreview} from '../shar
 import {HOSTS,OWNER_ORIGIN} from '../shared/live-release-state.mjs';
 import {defaultPersonalBundle} from '../shared/personal-release-contract.mjs';
 const original=await readFile(new URL('../index.html',import.meta.url),'utf8');
-const previewURL='https://sudip-das-frontend.pages.dev/';
+const previewURL='https://sudip-das-preview.pages.dev/';
 const liveURL='https://sudipdas.is-a.dev/';
 const content=()=>new Response(original,{headers:{'Content-Type':'text/html; charset=utf-8'}});
 const assets={fetch:async()=>content()};
@@ -26,7 +26,7 @@ const staging=(theme='enchanted-forest',rev=revision,selectedRevision=rev)=>({
  }}}
 });
 test('only the owner-designated Pages root is PREVIEW; custom domain is LIVE',()=>{
- assert.equal(PREVIEW_HOST,'sudip-das-frontend.pages.dev');
+ assert.equal(PREVIEW_HOST,'sudip-das-preview.pages.dev');
  assert.equal(LIVE_HOST,'sudipdas.is-a.dev');
  assert.deepEqual([...HOSTS],['sudipdas.is-a.dev']);
  assert.equal(OWNER_ORIGIN,'https://webstudio-v2.webstudio-admin.pages.dev');
@@ -196,7 +196,7 @@ test('unified Theme Manager is the sole cross-origin live-status reader (GET and
   assert.equal(good.headers.get('Vary'),'Origin');
  }
  const oldOwner='https://webstudio-live.webstudio-admin.pages.dev';
- for(const wrong of [oldOwner,'https://sudip-das-frontend.pages.dev',
+ for(const wrong of [oldOwner,'https://sudip-das-preview.pages.dev',
   'https://example.invalid']){
   const denied=await liveStatus({request:new Request(statusURL,{
    headers:{Origin:wrong}}),env});
@@ -211,9 +211,9 @@ test('unified Theme Manager is the sole cross-origin live-status reader (GET and
 });
 test('visitor theme gallery validates canonical owner preview URL, never the removed branch alias',async()=>{
  const library=await readFile(new URL('../personal-theme-library.js',import.meta.url),'utf8');
- const canonical='https://sudip-das-frontend.pages.dev/';
+ const canonical='https://sudip-das-preview.pages.dev/';
  const oldAlias='preview-personalweb.sudip-das-frontend.pages.dev';
- assert.equal((library.match(/https:\/\/sudip-das-frontend\.pages\.dev\//g)||[]).length,2);
+ assert.equal((library.match(/https:\/\/sudip-das-preview\.pages\.dev\//g)||[]).length,2);
  assert.ok(library.includes("currentPreview:'"+canonical+"'"));
  assert.ok(library.includes("data.currentPreview!=='"+canonical+"'"));
  assert.ok(!library.includes(oldAlias));
@@ -288,6 +288,6 @@ test('visitor Theme Library opens eight native cards and can locally choose Velv
  assert.equal(picker.value,'velvet-singularity','visitor can choose registered preview theme');
  assert.equal(body.dataset.theme,'velvet-singularity','local theme change is applied');
  assert.equal(window.PORTFOLIO_PREVIEW_MODE,true);
- assert.ok(gallery.includes('https://sudip-das-frontend.pages.dev/'));
+ assert.ok(gallery.includes('https://sudip-das-preview.pages.dev/'));
  assert.ok(!gallery.includes('preview-personalweb.sudip-das-frontend.pages.dev'));
 });

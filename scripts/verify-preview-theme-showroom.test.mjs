@@ -14,7 +14,7 @@ const stageDb=()=>({prepare(sql){return{bind(scope){
   ?{bundle_json:JSON.stringify(defaultPersonalBundle('velvet-singularity')),revision:REV,approval_state:'staged'}
   :{theme_id:'velvet-singularity',updated_at_ms:REV}};
 }}}});
-const req=(path='/',host='sudip-das-frontend.pages.dev',method='GET')=>
+const req=(path='/',host='sudip-das-preview.pages.dev',method='GET')=>
  new Request('https://'+host+path,{method});
 
 test('gallery exposes all ten original checked-in standalone packages, not ten D1 stages',async()=>{
@@ -77,7 +77,7 @@ test('gallery navigation runs only on official preview, uses one iframe and only
  new Script(js);
  for(const id of SHOWROOM_THEMES.map(x=>x[0]))
   assert.ok(js.includes("'"+id+"'"));
- assert.match(js,/location.hostname!=='sudip-das-frontend.pages.dev'/);
+ assert.match(js,/location.hostname!=='sudip-das-preview.pages.dev'/);
  assert.match(js,/frame\.setAttribute\('src',destination\)/);
  assert.match(js,/approved\.has\(id\)/);
  assert.doesNotMatch(js,/\beval\s*\(|new Function\s*\(|fetch\(|localStorage|XMLHttpRequest/);

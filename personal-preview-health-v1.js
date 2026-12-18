@@ -3,7 +3,7 @@
  * track visitors, call external APIs, edit portfolio content or claim QA pass.
  */
 (()=>{'use strict';
- if(location.hostname!=='sudip-das-frontend.pages.dev'||
+ if(location.hostname!=='sudip-das-preview.pages.dev'||
   window.PORTFOLIO_PREVIEW_MODE!==true||
   document.body?.dataset.wsPreviewOnly!=='true')return;
  const body=document.body;

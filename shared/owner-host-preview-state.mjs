@@ -8,7 +8,7 @@
 import {validatePersonalBundle,defaultPersonalBundle} from './personal-release-contract.mjs';
 import {assertNativeShell,NATIVE_LAYOUT_IDS} from './live-release-state.mjs';
 import {renderPersonalDesignHead} from './personal-design-bridge.mjs';
-export const PREVIEW_HOST='sudip-das-frontend.pages.dev';
+export const PREVIEW_HOST='sudip-das-preview.pages.dev';
 export const LIVE_HOST='sudipdas.is-a.dev';
 export const PREVIEW_SCOPE='webstudio:owner:preview';
 const original='<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">';

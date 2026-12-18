@@ -203,13 +203,17 @@
       // Owner adjustment: desktop circle only 8% wider than the golden reference.
       // Separate orbit and portrait diameters so the real photo keeps its
       // reference scale, rather than stretching its facial proportions.
+      // Neon Studio desktop sizing is owned here at runtime. The previous
+      // 373–434px cap kept the portrait small regardless of CSS overrides.
+      // Expand the complete portrait/orbit assembly while preserving mobile
+      // proportions and reserving enough vertical room for the nameplate.
       const referenceDiameter=vw<=600?clampValue(250,.70*vw,330):
         vw<=980?clampValue(290,.50*vw,415):
-        vw<=1380?clampValue(300,.27*vw,395):
-        clampValue(373,.25*vw,434);
-      const diameter=vw>=1100?referenceDiameter*1.08:referenceDiameter;
+        vw<=1380?clampValue(390,.34*vw,500):
+        clampValue(500,.34*vw,590);
+      const diameter=vw>=1100?referenceDiameter*1.10:referenceDiameter;
       const artHeight=vw<=600?425:vw<=980?Math.max(390,diameter+40):
-        vw<=1380?525:Math.max(clampValue(545,.34*vw,580),diameter+65);
+        vw<=1380?Math.max(600,diameter+110):Math.max(clampValue(650,.46*vw,760),diameter+110);
       // In the stacked tablet layout, the nameplate extends beyond the
       // photo/orbit card. Reserve bottom room in the actual hero so it
       // cannot overlap the succeeding infinity/skills band.
@@ -222,13 +226,11 @@
         }
       }
       setLocked(art,'min-height',artHeight+'px');
-      // The right arc follows the wider ring. Preserve its former onscreen
-      // clearance at laptop widths by shifting the WHOLE art, not its rings.
-      if(vw>=1100&&vw<=1380)setLocked(art,'translate','-47px 0');
-      else{
-        art.style.removeProperty('translate');
-        managed.get(art)?.delete('translate');
-      }
+      // Keep the expanded visual anchored at the right of its grid column.
+      // Do not apply the former inward laptop translation: it counteracted
+      // the intended right-edge alignment and CSS sizing.
+      art.style.removeProperty('translate');
+      managed.get(art)?.delete('translate');
       setLocked(art,'--wf-orbit-size',diameter+'px');
       setLocked(art,'--neon-ring-size',diameter+'px');
       setLocked(ringLayer,'--neon-ring-px',diameter+'px');

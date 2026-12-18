@@ -274,3 +274,6 @@ test('native layout manifest version and loaded JS are synchronized after theme 
  assert.equal(contract.assets.js.bytes,Buffer.byteLength(registry));
  assert.equal(contract.assets.js.sha256,createHash('sha256').update(registry).digest('hex'));
 });
+
+// Include the unified project explorer and PROJECT EVIDENCE / 04 regression suite in the Pages build gate.
+await import('./verify-unified-project-explorer.test.mjs');
