@@ -287,3 +287,17 @@ body.ws-parity[data-theme="neon-studio"] main#top>section#experience{
     width:clamp(420px,40vw,590px)!important;
   }
 }
+
+
+/* v1.3 — final alignment after removing legacy runtime inward offsets */
+@media (min-width:1100px){
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art{
+    translate:0 0!important;
+    justify-self:end!important;
+    margin-right:calc(-1 * clamp(76px,10vw,170px))!important;
+    width:calc(100% + clamp(76px,10vw,170px))!important;
+  }
+  body.ws-parity[data-theme="neon-studio"] main#top>.hero.hd-hero>.hero-art .ws-neon-precision-portrait{
+    width:var(--neon-photo-size,auto)!important;
+  }
+}
