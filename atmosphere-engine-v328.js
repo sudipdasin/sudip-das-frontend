@@ -10,7 +10,7 @@
   const header=document.querySelector('.topbar .theme-control');
   const hero=document.querySelector('main > .hero')||document.querySelector('main .hero');
   if(!picker||!header||!hero)return;
-  const THEMES=Object.freeze({'neon-studio':0,orbit:1,editorial:2,terminal:3,'aurora-peak':4,'design-2':5,bento:6});
+  const THEMES=Object.freeze({'neon-studio':0,orbit:1,editorial:2,terminal:3,'aurora-peak':4,'design-2':5,bento:6,'enchanted-forest':7});
   const MODES=['auto','cinematic','balanced','eco','off'];
   const LABELS={auto:'Auto',cinematic:'Cinematic',balanced:'Balanced',eco:'Eco',off:'Off'};
   const KEY='webstudio-atmosphere-preference-v322';
@@ -153,7 +153,7 @@
   function resolveTier(){
     let tier=requestedTier();
     if(document.body.dataset.theme==='bento')return tier;
-    if(tier==='cinematic'&&(slowDevice||degraded>=1||!browserGPU()))tier='balanced';
+    if(tier==='cinematic'&&(slowDevice||degraded>=1||!browserGPU()||document.body.dataset.theme==='enchanted-forest'))tier='balanced';
     if(tier==='balanced'&&(slowDevice||degraded>=2))tier='eco';
     return tier;
   }
@@ -249,7 +249,7 @@
     ctx.clearRect(0,0,w,h);
     const base=[
       ['#08bfdc','#8b42bb'],['#188a9a','#4ae5c7'],['#bd9c68','#d9b88e'],
-      ['#16b76a','#48e5a4'],['#9ad8b5','#f6b887'],['#513cbb','#ac74ef']
+      ['#16b76a','#48e5a4'],['#9ad8b5','#f6b887'],['#513cbb','#ac74ef'],['#bdff85','#65bca0']
     ][theme];
     const shift=sectionIndex*.43;
     const focalX=w*(.55+.13*Math.sin(shift)+.10*(softPointerX-.5)),
