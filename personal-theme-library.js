@@ -134,7 +134,7 @@ openButton.setAttribute('aria-expanded','false');
 // Append after the language/theme selectors: last item at the right edge.
 // At narrow widths the dedicated responsive rule keeps it in the header's
 // first row, independent of the floating Quick Actions container.
-const navigation=document.querySelector('.topbar .nav');
+const navigation=document.querySelector('.topbar .nav-actions')||document.querySelector('.topbar .nav');
 if(navigation)navigation.append(openButton);
 else document.querySelector('.topbar')?.append(openButton);
 let lastFocus=null;

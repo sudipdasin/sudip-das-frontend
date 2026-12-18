@@ -1,65 +1,75 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-
+import {runInNewContext} from 'node:vm';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
-const html=await read('index.html');
-const css=await read('personal-enchanted-forest-live-v1.css');
-const js=await read('personal-enchanted-forest-live-v1.js');
-const sourcePackage=await read('webstudio/complete-themes/enchanted-forest/index.html');
-const parity=await read('webstudio-parity.js');
-
-test('LIVE activates Enchanted Forest through the existing theme selector',()=>{
- assert.match(html,/<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">/);
- assert.match(html,/<option value="enchanted-forest" selected>Enchanted Forest<\/option>/);
- assert.match(html,/<title>Enchanted Forest · Sudip Das Portfolio<\/title>/);
- assert.match(html,/personal-enchanted-forest-live-v1\.css/);
- assert.match(html,/personal-enchanted-forest-live-v1\.js/);
- assert.match(js,/picker\.value='enchanted-forest'/);
- assert.match(js,/dispatchEvent\(new Event\('change'/);
- assert.match(html,/project-explorer-unified-v1\.js/);
- assert.match(html,/github-hero-explorer-v324\.js/);
+const html=await read('index.html'),consistency=await read('webstudio-live-theme-consistency-v1.css');
+const forestJs=await read('personal-enchanted-forest-live-v1.js'),approval=await read('webstudio-live-theme-approval-v1.js');
+const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
+const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
+const liveWorld=await read('personal-native-live-world-v1.js'),liveEffects=await read('personal-native-live-effects-v1.js');
+const parity=await read('webstudio-parity.js'),svg=await read('webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg');
+test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra selectable theme',()=>{
+ assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
+ assert.match(html,/<option value="neon-studio" selected>Neon Studio<\/option>/);
+ assert.match(html,/<option value="enchanted-forest">Enchanted Forest<\/option>/);
+ assert.doesNotMatch(html,/<option value="enchanted-forest" selected>/);
+ assert.match(html,/<title>Professional portfolio<\/title>/);
+ assert.match(html,/name="description" content="Professional portfolio of Sudip Das\."/);
+ assert.match(html,/setTheme\(document\.body\.dataset\.approvedTheme\|\|'neon-studio'\)/);
+ assert.doesNotMatch(html,/setTheme\('enchanted-forest'\)/);
  assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
+ assert.match(html,/production-v3\.74\.0/);
+ for(const file of ['personal-enchanted-forest-live-v1.css','personal-enchanted-forest-live-v1.js','personal-native-live-world-v1.js','personal-native-live-effects-v1.js','personal-native-live-effects-v1.css','webstudio-live-theme-consistency-v1.css'])assert.ok(html.includes(file),'missing '+file);
+ const a=html.indexOf('webstudio-live-theme-approval-v1.js'),b=html.indexOf('personal-native-worlds-v1.js'),c=html.indexOf('personal-theme-library.js');
+ assert.ok(a>=0&&a<b&&b<c,'approval must precede native registry and theme gallery');
 });
-
-test('the visual identity covers the native portfolio, panels and Project Explorer',()=>{
- for(const selector of ['.topbar','.hero','.hero-art','.core','.float-card','.button.primary',
-  '.ticker','.intro-grid','.proof-row','.project-grid','.project','.timeline',
-  '.private-access','.vault-accordion','.capabilities','.contact-card',
-  '.project-explorer-card','.project-explorer-search','.pv-hub-panel-v2'])
-  assert.ok(css.includes(selector),'missing Enchanted Forest component style: '+selector);
- for(const token of ['#071c18','#133e32','#f3f5df','#b4d5c4','#bdff85','#ffce87'])
-  assert.ok(css.includes(token),'missing original theme token '+token);
- assert.match(css,/Georgia/);
- assert.match(css,/border-radius:999px/);
- assert.match(css,/prefers-reduced-motion/);
- assert.match(css,/forced-colors/);
- assert.match(css,/\.ws29-hero-dossier\{display:none!important\}/);
- assert.match(css,/--ws-accent:#bdff85/);
- assert.match(css,/\.ws-visitor-quick-panel/);
- assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
+function runApproval(host,initial={},preview=false){
+ const body={classList:{contains:value=>value==='ws-parity'},dataset:{approvedTheme:'neon-studio',theme:'neon-studio',...initial}};
+ const window={PORTFOLIO_PREVIEW_MODE:preview,PORTFOLIO_VISITOR_FEATURES:true};
+ runInNewContext(approval,{document:{body},location:{hostname:host},window});return {body,window};
+}
+test('live allowlist adds Enchanted Forest only and never changes the visitor default',()=>{
+ const live=runApproval('sudipdas.is-a.dev');
+ assert.equal(live.body.dataset.wsLiveNativeApproved,'true');assert.equal(live.body.dataset.wsCatalogRelease,'enchanted-forest');
+ assert.equal(live.body.dataset.wsLiveWorld,'firefly-glade');assert.equal(live.body.dataset.wsLiveEffect,'glow');
+ assert.equal(live.body.dataset.wsLiveShader,'none');assert.equal(live.body.dataset.wsLiveMotion,'system');
+ assert.equal(live.body.dataset.theme,'neon-studio');assert.equal(live.window.WebStudioLiveThemeApproval.defaultTheme,'neon-studio');
 });
-
-test('forest ambience is lightweight, optional and respects browser motion preferences',()=>{
- assert.match(js,/location\.hostname!=='sudipdas\.is-a\.dev'/);
- assert.match(js,/prefers-reduced-motion/);
- assert.match(js,/navigator\.connection\?\.saveData/);
- assert.match(js,/requestAnimationFrame/);
- assert.match(js,/Fireflies on/);
- assert.match(js,/Forest sound off/);
- assert.match(js,/sound\.addEventListener\('click',toggleSound\)/);
- assert.match(js,/pagehide/);
- assert.match(js,/AudioContext/);
- assert.match(js,/firefly-glade\.svg/);
+test('live allowlist is production-only and never overwrites an existing D1 release',()=>{
+ assert.equal(runApproval('sudip-das-preview.pages.dev').body.dataset.wsLiveNativeApproved,undefined);
+ assert.equal(runApproval('sudipdas.is-a.dev',{},true).body.dataset.wsLiveNativeApproved,undefined);
+ const old=runApproval('sudipdas.is-a.dev',{wsLiveNativeApproved:'true',wsCatalogRelease:'velvet-singularity',wsLiveWorld:'obsidian-pulse'});
+ assert.equal(old.body.dataset.wsCatalogRelease,'velvet-singularity');assert.equal(old.body.dataset.wsLiveWorld,'obsidian-pulse');
+ assert.equal(old.window.WebStudioLiveThemeApproval,undefined);
 });
-
-test('the original first-party Firefly Glade art is reused without replacing portfolio data',async()=>{
- const svg=await readFile(new URL('../webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg',import.meta.url),'utf8');
- assert.ok(svg.startsWith('<svg'));
- assert.match(sourcePackage,/data-forest-choice="firefly-glade"/);
- for(const marker of ['id="projects"','id="experience"','id="private-details"',
-  'personal-quick-hub-v2.js','profile-live-content-v2.js',
-  'github-hero-explorer-v324.js','project-explorer-unified-v1.js'])
-  assert.ok(html.includes(marker),'native feature missing: '+marker);
- assert.doesNotMatch(html,/<body class="ws-portable"/);
+test('native registry feeds the approved theme into the visitor gallery and shares the action rail',()=>{
+ assert.match(registry,/body\.dataset\.wsLiveNativeApproved==='true'/);assert.match(registry,/body\.dataset\.wsCatalogRelease/);
+ assert.match(registry,/enchanted-forest/);assert.match(library,/window\.WebStudioNativeWorlds\?\.themes\|\|\[\]/);
+ assert.match(library,/const IDS=\[/);assert.match(library,/IDS\.length/);
+ assert.match(library,/\.topbar \.nav-actions/);assert.match(engine,/\.topbar \.nav-actions/);
+});
+test('forest visuals follow shared Atmosphere without independent sound/effect controls',()=>{
+ assert.match(forestJs,/__wsAtmosphere328/);assert.match(forestJs,/data-atmosphere-mode/);
+ assert.match(forestJs,/prefers-reduced-motion/);assert.match(forestJs,/navigator\.connection/);assert.match(forestJs,/MutationObserver/);
+ assert.doesNotMatch(forestJs,/picker\.value\s*=\s*['"]enchanted-forest/);
+ assert.doesNotMatch(forestJs,/Fireflies on|Forest sound|AudioContext|createElement\(['"]button/);
+ assert.doesNotMatch(forestJs,/firefly-glade\.svg/);
+ assert.match(audio,/ws-atmo-audio-enabled/);assert.doesNotMatch(audio,/ws-audio-ui-sounds|ws-audio-soundscape|Interface sounds|Ambient music/);
+ assert.match(audio,/['"]enchanted-forest['"]:\{base:/);assert.match(audio,/One switch enables this theme/);
+ assert.match(audio,/MutationObserver/);assert.match(audio,/data-atmosphere-mode/);
+});
+test('theme palette is coherent across signature, journey, GitHub and Atmosphere modules',()=>{
+ for(const token of ['--sig-panel:#0d2b21','--pj-bg:#0b281f','--gh-bg:#0b281f','--atmo-accent:#bdff85','--wsx-accent:#bdff85','#bdff85','#133e32'])assert.ok(consistency.includes(token),'missing '+token);
+ for(const selector of ['.pj-launch','.gh-hero-panel','#ws-atmosphere-control','.ws-atmo-audio','.nav-actions'])assert.ok(consistency.includes(selector),'missing '+selector);
+ assert.match(consistency,/@media\(max-width:1300px\)/);assert.match(consistency,/@media\(max-width:920px\)/);
+ assert.match(consistency,/grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\) 36px/);
+ assert.match(html,/class="nav-actions"/);assert.match(consistency,/\.ws-forest-controls\{display:none!important\}/);
+});
+test('native Firefly Glade world and glow use live-only first-party renderers',()=>{
+ assert.match(liveWorld,/location\.hostname!=='sudipdas\.is-a\.dev'/);assert.match(liveWorld,/firefly-glade/);
+ assert.match(liveEffects,/data-ws-live-native-approved/);assert.match(liveEffects,/shaderId/);assert.match(approval,/firefly-glade/);
+ assert.ok(svg.startsWith('<svg'));assert.match(html,/personal-native-live-world-v1\.js/);assert.match(html,/personal-native-live-effects-v1\.js/);
+ for(const marker of ['id="projects"','id="experience"','id="private-details"','personal-quick-hub-v2.js','profile-live-content-v2.js','github-hero-explorer-v324.js','project-explorer-unified-v1.js'])assert.ok(html.includes(marker),'missing '+marker);
+ assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
