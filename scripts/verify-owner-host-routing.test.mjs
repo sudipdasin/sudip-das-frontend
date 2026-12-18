@@ -163,7 +163,7 @@ test('preview no-stage and live original keep all original portfolio choices and
  const preview=await homepage({request:new Request(previewURL),env:{ASSETS:assets}});
  const previewRuntime=executeDeferredNativeSelector(await preview.text());
  assert.equal(previewRuntime.mode,true);
- assert.equal(previewRuntime.options.length,7);
+ assert.equal(previewRuntime.options.length,8,'the original seven plus Enchanted Forest are present before any D1 preview stage');
  assert.equal(previewRuntime.registry,undefined);
  const liveDB={prepare(){return {bind(){return {first:async()=>({release_id:'original',generation:2})}}}}};
  const live=await homepage({request:new Request(liveURL),env:{ASSETS:assets,WS_LIVE_DB:liveDB}});
