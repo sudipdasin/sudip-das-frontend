@@ -18,7 +18,7 @@ test('professional-introduction hero action row exposes the single Project Explo
   assert.match(js, /README \/ documentation/);
   assert.match(js, /Issues & roadmap/);
   assert.doesNotMatch(js, /create\('dialog'/);
-  assert.match(js, /trigger\.classList\.add\('button', 'project-explorer-trigger'\)/);
+  assert.match(js, /trigger\.classList\.add\('button', 'primary', 'project-explorer-trigger'\)/);
   assert.match(html, /aria-controls="project-explorer-panel"/);
   assert.match(html, /project-explorer-unified-v1\.js/);
   assert.equal((html.match(/id="project-explorer-open"/g) || []).length, 1);
