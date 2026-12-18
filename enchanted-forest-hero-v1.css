@@ -27,7 +27,7 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .float-card,
 body.ws-parity[data-theme="enchanted-forest"] .hero>#ws-native-preview-world{display:none!important}
 body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
   position:relative!important;z-index:2;width:clamp(370px,34vw,490px)!important;
-  max-width:none!important;aspect-ratio:4/4.45!important;height:auto!important;
+  max-width:none!important;aspect-ratio:4/4.45!important;height:auto!important;transform:scale(1.72)!important;transform-origin:center;
   border-radius:46% 46% 24px 24px!important;overflow:hidden;
   border:2px solid #caff91a8!important;
   background:#102f25!important;
