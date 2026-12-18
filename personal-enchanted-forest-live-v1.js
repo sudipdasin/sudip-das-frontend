@@ -1,11 +1,21 @@
 /* Enchanted Forest live ambience — lightweight, opt-in, first-party only. */
 (()=>{'use strict';
  const body=document.body;
- if(!body?.classList.contains('ws-parity')||body.dataset.theme!=='enchanted-forest'||
-    location.hostname!=='sudipdas.is-a.dev'||window.PORTFOLIO_PREVIEW_MODE===true)return;
+ if(!body?.classList.contains('ws-parity')||location.hostname!=='sudipdas.is-a.dev'||window.PORTFOLIO_PREVIEW_MODE===true)return;
+ const picker=document.getElementById('theme-select');
+ if(picker&&[...picker.options].some(option=>option.value==='enchanted-forest')){
+  picker.value='enchanted-forest';picker.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ if(body.dataset.theme!=='enchanted-forest')return;
  const hero=document.querySelector('main>.hero')||document.querySelector('.hero');
  const art=hero?.querySelector('.hero-art');
  if(!hero||!art)return;
+ if(!document.getElementById('ws-native-preview-world')){
+  const scene=document.createElement('div');scene.id='ws-native-preview-world';
+  scene.setAttribute('aria-hidden','true');
+  scene.style.backgroundImage='url("/webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg")';
+  hero.insertBefore(scene,hero.firstChild);
+ }
  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)');
  const saveData=!!navigator.connection?.saveData;
  const canvas=document.createElement('canvas');canvas.id='ws-enchanted-fireflies';

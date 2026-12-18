@@ -1,37 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const html=await read('index.html');
 const css=await read('personal-enchanted-forest-live-v1.css');
 const js=await read('personal-enchanted-forest-live-v1.js');
-const native=await read('personal-native-worlds-v1.js');
-const world=await read('personal-native-live-world-v1.js');
-const effects=await read('personal-native-live-effects-v1.js');
 const sourcePackage=await read('webstudio/complete-themes/enchanted-forest/index.html');
-test('LIVE defaults to the owner-requested original Enchanted Forest theme',()=>{
- assert.match(html,/<body[^>]*data-theme="enchanted-forest"/);
- assert.match(html,/data-approved-theme="enchanted-forest"/);
- assert.match(html,/data-ws-live-native-approved="true"/);
- assert.match(html,/data-ws-catalog-release="enchanted-forest"/);
- assert.match(html,/data-ws-live-world="firefly-glade"/);
- assert.match(html,/personal-enchanted-forest-live-v1\.css/);
- assert.match(html,/personal-native-live-effects-v1\.css/);
- assert.match(html,/personal-native-live-world-v1\.js/);
- assert.match(html,/personal-native-live-effects-v1\.js/);
- assert.match(html,/personal-enchanted-forest-live-v1\.js/);
+
+test('LIVE activates Enchanted Forest through the existing theme selector',()=>{
+ assert.match(html,/<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">/);
+ assert.match(html,/<option value="enchanted-forest">Enchanted Forest<\/option>/);
  assert.match(html,/<title>Enchanted Forest · Sudip Das Portfolio<\/title>/);
+ assert.match(html,/personal-enchanted-forest-live-v1\.css/);
+ assert.match(html,/personal-enchanted-forest-live-v1\.js/);
+ assert.match(js,/picker\.value='enchanted-forest'/);
+ assert.match(js,/dispatchEvent\(new Event\('change'/);
  assert.match(html,/project-explorer-unified-v1\.js/);
  assert.match(html,/github-hero-explorer-v324\.js/);
+ assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
 });
-test('the native theme selector keeps the original choices and safely adds Enchanted Forest',()=>{
- assert.match(native,/const original=\['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento'\]/);
- assert.match(native,/body\?\.dataset\.wsLiveNativeApproved==='true'/);
- assert.match(native,/option\.value=theme\.id/);
- assert.match(html,/id="theme-select"/);
- assert.match(html,/data-approved-theme="enchanted-forest"/);
-});
-test('the visual identity covers the live shell, portfolio data panels and project explorer',()=>{
+
+test('the visual identity covers the native portfolio, panels and Project Explorer',()=>{
  for(const selector of ['.topbar','.hero','.hero-art','.core','.float-card','.button.primary',
   '.ticker','.intro-grid','.proof-row','.project-grid','.project','.timeline',
   '.private-access','.vault-accordion','.capabilities','.contact-card',
@@ -44,7 +34,8 @@ test('the visual identity covers the live shell, portfolio data panels and proje
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/forced-colors/);
 });
-test('live forest ambience is lightweight, optional and respects browser motion preferences',()=>{
+
+test('forest ambience is lightweight, optional and respects browser motion preferences',()=>{
  assert.match(js,/location\.hostname!=='sudipdas\.is-a\.dev'/);
  assert.match(js,/prefers-reduced-motion/);
  assert.match(js,/navigator\.connection\?\.saveData/);
@@ -54,22 +45,16 @@ test('live forest ambience is lightweight, optional and respects browser motion 
  assert.match(js,/sound\.addEventListener\('click',toggleSound\)/);
  assert.match(js,/pagehide/);
  assert.match(js,/AudioContext/);
+ assert.match(js,/firefly-glade\.svg/);
 });
-test('the exact original first-party firefly-glade artwork is used without replacing the portfolio shell',async()=>{
- assert.match(world,/'enchanted-forest':\["moonriver","firefly-glade"/);
- assert.match(world,/body\.dataset\.wsLiveNativeApproved!=='true'/);
- assert.ok(world.includes("const url='/webstudio/native-preview-worlds/'+theme+'/'+actualWorld+'.svg';"));
- assert.match(effects,/body\.dataset\.wsLiveNativeApproved!=='true'/);
- assert.match(html,/data-ws-live-world="firefly-glade"/);
+
+test('the original first-party Firefly Glade art is reused without replacing portfolio data',async()=>{
  const svg=await readFile(new URL('../webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg',import.meta.url),'utf8');
  assert.ok(svg.startsWith('<svg'));
  assert.match(sourcePackage,/data-forest-choice="firefly-glade"/);
- assert.match(html,/id="projects"/);
- assert.match(html,/id="experience"/);
- assert.match(html,/id="private-details"/);
- assert.match(html,/personal-quick-hub-v2\.js/);
- assert.match(html,/profile-live-content-v2\.js/);
- assert.match(html,/github-hero-explorer-v324\.js/);
- assert.match(html,/project-explorer-unified-v1\.js/);
+ for(const marker of ['id="projects"','id="experience"','id="private-details"',
+  'personal-quick-hub-v2.js','profile-live-content-v2.js',
+  'github-hero-explorer-v324.js','project-explorer-unified-v1.js'])
+  assert.ok(html.includes(marker),'native feature missing: '+marker);
  assert.doesNotMatch(html,/<body class="ws-portable"/);
 });
