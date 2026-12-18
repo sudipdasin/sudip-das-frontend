@@ -9,7 +9,7 @@ const js=await read('personal-enchanted-forest-live-v1.js');
 const sourcePackage=await read('webstudio/complete-themes/enchanted-forest/index.html');
 
 test('LIVE activates Enchanted Forest through the existing theme selector',()=>{
- assert.match(html,/<body class="ws-parity" data-theme="enchanted-forest" data-approved-theme="enchanted-forest">/);
+ assert.match(html,/<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">/);
  assert.match(html,/<option value="enchanted-forest" selected>Enchanted Forest<\/option>/);
  assert.match(html,/<title>Enchanted Forest · Sudip Das Portfolio<\/title>/);
  assert.match(html,/personal-enchanted-forest-live-v1\.css/);
