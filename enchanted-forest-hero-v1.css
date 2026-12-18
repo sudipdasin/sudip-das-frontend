@@ -96,3 +96,5 @@ body.ws-parity[data-theme="enchanted-forest"] .hero h1{max-width:10ch}
 @media(prefers-reduced-motion:reduce){
  body.ws-parity[data-theme="enchanted-forest"] .forest-leaf{transition:none!important}
 }
+/* The leaf annotations already identify the portrait; remove the duplicate pill. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .portrait-caption{display:none!important}
