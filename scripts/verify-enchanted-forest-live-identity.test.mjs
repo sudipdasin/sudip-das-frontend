@@ -10,7 +10,7 @@ const sourcePackage=await read('webstudio/complete-themes/enchanted-forest/index
 
 test('LIVE activates Enchanted Forest through the existing theme selector',()=>{
  assert.match(html,/<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">/);
- assert.match(html,/<option value="enchanted-forest">Enchanted Forest<\/option>/);
+ assert.match(html,/<option value="enchanted-forest" selected>Enchanted Forest<\/option>/);
  assert.match(html,/<title>Enchanted Forest · Sudip Das Portfolio<\/title>/);
  assert.match(html,/personal-enchanted-forest-live-v1\.css/);
  assert.match(html,/personal-enchanted-forest-live-v1\.js/);
@@ -33,6 +33,10 @@ test('the visual identity covers the native portfolio, panels and Project Explor
  assert.match(css,/border-radius:999px/);
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/forced-colors/);
+ assert.match(css,/\.ws29-hero-dossier\{display:none!important\}/);
+ assert.match(css,/--ws-accent:#bdff85/);
+ assert.match(css,/\.ws-visitor-quick-panel/);
+ assert.doesNotMatch((await read('webstudio-parity.js')),/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
 
 test('forest ambience is lightweight, optional and respects browser motion preferences',()=>{
