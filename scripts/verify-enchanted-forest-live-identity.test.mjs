@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const html=await read('index.html');
 const css=await read('personal-enchanted-forest-live-v1.css');
@@ -10,7 +9,6 @@ const native=await read('personal-native-worlds-v1.js');
 const world=await read('personal-native-live-world-v1.js');
 const effects=await read('personal-native-live-effects-v1.js');
 const sourcePackage=await read('webstudio/complete-themes/enchanted-forest/index.html');
-
 test('LIVE defaults to the owner-requested original Enchanted Forest theme',()=>{
  assert.match(html,/<body[^>]*data-theme="enchanted-forest"/);
  assert.match(html,/data-approved-theme="enchanted-forest"/);
@@ -26,7 +24,6 @@ test('LIVE defaults to the owner-requested original Enchanted Forest theme',()=>
  assert.match(html,/project-explorer-unified-v1\.js/);
  assert.match(html,/github-hero-explorer-v324\.js/);
 });
-
 test('the native theme selector keeps the original choices and safely adds Enchanted Forest',()=>{
  assert.match(native,/const original=\['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento'\]/);
  assert.match(native,/body\?\.dataset\.wsLiveNativeApproved==='true'/);
@@ -34,7 +31,6 @@ test('the native theme selector keeps the original choices and safely adds Encha
  assert.match(html,/id="theme-select"/);
  assert.match(html,/data-approved-theme="enchanted-forest"/);
 });
-
 test('the visual identity covers the live shell, portfolio data panels and project explorer',()=>{
  for(const selector of ['.topbar','.hero','.hero-art','.core','.float-card','.button.primary',
   '.ticker','.intro-grid','.proof-row','.project-grid','.project','.timeline',
@@ -48,7 +44,6 @@ test('the visual identity covers the live shell, portfolio data panels and proje
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/forced-colors/);
 });
-
 test('live forest ambience is lightweight, optional and respects browser motion preferences',()=>{
  assert.match(js,/location\.hostname!=='sudipdas\.is-a\.dev'/);
  assert.match(js,/prefers-reduced-motion/);
@@ -60,7 +55,6 @@ test('live forest ambience is lightweight, optional and respects browser motion 
  assert.match(js,/pagehide/);
  assert.match(js,/AudioContext/);
 });
-
 test('the exact original first-party firefly-glade artwork is used without replacing the portfolio shell',async()=>{
  assert.match(world,/'enchanted-forest':\["moonriver","firefly-glade"/);
  assert.match(world,/body\.dataset\.wsLiveNativeApproved!=='true'/);
