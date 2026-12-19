@@ -905,3 +905,24 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
 body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="cinematic"]>.forest-firefly{
   animation-duration:7.4s!important;
 }
+
+
+/* v6.1 alignment repair: the owl overlay must share the exact SVG viewport
+   used by the woodland scene so the owl remains seated inside its hollow. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{
+  position:absolute!important;
+  inset:-2% -5% 0!important;
+  width:110%!important;
+  height:102%!important;
+  display:block!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+  z-index:7!important;
+}
+@media(max-width:560px){
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{
+    inset:0 -7% 0!important;
+    width:114%!important;
+    height:100%!important;
+  }
+}
