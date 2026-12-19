@@ -79,8 +79,8 @@
    g.append(node('path',{d:'M-20 -58q20 -12 40 0M-13 -51q13 -7 26 0',class:'owl-feather-line'}));
    svg.append(g);
   };
-  drawOwl(370,235,.92,false);
-  drawOwl(830,235,.92,true);
+  drawOwl(760,205,.62,false);
+  drawOwl(1070,150,.68,true);
   path(svg,'M66 278C120 296 180 296 230 275','owl-perch');
   path(svg,'M970 275C1020 296 1080 296 1134 278','owl-perch');
   main.prepend(svg);
