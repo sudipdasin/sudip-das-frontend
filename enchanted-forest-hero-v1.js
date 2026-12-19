@@ -1,13 +1,13 @@
 /* Enchanted Forest v3 — layered vector woodland, moonlight and living fireflies. */
 (()=>{'use strict';
- const body=document.body,picker=document.getElementById('theme-select'),art=document.querySelector('main>.hero .hero-art');
- if(!body||!picker||!art)return;
+ const body=document.body,picker=document.getElementById('theme-select'),art=document.querySelector('main>.hero .hero-art'),main=document.querySelector('main#top'),hero=document.querySelector('main>.hero');
+ if(!body||!picker||!art||!main||!hero)return;
  const items=[['SYSTEMS','Built to connect'],['CRM & SQL','Structured data'],['AUTOMATION','Less repeat work'],['LINUX','Open-source tools'],['GLOBAL SUPPORT','People first'],['CREATIVE BUILDS','Ideas into tools']];
  const ns='http://www.w3.org/2000/svg';
  const node=(tag,attrs={})=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
  const path=(svg,d,cls)=>svg.append(node('path',{d,class:cls}));
  const buildScene=()=>{
-  const svg=node('svg',{class:'forest-scene',viewBox:'0 0 1200 820',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'}),defs=node('defs');
+  const svg=node('svg',{class:'forest-scene forest-full-hero',viewBox:'0 0 1200 1000',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'}),defs=node('defs');
   const grad=(id,x1,y1,x2,y2,stops)=>{const g=node('linearGradient',{id,x1,y1,x2,y2});stops.forEach(s=>g.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(g)};
   grad('forest-ground','0','0','0','1',[['0','#315b37','0'],['.5','#102b1b','.55'],['1','#06130c','1']]);
   grad('bark','0','0','1','0',[['0','#06160f','1'],['.32','#234a31','1'],['.48','#385a37','1'],['.7','#173a27','1'],['1','#06160f','1']]);
@@ -16,7 +16,7 @@
   const mist=node('linearGradient',{id:'mist',x1:'0',y1:'0',x2:'1',y2:'0'});[['0','#b8d9a2','0'],['.35','#d8edc1','.2'],['.65','#b8d9a2','.15'],['1','#b8d9a2','0']].forEach(s=>mist.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(mist);
   const filter=node('filter',{id:'moon-glow',x:'-200%',y:'-200%',width:'500%',height:'500%'});filter.append(node('feGaussianBlur',{stdDeviation:'12',result:'blur'}));const merge=node('feMerge');merge.append(node('feMergeNode',{in:'blur'}),node('feMergeNode',{in:'SourceGraphic'}));filter.append(merge);defs.append(filter);
   const glow=node('filter',{id:'firefly-glow',x:'-300%',y:'-300%',width:'700%',height:'700%'});glow.append(node('feGaussianBlur',{stdDeviation:'3.5',result:'blur'}));const gm=node('feMerge');gm.append(node('feMergeNode',{in:'blur'}),node('feMergeNode',{in:'SourceGraphic'}));glow.append(gm);defs.append(glow);
-  const soft=node('filter',{id:'soft-glow',x:'-100%',y:'-100%',width:'300%',height:'300%'});soft.append(node('feGaussianBlur',{stdDeviation:'7'}));defs.append(soft);svg.append(defs);
+  const soft=node('filter',{id:'soft-glow',x:'-100%',y:'-100%',width:'300%',height:'300%'});soft.append(node('feGaussianBlur',{stdDeviation:'7'}));defs.append(soft);const owlGlow=node('filter',{id:'owl-glow',x:'-300%',y:'-300%',width:'700%',height:'700%'});owlGlow.append(node('feGaussianBlur',{stdDeviation:'6',result:'blur'}));const ogm=node('feMerge');ogm.append(node('feMergeNode',{in:'blur'}),node('feMergeNode',{in:'SourceGraphic'}));owlGlow.append(ogm);defs.append(owlGlow);svg.append(defs);
   svg.append(node('circle',{cx:600,cy:126,r:158,class:'moon-halo'}),node('circle',{cx:600,cy:126,r:42,class:'moon'}));
   [[515,690,610],[570,780,640],[640,890,620]].forEach((p,i)=>path(svg,'M'+p[0]+' 0L'+p[1]+' '+p[2]+'L'+(p[1]-130)+' '+p[2]+'L'+(p[0]+42)+' 0Z','moonbeam'+(i?' b'+(i+1):'')));
   const farTrees=[[0,300,190],[90,360,150],[205,320,190],[320,385,130],[430,350,165],[730,350,175],[850,385,140],[970,330,190],[1080,360,150],[1170,300,190]];
@@ -33,11 +33,21 @@
   path(svg,'M0 680C100 610 190 642 270 700C350 630 450 640 520 700C620 632 700 642 770 700C860 620 950 642 1020 700C1100 632 1150 655 1200 680V820H0Z','forest-front');
   [[410,460,1100,115],[535,555,1250,92],[645,615,980,76]].forEach(([x,y,rx,ry])=>svg.append(node('ellipse',{cx:x,cy:y,rx,ry,class:'mist'})));
   [[170,380],[1020,395],[270,540],[920,520],[480,310],[740,330],[600,480]].forEach(([cx,cy])=>svg.append(node('circle',{cx,cy,r:2.2,class:'glow'})));
-  art.prepend(svg);
+  path(svg,'M175 212C140 180 113 182 98 207C81 235 100 267 128 276C149 283 170 266 180 246Z','owl-silhouette');
+  path(svg,'M1025 212C1060 180 1087 182 1102 207C1119 235 1100 267 1072 276C1051 283 1030 266 1020 246Z','owl-silhouette');
+  svg.append(node('path',{d:'M104 211L113 165L143 198L170 166L178 216Z',class:'owl-silhouette'}),node('path',{d:'M1022 216L1030 166L1057 198L1087 165L1096 211Z',class:'owl-silhouette'}));
+  [[132,230],[157,230],[1043,230],[1068,230]].forEach(([cx,cy])=>{svg.append(node('circle',{cx,cy,r:13,class:'owl-eye-socket'}),node('circle',{cx,cy,r:7,class:'owl-eye'}),node('circle',{cx:cx+1,cy:cy-1,r:2.4,class:'owl-eye-core'}))});
+  path(svg,'M142 246L151 258L160 246Z','owl-silhouette');path(svg,'M1053 246L1062 258L1071 246Z','owl-silhouette');
+  path(svg,'M60 278C125 298 178 297 228 275','owl-perch');path(svg,'M972 275C1022 297 1075 298 1140 278','owl-perch');
+  ['M121 260Q132 278 143 260','M151 260Q162 278 173 260','M1032 260Q1043 278 1054 260','M1062 260Q1073 278 1084 260'].forEach(d=>path(svg,d,'owl-feather'));
+  main.prepend(svg);
  };
- const clear=()=>art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());
+ const clear=()=>{art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());main.querySelectorAll(':scope>.forest-full-hero').forEach(n=>n.remove());hero.querySelectorAll('.hero-theme-stamp').forEach(n=>n.remove())};
  const sync=()=>{
-  const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';clear();if(!active)return;buildScene();
+  const theme=picker.value,active=body.dataset.theme==='enchanted-forest'&&theme==='enchanted-forest';clear();
+  const labels={orbit:'Orbit',editorial:'Editorial',terminal:'Terminal','aurora-peak':'Aurora Peak','neon-studio':'Neon Studio','design-2':'Cosmic',bento:'Obsidian Bento','enchanted-forest':'Enchanted Forest','cosmic-aurora':'Cosmic Aurora','noir-atelier':'Noir Atelier','prism-tide':'Prism Tide','kinetic-pop':'Kinetic Pop','emerald-sanctuary':'Emerald Sanctuary','holo-future':'Holo Future','aether-canvas':'Aether Canvas','chrono-bloom':'Chrono Bloom','velvet-singularity':'Velvet Singularity'};
+  const stamp=document.createElement('div');stamp.className='hero-theme-stamp';stamp.setAttribute('aria-live','polite');stamp.textContent=(labels[theme]||theme)+' · '+(theme==='enchanted-forest'?'v4.0.0':'LIVE');hero.querySelector('.hero-text')?.prepend(stamp);
+  if(!active)return;buildScene();
   items.forEach(([label,value],i)=>{const leaf=document.createElement('span');leaf.className='forest-leaf';leaf.dataset.leaf=String(i+1);leaf.setAttribute('aria-hidden','true');const a=document.createElement('small'),b=document.createElement('strong');a.textContent=label;b.textContent=value;leaf.append(a,b);art.append(leaf)});
   const flies=[[8,28,8.8,3.2],[16,48,7.2,4.4],[23,70,9.4,3.6],[31,34,6.8,4.8],[38,58,10.2,3.4],[45,22,8.1,4.1],[53,42,7.6,3.1],[61,66,9.8,4.7],[69,31,6.9,3.8],[76,52,8.6,4.2],[84,25,10.5,3.5],[92,44,7.4,4.5],[12,80,9.2,3.3],[27,87,7.8,4.6],[42,77,10.1,3.7],[57,85,8.4,4.3],[73,78,6.7,3.2],[88,72,9.6,4.8],[19,18,7.1,3.4],[35,15,9.7,4.2],[49,11,8.2,3.6],[64,16,10.4,4.5],[79,12,7.5,3.3],[95,60,8.9,4.1],[5,57,10.2,3.8],[30,62,7.3,4.7],[47,52,9.5,3.1],[66,47,8.1,4.4],[82,88,10.3,3.5],[96,31,7.7,4.6]];
   flies.forEach(([x,y,d,p],i)=>{const dot=document.createElement('i');dot.className='forest-firefly';dot.setAttribute('aria-hidden','true');dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--fly-duration',d+'s');dot.style.setProperty('--fly-pulse',p+'s');dot.style.animationDelay=(-i*.47)+'s, '+(-i*.31)+'s';art.append(dot)});
