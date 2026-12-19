@@ -603,3 +603,114 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion=
 body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="off"] .forest-scene-v4 .forest-mist,
 body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="off"] .forest-scene-v4 .forest-bird,
 body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="off"] .forest-firefly{animation:none!important;opacity:0!important}
+
+
+/* v5.5 visual unification: preserve SVG placement, integrate the hollow, and calm the scene. */
+@keyframes ef-owl-breathe{
+  0%,100%{translate:0 0}
+  50%{translate:0 -2px}
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl{
+  transform-origin:1345px 389px!important;
+  animation:ef-owl-breathe 8s ease-in-out infinite!important;
+  filter:drop-shadow(0 3px 5px #000b)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow-shadow{
+  fill:#080d08!important;stroke:#263a27!important;stroke-width:11!important;
+  filter:drop-shadow(0 4px 6px #020805cc)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow{
+  fill:#030805!important;stroke:#46543a!important;stroke-width:3.5!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-bark-rim{
+  stroke:#34472d!important;stroke-width:7!important;opacity:.94!important;
+  filter:drop-shadow(0 1px 2px #020805)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-face{
+  fill:#4a3d2a!important;stroke:#796a43!important;stroke-width:1.8!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-eye-ring{
+  fill:#392f20!important;stroke:#9b8551!important;stroke-width:1.5!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-eye{
+  fill:#e9d276!important;filter:drop-shadow(0 0 5px #e9d27699)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-feather{
+  stroke:#9a855b!important;stroke-width:1.5!important;
+}
+
+/* Five widely spaced birds replace the dense central flock. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird{
+  animation:ef-bird-flight 24s ease-in-out infinite!important;
+  animation-delay:calc(var(--bird-index,0)*-3.1s)!important;
+  opacity:.82!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .bird-wing{
+  fill:#070b07!important;stroke:#070b07!important;stroke-width:1.8!important;
+  filter:none!important;
+}
+@keyframes ef-bird-flight{
+  0%,100%{translate:-16px 2px;scale:.92}
+  50%{translate:36px -10px;scale:1}
+}
+
+/* A clear distinction between the calm automatic profile and the richer cinematic profile. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="auto"] .forest-scene-v4 .forest-mist{
+  opacity:.2!important;animation-duration:58s!important;filter:blur(3px)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="auto"] .forest-scene-v4 .forest-bird{
+  opacity:.48!important;animation-duration:34s!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="auto"]>.forest-firefly{
+  opacity:.45!important;animation-duration:9s!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="cinematic"] .forest-scene-v4 .forest-mist{
+  opacity:.78!important;animation-duration:15s!important;filter:blur(1.2px) drop-shadow(0 0 16px #b6dba055)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="cinematic"] .forest-scene-v4 .forest-bird{
+  opacity:1!important;animation-duration:10s!important;filter:drop-shadow(0 1px 4px #d8e9b477)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="cinematic"]>.forest-firefly{
+  opacity:1!important;animation-duration:3.4s!important;
+  box-shadow:0 0 12px 4px #d8ff9bcc,0 0 24px 7px #a6e76c66!important;
+}
+
+/* Blend the portrait photograph into the woodland palette instead of presenting it as a card. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
+  border:1px solid #8c9365b8!important;
+  border-radius:46% 46% 20px 20px!important;
+  background:linear-gradient(155deg,#263b29,#0b1b13)!important;
+  box-shadow:0 18px 52px #020906b8,0 0 0 5px #52674626,0 0 0 1px #d0c18a55!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core img{
+  filter:saturate(.72) contrast(1.02) brightness(.88) sepia(.08)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(180deg,#14271a12 35%,#07140d55 100%),
+    radial-gradient(ellipse at 50% 45%,transparent 52%,#08150e66 100%);
+  box-shadow:inset 0 0 22px #08150e66,inset 0 0 0 5px #d3d19a18;
+}
+
+/* Leaf labels become quiet botanical annotations, not floating UI cards. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf{
+  min-height:58px!important;padding:9px 12px 10px 15px!important;
+  color:#e5e5ce!important;
+  background:linear-gradient(145deg,#1c3428d9,#0b1b14df)!important;
+  border:1px solid #89966a70!important;
+  border-radius:14px 4px 14px 4px!important;
+  box-shadow:0 8px 22px #02080566,inset 0 1px #dce4b31c!important;
+  backdrop-filter:blur(7px)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf:after{
+  left:15px!important;right:15px!important;
+  background:linear-gradient(90deg,#b8c98a66,transparent)!important;
+  opacity:.65!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf small{
+  color:#aebd8d!important;letter-spacing:.12em!important;font-size:.49rem!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf strong{
+  color:#e9e5cd!important;text-shadow:0 1px 2px #020805!important;
+}
