@@ -87,11 +87,11 @@
   path(svg,'M970 275C1020 296 1080 296 1134 278','owl-perch');
   main.prepend(svg);
  };
- const clear=()=>{art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());main.querySelectorAll(':scope>.forest-full-hero').forEach(n=>n.remove());hero.querySelectorAll('.hero-theme-stamp').forEach(n=>n.remove())};
+ const clear=()=>{art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene,.forest-owl-overlay').forEach(n=>n.remove());main.querySelectorAll(':scope>.forest-full-hero').forEach(n=>n.remove());hero.querySelectorAll('.hero-theme-stamp').forEach(n=>n.remove())};
  const sync=()=>{
   const theme=picker.value,active=body.dataset.theme==='enchanted-forest'&&theme==='enchanted-forest';clear();
   const labels={orbit:'Orbit',editorial:'Editorial',terminal:'Terminal','aurora-peak':'Aurora Peak','neon-studio':'Neon Studio','design-2':'Cosmic',bento:'Obsidian Bento','enchanted-forest':'Enchanted Forest','cosmic-aurora':'Cosmic Aurora','noir-atelier':'Noir Atelier','prism-tide':'Prism Tide','kinetic-pop':'Kinetic Pop','emerald-sanctuary':'Emerald Sanctuary','holo-future':'Holo Future','aether-canvas':'Aether Canvas','chrono-bloom':'Chrono Bloom','velvet-singularity':'Velvet Singularity'};
-  const stamp=document.createElement('div');stamp.className='hero-theme-stamp';stamp.setAttribute('aria-live','polite');stamp.textContent=(labels[theme]||theme)+' · '+(theme==='enchanted-forest'?'v4.0.0':'LIVE');hero.querySelector('.hero-text')?.prepend(stamp);
+  const stamp=document.createElement('div');stamp.className='hero-theme-stamp';stamp.setAttribute('aria-live','polite');stamp.textContent=(labels[theme]||theme)+' · '+(theme==='enchanted-forest'?'v5.0.0':'LIVE');hero.querySelector('.hero-text')?.prepend(stamp);
   if(!active)return;buildScene();
   items.forEach(([label,value],i)=>{const leaf=document.createElement('span');leaf.className='forest-leaf';leaf.dataset.leaf=String(i+1);leaf.setAttribute('aria-hidden','true');const a=document.createElement('small'),b=document.createElement('strong');a.textContent=label;b.textContent=value;leaf.append(a,b);art.append(leaf)});
   const flies=[[8,28,8.8,3.2],[16,48,7.2,4.4],[23,70,9.4,3.6],[31,34,6.8,4.8],[38,58,10.2,3.4],[45,22,8.1,4.1],[53,42,7.6,3.1],[61,66,9.8,4.7],[69,31,6.9,3.8],[76,52,8.6,4.2],[84,25,10.5,3.5],[92,44,7.4,4.5],[12,80,9.2,3.3],[27,87,7.8,4.6],[42,77,10.1,3.7],[57,85,8.4,4.3],[73,78,6.7,3.2],[88,72,9.6,4.8],[19,18,7.1,3.4],[35,15,9.7,4.2],[49,11,8.2,3.6],[64,16,10.4,4.5],[79,12,7.5,3.3],[95,60,8.9,4.1],[5,57,10.2,3.8],[30,62,7.3,4.7],[47,52,9.5,3.1],[66,47,8.1,4.4],[82,88,10.3,3.5],[96,31,7.7,4.6]];
