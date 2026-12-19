@@ -869,3 +869,39 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion=
   0%,100%{opacity:.62;filter:brightness(1.05)}
   48%{opacity:1;filter:brightness(2.05)}
 }
+
+/* v6.0 wildlife clarity and calm-motion refinement. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{
+  z-index:7!important;overflow:visible!important;opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-face{
+  fill:#80613a!important;stroke:#e5c987!important;stroke-width:3!important;
+  filter:drop-shadow(0 0 8px #f1d58a88)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-feather{
+  fill:none!important;stroke:#e8d29a!important;stroke-width:2.8!important;
+  stroke-linecap:round!important;opacity:.95!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-beak{
+  fill:#e9a94c!important;stroke:#6f4721!important;stroke-width:1.5!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-eye-ring{
+  fill:#5c4528!important;stroke:#f4d98c!important;stroke-width:2.8!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-eye{
+  fill:#fff4b1!important;
+  filter:drop-shadow(0 0 8px #fff2a8) drop-shadow(0 0 18px #ffd45c) drop-shadow(0 0 30px #ffb52d)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird{
+  opacity:.96!important;filter:drop-shadow(0 1px 3px #d8edb899)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .bird-wing{
+  fill:#17291d!important;stroke:#d0e8ad!important;stroke-width:1.5!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
+  animation-duration:8.6s!important;
+  box-shadow:0 0 9px 3px #f1ffb2,0 0 21px 7px #c5f779dd,0 0 34px 11px #9bdb5c77!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="cinematic"]>.forest-firefly{
+  animation-duration:7.4s!important;
+}
