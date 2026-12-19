@@ -75,9 +75,12 @@
   });
   // Ambient pollen and firefly points are placed across the entire hero.
   for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
-  // Paint the owl last: it sits visibly within the hollow, above the bark rim.
-  s.append(owl);
+  // Keep the woodland in its background layer; render the owl in a separate foreground SVG
+  // so the portrait/artwork stacking context cannot cover the hollow.
   hero.prepend(s);
+  const owlLayer=el('svg',{class:'forest-owl-overlay',viewBox:'0 0 1440 700',preserveAspectRatio:'none','aria-hidden':'true'});
+  owlLayer.append(owl);
+  hero.append(owlLayer);
  }
  let motionFrame=0,fireflyNodes=[],birdNodes=[],lastTime=0;
  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -85,7 +88,7 @@
  function stopMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;lastTime=0}
  function chooseWaypoint(node,now){
   node.fromX=node.x;node.fromY=node.y;node.toX=random(4,96);node.toY=random(12,88);
-  node.start=now;node.duration=random(6500,12500);
+  node.start=now;node.duration=random(11000,18000);
  }
  function animateMotion(now){
   if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'||reduced()){stopMotion();return}
