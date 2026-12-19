@@ -16,7 +16,7 @@
  const selected=()=>body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
  let canvas=null,ctx=null,raf=0,last=0,active=false,particles=[];
  const rand=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
- function count(){const t=tier();return t==='cinematic'?42:t==='eco'?12:26}
+ function count(){const s=state();return s.mode==='cinematic'?42:tier()==='eco'?12:26}
  function remove(){if(raf)cancelAnimationFrame(raf);raf=0;canvas?.remove();canvas=null;ctx=null;particles=[];active=false;body.dataset.wsForestFireflies='inactive'}
  function resize(){
   const host=art();if(!host||!canvas||!ctx)return;
