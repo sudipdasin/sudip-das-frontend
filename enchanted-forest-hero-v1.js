@@ -96,14 +96,14 @@
   set(txt,{padding:'0',minWidth:'0',alignSelf:'center'});
   const stamp=txt?.querySelector('.hero-theme-stamp');set(stamp,{display:'inline-flex',margin:'0 0 8px',padding:'5px 9px',fontSize:'.55rem'});
   set(txt?.querySelector('h1'),{fontSize:'clamp(2.8rem,4.1vw,4.3rem)',lineHeight:'.92',margin:'0 0 5px'});
-  set(txt?.querySelector('.hero-role'),{fontSize:'1.08rem',margin:'0 0 6px'});
+  set(txt?.querySelector('.hero-role'),{fontSize:'1.08rem',lineHeight:'1.2',margin:'0 0 6px'});
   set(txt?.querySelector('.hero-copy'),{fontSize:'.84rem',lineHeight:'1.38',maxWidth:'56ch',margin:'0 0 7px'});
   set(txt?.querySelector('.ws-signature-heading'),{display:'none'});
   if(actions){set(actions,{display:'flex',gridTemplateColumns:'none',width:'auto',maxWidth:'none',height:'auto',minHeight:'0',gap:'8px',flexWrap:'wrap',margin:'7px 0 0',padding:'0',border:'0',background:'transparent',boxShadow:'none',overflow:'visible'});[...actions.children].forEach(el=>set(el,{display:el.matches('a.button')?'inline-flex':'none',width:'auto',minWidth:'124px',minHeight:'36px',padding:'8px 12px'}));}
   set(txt?.querySelector('.location'),{marginTop:'7px',fontSize:'.68rem'});
   set(art,{height:'340px',minHeight:'340px',width:'100%',margin:'0',position:'relative',display:'grid',placeItems:'center',overflow:'visible',background:'radial-gradient(ellipse at 50% 55%,#c9f49b24,transparent 66%)'});
   set(art?.querySelector('.core'),{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',width:'clamp(205px,17vw,238px)',maxWidth:'238px',aspectRatio:'4/4.65',border:'3px solid #c9e7a7',borderRadius:'46% 46% 43% 43% / 39% 39% 55% 55%',overflow:'hidden',boxShadow:'0 0 0 7px #d7f4b01a,0 0 0 15px #d7f4b00b,0 14px 42px #020a08b8,0 0 48px #c9f69a2b'});
-  set(art?.querySelector('.core img'),{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 27%'});
+  set(art?.querySelector('.core img'),{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 27%',display:'block'});
   set(art?.querySelector('.forest-owl-overlay'),{display:'block',position:'absolute',inset:'0',width:'100%',height:'100%',zIndex:'12',overflow:'visible',pointerEvents:'none'});
   set(ticker,{height:'44px',minHeight:'44px',margin:'0',padding:'0',overflow:'hidden',position:'relative',zIndex:'3'});
   set(about,{padding:'15px 0 18px',position:'relative',zIndex:'2'});
