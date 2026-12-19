@@ -66,9 +66,22 @@
  };
  const sync=()=>{
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
-  art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());
+  art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene,.forest-owl-overlay').forEach(n=>n.remove());
   if(!active)return;
-  buildScene();
+
+  const owl=svgNode('svg',{class:'forest-owl-overlay',viewBox:'0 0 100 100','aria-hidden':'true'});
+  owl.style.cssText='position:absolute;z-index:7;top:2%;left:calc(50% - 42px);width:84px;height:92px;overflow:visible;pointer-events:none;filter:drop-shadow(0 5px 8px #020a08aa);';
+  const og=svgNode('g',{});
+  og.append(svgNode('path',{d:'M18 43Q9 20 24 9L39 24Q50 17 61 24L76 9Q91 20 82 43Q91 75 50 88Q9 75 18 43Z',fill:'#354f35',stroke:'#d2e5aa','stroke-width':'2.4'}));
+  og.append(svgNode('path',{d:'M22 43Q25 25 39 34Q47 44 37 57Q25 61 22 43ZM78 43Q75 25 61 34Q53 44 63 57Q75 61 78 43Z',fill:'#a9b982',stroke:'#f0edc5','stroke-width':'2'}));
+  og.append(svgNode('circle',{cx:35,cy:43,r:8,fill:'#f5edc8'}),svgNode('circle',{cx:65,cy:43,r:8,fill:'#f5edc8'}));
+  og.append(svgNode('circle',{cx:35,cy:43,r:5.2,fill:'#ffd66d',filter:'drop-shadow(0 0 6px #ffd66d)'}),svgNode('circle',{cx:65,cy:43,r:5.2,fill:'#ffd66d',filter:'drop-shadow(0 0 6px #ffd66d)'}));
+  og.append(svgNode('ellipse',{cx:35,cy:43,rx:1.8,ry:4.2,fill:'#172319'}),svgNode('ellipse',{cx:65,cy:43,rx:1.8,ry:4.2,fill:'#172319'}));
+  og.append(svgNode('path',{d:'M45 54L50 63L55 54Z',fill:'#e7b35d',stroke:'#fff0b2','stroke-width':'1'}));
+  og.append(svgNode('path',{d:'M24 63Q34 55 43 65M27 70Q36 64 44 72M76 63Q66 55 57 65M73 70Q64 64 56 72',fill:'none',stroke:'#e4edc0','stroke-width':'1.6','stroke-linecap':'round'}));
+  og.append(svgNode('path',{d:'M8 88Q50 82 92 88',fill:'none',stroke:'#9b7846','stroke-width':'4','stroke-linecap':'round'}));
+  og.append(svgNode('path',{d:'M37 87L34 94M50 86L50 94M63 87L66 94',fill:'none',stroke:'#d6ad61','stroke-width':'2','stroke-linecap':'round'}));
+  owl.append(og);art.append(owl);
   items.forEach(([label,value],index)=>{
    const leaf=document.createElement('span');leaf.className='forest-leaf';leaf.dataset.leaf=String(index+1);leaf.setAttribute('aria-hidden','true');
    const small=document.createElement('small'),strong=document.createElement('strong');
