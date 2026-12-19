@@ -907,22 +907,38 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion=
 }
 
 
-/* v6.1 alignment repair: the owl overlay must share the exact SVG viewport
-   used by the woodland scene so the owl remains seated inside its hollow. */
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{
-  position:absolute!important;
-  inset:-2% -5% 0!important;
-  width:110%!important;
-  height:102%!important;
-  display:block!important;
-  overflow:visible!important;
-  pointer-events:none!important;
-  z-index:7!important;
+
+
+/* v6.2 — owl is part of the woodland SVG, not an independently scaled overlay. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature{
+  transform-box:fill-box!important;
+  transform-origin:center!important;
+  filter:drop-shadow(0 3px 5px #020805cc)!important;
+  animation:ef-owl-emerge 8s ease-in-out infinite!important;
 }
-@media(max-width:560px){
-  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{
-    inset:0 -7% 0!important;
-    width:114%!important;
-    height:100%!important;
-  }
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-face{
+  fill:#66543a!important;stroke:#b69a68!important;stroke-width:2.2!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye-ring{
+  fill:#a18453!important;stroke:#e0c58b!important;stroke-width:1.8!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{
+  fill:#f4d56a!important;filter:drop-shadow(0 0 4px #f4d56a)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-pupil{fill:#151a11!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-beak{fill:#d5a24c!important;stroke:#f1d18b!important;stroke-width:1!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-feather{stroke:#d3bd8d!important;stroke-width:1.8!important}
+@keyframes ef-owl-emerge{0%,100%{opacity:.94}50%{opacity:1}}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
+  width:5px!important;height:5px!important;
+  box-shadow:0 0 7px 2px #d9ff82,0 0 16px 4px #a6e76c77!important;
+  animation:ef-firefly-natural 6.4s ease-in-out infinite alternate!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly:nth-of-type(3n){animation-duration:8.1s!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly:nth-of-type(4n){animation-duration:5.2s!important}
+@keyframes ef-firefly-natural{
+  0%{transform:translate3d(0,0,0) scale(.65);opacity:.2}
+  35%{opacity:.82}
+  68%{transform:translate3d(9px,-12px,0) scale(1.08);opacity:1}
+  100%{transform:translate3d(-5px,-20px,0) scale(.78);opacity:.36}
 }
