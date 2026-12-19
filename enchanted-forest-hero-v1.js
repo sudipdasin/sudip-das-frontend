@@ -39,29 +39,43 @@
   // Interlocking canopy, fine twigs, individual leaves and hanging vines.
   for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
   for(let i=0;i<12;i++){const x=45+i*118;addPath(s,`M${x} 0C${x-45} 75 ${x+35} 100 ${x-10} 180`,'hanging-vine')}
-  // Owl sits on a separate left-side bough, far from the moon; detailed silhouette and feather pattern.
-  const owl=el('g',{class:'forest-owl',transform:'translate(315 292) scale(1.12)'});
-  addPath(owl,'M-50 35Q-65 -8 -45 -65L-17 -43Q0 -55 17 -43L45 -65Q65 -8 50 35Q44 83 0 91Q-44 83 -50 35Z','owl-body');
-  addPath(owl,'M-39 28Q-34 -18 -5 -25Q0 -22 0 12Q-15 49 -39 28ZM39 28Q34 -18 5 -25Q0 -22 0 12Q15 49 39 28Z','owl-face');
-  for(let side of [-1,1]){owl.append(el('circle',{cx:side*19,cy:5,r:14,class:'owl-eye-ring'}),el('circle',{cx:side*19,cy:5,r:9,class:'owl-eye'}),el('ellipse',{cx:side*19,cy:5,rx:2.6,ry:7,class:'owl-pupil'}));for(let j=0;j<7;j++)addPath(owl,`M${side*(12+j*4)} 35q${side*7} 12 ${side*2} 23`,'owl-feather')}
-  addPath(owl,'M-8 23L0 38L8 23Z','owl-beak');addPath(owl,'M-36 65Q0 51 36 65','owl-wing');
-  addPath(owl,'M-13 88L-17 101M0 89V102M13 88L17 101','owl-claws');
-  owl.append(el('circle',{cx:-23,cy:-2,r:2,class:'owl-glint'}),el('circle',{cx:15,cy:1,r:2,class:'owl-glint'}));
-  addPath(s,'M190 402Q315 375 455 402','owl-bough');s.append(owl);
+  // A large old-tree hollow: only the owl's face and blinking eyes emerge from the darkness.
+  s.append(el('ellipse',{cx:105,cy:380,rx:48,ry:61,class:'owl-hollow-shadow'}));
+  s.append(el('ellipse',{cx:105,cy:377,rx:39,ry:51,class:'owl-hollow'}));
+  const owl=el('g',{class:'forest-owl',transform:'translate(105 376)'});
+  addPath(owl,'M-34 29Q-43 -9 -29 -43L-12 -31Q0 -40 12 -31L29 -43Q43 -9 34 29Q25 57 0 61Q-25 57 -34 29Z','owl-face');
+  for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
+  addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
+  for(let j=0;j<5;j++)addPath(owl,`M${-22+j*11} 30q5 9 10 0`,'owl-feather');
+  s.append(owl);
   // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
   for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
   for(let i=0;i<18;i++){const x=35+i*79,y=575+(i%4)*19;s.append(el('ellipse',{cx:x,cy:y,rx:12,ry:5,transform:`rotate(${i*19} ${x} ${y})`,class:'ground-leaf'}))}
-  [[100,610],[1320,605],[1250,635],[190,640]].forEach(([x,y])=>s.append(el('path',{d:`M${x-17} ${y}q17 -30 34 0Z`,class:'mushroom-cap'}),el('path',{d:`M${x-8} ${y}l2 18h12l2 -18Z`,class:'mushroom-stem'})));
+  // Fly agaric clusters: ivory stems, vivid red caps and natural white flecks.
+  [[100,610,1],[1320,605,.82],[1250,635,.62],[190,640,.72],[1390,650,.48]].forEach(([x,y,k])=>{
+   s.append(el('path',{d:`M${x-9*k} ${y-2*k}Q${x-10*k} ${y+17*k} ${x-5*k} ${y+23*k}L${x+7*k} ${y+23*k}Q${x+12*k} ${y+14*k} ${x+9*k} ${y-2*k}Z`,class:'mushroom-stem'}));
+   s.append(el('path',{d:`M${x-25*k} ${y}Q${x-22*k} ${y-27*k} ${x} ${y-28*k}Q${x+22*k} ${y-27*k} ${x+25*k} ${y}Q${x+13*k} ${y+8*k} ${x} ${y+7*k}Q${x-13*k} ${y+8*k} ${x-25*k} ${y}Z`,class:'mushroom-cap'}));
+   [[-12,-14],[2,-20],[13,-11],[-3,-5],[18,-2]].forEach(([dx,dy])=>s.append(el('circle',{cx:x+dx*k,cy:y+dy*k,r:2.8*k,class:'mushroom-spot'})));
+  });
   // Soft drifting mist bands are animated independently from the tree silhouettes.
   for(let i=0;i<3;i++)s.append(el('ellipse',{cx:420+i*330,cy:505+i*22,rx:260,ry:30,fill:'url(#ef-mist)',filter:'url(#ef-soft-glow)',class:'forest-mist mist-'+i}));
+  // Small distant black birds glide in loose flocks across the open sky.
+  for(let i=0;i<7;i++){
+   const bird=el('g',{class:'forest-bird bird-'+i,transform:`translate(${510+i*47} ${185+(i%3)*29}) scale(${.62+(i%3)*.12})`});
+   addPath(bird,'M-15 0Q-7 -10 0 -1Q7 -10 15 0Q7 -5 0 4Q-7 -5 -15 0Z','bird-wing');
+   s.append(bird);
+  }
   // Ambient pollen and firefly points are placed across the entire hero.
   for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
   hero.prepend(s);
  }
  function sync(){const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());if(!active)return;scene();
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
-  for(let i=0;i<24;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
+  const cinematic=body.dataset.motion==='cinematic'||body.classList.contains('motion-cinematic');
+  const count=cinematic?32:15;
+  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
+  hero.dataset.forestMotion=cinematic?'cinematic':'auto';
  }
  picker.addEventListener('change',sync);new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme']});sync();window.addEventListener('pageshow',sync);
 })();
