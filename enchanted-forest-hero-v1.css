@@ -268,3 +268,99 @@ body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-s
 @media(max-width:560px){
  body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions{grid-template-columns:1fr!important}
 }
+
+
+/* Layout repair — release v3.6.0
+   Let the complete native signature panel determine hero height; keep ticker and
+   following sections in normal document flow. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
+  height:auto!important;
+  min-height:0!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr)!important;
+  align-items:center!important;
+  gap:clamp(26px,3.2vw,48px)!important;
+  padding:34px 0 32px!important;
+  overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text{
+  position:relative!important;
+  z-index:5!important;
+  min-width:0!important;
+  align-self:center!important;
+  overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .eyebrow,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text h1,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .hero-role,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .hero-copy,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .ws-signature-heading,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .actions,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .ws-signature-dossier,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .location{
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  clear:both!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .ws-signature-heading{
+  margin-top:16px!important;
+  line-height:1.25!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .actions.ws-signature-actions{
+  position:relative!important;
+  z-index:2!important;
+  margin-top:8px!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .ws-signature-dossier{
+  position:relative!important;
+  z-index:1!important;
+  margin-top:10px!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art{
+  align-self:center!important;
+  min-height:410px!important;
+  height:410px!important;
+  margin:0!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.ticker{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  clear:both!important;
+  width:100%!important;
+  margin:0!important;
+  transform:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about{
+  position:relative!important;
+  clear:both!important;
+  margin-top:0!important;
+}
+@media(max-width:900px){
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
+    height:auto!important;
+    min-height:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+    padding:20px 0 22px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art{
+    grid-row:1!important;
+    height:300px!important;
+    min-height:300px!important;
+    margin:0 0 4px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text{
+    grid-row:2!important;
+    width:100%!important;
+  }
+}
+@media(max-width:560px){
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
+    padding:14px 0 18px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art{
+    height:250px!important;
+    min-height:250px!important;
+  }
+}
