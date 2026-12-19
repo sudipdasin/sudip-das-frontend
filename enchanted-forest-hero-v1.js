@@ -1,4 +1,4 @@
-/* Enchanted Forest cinematic scene v5.7 — free-roaming fireflies and in-scene owl placement. */
+/* Enchanted Forest v5.8 — stable owl perch, roaming fireflies and canvas-crossing birds. */
 (()=>{'use strict';
  const body=document.body,picker=document.getElementById('theme-select'),hero=document.querySelector('main>.hero'),art=document.querySelector('main>.hero .hero-art');
  if(!body||!picker||!hero||!art)return;
@@ -44,7 +44,7 @@
   s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owl=el('g',{class:'forest-owl',transform:'translate(1345 389) scale(.78)'});
+  const owl=el('g',{class:'forest-owl',transform:'translate(1345 389) scale(.62)'});
   addPath(owl,'M-34 29Q-43 -9 -29 -43L-12 -31Q0 -40 12 -31L29 -43Q43 -9 34 29Q25 57 0 61Q-25 57 -34 29Z','owl-face');
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
@@ -67,9 +67,9 @@
   // Soft drifting mist bands are animated independently from the tree silhouettes.
   for(let i=0;i<3;i++)s.append(el('ellipse',{cx:420+i*330,cy:505+i*22,rx:260,ry:30,fill:'url(#ef-mist)',filter:'url(#ef-soft-glow)',class:'forest-mist mist-'+i}));
   // Small distant black birds glide in loose flocks across the open sky.
-  const birdLayout=[[255,165,.62],[1090,105,.56],[1265,275,.5]];
+  const birdLayout=[[-70,150,.92],[-360,245,.82],[-650,105,.76]];
   birdLayout.forEach(([x,y,k],i)=>{
-   const bird=el('g',{class:'forest-bird bird-'+i,style:`--bird-index:${i}`,transform:`translate(${x} ${y}) scale(${k})`});
+   const bird=el('g',{class:'forest-bird bird-'+i,transform:`translate(${x} ${y}) scale(${k})`,'data-flight-index':i});
    addPath(bird,'M-19 1Q-9 -14 0 -2Q9 -14 19 1Q9 -5 0 6Q-9 -5 -19 1Z','bird-wing');
    s.append(bird);
   });
@@ -79,42 +79,63 @@
   s.append(owl);
   hero.prepend(s);
  }
- let wanderFrame=0,wanderNodes=[];
- function stopWander(){
-  if(wanderFrame)cancelAnimationFrame(wanderFrame);
-  wanderFrame=0;wanderNodes=[];
+ let motionFrame=0,fireflyNodes=[],birdNodes=[],lastTime=0;
+ const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ const random=(min,max)=>min+Math.random()*(max-min);
+ function stopMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;lastTime=0}
+ function chooseWaypoint(node,now){
+  node.fromX=node.x;node.fromY=node.y;node.toX=random(4,96);node.toY=random(12,88);
+  node.start=now;node.duration=random(6500,12500);
  }
- function startWander(){
-  stopWander();
-  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||hero.dataset.forestMotion==='off')return;
-  const seed=(n)=>{const x=50+Math.random()*46,y=18+Math.random()*66;return{x,y,duration:5200+Math.random()*6800,start:performance.now(),fromX:n.x,fromY:n.y,toX:x,toY:y}};
-  wanderNodes.forEach(n=>{n.motion=seed(n)});
-  const tick=(now)=>{
-   if(!hero.isConnected||hero.dataset.forestMotion==='off'||body.dataset.theme!=='enchanted-forest'){stopWander();return}
-   for(const n of wanderNodes){
-    let m=n.motion,p=Math.min(1,(now-m.start)/m.duration),e=p*p*(3-2*p);
-    n.x=m.fromX+(m.toX-m.fromX)*e;n.y=m.fromY+(m.toY-m.fromY)*e;
-    n.node.style.left=n.x+'%';n.node.style.top=n.y+'%';
-    if(p>=1)n.motion=seed(n);
-   }
-   wanderFrame=requestAnimationFrame(tick);
-  };
-  if(wanderNodes.length)wanderFrame=requestAnimationFrame(tick);
+ function animateMotion(now){
+  if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'||reduced()){stopMotion();return}
+  const dt=lastTime?Math.min(48,now-lastTime):16;lastTime=now;
+  fireflyNodes.forEach(n=>{
+   const p=Math.min(1,(now-n.start)/n.duration),e=p*p*(3-2*p);
+   n.x=n.fromX+(n.toX-n.fromX)*e;n.y=n.fromY+(n.toY-n.fromY)*e;
+   n.node.style.left=n.x+'%';n.node.style.top=n.y+'%';
+   if(p>=1)chooseWaypoint(n,now);
+  });
+  birdNodes.forEach((b,i)=>{
+   b.progress=(b.progress+dt/b.duration)%1;
+   const x=-90+b.progress*1620;
+   const y=b.baseY+Math.sin(b.progress*Math.PI*2+b.phase)*22+Math.sin(b.progress*Math.PI*5+b.phase)*7;
+   b.node.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${b.scale})`);
+  });
+  motionFrame=requestAnimationFrame(animateMotion);
  }
- function sync(event){const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());if(!active){delete hero.dataset.forestMotion;return}scene();
+ function startMotion(){
+  stopMotion();
+  if(reduced()||hero.dataset.forestMotion==='off')return;
+  const now=performance.now();
+  fireflyNodes.forEach(n=>chooseWaypoint(n,now));
+  if(fireflyNodes.length||birdNodes.length)motionFrame=requestAnimationFrame(animateMotion);
+ }
+ function sync(event){
+  const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
+  stopMotion();fireflyNodes=[];birdNodes=[];
+  hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
+  art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
+  if(!active){delete hero.dataset.forestMotion;return}
+  scene();
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
-  const cinematic=mode==='cinematic';
-  const count=cinematic?10:tier==='eco'?4:7;
+  const cinematic=mode==='cinematic',count=cinematic?10:tier==='eco'?4:7;
   for(let i=0;i<count;i++){
    const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');
-   const x=50+(i*17%45),y=20+(i*29%62);n.style.left=x+'%';n.style.top=y+'%';
-   n.style.animationDelay=(-i*.73)+'s';hero.append(n);wanderNodes.push({node:n,x,y,motion:null});
+   const x=random(5,95),y=random(12,88);n.style.left=x+'%';n.style.top=y+'%';
+   n.style.animationDelay=(-Math.random()*5)+'s';hero.append(n);
+   fireflyNodes.push({node:n,x,y,fromX:x,fromY:y,toX:x,toY:y,start:0,duration:0});
   }
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
-  startWander();
+  const svg=hero.querySelector('.forest-scene-v4');
+  if(svg)svg.querySelectorAll('.forest-bird').forEach((node,i)=>{
+   const scales=[.92,.82,.76],ys=[145,255,95],durations=[19000,24000,21500];
+   birdNodes.push({node,scale:scales[i]||.8,baseY:ys[i]||180,duration:durations[i]||21000,progress:i*.29,phase:i*2.1});
+  });
+  startMotion();
  }
  picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',event=>requestAnimationFrame(()=>sync(event)));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
