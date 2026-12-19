@@ -840,3 +840,32 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl,
  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird{animation:none!important}
 }
+
+
+/* v5.9 regression repair: keep the owl above the portrait and restore firefly luminosity. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  z-index:4!important;display:block!important;overflow:visible!important;
+  pointer-events:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .forest-owl{
+  animation:none!important;transform-box:initial!important;
+  filter:drop-shadow(0 0 10px #f5cf68aa) drop-shadow(0 3px 6px #000e)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-eye{
+  fill:#fff0a0!important;
+  filter:drop-shadow(0 0 7px #fff0a0) drop-shadow(0 0 16px #ffcf55) drop-shadow(0 0 28px #ffb52d)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
+  width:5px!important;height:5px!important;background:#f3ffb5!important;
+  opacity:1!important;
+  box-shadow:0 0 8px 3px #edff9f,0 0 18px 7px #c5f779cc,0 0 32px 10px #9bdb5c66!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="auto"]>.forest-firefly{
+  opacity:1!important;
+  box-shadow:0 0 8px 3px #edff9f,0 0 18px 7px #c5f779cc,0 0 32px 10px #9bdb5c66!important;
+}
+@keyframes ef-firefly-pulse{
+  0%,100%{opacity:.62;filter:brightness(1.05)}
+  48%{opacity:1;filter:brightness(2.05)}
+}
