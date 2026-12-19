@@ -411,3 +411,61 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly:nth-of-t
 @keyframes forest-star-twinkle{from{opacity:.25}to{opacity:1}}
 @keyframes forest-owl-perch{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){body.ws-parity[data-theme="enchanted-forest"] .forest-scene *,body.ws-parity[data-theme="enchanted-forest"] .forest-firefly{animation:none!important}}
+
+
+/* Full-hero woodland composition: the forest is the atmosphere behind BOTH
+   the copy and portrait, not a panel confined to the artwork column. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 18% 38%,#b5d98b18,transparent 42%),
+    radial-gradient(ellipse at 78% 32%,#b5d98b12,transparent 40%),
+    linear-gradient(180deg,#081a12 0%,#0b2117 62%,#10251a 100%)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-scene{
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  pointer-events:none!important;
+  opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text{
+  position:relative!important;
+  z-index:5!important;
+  background:linear-gradient(90deg,#081a12a8 0%,#081a1270 78%,transparent 100%);
+  border-radius:18px;
+  padding:clamp(10px,1.2vw,18px)!important;
+  margin-left:calc(clamp(10px,1.2vw,18px)*-1)!important;
+  text-shadow:0 2px 18px #020b08aa;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art{
+  position:relative!important;
+  z-index:3!important;
+  background:radial-gradient(ellipse at 50% 52%,#c8ef9d18 0%,#74b88a08 38%,transparent 70%)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art:before,
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art:after{display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
+  position:absolute!important;
+  z-index:4!important;
+  width:5px!important;height:5px!important;
+  border-radius:50%!important;
+  background:#e7ff9b!important;
+  box-shadow:0 0 7px 2px #d9ff82,0 0 18px 5px #a6e76c88!important;
+  pointer-events:none!important;
+  animation:forest-firefly-drift 5.5s ease-in-out infinite alternate!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly:nth-of-type(3n){animation-duration:7.2s!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly:nth-of-type(4n){animation-duration:4.6s!important}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-scene{inset:0!important;width:100%!important;height:100%!important}
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text{background:linear-gradient(180deg,#081a12b8,#081a1288)!important;margin:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{animation:none!important}
+}
