@@ -809,3 +809,34 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion=
   body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{animation:none!important;opacity:.65!important}
   body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl{animation:none!important}
 }
+
+
+/* v5.8 animation repair: never let CSS transforms overwrite SVG positioning. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl{
+  animation:none!important;transform-box:initial!important;
+  filter:drop-shadow(0 2px 5px #000e)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-eye{
+  fill:#fff0a0!important;
+  filter:drop-shadow(0 0 6px #fff0a0) drop-shadow(0 0 14px #ffcf55) drop-shadow(0 0 24px #ffb52d)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird{
+  animation:none!important;translate:none!important;scale:none!important;
+  opacity:1!important;filter:drop-shadow(0 1px 2px #000b)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .bird-wing{
+  fill:#020403!important;stroke:#020403!important;stroke-width:1.3!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
+  transform:translate(-50%,-50%)!important;
+  animation:ef-firefly-pulse 4.8s ease-in-out infinite!important;
+  will-change:left,top,opacity;pointer-events:none!important;
+}
+@keyframes ef-firefly-pulse{
+  0%,100%{opacity:.16;filter:brightness(.78)}
+  48%{opacity:1;filter:brightness(1.6)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl,
+ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird{animation:none!important}
+}
