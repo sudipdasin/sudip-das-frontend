@@ -73,7 +73,7 @@
   }
   // Ambient pollen and firefly points are placed across the entire hero.
   for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
-  art.prepend(s);
+  hero.prepend(s);
  }
  function sync(){const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());if(!active)return;scene();
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
@@ -81,8 +81,8 @@
   const tier=atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=atmosphere.mode==='cinematic';
   const count=cinematic?32:tier==='eco'?10:18;
-  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');art.append(n)}
-  const motion=cinematic?'cinematic':atmosphere.mode==='off'?'off':'auto';hero.dataset.forestMotion=motion;art.dataset.forestMotion=motion;
+  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
+  const motion=cinematic?'cinematic':atmosphere.mode==='off'?'off':'auto';hero.dataset.forestMotion=motion;
  }
  picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',()=>requestAnimationFrame(sync));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
