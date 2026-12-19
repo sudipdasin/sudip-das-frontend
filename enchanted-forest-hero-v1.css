@@ -237,3 +237,6 @@ body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-s
 body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-owl-overlay{display:block!important;visibility:visible!important;opacity:1!important}
 body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text .ws29-hero-dossier,
 body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text .ws-signature-dossier{display:none!important}
+
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>*:not(a.button){display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-owl-overlay{display:block!important;visibility:visible!important;opacity:1!important}
