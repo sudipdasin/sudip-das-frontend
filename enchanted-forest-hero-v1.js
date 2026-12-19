@@ -36,6 +36,7 @@
   [[170,380],[1020,395],[270,540],[920,520],[480,310],[740,330],[600,480]].forEach(([cx,cy])=>svg.append(node('circle',{cx,cy,r:2.2,class:'glow'})));
 
   // Individually illustrated owl sentinels: layered plumage, facial discs, ear tufts and talons.
+  const owlOverlay=node('svg',{class:'forest-owl-overlay',viewBox:'0 0 1200 400',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
   const drawOwl=(x,y,scale,mirror=false)=>{
    const g=node('g',{class:'woodland-owl',transform:`translate(${x} ${y}) scale(${mirror?-scale:scale} ${scale})`});
    g.append(node('ellipse',{cx:0,cy:76,rx:58,ry:8,fill:'#020a06','fill-opacity':'.48'}));
@@ -77,10 +78,11 @@
    // Ear tufts and crown markings.
    g.append(node('path',{d:'M-31 -54L-39 -88L-13 -65M31 -54L39 -88L13 -65',class:'owl-wing'}));
    g.append(node('path',{d:'M-20 -58q20 -12 40 0M-13 -51q13 -7 26 0',class:'owl-feather-line'}));
-   svg.append(g);
+   owlOverlay.append(g);
   };
-  drawOwl(150,205,.86,false);
-  drawOwl(1050,205,.86,true);
+  drawOwl(155,118,.94,false);
+  drawOwl(1045,118,.94,true);
+  art.append(owlOverlay);
   path(svg,'M66 278C120 296 180 296 230 275','owl-perch');
   path(svg,'M970 275C1020 296 1080 296 1134 278','owl-perch');
   main.prepend(svg);
