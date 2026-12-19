@@ -49,7 +49,10 @@
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
   for(let j=0;j<5;j++)addPath(owl,`M${-22+j*11} 30q5 9 10 0`,'owl-feather');
-  s.append(owl);
+  // Render the owl in a dedicated overlay so the portrait artwork cannot cover it.
+  const owlLayer=el('svg',{class:'forest-owl-overlay',viewBox:'0 0 1440 700',preserveAspectRatio:'none','aria-hidden':'true'});
+  owlLayer.append(owl);
+  hero.append(owlLayer);
   // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
   for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
@@ -66,7 +69,7 @@
   // Soft drifting mist bands are animated independently from the tree silhouettes.
   for(let i=0;i<3;i++)s.append(el('ellipse',{cx:420+i*330,cy:505+i*22,rx:260,ry:30,fill:'url(#ef-mist)',filter:'url(#ef-soft-glow)',class:'forest-mist mist-'+i}));
   // Small distant black birds glide in loose flocks across the open sky.
-  const birdLayout=[[520,145,.78],[690,88,.72],[865,205,.86],[1040,112,.74],[1225,230,.68]];
+  const birdLayout=[[255,165,.62],[1090,105,.56],[1265,275,.5]];
   birdLayout.forEach(([x,y,k],i)=>{
    const bird=el('g',{class:'forest-bird bird-'+i,style:`--bird-index:${i}`,transform:`translate(${x} ${y}) scale(${k})`});
    addPath(bird,'M-19 1Q-9 -14 0 -2Q9 -14 19 1Q9 -5 0 6Q-9 -5 -19 1Z','bird-wing');
@@ -82,8 +85,8 @@
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
-  const count=cinematic?34:tier==='eco'?10:18;
-  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
+  const count=cinematic?10:tier==='eco'?4:7;
+  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.91)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
  }
  picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',event=>requestAnimationFrame(()=>sync(event)));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
