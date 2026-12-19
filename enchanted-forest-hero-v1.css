@@ -714,3 +714,61 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf small{
 body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf strong{
   color:#e9e5cd!important;text-shadow:0 1px 2px #020805!important;
 }
+
+
+/* v5.6 wildlife placement: owl overlay sits above portrait artwork, aligned to the right hollow. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  z-index:5!important;display:block!important;overflow:visible!important;
+  pointer-events:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .forest-owl{
+  transform-origin:1345px 389px!important;
+  animation:ef-owl-breathe 8s ease-in-out infinite!important;
+  filter:drop-shadow(0 3px 6px #000d)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-eye-ring{
+  fill:#4b3920!important;stroke:#d2b36c!important;stroke-width:2!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-eye{
+  fill:#fff0a0!important;
+  filter:drop-shadow(0 0 5px #fff0a0) drop-shadow(0 0 12px #ffcf55) drop-shadow(0 0 22px #ffb52d)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-pupil{
+  fill:#15130b!important;filter:drop-shadow(0 0 2px #fff1a8)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-blink{
+  fill:#51412a!important;
+}
+
+/* Sparse fireflies: fewer points, each slowly brightens and fades. */
+@keyframes ef-firefly-pulse{
+  0%,100%{opacity:.12;transform:translate3d(0,7px,0) scale(.58);filter:brightness(.75)}
+  48%{opacity:.98;transform:translate3d(var(--drift),-9px,0) scale(1.18);filter:brightness(1.5)}
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
+  width:4px!important;height:4px!important;
+  background:#f0ffad!important;border-radius:50%!important;
+  box-shadow:0 0 8px 2px #e3ff91,0 0 18px 5px #b5ef70a8!important;
+  animation:ef-firefly-pulse 5.8s ease-in-out infinite!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="cinematic"]>.forest-firefly{
+  animation-duration:4.1s!important;
+  box-shadow:0 0 10px 3px #f0ffad,0 0 22px 7px #b5ef70bb!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="auto"]>.forest-firefly{
+  animation-duration:8.2s!important;opacity:.78!important;
+}
+
+/* Three small, separated silhouettes with gentle, independent flight. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird{
+  opacity:.9!important;animation:ef-bird-flight 27s ease-in-out infinite!important;
+  animation-delay:calc(var(--bird-index,0)*-8.5s)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .bird-wing{
+  fill:#030705!important;stroke:#030705!important;stroke-width:1.2!important;
+  filter:drop-shadow(0 1px 1px #b6c99b55)!important;
+}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{opacity:.98!important}
+}
