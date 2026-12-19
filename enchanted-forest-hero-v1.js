@@ -82,7 +82,7 @@
   owlLayer.append(owl);
   hero.append(owlLayer);
  }
- let motionFrame=0,fireflyNodes=[],birdNodes=[],lastTime=0;
+ let motionFrame=0,fireflyNodes=[],birdNodes=[],lastTime=0,labelObserver=null;
  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const random=(min,max)=>min+Math.random()*(max-min);
  function stopMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;lastTime=0}
@@ -119,11 +119,13 @@
   stopMotion();fireflyNodes=[];birdNodes=[];
   hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
-  if(!active){delete hero.dataset.forestMotion;return}
+  if(!active){labelObserver?.disconnect();labelObserver=null;delete hero.dataset.forestMotion;return}
   scene();
   // Keep the signature/dossier label truthful when this visitor-selected theme is active.
   const relabel=()=>{const root=hero.querySelector('.ws29-hero-dossier')||hero;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(/Neon Studio/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/Neon Studio/gi,'Enchanted Forest');}};
   relabel();
+  if(labelObserver)labelObserver.disconnect();
+  labelObserver=new MutationObserver(relabel);labelObserver.observe(hero,{childList:true,subtree:true,characterData:true});
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
