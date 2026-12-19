@@ -37,7 +37,7 @@
 
   // Individually illustrated owl sentinels: layered plumage, facial discs, ear tufts and talons.
   const drawOwl=(x,y,scale,mirror=false)=>{
-   const g=node('g',{class:'woodland-owl',transform:`translate(${x} ${y}) scale(${mirror?-scale:scale} ${scale})`});
+   const g=node('g',{class:'woodland-owl',transform:`translate(${x} ${y}) scale(${scale} ${scale})`});
    g.append(node('ellipse',{cx:0,cy:76,rx:58,ry:8,fill:'#020a06','fill-opacity':'.48'}));
    g.append(node('path',{d:'M-43 23C-58 -5 -53 -43 -31 -61L-39 -91L-9 -73C-3 -76 5 -76 11 -73L40 -91L32 -59C55 -38 57 -4 42 24C34 52 20 69 0 76C-20 69 -34 51 -43 23Z',class:'owl-body'}));
    g.append(node('path',{d:'M-39 5C-59 5 -68 26 -59 49C-50 67 -32 68 -19 51L-22 18Z',class:'owl-wing'}));
