@@ -1,73 +1,46 @@
-/* Enchanted Forest v2 — hand-drawn woodland frame and restrained fireflies. */
+/* Enchanted Forest v3 — layered vector woodland, moonlight and living fireflies. */
 (()=>{'use strict';
- const body=document.body,picker=document.getElementById('theme-select');
- const art=document.querySelector('main>.hero .hero-art');
+ const body=document.body,picker=document.getElementById('theme-select'),art=document.querySelector('main>.hero .hero-art');
  if(!body||!picker||!art)return;
  const items=[['SYSTEMS','Built to connect'],['CRM & SQL','Structured data'],['AUTOMATION','Less repeat work'],['LINUX','Open-source tools'],['GLOBAL SUPPORT','People first'],['CREATIVE BUILDS','Ideas into tools']];
  const ns='http://www.w3.org/2000/svg';
- const svgNode=(tag,attrs)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el};
+ const node=(tag,attrs={})=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
+ const path=(svg,d,cls)=>svg.append(node('path',{d,class:cls}));
  const buildScene=()=>{
-  const svg=svgNode('svg',{class:'forest-scene',viewBox:'0 0 640 700',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
-  const defs=svgNode('defs',{});
-  const grad=svgNode('linearGradient',{id:'forest-ground',x1:'0',y1:'0',x2:'0',y2:'1'});
-  grad.append(svgNode('stop',{offset:'0','stop-color':'#244d32','stop-opacity':'.0'}),svgNode('stop',{offset:'1','stop-color':'#07170f','stop-opacity':'.92'}));
-  defs.append(grad);svg.append(defs);
-  const canopy=[
-   'M0 0H640V95C595 67 585 112 552 91C515 69 494 116 459 91C424 63 402 112 368 89C332 63 300 105 269 82C235 56 203 103 171 78C134 48 109 91 77 67C47 43 23 69 0 54Z',
-   'M0 0C40 18 30 60 71 65C104 69 112 103 92 129C67 155 31 139 0 164Z',
-   'M640 0C603 19 611 59 572 67C542 74 529 109 550 135C574 159 611 141 640 166Z'
-  ];
-  canopy.forEach(d=>svg.append(svgNode('path',{d,class:'canopy'})));
-  const trunks=[
-   'M-12 0C27 95 5 157 33 235C50 286 39 356 4 440',
-   'M-5 132C58 137 83 177 115 224M23 194C-2 220 -4 258 -2 286',
-   'M652 -8C605 90 632 164 600 236C581 286 597 358 638 442',
-   'M617 152C565 158 548 193 520 231M608 218C637 242 641 275 642 300'
-  ];
-  trunks.forEach((d,i)=>svg.append(svgNode('path',{d,class:'trunk'})));
-  const branches=[
-   'M22 282C75 250 103 211 132 164C149 137 176 124 202 119',
-   'M38 329C91 309 121 280 148 246C172 216 197 205 224 207',
-   'M618 282C565 250 537 211 508 164C491 137 464 124 438 119',
-   'M602 329C549 309 519 280 492 246C468 216 443 205 416 207',
-   'M75 410C118 385 144 359 166 326M565 410C522 385 496 359 474 326'
-  ];
-  branches.forEach(d=>svg.append(svgNode('path',{d,class:'branch'})));
-  const branchHighlights=[
-   'M24 279C78 247 105 208 134 162','M40 326C93 306 123 277 150 243',
-   'M616 279C562 247 535 208 506 162','M600 326C547 306 517 277 490 243'
-  ];
-  branchHighlights.forEach(d=>svg.append(svgNode('path',{d,class:'branch-highlight'})));
-  const highlights=['M-5 10C30 111 13 169 40 237','M644 4C609 99 625 169 591 239'];
-  highlights.forEach(d=>svg.append(svgNode('path',{d,class:'trunk-highlight'})));
-  const vines=[
-   'M53 8C93 65 49 93 91 129C113 149 117 169 104 190',
-   'M586 8C544 57 586 91 548 128C525 151 521 171 537 192',
-   'M86 80C111 66 126 70 142 91M550 75C524 59 506 66 492 87'
-  ];
-  vines.forEach(d=>svg.append(svgNode('path',{d,class:'vine'})));
-  const ground=svgNode('path',{d:'M0 535C104 498 173 551 265 526C366 497 448 548 640 510V700H0Z',class:'ground'});
-  svg.append(ground);
-  const glows=[[98,270],[545,294],[145,438],[493,454],[315,170],[390,360],[245,565],[565,540]];
-  glows.forEach(([cx,cy],i)=>svg.append(svgNode('circle',{cx,cy,r:i%3===0?2.6:1.8,class:'glow'})));
+  const svg=node('svg',{class:'forest-scene',viewBox:'0 0 1200 820',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'}),defs=node('defs');
+  const grad=(id,x1,y1,x2,y2,stops)=>{const g=node('linearGradient',{id,x1,y1,x2,y2});stops.forEach(s=>g.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(g)};
+  grad('forest-ground','0','0','0','1',[['0','#315b37','0'],['.5','#102b1b','.55'],['1','#06130c','1']]);
+  grad('bark','0','0','1','0',[['0','#06160f','1'],['.32','#234a31','1'],['.48','#385a37','1'],['.7','#173a27','1'],['1','#06160f','1']]);
+  grad('moonbeam','0','0','0','1',[['0','#f4ffd9','.48'],['.45','#d7f3bb','.13'],['1','#b8e8b0','0']]);
+  const halo=node('radialGradient',{id:'moon-halo'});[['0','#f6ffd9','.65'],['.28','#d7f0c2','.25'],['1','#c9edbd','0']].forEach(s=>halo.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(halo);
+  const mist=node('linearGradient',{id:'mist',x1:'0',y1:'0',x2:'1',y2:'0'});[['0','#b8d9a2','0'],['.35','#d8edc1','.2'],['.65','#b8d9a2','.15'],['1','#b8d9a2','0']].forEach(s=>mist.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(mist);
+  const filter=node('filter',{id:'moon-glow',x:'-200%',y:'-200%',width:'500%',height:'500%'});filter.append(node('feGaussianBlur',{stdDeviation:'12',result:'blur'}));const merge=node('feMerge');merge.append(node('feMergeNode',{in:'blur'}),node('feMergeNode',{in:'SourceGraphic'}));filter.append(merge);defs.append(filter);
+  const glow=node('filter',{id:'firefly-glow',x:'-300%',y:'-300%',width:'700%',height:'700%'});glow.append(node('feGaussianBlur',{stdDeviation:'3.5',result:'blur'}));const gm=node('feMerge');gm.append(node('feMergeNode',{in:'blur'}),node('feMergeNode',{in:'SourceGraphic'}));glow.append(gm);defs.append(glow);
+  const soft=node('filter',{id:'soft-glow',x:'-100%',y:'-100%',width:'300%',height:'300%'});soft.append(node('feGaussianBlur',{stdDeviation:'7'}));defs.append(soft);svg.append(defs);
+  svg.append(node('circle',{cx:600,cy:126,r:158,class:'moon-halo'}),node('circle',{cx:600,cy:126,r:42,class:'moon'}));
+  [[515,690,610],[570,780,640],[640,890,620]].forEach((p,i)=>path(svg,'M'+p[0]+' 0L'+p[1]+' '+p[2]+'L'+(p[1]-130)+' '+p[2]+'L'+(p[0]+42)+' 0Z','moonbeam'+(i?' b'+(i+1):'')));
+  const farTrees=[[0,300,190],[90,360,150],[205,320,190],[320,385,130],[430,350,165],[730,350,175],[850,385,140],[970,330,190],[1080,360,150],[1170,300,190]];
+  farTrees.forEach(([x,y,h])=>{const w=h*.42;path(svg,'M'+x+' '+y+'L'+(x-w*.55)+' '+(y-h*.42)+'L'+(x-w*.18)+' '+(y-h*.34)+'L'+(x-w*.46)+' '+(y-h*.7)+'L'+(x-w*.12)+' '+(y-h*.61)+'L'+x+' '+(y-h)+'L'+(x+w*.12)+' '+(y-h*.61)+'L'+(x+w*.46)+' '+(y-h*.7)+'L'+(x+w*.18)+' '+(y-h*.34)+'L'+(x+w*.55)+' '+(y-h*.42)+'L'+x+' '+y+'Z','forest-back')});
+  path(svg,'M0 360C80 270 145 302 205 345C270 270 330 285 390 342C455 274 520 300 570 350C640 290 710 280 770 342C840 272 910 296 960 344C1030 270 1100 288 1200 355V520H0Z','forest-back');
+  path(svg,'M0 420C40 345 94 330 145 390C180 320 260 318 300 390C352 318 420 330 462 408C520 330 585 344 620 410C690 322 760 330 810 408C860 326 940 326 986 402C1040 326 1120 332 1160 395L1200 370V660H0Z','forest-mid');
+  const trunks=['M-70 0C15 120 2 235 42 370C65 460 30 590 -12 820L170 820C118 635 125 500 110 370C92 220 124 95 70 0Z','M90 0C145 110 130 220 170 320C204 410 185 565 155 820L270 820C244 600 260 455 225 330C190 210 220 110 190 0Z','M1270 0C1185 120 1198 235 1158 370C1135 460 1170 590 1212 820L1030 820C1082 635 1075 500 1090 370C1108 220 1076 95 1130 0Z','M1110 0C1055 110 1070 220 1030 320C996 410 1015 565 1045 820L930 820C956 600 940 455 975 330C1010 210 980 110 1010 0Z'];
+  trunks.forEach(d=>path(svg,d,'tree-trunk'));
+  ['M55 220C170 190 210 128 252 64C281 18 325 10 365 22','M88 330C190 305 235 250 270 190C300 140 340 124 390 132','M170 470C250 438 292 395 320 344C348 294 385 280 425 286','M1145 220C1030 190 990 128 948 64C919 18 875 10 835 22','M1112 330C1010 305 965 250 930 190C900 140 860 124 810 132','M1030 470C950 438 908 395 880 344C852 294 815 280 775 286'].forEach(d=>path(svg,d,'tree-trunk'));
+  ['M38 20C94 145 57 260 95 380C117 470 85 630 48 790','M135 18C178 138 159 232 197 330C226 430 203 610 181 790','M1162 20C1106 145 1143 260 1105 380C1083 470 1115 630 1152 790','M1065 18C1022 138 1041 232 1003 330C974 430 997 610 1019 790'].forEach(d=>path(svg,d,'bark-line'));
+  ['M0 0H1200V100C1130 48 1090 126 1030 94C970 54 930 118 880 88C820 40 770 118 710 82C650 42 600 106 540 74C480 34 430 100 370 72C310 32 260 104 200 70C140 34 90 100 35 68L0 92Z','M0 0C100 30 80 120 150 150C205 175 202 238 160 280C100 330 45 270 0 300Z','M1200 0C1100 30 1120 120 1050 150C995 175 998 238 1040 280C1100 330 1155 270 1200 300Z'].forEach(d=>path(svg,d,'forest-front'));
+  [[80,115,70,42],[160,175,85,48],[260,82,92,45],[350,145,80,44],[445,90,76,38],[760,105,90,42],[850,150,82,45],[960,90,90,46],[1080,160,80,46],[42,320,68,38],[1160,320,70,40]].forEach(([x,y,rx,ry],i)=>{svg.append(node('ellipse',{cx:x,cy:y,rx,ry,class:'canopy-leaf'}));if(i%2===0)svg.append(node('ellipse',{cx:x+8,cy:y-12,rx:rx*.55,ry:ry*.55,class:'canopy-light'}))});
+  path(svg,'M0 590C120 535 230 590 340 565C470 530 555 595 680 560C830 520 930 590 1040 555C1110 530 1160 550 1200 535V820H0Z','ground');
+  path(svg,'M0 680C100 610 190 642 270 700C350 630 450 640 520 700C620 632 700 642 770 700C860 620 950 642 1020 700C1100 632 1150 655 1200 680V820H0Z','forest-front');
+  [[410,460,1100,115],[535,555,1250,92],[645,615,980,76]].forEach(([x,y,rx,ry])=>svg.append(node('ellipse',{cx:x,cy:y,rx,ry,class:'mist'})));
+  [[170,380],[1020,395],[270,540],[920,520],[480,310],[740,330],[600,480]].forEach(([cx,cy])=>svg.append(node('circle',{cx,cy,r:2.2,class:'glow'})));
   art.prepend(svg);
  };
+ const clear=()=>art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());
  const sync=()=>{
-  const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
-  art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());
-  if(!active)return;
-  buildScene();
-  items.forEach(([label,value],index)=>{
-   const leaf=document.createElement('span');leaf.className='forest-leaf';leaf.dataset.leaf=String(index+1);leaf.setAttribute('aria-hidden','true');
-   const small=document.createElement('small'),strong=document.createElement('strong');
-   small.textContent=label;strong.textContent=value;leaf.append(small,strong);art.append(leaf);
-  });
-  [[12,29],[86,33],[20,63],[82,70],[48,17],[66,84],[34,85],[91,48]].forEach(([x,y],i)=>{
-   const dot=document.createElement('i');dot.className='forest-firefly';dot.setAttribute('aria-hidden','true');
-   dot.style.left=x+'%';dot.style.top=y+'%';dot.style.animationDelay=(-i*.61)+'s';art.append(dot);
-  });
+  const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';clear();if(!active)return;buildScene();
+  items.forEach(([label,value],i)=>{const leaf=document.createElement('span');leaf.className='forest-leaf';leaf.dataset.leaf=String(i+1);leaf.setAttribute('aria-hidden','true');const a=document.createElement('small'),b=document.createElement('strong');a.textContent=label;b.textContent=value;leaf.append(a,b);art.append(leaf)});
+  const flies=[[8,28,8.8,3.2],[16,48,7.2,4.4],[23,70,9.4,3.6],[31,34,6.8,4.8],[38,58,10.2,3.4],[45,22,8.1,4.1],[53,42,7.6,3.1],[61,66,9.8,4.7],[69,31,6.9,3.8],[76,52,8.6,4.2],[84,25,10.5,3.5],[92,44,7.4,4.5],[12,80,9.2,3.3],[27,87,7.8,4.6],[42,77,10.1,3.7],[57,85,8.4,4.3],[73,78,6.7,3.2],[88,72,9.6,4.8],[19,18,7.1,3.4],[35,15,9.7,4.2],[49,11,8.2,3.6],[64,16,10.4,4.5],[79,12,7.5,3.3],[95,60,8.9,4.1],[5,57,10.2,3.8],[30,62,7.3,4.7],[47,52,9.5,3.1],[66,47,8.1,4.4],[82,88,10.3,3.5],[96,31,7.7,4.6]];
+  flies.forEach(([x,y,d,p],i)=>{const dot=document.createElement('i');dot.className='forest-firefly';dot.setAttribute('aria-hidden','true');dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--fly-duration',d+'s');dot.style.setProperty('--fly-pulse',p+'s');dot.style.animationDelay=(-i*.47)+'s, '+(-i*.31)+'s';art.append(dot)});
  };
- picker.addEventListener('change',sync);
- new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme']});
- sync();window.addEventListener('pageshow',sync);
+ picker.addEventListener('change',sync);new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme']});sync();window.addEventListener('pageshow',sync);
 })();
