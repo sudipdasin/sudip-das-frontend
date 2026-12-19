@@ -377,3 +377,112 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-beak{fill:#
 body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-talon{stroke:#e0b66c}
 body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:500px!important;min-height:500px!important;max-height:500px!important;padding:18px 0 8px!important}
 @media(max-width:900px){body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:auto!important;min-height:0!important;max-height:none!important}}
+
+
+/* v6 — remove competing hero furniture and fit the complete opening composition. */
+body.ws-parity[data-theme="enchanted-forest"]{--ef-ink:#e9f1dc;--ef-muted:#bfd0bb}
+body.ws-parity[data-theme="enchanted-forest"] main#top{position:relative;isolation:isolate;overflow:hidden;background:#07170f}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.forest-full-hero{
+ position:absolute!important;inset:0 0 auto!important;width:100%!important;height:790px!important;
+ min-height:790px!important;max-height:790px!important;z-index:-1!important;
+ display:block!important;pointer-events:none!important;opacity:.78;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{
+ position:relative!important;z-index:1!important;
+ width:min(1240px,calc(100% - 72px))!important;
+ height:clamp(405px,49vh,465px)!important;min-height:405px!important;max-height:465px!important;
+ display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr)!important;
+ align-items:center!important;gap:clamp(20px,3vw,48px)!important;
+ padding:30px 0 12px!important;margin:0 auto!important;overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text{position:relative!important;z-index:4!important;min-width:0;padding:10px 0!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-theme-stamp{position:relative!important;inset:auto!important;display:inline-flex!important;margin:0 0 13px!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text .eyebrow{margin:0 0 12px!important;font-size:.68rem!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text h1{font-size:clamp(3.1rem,5vw,5rem)!important;line-height:.94!important;margin:0 0 9px!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text .hero-role{font-size:clamp(1.05rem,1.7vw,1.35rem)!important;line-height:1.25!important;margin:0 0 9px!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text .hero-copy{max-width:57ch!important;font-size:clamp(.86rem,1vw,.98rem)!important;line-height:1.48!important;margin:0 0 13px!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text .actions{gap:9px!important;flex-wrap:wrap!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text .actions .button{padding:10px 14px!important;font-size:.82rem!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text .location{margin-top:12px!important;font-size:.76rem!important}
+body.ws-parity[data-theme="enchanted-forest"] .signature-panel,
+body.ws-parity[data-theme="enchanted-forest"] #signature-panel,
+body.ws-parity[data-theme="enchanted-forest"] .signature-panel-trigger,
+body.ws-parity[data-theme="enchanted-forest"] .signature-panel-launcher{display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art{
+ position:relative!important;z-index:3!important;justify-self:center!important;
+ width:min(100%,490px)!important;height:380px!important;min-height:380px!important;
+ margin:0!important;overflow:visible!important;background:transparent!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
+ position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ width:clamp(225px,19vw,270px)!important;max-width:270px!important;aspect-ratio:4/4.5!important;
+ border:4px solid #d1e8ad!important;border-radius:46% 46% 43% 43% / 39% 39% 54% 54%!important;
+ overflow:hidden!important;box-shadow:0 0 0 8px #d6f3ae20,0 0 0 19px #d6f3ae0e,0 18px 58px #000b,0 0 60px #c9f69a38!important;
+ background:#193a27!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 26%!important;display:block!important;filter:saturate(.93) contrast(1.04)!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .portrait-caption{z-index:8!important;bottom:5px!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap!important;background:#10271fe8!important;border:1px solid #c9e8a66b!important;padding:6px 11px!important;font-size:.67rem!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .orbit{border-color:#b5d99555!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .orbit.two{border-color:#c4e8a52b!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-leaf{z-index:7!important;width:112px!important;min-height:48px!important;padding:7px 9px 8px 12px!important;background:linear-gradient(135deg,#1b3c29ed,#0a2119ed)!important;border:1px solid #c4e5a27d!important;box-shadow:0 7px 18px #0007,0 0 18px #b9e58a16!important;backdrop-filter:blur(8px)}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-leaf small{font-size:.48rem!important;letter-spacing:.12em!important;color:#c3e39c!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-leaf strong{font-size:.66rem!important;line-height:1.15!important;color:#f0f5e5!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="1"]{top:8%!important;left:0!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="2"]{top:8%!important;right:0!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="3"]{top:42%!important;left:-3%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="4"]{top:42%!important;right:-3%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="5"]{bottom:5%!important;left:3%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="6"]{bottom:5%!important;right:3%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-scene{display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.ticker{
+ position:relative!important;z-index:2!important;min-height:54px!important;height:54px!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ border-block:1px solid #c3e4a34d!important;
+ background:linear-gradient(90deg,#07170ff2,#193b28f2,#07170ff2)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .ticker-window{display:block!important;width:100%!important;overflow:hidden!important}
+body.ws-parity[data-theme="enchanted-forest"] .ticker-in{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;gap:32px!important;white-space:nowrap!important;padding:16px 0!important;animation:ef-marquee 44s linear infinite!important}
+body.ws-parity[data-theme="enchanted-forest"] .ticker-group{display:flex!important;flex:0 0 auto!important;gap:30px!important;white-space:nowrap!important}
+body.ws-parity[data-theme="enchanted-forest"] .ticker-group>span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;white-space:nowrap!important;font-size:.77rem!important;color:#e7f0df!important}
+body.ws-parity[data-theme="enchanted-forest"] .ticker-group b{color:#c9ee91!important}
+@keyframes ef-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about{
+ position:relative!important;z-index:1!important;padding:22px 0 26px!important;
+ background:linear-gradient(180deg,#0b2119d9,#0a1b14f5)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .section-head{margin:0 0 12px!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .section-head h2{font-size:clamp(1.55rem,2.4vw,2.1rem)!important;line-height:1.05!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-grid{gap:20px!important;align-items:center!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-copy{font-size:.9rem!important;line-height:1.45!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .woodland-owl{filter:drop-shadow(0 8px 10px #000a)}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-body{fill:#314b31!important;stroke:#c6dca0!important;stroke-width:2.8!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-wing{fill:#425c38!important;stroke:#d6e7ad!important;stroke-width:2!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-face{fill:#e0e3b8!important;stroke:#f6f3d1!important;stroke-width:2!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-disc{fill:#a6b47c!important;stroke:#f3efc2!important;stroke-width:2.5!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-iris{fill:#ffdf79!important;filter:drop-shadow(0 0 5px #ffca42) drop-shadow(0 0 15px #ffdc72)!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-pupil{fill:#152018!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-feather-line{stroke:#e4edc1!important;stroke-opacity:.9!important;stroke-width:1.5!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-spot{fill:#f0edc5!important;opacity:.85!important}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:auto!important;min-height:0!important;max-height:none!important;width:calc(100% - 34px)!important;grid-template-columns:1fr!important;gap:0!important;padding:26px 0 10px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art{grid-row:1!important;width:100%!important;height:300px!important;min-height:300px!important;margin:0 0 8px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:195px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-text{grid-row:2!important;padding:8px 0 14px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-text h1{font-size:clamp(2.8rem,9vw,4rem)!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-leaf{width:92px!important}
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.ticker{height:50px!important;min-height:50px!important}
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.forest-full-hero{height:1200px!important;min-height:1200px!important}
+}
+@media(max-width:560px){
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art{height:260px!important;min-height:260px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:166px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-leaf{width:82px!important;min-height:44px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-leaf strong{font-size:.57rem!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-leaf small{font-size:.41rem!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-text .hero-copy{font-size:.86rem!important}
+}
+@media(max-height:760px) and (min-width:901px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:390px!important;min-height:390px!important;padding-top:18px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art{height:330px!important;min-height:330px!important}
+}
+@media(prefers-reduced-motion:reduce){body.ws-parity[data-theme="enchanted-forest"] .ticker-in{animation:none!important}}
