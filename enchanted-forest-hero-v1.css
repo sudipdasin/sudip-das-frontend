@@ -772,3 +772,40 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .bird-wing{
 @media(max-width:900px){
  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-owl-overlay{opacity:.98!important}
 }
+
+
+/* v5.7: Owl shares the forest SVG coordinate system; animate only its subtle perch motion. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl{
+  transform-origin:center!important;transform-box:fill-box!important;
+  animation:ef-owl-breathe 8s ease-in-out infinite!important;
+  filter:drop-shadow(0 3px 6px #000d)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-eye{
+  fill:#fff0a0!important;
+  filter:drop-shadow(0 0 5px #fff0a0) drop-shadow(0 0 12px #ffcf55) drop-shadow(0 0 22px #ffb52d)!important;
+}
+/* Firefly positions are continuously steered by independent wandering paths in JS.
+   CSS handles only their organic glow pulse, never a repeated travel loop. */
+@keyframes ef-firefly-pulse{
+  0%,100%{opacity:.18;filter:brightness(.8) scale(.72)}
+  48%{opacity:1;filter:brightness(1.55) scale(1.22)}
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{
+  position:absolute!important;z-index:6!important;width:4px!important;height:4px!important;
+  border-radius:50%!important;background:#f0ffad!important;
+  box-shadow:0 0 8px 2px #e3ff91,0 0 18px 5px #b5ef70a8!important;
+  transform:translate(-50%,-50%)!important;
+  animation:ef-firefly-pulse 4.8s ease-in-out infinite!important;
+  will-change:left,top,opacity;pointer-events:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="cinematic"]>.forest-firefly{
+  animation-duration:3.7s!important;
+  box-shadow:0 0 10px 3px #f0ffad,0 0 22px 7px #b5ef70bb!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero[data-forest-motion="auto"]>.forest-firefly{
+  animation-duration:6.8s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-firefly{animation:none!important;opacity:.65!important}
+  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl{animation:none!important}
+}
