@@ -1,8 +1,8 @@
 /* Enchanted Forest v3 — layered woodland, one detailed owl, moonlight and fireflies.
    All scene nodes are created only while this theme is active. */
 (()=>{'use strict';
- const body=document.body,picker=document.getElementById('theme-select'),art=document.querySelector('main>.hero .hero-art');
- if(!body||!picker||!art)return;
+ const body=document.body,picker=document.getElementById('theme-select'),hero=document.querySelector('main>.hero'),art=document.querySelector('main>.hero .hero-art');
+ if(!body||!picker||!hero||!art)return;
  const items=[['SYSTEMS','Built to connect'],['CRM & SQL','Structured data'],['AUTOMATION','Less repeat work'],['LINUX','Open-source tools'],['GLOBAL SUPPORT','People first'],['CREATIVE BUILDS','Ideas into tools']];
  const ns='http://www.w3.org/2000/svg';
  const el=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
@@ -57,15 +57,15 @@
   owl.append(el('circle',{cx:-28,cy:-14,r:1.8,class:'owl-speck'}),el('circle',{cx:26,cy:-17,r:1.4,class:'owl-speck'}),el('circle',{cx:0,cy:43,r:1.5,class:'owl-speck'}));
   svg.append(owl);
   [[98,270],[545,294],[145,438],[493,454],[315,170],[390,360],[245,565],[565,540],[205,310],[450,250]].forEach(([cx,cy],i)=>svg.append(el('circle',{cx,cy,r:i%3===0?2.6:1.8,class:'ambient-glow'})));
-  art.prepend(svg);
+  hero.prepend(svg);
  };
  const sync=()=>{
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
-  art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene,.forest-owl-overlay').forEach(n=>n.remove());
+  hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
   if(!active)return;
   buildScene();
   items.forEach(([label,value],index)=>{const leaf=document.createElement('span');leaf.className='forest-leaf';leaf.dataset.leaf=String(index+1);leaf.setAttribute('aria-hidden','true');const small=document.createElement('small'),strong=document.createElement('strong');small.textContent=label;strong.textContent=value;leaf.append(small,strong);art.append(leaf);});
-  [[12,29],[86,33],[20,63],[82,70],[48,17],[66,84],[34,85],[91,48],[57,26],[8,75],[73,12],[42,58]].forEach(([x,y],i)=>{const dot=document.createElement('i');dot.className='forest-firefly';dot.setAttribute('aria-hidden','true');dot.style.left=x+'%';dot.style.top=y+'%';dot.style.animationDelay=(-i*.61)+'s';dot.style.setProperty('--drift',((i%2?1:-1)*(.6+(i%4)*.25))+'rem');art.append(dot);});
+  [[12,29],[86,33],[20,63],[82,70],[48,17],[66,84],[34,85],[91,48],[57,26],[8,75],[73,12],[42,58]].forEach(([x,y],i)=>{const dot=document.createElement('i');dot.className='forest-firefly';dot.setAttribute('aria-hidden','true');dot.style.left=x+'%';dot.style.top=y+'%';dot.style.animationDelay=(-i*.61)+'s';dot.style.setProperty('--drift',((i%2?1:-1)*(.6+(i%4)*.25))+'rem');hero.append(dot);});
  };
  picker.addEventListener('change',sync);new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme']});sync();window.addEventListener('pageshow',sync);
 })();
