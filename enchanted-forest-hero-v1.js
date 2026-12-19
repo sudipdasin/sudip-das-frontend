@@ -68,7 +68,7 @@
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
   art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene,.forest-owl-overlay').forEach(n=>n.remove());
   if(!active)return;
-
+  buildScene();
   const owl=svgNode('svg',{class:'forest-owl-overlay',viewBox:'0 0 100 100','aria-hidden':'true'});
   owl.style.cssText='position:absolute;z-index:7;top:2%;left:calc(50% - 42px);width:84px;height:92px;overflow:visible;pointer-events:none;filter:drop-shadow(0 5px 8px #020a08aa);';
   const og=svgNode('g',{});
