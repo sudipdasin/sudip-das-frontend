@@ -40,9 +40,9 @@
   for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
   for(let i=0;i<12;i++){const x=45+i*118;addPath(s,`M${x} 0C${x-45} 75 ${x+35} 100 ${x-10} 180`,'hanging-vine')}
   // A large old-tree hollow: only the owl's face and blinking eyes emerge from the darkness.
-  s.append(el('ellipse',{cx:1285,cy:385,rx:54,ry:65,class:'owl-hollow-shadow'}));
-  s.append(el('ellipse',{cx:1285,cy:382,rx:44,ry:54,class:'owl-hollow'}));
-  const owl=el('g',{class:'forest-owl',transform:'translate(1285 381)'});
+  s.append(el('ellipse',{cx:1360,cy:390,rx:47,ry:57,class:'owl-hollow-shadow'}));
+  s.append(el('ellipse',{cx:1360,cy:387,rx:39,ry:46,class:'owl-hollow'}));
+  const owl=el('g',{class:'forest-owl',transform:'translate(1360 386)'});
   addPath(owl,'M-34 29Q-43 -9 -29 -43L-12 -31Q0 -40 12 -31L29 -43Q43 -9 34 29Q25 57 0 61Q-25 57 -34 29Z','owl-face');
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
@@ -77,10 +77,10 @@
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
   const tier=atmosphere.effective||body.dataset.atmosphereTier||'balanced';
-  const cinematic=tier==='cinematic';
+  const cinematic=atmosphere.mode==='cinematic';
   const count=cinematic?32:tier==='eco'?10:18;
   for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
-  hero.dataset.forestMotion=cinematic?'cinematic':'auto';
+  hero.dataset.forestMotion=cinematic?'cinematic':atmosphere.mode==='off'?'off':'auto';
  }
- picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',sync);new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
+ picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',()=>requestAnimationFrame(sync));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
