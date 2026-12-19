@@ -240,3 +240,57 @@ body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text .ws-
 
 body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>*:not(a.button){display:none!important}
 body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-owl-overlay{display:block!important;visibility:visible!important;opacity:1!important}
+
+
+/* Feature restoration: keep every native signature action, panel and identity element.
+   Compact the panel rather than hiding controls to make room. */
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host{
+ --sig-panel:#102b20;--sig-panel-edge:#8eae70;--sig-card:#173a2b;
+ --sig-ink:#f2f6e8;--sig-muted:#c7d8b7;--sig-accent:#d5f28d;
+ --sig-primary:#c9ed78;--sig-primary-ink:#172516;--sig-label-bg:#214632;
+ --sig-caption:#10271c;--sig-caption-ink:#f7ffe9;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.ws-signature-heading{
+ display:flex!important;margin:10px 0 7px!important;color:var(--sig-ink)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(62px,auto)!important;gap:8px!important;
+ width:100%!important;max-width:560px!important;margin:0!important;padding:9px!important;
+ background:linear-gradient(145deg,#102b20ed,#183c2beF)!important;
+ border:1px solid #a8c98788!important;border-radius:17px!important;
+ box-shadow:0 12px 32px #020a0870,inset 0 1px #e8ffd21a!important;
+ overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>*{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ min-height:62px!important;height:auto!important;margin:0!important;
+ box-sizing:border-box!important;flex:initial!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>a.button.primary{
+ min-height:62px!important;padding:9px 12px!important;
+ background:linear-gradient(135deg,#d8f49b,#b4d96b)!important;
+ color:#172516!important;border:1px solid #eaffc3!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host .ws-signature-dossier{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ width:min(100%,560px)!important;max-width:560px!important;
+ margin:8px 0 0!important;padding:9px 12px!important;
+ background:#173a2b!important;color:#f2f6e8!important;
+ border:1px solid #8eae70!important;border-radius:13px!important;
+ box-shadow:0 8px 22px #020a0855!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host .location.ws-signature-availability{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ margin-top:8px!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host .ws-signature-actions>*:focus-visible{
+ outline:3px solid #e2ff9b!important;outline-offset:3px!important;
+}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions{max-width:none!important}
+}
+@media(max-width:560px){
+ body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions{grid-template-columns:1fr!important}
+}
