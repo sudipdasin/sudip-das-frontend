@@ -44,8 +44,8 @@
   s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owl=el('g',{class:'forest-owl',transform:'translate(1345 389) scale(.62)'});
-  addPath(owl,'M-34 29Q-43 -9 -29 -43L-12 -31Q0 -40 12 -31L29 -43Q43 -9 34 29Q25 57 0 61Q-25 57 -34 29Z','owl-face');
+  const owl=el('g',{class:'forest-owl',transform:'translate(1345 389) scale(1.02)'});
+  addPath(owl,'M-39 31Q-50 -12 -31 -49L-13 -34Q0 -45 13 -34L31 -49Q50 -12 39 31Q28 63 0 68Q-28 63 -39 31Z','owl-face');
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
   for(let j=0;j<5;j++)addPath(owl,`M${-22+j*11} 30q5 9 10 0`,'owl-feather');
@@ -70,7 +70,7 @@
   const birdLayout=[[-70,150,.92],[-360,245,.82],[-650,105,.76]];
   birdLayout.forEach(([x,y,k],i)=>{
    const bird=el('g',{class:'forest-bird bird-'+i,transform:`translate(${x} ${y}) scale(${k})`,'data-flight-index':i});
-   addPath(bird,'M-19 1Q-9 -14 0 -2Q9 -14 19 1Q9 -5 0 6Q-9 -5 -19 1Z','bird-wing');
+   addPath(bird,'M-32 2Q-17 -24 0 -5Q17 -24 32 2Q17 -9 0 10Q-17 -9 -32 2Z','bird-wing');
    s.append(bird);
   });
   // Ambient pollen and firefly points are placed across the entire hero.
@@ -88,7 +88,7 @@
  function stopMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;lastTime=0}
  function chooseWaypoint(node,now){
   node.fromX=node.x;node.fromY=node.y;node.toX=random(4,96);node.toY=random(12,88);
-  node.start=now;node.duration=random(11000,18000);
+  node.start=now;node.duration=random(15000,23000);
  }
  function animateMotion(now){
   if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'||reduced()){stopMotion();return}
@@ -121,6 +121,9 @@
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
   if(!active){delete hero.dataset.forestMotion;return}
   scene();
+  // Keep the signature/dossier label truthful when this visitor-selected theme is active.
+  const relabel=()=>{const root=hero.querySelector('.ws29-hero-dossier')||hero;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(/Neon Studio/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/Neon Studio/gi,'Enchanted Forest');}};
+  relabel();
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
@@ -135,7 +138,7 @@
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
   const svg=hero.querySelector('.forest-scene-v4');
   if(svg)svg.querySelectorAll('.forest-bird').forEach((node,i)=>{
-   const scales=[.92,.82,.76],ys=[145,255,95],durations=[19000,24000,21500];
+   const scales=[1.65,1.5,1.4],ys=[145,255,95],durations=[26000,30000,28000];
    birdNodes.push({node,scale:scales[i]||.8,baseY:ys[i]||180,duration:durations[i]||21000,progress:i*.29,phase:i*2.1});
   });
   startMotion();
