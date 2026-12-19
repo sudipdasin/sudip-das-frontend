@@ -1,4 +1,4 @@
-/* Enchanted Forest v5.8 — stable owl perch, roaming fireflies and canvas-crossing birds. */
+/* Enchanted Forest v6.2 — owl anchored in shared woodland SVG coordinates. */
 (()=>{'use strict';
  const body=document.body,picker=document.getElementById('theme-select'),hero=document.querySelector('main>.hero'),art=document.querySelector('main>.hero .hero-art');
  if(!body||!picker||!hero||!art)return;
@@ -44,7 +44,7 @@
   s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owl=el('g',{class:'forest-owl',transform:'translate(1345 389) scale(1.02)'});
+  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 389) scale(.78)'});
   addPath(owl,'M-39 31Q-50 -12 -31 -49L-13 -34Q0 -45 13 -34L31 -49Q50 -12 39 31Q28 63 0 68Q-28 63 -39 31Z','owl-face');
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
@@ -75,12 +75,10 @@
   });
   // Ambient pollen and firefly points are placed across the entire hero.
   for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
-  // Keep the woodland in its background layer; render the owl in a separate foreground SVG
-  // so the portrait/artwork stacking context cannot cover the hollow.
+  // Render the owl inside the exact same SVG coordinate system as its hollow.
+  // This prevents independent viewport scaling from separating the creature from the tree.
+  s.append(owl);
   hero.prepend(s);
-  const owlLayer=el('svg',{class:'forest-owl-overlay',viewBox:'0 0 1440 700',preserveAspectRatio:'none','aria-hidden':'true'});
-  owlLayer.append(owl);
-  hero.append(owlLayer);
  }
  let motionFrame=0,fireflyNodes=[],birdNodes=[],lastTime=0,labelObserver=null;
  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +115,7 @@
  function sync(event){
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
   stopMotion();fireflyNodes=[];birdNodes=[];
-  hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
+  hero.querySelectorAll('.forest-scene,.forest-firefly').forEach(n=>n.remove());
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
   if(!active){labelObserver?.disconnect();labelObserver=null;delete hero.dataset.forestMotion;return}
   scene();
