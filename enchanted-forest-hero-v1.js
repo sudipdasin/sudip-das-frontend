@@ -11,6 +11,7 @@
   const grad=(id,x1,y1,x2,y2,stops)=>{const g=node('linearGradient',{id,x1,y1,x2,y2});stops.forEach(s=>g.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(g)};
   grad('forest-ground','0','0','0','1',[['0','#315b37','0'],['.5','#102b1b','.55'],['1','#06130c','1']]);
   grad('bark','0','0','1','0',[['0','#06160f','1'],['.32','#234a31','1'],['.48','#385a37','1'],['.7','#173a27','1'],['1','#06160f','1']]);
+  grad('owl-plumage','0','0','1','1',[['0','#496343','1'],['.42','#263f2b','1'],['1','#10251a','1']]);
   grad('moonbeam','0','0','0','1',[['0','#f4ffd9','.48'],['.45','#d7f3bb','.13'],['1','#b8e8b0','0']]);
   const halo=node('radialGradient',{id:'moon-halo'});[['0','#f6ffd9','.65'],['.28','#d7f0c2','.25'],['1','#c9edbd','0']].forEach(s=>halo.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(halo);
   const mist=node('linearGradient',{id:'mist',x1:'0',y1:'0',x2:'1',y2:'0'});[['0','#b8d9a2','0'],['.35','#d8edc1','.2'],['.65','#b8d9a2','.15'],['1','#b8d9a2','0']].forEach(s=>mist.append(node('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]})));defs.append(mist);
@@ -33,13 +34,55 @@
   path(svg,'M0 680C100 610 190 642 270 700C350 630 450 640 520 700C620 632 700 642 770 700C860 620 950 642 1020 700C1100 632 1150 655 1200 680V820H0Z','forest-front');
   [[410,460,1100,115],[535,555,1250,92],[645,615,980,76]].forEach(([x,y,rx,ry])=>svg.append(node('ellipse',{cx:x,cy:y,rx,ry,class:'mist'})));
   [[170,380],[1020,395],[270,540],[920,520],[480,310],[740,330],[600,480]].forEach(([cx,cy])=>svg.append(node('circle',{cx,cy,r:2.2,class:'glow'})));
-  path(svg,'M175 212C140 180 113 182 98 207C81 235 100 267 128 276C149 283 170 266 180 246Z','owl-silhouette');
-  path(svg,'M1025 212C1060 180 1087 182 1102 207C1119 235 1100 267 1072 276C1051 283 1030 266 1020 246Z','owl-silhouette');
-  svg.append(node('path',{d:'M104 211L113 165L143 198L170 166L178 216Z',class:'owl-silhouette'}),node('path',{d:'M1022 216L1030 166L1057 198L1087 165L1096 211Z',class:'owl-silhouette'}));
-  [[132,230],[157,230],[1043,230],[1068,230]].forEach(([cx,cy])=>{svg.append(node('circle',{cx,cy,r:13,class:'owl-eye-socket'}),node('circle',{cx,cy,r:7,class:'owl-eye'}),node('circle',{cx:cx+1,cy:cy-1,r:2.4,class:'owl-eye-core'}))});
-  path(svg,'M142 246L151 258L160 246Z','owl-silhouette');path(svg,'M1053 246L1062 258L1071 246Z','owl-silhouette');
-  path(svg,'M60 278C125 298 178 297 228 275','owl-perch');path(svg,'M972 275C1022 297 1075 298 1140 278','owl-perch');
-  ['M121 260Q132 278 143 260','M151 260Q162 278 173 260','M1032 260Q1043 278 1054 260','M1062 260Q1073 278 1084 260'].forEach(d=>path(svg,d,'owl-feather'));
+
+  // Individually illustrated owl sentinels: layered plumage, facial discs, ear tufts and talons.
+  const drawOwl=(x,y,scale,mirror=false)=>{
+   const g=node('g',{class:'woodland-owl',transform:`translate(${x} ${y}) scale(${mirror?-scale:scale} ${scale})`});
+   g.append(node('ellipse',{cx:0,cy:76,rx:58,ry:8,fill:'#020a06','fill-opacity':'.48'}));
+   g.append(node('path',{d:'M-43 23C-58 -5 -53 -43 -31 -61L-39 -91L-9 -73C-3 -76 5 -76 11 -73L40 -91L32 -59C55 -38 57 -4 42 24C34 52 20 69 0 76C-20 69 -34 51 -43 23Z',class:'owl-body'}));
+   g.append(node('path',{d:'M-39 5C-59 5 -68 26 -59 49C-50 67 -32 68 -19 51L-22 18Z',class:'owl-wing'}));
+   g.append(node('path',{d:'M39 5C59 5 68 26 59 49C50 67 32 68 19 51L22 18Z',class:'owl-wing'}));
+   // Fine scalloped feather layers across breast and wings.
+   for(let row=0;row<5;row++){
+    const yy=8+row*11, span=30-row*4;
+    for(let col=-2;col<=2;col++){
+     const xx=col*13, y2=yy+Math.abs(col)*2;
+     g.append(node('path',{d:`M${xx-5} ${y2}q5 8 10 0`,class:'owl-feather-line'}));
+    }
+   }
+   for(let side of [-1,1]){
+    for(let i=0;i<4;i++){
+     const yy=19+i*9, xx=side*(43+i*2);
+     g.append(node('path',{d:`M${side*29} ${yy-5}q${side*18} 8 ${side*21} 19`,class:'owl-feather-line'}));
+    }
+    for(let i=0;i<5;i++){
+     g.append(node('ellipse',{cx:side*(27+i*2),cy:26+i*7,rx:2.1,ry:3.3,class:'owl-spot'}));
+    }
+   }
+   g.append(node('path',{d:'M-34 -25C-28 -54 -9 -62 0 -60C9 -62 28 -54 34 -25C29 -6 15 3 0 4C-15 3 -29 -6 -34 -25Z',class:'owl-face'}));
+   for(const side of [-1,1]){
+    const cx=side*16;
+    g.append(node('circle',{cx,cy:-27,r:15,class:'owl-disc'}));
+    g.append(node('circle',{cx,cy:-27,r:9.4,class:'owl-iris'}));
+    g.append(node('ellipse',{cx,cy:-27,rx:3.2,ry:7.1,class:'owl-pupil'}));
+    g.append(node('circle',{cx:cx-2.5,cy:-31,r:2.2,fill:'#fff7d5','fill-opacity':'.9'}));
+    // Short feather rays around each facial disc.
+    for(let i=0;i<9;i++){
+     const a=(-2.55+i*.32), x1=cx+Math.cos(a)*15, y1=-27+Math.sin(a)*15, x2=cx+Math.cos(a)*19, y2=-27+Math.sin(a)*19;
+     g.append(node('path',{d:`M${x1} ${y1}L${x2} ${y2}`,class:'owl-feather-line'}));
+    }
+   }
+   g.append(node('path',{d:'M-5 -10L0 1L5 -10L0 -6Z',class:'owl-beak'}));
+   g.append(node('path',{d:'M-20 67q-3 9 -10 13m10 -13q2 8 8 12M20 67q3 9 10 13m-10 -13q-2 8 -8 12',class:'owl-talon'}));
+   // Ear tufts and crown markings.
+   g.append(node('path',{d:'M-31 -54L-39 -88L-13 -65M31 -54L39 -88L13 -65',class:'owl-wing'}));
+   g.append(node('path',{d:'M-20 -58q20 -12 40 0M-13 -51q13 -7 26 0',class:'owl-feather-line'}));
+   svg.append(g);
+  };
+  drawOwl(150,205,.86,false);
+  drawOwl(1050,205,.86,true);
+  path(svg,'M66 278C120 296 180 296 230 275','owl-perch');
+  path(svg,'M970 275C1020 296 1080 296 1134 278','owl-perch');
   main.prepend(svg);
  };
  const clear=()=>{art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());main.querySelectorAll(':scope>.forest-full-hero').forEach(n=>n.remove());hero.querySelectorAll('.hero-theme-stamp').forEach(n=>n.remove())};
