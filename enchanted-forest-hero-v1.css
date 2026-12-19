@@ -504,3 +504,19 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .woodland-owl{op
  body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:auto!important;min-height:0!important;max-height:none!important}
  body.ws-parity[data-theme="enchanted-forest"] .ws-signature-actions{margin-top:12px!important}
 }
+
+
+/* v6.2 — override the shared signature-panel component at its actual specificity. */
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.ws-signature-heading{display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions{
+ display:flex!important;grid-template-columns:none!important;grid-auto-rows:auto!important;
+ width:auto!important;max-width:none!important;margin:10px 0 0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ gap:10px!important;overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>:not(a.button){display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>a.button{
+ display:inline-flex!important;width:auto!important;min-width:142px!important;min-height:42px!important;
+ padding:10px 14px!important;justify-content:center!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .woodland-owl{opacity:1!important}
