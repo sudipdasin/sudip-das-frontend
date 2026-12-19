@@ -337,3 +337,30 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>#about{padding-top:20px!i
  body.ws-parity[data-theme="enchanted-forest"] .hero-art{height:100%!important}
 }
 @media(prefers-reduced-motion:reduce){body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-iris{animation:none!important}}
+
+
+/* v5.2 — hard-fit the complete hero and render owl overlay independently. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{
+ height:500px!important;min-height:500px!important;max-height:500px!important;
+ padding:18px 0 8px!important;overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero .hero-art{
+ height:420px!important;min-height:420px!important;align-self:center!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-owl-overlay{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;z-index:10!important;overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-body{fill:#2b482d!important;stroke:#c5dba0!important;stroke-width:2.5!important;stroke-opacity:1!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-wing{fill:#3b5835!important;stroke:#d4e5a8!important;stroke-width:1.8!important;stroke-opacity:.95!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-feather-line{stroke:#e3edbd!important;stroke-opacity:.82!important;stroke-width:1.35!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-face{fill:#d9dfad!important;stroke:#f4f2ca!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-disc{fill:#9caa72!important;stroke:#f1efc0!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-iris{fill:#ffe08a!important;filter:drop-shadow(0 0 5px #ffcf58) drop-shadow(0 0 14px #ffe18a)!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-pupil{fill:#142018!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-beak{fill:#e5ad50!important;stroke:#fff0ad!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-owl-overlay .owl-talon{stroke:#e0b66c!important}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:auto!important;min-height:0!important;max-height:none!important}
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero .hero-art{height:290px!important;min-height:290px!important}
+}
