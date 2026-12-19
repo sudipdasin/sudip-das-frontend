@@ -1,4 +1,4 @@
-/* Enchanted Forest cinematic scene v4 — layered depth, clear focal separation, ambient motion. */
+/* Enchanted Forest cinematic scene v5 — shared atmosphere state and readable wildlife. */
 (()=>{'use strict';
  const body=document.body,picker=document.getElementById('theme-select'),hero=document.querySelector('main>.hero'),art=document.querySelector('main>.hero .hero-art');
  if(!body||!picker||!hero||!art)return;
@@ -40,9 +40,9 @@
   for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
   for(let i=0;i<12;i++){const x=45+i*118;addPath(s,`M${x} 0C${x-45} 75 ${x+35} 100 ${x-10} 180`,'hanging-vine')}
   // A large old-tree hollow: only the owl's face and blinking eyes emerge from the darkness.
-  s.append(el('ellipse',{cx:105,cy:380,rx:48,ry:61,class:'owl-hollow-shadow'}));
-  s.append(el('ellipse',{cx:105,cy:377,rx:39,ry:51,class:'owl-hollow'}));
-  const owl=el('g',{class:'forest-owl',transform:'translate(105 376)'});
+  s.append(el('ellipse',{cx:1285,cy:385,rx:54,ry:65,class:'owl-hollow-shadow'}));
+  s.append(el('ellipse',{cx:1285,cy:382,rx:44,ry:54,class:'owl-hollow'}));
+  const owl=el('g',{class:'forest-owl',transform:'translate(1285 381)'});
   addPath(owl,'M-34 29Q-43 -9 -29 -43L-12 -31Q0 -40 12 -31L29 -43Q43 -9 34 29Q25 57 0 61Q-25 57 -34 29Z','owl-face');
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
@@ -52,6 +52,9 @@
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
   for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
   for(let i=0;i<18;i++){const x=35+i*79,y=575+(i%4)*19;s.append(el('ellipse',{cx:x,cy:y,rx:12,ry:5,transform:`rotate(${i*19} ${x} ${y})`,class:'ground-leaf'}))}
+  // Dense grass blades and layered shrubs add a natural foreground edge.
+  for(let i=0;i<105;i++){const x=(i*43)%1440,y=625+(i%5)*13,h=18+(i*17%43),lean=(i%2?1:-1)*(5+i%11);addPath(s,`M${x} ${y+48}Q${x+lean} ${y+20} ${x+lean*1.7} ${y-h}`,'grass-blade')}
+  [[55,620,1.1],[285,650,.8],[470,625,.72],[930,640,.9],[1120,630,.8],[1380,615,1.1]].forEach(([x,y,k])=>{const bush=el('g',{class:'forest-shrub',transform:`translate(${x} ${y}) scale(${k})`});for(let n=0;n<11;n++){const a=n*Math.PI*2/11;const cx=Math.cos(a)*24,cy=Math.sin(a)*13;bush.append(el('ellipse',{cx,cy,rx:24,ry:14,transform:`rotate(${n*29} ${cx} ${cy})`,class:'shrub-leaf'}))}s.append(bush)});
   // Fly agaric clusters: ivory stems, vivid red caps and natural white flecks.
   [[100,610,1],[1320,605,.82],[1250,635,.62],[190,640,.72],[1390,650,.48]].forEach(([x,y,k])=>{
    s.append(el('path',{d:`M${x-9*k} ${y-2*k}Q${x-10*k} ${y+17*k} ${x-5*k} ${y+23*k}L${x+7*k} ${y+23*k}Q${x+12*k} ${y+14*k} ${x+9*k} ${y-2*k}Z`,class:'mushroom-stem'}));
@@ -61,9 +64,9 @@
   // Soft drifting mist bands are animated independently from the tree silhouettes.
   for(let i=0;i<3;i++)s.append(el('ellipse',{cx:420+i*330,cy:505+i*22,rx:260,ry:30,fill:'url(#ef-mist)',filter:'url(#ef-soft-glow)',class:'forest-mist mist-'+i}));
   // Small distant black birds glide in loose flocks across the open sky.
-  for(let i=0;i<7;i++){
-   const bird=el('g',{class:'forest-bird bird-'+i,transform:`translate(${510+i*47} ${185+(i%3)*29}) scale(${.62+(i%3)*.12})`});
-   addPath(bird,'M-15 0Q-7 -10 0 -1Q7 -10 15 0Q7 -5 0 4Q-7 -5 -15 0Z','bird-wing');
+  for(let i=0;i<9;i++){
+   const bird=el('g',{class:'forest-bird bird-'+i,style:`--bird-index:${i}`,transform:`translate(${790+i*43} ${105+(i%4)*34}) scale(${.95+(i%3)*.16})`});
+   addPath(bird,'M-19 1Q-9 -14 0 -2Q9 -14 19 1Q9 -5 0 6Q-9 -5 -19 1Z','bird-wing');
    s.append(bird);
   }
   // Ambient pollen and firefly points are placed across the entire hero.
@@ -72,10 +75,12 @@
  }
  function sync(){const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());if(!active)return;scene();
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
-  const cinematic=body.dataset.motion==='cinematic'||body.classList.contains('motion-cinematic');
-  const count=cinematic?32:15;
+  const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
+  const tier=atmosphere.effective||body.dataset.atmosphereTier||'balanced';
+  const cinematic=tier==='cinematic';
+  const count=cinematic?32:tier==='eco'?10:18;
   for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
   hero.dataset.forestMotion=cinematic?'cinematic':'auto';
  }
- picker.addEventListener('change',sync);new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme']});sync();window.addEventListener('pageshow',sync);
+ picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',sync);new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
