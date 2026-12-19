@@ -486,3 +486,21 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .owl-spot{fill:#
  body.ws-parity[data-theme="enchanted-forest"] .hero-art{height:330px!important;min-height:330px!important}
 }
 @media(prefers-reduced-motion:reduce){body.ws-parity[data-theme="enchanted-forest"] .ticker-in{animation:none!important}}
+
+
+/* v6.1 — keep the hero clean: core copy, two primary actions, portrait and marquee. */
+body.ws-parity[data-theme="enchanted-forest"] .ws-signature-heading{display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .ws-signature-actions{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;padding:0!important;margin:14px 0 0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .ws-signature-actions>:not(a.button){display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .ws-signature-actions>a.button{display:inline-flex!important;min-width:140px!important;justify-content:center!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-text .location{display:flex!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.forest-full-hero{height:700px!important;min-height:700px!important;max-height:700px!important;opacity:.68!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:clamp(390px,45vh,430px)!important;min-height:390px!important;max-height:430px!important;padding-top:22px!important;padding-bottom:8px!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art{height:350px!important;min-height:350px!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(210px,17vw,245px)!important}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.ticker{height:50px!important;min-height:50px!important}
+body.ws-parity[data-theme="enchanted-forest"] .forest-full-hero .woodland-owl{opacity:.98}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.wrap.hero{height:auto!important;min-height:0!important;max-height:none!important}
+ body.ws-parity[data-theme="enchanted-forest"] .ws-signature-actions{margin-top:12px!important}
+}
