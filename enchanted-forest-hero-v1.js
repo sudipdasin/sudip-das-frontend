@@ -8,7 +8,7 @@
  const el=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
  const path=(parent,d,attrs={})=>parent.append(el('path',{d,...attrs}));
  const buildScene=()=>{
-  const svg=el('svg',{class:'forest-scene',viewBox:'0 0 640 700',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
+  const svg=el('svg',{class:'forest-scene',viewBox:'0 0 640 700',preserveAspectRatio:'none','aria-hidden':'true'});
   const defs=el('defs');
   const ground=el('linearGradient',{id:'forest-ground-v3',x1:'0',y1:'0',x2:'0',y2:'1'});ground.append(el('stop',{offset:'0','stop-color':'#315d3c','stop-opacity':'.08'}),el('stop',{offset:'1','stop-color':'#06140d','stop-opacity':'.98'}));
   const moonGlow=el('radialGradient',{id:'forest-moon-glow-v3'});moonGlow.append(el('stop',{offset:'0','stop-color':'#f2ffd2','stop-opacity':'.42'}),el('stop',{offset:'1','stop-color':'#c9e8a0','stop-opacity':'0'}));
