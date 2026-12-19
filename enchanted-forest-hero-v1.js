@@ -1,4 +1,4 @@
-/* Enchanted Forest cinematic scene v5 — shared atmosphere state and readable wildlife. */
+/* Enchanted Forest cinematic scene v5.7 — free-roaming fireflies and in-scene owl placement. */
 (()=>{'use strict';
  const body=document.body,picker=document.getElementById('theme-select'),hero=document.querySelector('main>.hero'),art=document.querySelector('main>.hero .hero-art');
  if(!body||!picker||!hero||!art)return;
@@ -49,10 +49,8 @@
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
   for(let j=0;j<5;j++)addPath(owl,`M${-22+j*11} 30q5 9 10 0`,'owl-feather');
-  // Render the owl in a dedicated overlay so the portrait artwork cannot cover it.
-  const owlLayer=el('svg',{class:'forest-owl-overlay',viewBox:'0 0 1440 700',preserveAspectRatio:'none','aria-hidden':'true'});
-  owlLayer.append(owl);
-  hero.append(owlLayer);
+  // The owl is appended to the same SVG after the woodland layers are built.
+  // This guarantees exact coordinate alignment with the hollow at every viewport size.
   // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
   for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
@@ -77,7 +75,31 @@
   });
   // Ambient pollen and firefly points are placed across the entire hero.
   for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
+  // Paint the owl last: it sits visibly within the hollow, above the bark rim.
+  s.append(owl);
   hero.prepend(s);
+ }
+ let wanderFrame=0,wanderNodes=[];
+ function stopWander(){
+  if(wanderFrame)cancelAnimationFrame(wanderFrame);
+  wanderFrame=0;wanderNodes=[];
+ }
+ function startWander(){
+  stopWander();
+  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||hero.dataset.forestMotion==='off')return;
+  const seed=(n)=>{const x=50+Math.random()*46,y=18+Math.random()*66;return{x,y,duration:5200+Math.random()*6800,start:performance.now(),fromX:n.x,fromY:n.y,toX:x,toY:y}};
+  wanderNodes.forEach(n=>{n.motion=seed(n)});
+  const tick=(now)=>{
+   if(!hero.isConnected||hero.dataset.forestMotion==='off'||body.dataset.theme!=='enchanted-forest'){stopWander();return}
+   for(const n of wanderNodes){
+    let m=n.motion,p=Math.min(1,(now-m.start)/m.duration),e=p*p*(3-2*p);
+    n.x=m.fromX+(m.toX-m.fromX)*e;n.y=m.fromY+(m.toY-m.fromY)*e;
+    n.node.style.left=n.x+'%';n.node.style.top=n.y+'%';
+    if(p>=1)n.motion=seed(n);
+   }
+   wanderFrame=requestAnimationFrame(tick);
+  };
+  if(wanderNodes.length)wanderFrame=requestAnimationFrame(tick);
  }
  function sync(event){const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());if(!active){delete hero.dataset.forestMotion;return}scene();
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
@@ -86,8 +108,13 @@
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
   const count=cinematic?10:tier==='eco'?4:7;
-  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.91)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
+  for(let i=0;i<count;i++){
+   const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');
+   const x=50+(i*17%45),y=20+(i*29%62);n.style.left=x+'%';n.style.top=y+'%';
+   n.style.animationDelay=(-i*.73)+'s';hero.append(n);wanderNodes.push({node:n,x,y,motion:null});
+  }
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
+  startWander();
  }
  picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',event=>requestAnimationFrame(()=>sync(event)));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
