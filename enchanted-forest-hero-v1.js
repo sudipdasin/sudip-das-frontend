@@ -11,7 +11,7 @@
   const defs=svgNode('defs',{});
   const grad=svgNode('linearGradient',{id:'forest-ground',x1:'0',y1:'0',x2:'0',y2:'1'});
   grad.append(svgNode('stop',{offset:'0','stop-color':'#244d32','stop-opacity':'.0'}),svgNode('stop',{offset:'1','stop-color':'#07170f','stop-opacity':'.92'}));
-  defs.append(grad);svg.append(defs);
+  const filter=svgNode('filter',{id:'owl-glow',x:'-100%',y:'-100%',width:'300%',height:'300%'});filter.append(svgNode('feGaussianBlur',{stdDeviation:'3',result:'blur'}));const merge=svgNode('feMerge',{});merge.append(svgNode('feMergeNode',{in:'blur'}),svgNode('feMergeNode',{in:'SourceGraphic'}));filter.append(merge);defs.append(grad,filter);svg.append(defs);
   const canopy=[
    'M0 0H640V95C595 67 585 112 552 91C515 69 494 116 459 91C424 63 402 112 368 89C332 63 300 105 269 82C235 56 203 103 171 78C134 48 109 91 77 67C47 43 23 69 0 54Z',
    'M0 0C40 18 30 60 71 65C104 69 112 103 92 129C67 155 31 139 0 164Z',
@@ -50,6 +50,18 @@
   svg.append(ground);
   const glows=[[98,270],[545,294],[145,438],[493,454],[315,170],[390,360],[245,565],[565,540]];
   glows.forEach(([cx,cy],i)=>svg.append(svgNode('circle',{cx,cy,r:i%3===0?2.6:1.8,class:'glow'})));
+  /* A single storybook owl, perched in the upper bough — drawn as native vector shapes. */
+  const owl=svgNode('g',{class:'forest-owl',transform:'translate(320 132)'});
+  owl.append(svgNode('path',{d:'M-38 22Q-50 -4 -36 -30L-17 -17Q0 -29 17 -17L36 -30Q50 -4 38 22Q27 44 0 45Q-27 44 -38 22Z',fill:'#314b32',stroke:'#c6dc9a','stroke-width':'2.2'}));
+  owl.append(svgNode('path',{d:'M-34 7Q-24 -20 -10 -7Q-2 4 -12 19Q-25 26 -34 7ZM34 7Q24 -20 10 -7Q2 4 12 19Q25 26 34 7Z',fill:'#9eaf79',stroke:'#e5edbd','stroke-width':'2'}));
+  owl.append(svgNode('path',{d:'M-26 1Q-19 -12 -10 -3Q-4 5 -13 14Q-23 17 -26 1ZM26 1Q19 -12 10 -3Q4 5 13 14Q23 17 26 1Z',fill:'#f0e9bd'}));
+  owl.append(svgNode('circle',{cx:-17,cy:2,r:5.8,fill:'#ffd66e',filter:'url(#owl-glow)'}),svgNode('circle',{cx:17,cy:2,r:5.8,fill:'#ffd66e',filter:'url(#owl-glow)'}));
+  owl.append(svgNode('ellipse',{cx:-17,cy:2,rx:1.8,ry:4.8,fill:'#17251a'}),svgNode('ellipse',{cx:17,cy:2,rx:1.8,ry:4.8,fill:'#17251a'}));
+  owl.append(svgNode('path',{d:'M-5 13L0 22L5 13Z',fill:'#e6b45e',stroke:'#fff0b0','stroke-width':'1'}));
+  owl.append(svgNode('path',{d:'M-30 27Q-18 17 -8 27M-25 34Q-14 26 -5 34M30 27Q18 17 8 27M25 34Q14 26 5 34',fill:'none',stroke:'#d9e6ae','stroke-width':'1.5','stroke-linecap':'round'}));
+  owl.append(svgNode('path',{d:'M-18 43L-23 51M-8 44L-10 52M18 43L23 51M8 44L10 52',fill:'none',stroke:'#d6ad61','stroke-width':'2.4','stroke-linecap':'round'}));
+  svg.append(owl);
+
   art.prepend(svg);
  };
  const sync=()=>{
