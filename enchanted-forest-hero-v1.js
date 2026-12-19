@@ -36,7 +36,7 @@
   [[170,380],[1020,395],[270,540],[920,520],[480,310],[740,330],[600,480]].forEach(([cx,cy])=>svg.append(node('circle',{cx,cy,r:2.2,class:'glow'})));
 
   // Individually illustrated owl sentinels: layered plumage, facial discs, ear tufts and talons.
-  const owlOverlay=node('svg',{class:'forest-owl-overlay',viewBox:'0 0 500 380',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
+  const owlOverlay=node('svg',{class:'forest-owl-overlay',viewBox:'0 0 500 380',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true',width:'100%',height:'100%'});\n  owlOverlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;z-index:12;pointer-events:none;';
   const drawOwl=(x,y,scale,mirror=false)=>{
    const g=node('g',{class:'woodland-owl',transform:`translate(${x} ${y}) scale(${scale} ${scale})`});
    g.append(node('ellipse',{cx:0,cy:76,rx:58,ry:8,fill:'#020a06','fill-opacity':'.48'}));
@@ -82,7 +82,7 @@
   };
   drawOwl(64,112,.58,false);
   drawOwl(436,112,.58,false);
-  art.append(owlOverlay);
+  art.append(owlOverlay);\n  owlOverlay.querySelectorAll('.owl-iris').forEach((eye,i)=>{eye.style.filter='drop-shadow(0 0 5px #ffd45b) drop-shadow(0 0 13px #ffd45b)';eye.style.transformBox='fill-box';eye.style.transformOrigin='center';eye.style.animation='owl-watch 7s ease-in-out infinite';eye.style.animationDelay=(i%2?'-.8s':'0s');});
   path(svg,'M66 278C120 296 180 296 230 275','owl-perch');
   path(svg,'M970 275C1020 296 1080 296 1134 278','owl-perch');
   main.prepend(svg);
