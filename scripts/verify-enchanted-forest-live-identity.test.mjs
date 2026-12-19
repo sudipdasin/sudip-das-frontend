@@ -5,6 +5,8 @@ import {runInNewContext, Script} from 'node:vm';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const html=await read('index.html'),consistency=await read('webstudio-live-theme-consistency-v1.css');
 const forestJs=await read('personal-enchanted-forest-live-v1.js');
+const forestHeroJs=await read('enchanted-forest-hero-v1.js');
+const forestHeroCss=await read('enchanted-forest-hero-v1.css');
 const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
@@ -93,4 +95,21 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
  assert.ok(svg.startsWith('<svg'));assert.doesNotMatch(html,/personal-native-live-world-v1\.js|personal-native-live-effects-v1\.js/);
  for(const marker of ['id="projects"','id="experience"','id="private-details"','personal-quick-hub-v2.js','profile-live-content-v2.js','github-hero-explorer-v324.js','project-explorer-unified-v1.js'])assert.ok(html.includes(marker),'missing '+marker);
  assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
+});
+
+test('Enchanted Forest owl is anchored inside the same SVG coordinate system as its tree hollow',()=>{
+ assert.match(forestHeroJs,/class:'forest-owl-creature',transform:'translate\(1345 389\) scale\(\.78\)'/);
+ assert.match(forestHeroJs,/s\.append\(owl\);\s*hero\.prepend\(s\);/);
+ assert.doesNotMatch(forestHeroJs,/forest-owl-overlay|owlLayer/);
+ assert.match(forestHeroJs,/owl-hollow-shadow/);
+ assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
+ assert.doesNotMatch(forestHeroCss,/\.forest-owl-overlay\{/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=6\.2\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.2\.0/);
+});
+test('Enchanted Forest fireflies retain natural glow and reduced-motion support',()=>{
+ assert.match(forestHeroJs,/chooseWaypoint/);
+ assert.match(forestHeroJs,/prefers-reduced-motion/);
+ assert.match(forestHeroCss,/@keyframes ef-firefly-natural/);
+ assert.match(forestHeroCss,/@media\(prefers-reduced-motion:reduce\)/);
 });
