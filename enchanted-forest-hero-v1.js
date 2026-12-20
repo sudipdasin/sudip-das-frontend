@@ -150,9 +150,14 @@
   if(!existingScene)scene();
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
   // Keep the signature/dossier label truthful when this visitor-selected theme is active.
-  const relabel=()=>{const root=hero.querySelector('.ws29-hero-dossier')||hero;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(/Neon Studio/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/Neon Studio/gi,'Enchanted Forest');
-   node.nodeValue=node.nodeValue.replace(/Digital atelier\s*\/\s*01/gi,'Enchanted Forest');
-   node.nodeValue=node.nodeValue.replace(/Creative direction\s*[·•|—-]\s*Enchanted Forest\s*Digital atelier/gi,'');}};
+  const relabel=()=>{const root=hero.querySelector('.ws29-hero-dossier')||hero;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){const original=node.nodeValue;const next=original
+   .replace(/Neon Studio/gi,'Enchanted Forest')
+   .replace(/Digital atelier\s*\/\s*01/gi,'Enchanted Forest')
+   .replace(/Creative direction\s*[·•|—-]\s*Enchanted Forest\s*Digital atelier/gi,'');
+   // MutationObserver watches characterData; only write when the text really changed.
+   // Reassigning an identical string still queues another observer delivery and can freeze the page.
+   if(next!==original)node.nodeValue=next;
+  }};
   relabel();
   if(labelObserver)labelObserver.disconnect();
   labelObserver=new MutationObserver(relabel);labelObserver.observe(hero,{childList:true,subtree:true,characterData:true});
