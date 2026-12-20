@@ -144,7 +144,7 @@ test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',
  assert.match(forestHeroJs,/bird-wing-left/);
  assert.match(forestHeroJs,/owl-body/);
  assert.match(forestHeroJs,/owl-talons/);
- assert.ok(forestHeroJs.includes("translate(960 306) scale(.9)"),'owl must use its recessed shared-SVG position');
+ assert.ok(forestHeroJs.includes("translate(1345 394) scale(.68)"),'owl must use its recessed shared-SVG position');
  assert.ok(interactionCss.includes('carved oval portrait hollow')||interactionCss.includes('carved opening'),'portrait hollow treatment must be documented');
  assert.ok(interactionCss.includes('owl-ear-tufts'),'owl detail styles must exist');
  assert.ok(audio.includes('function cricket()'),'Enchanted Forest cricket synthesis must exist');
@@ -158,8 +158,8 @@ test('Enchanted Forest relabelling is idempotent and cannot self-trigger a chara
  assert.match(forestHeroJs,/labelObserver=new MutationObserver\(relabel\);labelObserver\.observe\(hero,\{childList:true,subtree:true,characterData:true\}\)/);
 });
 
-test('single elder tree contains a portrait-sized oval and a static recessed owl with eye-only blinking',()=>{
- assert.match(forestHeroJs,/const trees=\[/);
+test('restored forest tree composition keeps the original owl hollow and a static owl with eye-only blinking',()=>{
+ assert.match(forestHeroJs,/const trees=\[\s*\{x:25,flip:1,scale:1\.22\},\{x:205,flip:1,scale:\.72\},\{x:1375,flip:-1,scale:1\.3\},\{x:1210,flip:-1,scale:\.78\}\s*\]/);
  assert.match(forestHeroJs,/portrait-hollow-tree/);
  assert.match(forestHeroJs,/translate\(960 306\) scale\(\.9\)/);
  assert.match(forestHeroJs,/cx:1345,cy:392,rx:51,ry:63/);
