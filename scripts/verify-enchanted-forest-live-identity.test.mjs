@@ -100,10 +100,11 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest matches Professional portfolio 2: open woodland, portrait card and separate owl tree',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.4.0','enchanted-forest-hero-v1.css?v=5.4.0'])assert.ok(html.includes(token),'missing '+token);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.5.0','enchanted-forest-hero-v1.css?v=5.5.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
- for(const token of ['forest-scene-v4','const trees=[','class:\'owl-hollow\'','class:\'forest-owl\'','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
- for(const token of ['.forest-scene .branch{','.forest-scene .forest-owl','.hero-art .forest-leaf','.hero-art .forest-firefly'])assert.ok(forestHeroCss.includes(token),'missing '+token);
+ assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
+ for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
+ for(const token of ['.forest-scene .branch{','.forest-scene .forest-owl','.hero-art .forest-leaf','.hero-art .forest-firefly','.profile-hollow-shadow','.cute-owl-head','.cute-owl-blink','ef-cute-owl-blink'])assert.ok(forestHeroCss.includes(token),'missing '+token);
 });
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
  for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
