@@ -7,6 +7,7 @@ const html=await read('index.html'),consistency=await read('webstudio-live-theme
 const forestJs=await read('personal-enchanted-forest-live-v1.js');
 const forestHeroJs=await read('enchanted-forest-hero-v1.js');
 const forestHeroCss=await read('enchanted-forest-hero-v1.css');
+const interactionCss=await read('enchanted-forest-interaction-fixes-v1.css');
 const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
@@ -112,4 +113,13 @@ test('Enchanted Forest fireflies retain natural glow and reduced-motion support'
  assert.match(forestHeroJs,/prefers-reduced-motion/);
  assert.match(forestHeroCss,/@keyframes ef-firefly-natural/);
  assert.match(forestHeroCss,/@media\(prefers-reduced-motion:reduce\)/);
+});
+
+test('Enchanted Forest interaction refinements keep panels readable and responsive',()=>{
+ assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.0\.0/);
+ for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest" > .gh-hero-panel','project-explorer-controls','hollow-front-lip','owl-chest-feather'])assert.ok(interactionCss.includes(token),'missing '+token);
+ assert.match(interactionCss,/@media\(max-width:900px\)/);
+ assert.match(interactionCss,/@media\(max-width:560px\)/);
+ assert.match(forestHeroJs,/owl-chest-feather/);
+ assert.match(forestHeroJs,/hollow-front-lip/);
 });
