@@ -55,12 +55,25 @@
   const owlOpening='M-19 365C-19 350 -8 340 5 338C19 336 31 346 34 359C37 374 26 387 11 390C-4 393 -17 381 -19 365Z';
   owlTree.append(el('path',{d:owlHole,class:'cute-owl-hollow-shadow'}));
   owlTree.append(el('path',{d:owlOpening,class:'cute-owl-hollow'}));
-  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(7 372)'});
+  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(7 372) scale(.72)'});
   addPath(cuteOwl,'M-30 15Q-35 -4 -27 -25L-14 -17Q0 -27 14 -17L27 -25Q35 -4 30 15Q24 34 0 37Q-24 34 -30 15Z','cute-owl-face');
   for(const side of [-1,1]){
    cuteOwl.append(el('circle',{cx:side*12,cy:-3,r:9,class:'cute-owl-eye-glow'}),el('ellipse',{cx:side*12,cy:-3,rx:6.5,ry:7.5,class:'cute-owl-eye'}),el('ellipse',{cx:side*12,cy:-3,rx:2,ry:5.5,class:'cute-owl-pupil'}),el('ellipse',{cx:side*12,cy:-3,rx:7,ry:1,class:'cute-owl-blink'}));
   }
   addPath(cuteOwl,'M-5 8L0 15L5 8Z','cute-owl-beak');
+  // Fine feather layering and facial markings keep the tiny owl readable at its reduced scale.
+  addPath(cuteOwl,'M-25 -12Q-17 -24 -7 -20Q0 -25 7 -20Q18 -24 25 -12','cute-owl-brow');
+  addPath(cuteOwl,'M-21 13Q-13 25 -3 27M21 13Q13 25 3 27','cute-owl-cheek-feather');
+  addPath(cuteOwl,'M-12 19Q-8 24 -4 25M0 20Q3 25 6 25M12 19Q8 24 4 25','cute-owl-chest-feather');
+  for(let k=0;k<5;k++){
+   const x=-21+k*10,y=30+(k%2)*3;
+   cuteOwl.append(el('ellipse',{cx:x,cy:y,rx:1.15,ry:2.1,transform:`rotate(${(k-2)*9} ${x} ${y})`,class:'cute-owl-feather-mark'}));
+  }
+  for(const side of [-1,1]){
+   cuteOwl.append(el('path',{d:`M${side*19} -15q${side*5} -5 ${side*8} -10q${side*1} 9 ${side*-1} 14Z`,class:'cute-owl-ear-tuft'}));
+   cuteOwl.append(el('circle',{cx:side*15,cy:10,r:1.2,class:'cute-owl-freckle'}));
+  }
+
   owlTree.append(cuteOwl);
   addPath(owlTree,'M-30 351Q-20 326 7 324Q35 326 44 352','cute-owl-hollow-rim');
   s.append(owlTree);
