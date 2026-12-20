@@ -100,7 +100,7 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest owl is anchored inside the same SVG coordinate system as its tree hollow',()=>{
- assert.ok(forestHeroJs.includes("class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)'"));
+ assert.ok(forestHeroJs.includes("class:'forest-owl-creature',transform:'translate(960 306) scale(.9)'"));
  assert.match(forestHeroJs,/insertBefore\(owl,hollowRim\|\|null\)[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
  assert.match(forestHeroJs,/forest-owl-aperture/);
  assert.ok(forestHeroJs.includes("'clip-path':'url(#forest-owl-aperture)'"),'owl must be clipped to the tree hollow aperture');
