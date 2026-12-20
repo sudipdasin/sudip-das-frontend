@@ -53,7 +53,8 @@
   s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)'});
+  const owlClip=el('clipPath',{id:'forest-owl-aperture'});owlClip.append(el('ellipse',{cx:1345,cy:392,rx:51,ry:63}));defs.append(owlClip);
+  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)','clip-path':'url(#forest-owl-aperture)'});
   // Organic owl silhouette: shoulders and body disappear behind the hollow rim.
   addPath(owl,'M-48 65Q-57 34 -43 8Q-39 -12 -31 -39L-17 -28Q0 -42 17 -28L31 -39Q39 -12 43 8Q57 34 48 65Q30 83 0 84Q-30 83 -48 65Z','owl-body');
   addPath(owl,'M-31 -22Q-43 -45 -35 -58Q-18 -51 -13 -31M31 -22Q43 -45 35 -58Q18 -51 13 -31','owl-ear-tufts');
@@ -97,8 +98,9 @@
   for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
   // Render the owl inside the exact same SVG coordinate system as its hollow.
   // This prevents independent viewport scaling from separating the creature from the tree.
-  s.append(owl);
-  // A bark lip overlaps the owl's lower edge so it reads as emerging from the hollow.
+  const hollowRim=s.querySelector('.hollow-bark-rim');
+  s.insertBefore(owl,hollowRim||null);
+  // Foreground bark overlaps the clipped lower plumage so the owl is recessed in the trunk.
   addPath(s,'M1299 418Q1325 442 1353 438Q1377 434 1388 412','hollow-front-lip');
   hero.prepend(s);
  }
