@@ -117,7 +117,7 @@ test('Enchanted Forest fireflies retain natural glow and reduced-motion support'
 
 test('Enchanted Forest interaction refinements keep panels readable and responsive',()=>{
  assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.0\.0/);
- for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest" > .gh-hero-panel','project-explorer-controls','hollow-front-lip','owl-chest-feather'])assert.ok(interactionCss.includes(token),'missing '+token);
+ for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest"] > .gh-hero-panel','project-explorer-controls','hollow-front-lip','owl-chest-feather'])assert.ok(interactionCss.includes(token),'missing '+token);
  assert.match(interactionCss,/@media\(max-width:900px\)/);
  assert.match(interactionCss,/@media\(max-width:560px\)/);
  assert.match(forestHeroJs,/owl-chest-feather/);
