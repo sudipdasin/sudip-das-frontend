@@ -39,11 +39,11 @@
   // Broad central elder tree frames the existing portrait as a real hollow.
   // The compound path leaves an opening; the portrait element sits above it.
   const portraitTree=el('g',{class:'portrait-hollow-tree'});
-  portraitTree.append(el('path',{d:'M485 710C510 590 505 465 535 340C552 270 565 170 590 90Q720 45 850 90C875 170 888 270 905 340C935 465 930 590 955 710Z M615 505C600 455 600 335 620 270C642 210 680 190 720 190C760 190 798 210 820 270C840 335 840 455 825 505C795 545 645 545 615 505Z',class:'portrait-tree-bark','fill-rule':'evenodd'}));
-  addPath(portraitTree,'M590 95Q615 145 612 205M850 95Q825 145 828 205M530 355Q570 390 588 460M910 355Q870 390 852 460M548 560Q600 590 630 690M892 560Q840 590 810 690','portrait-tree-ridge');
-  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:169,ry:202,class:'portrait-hollow-shadow'}));
-  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:158,ry:190,class:'portrait-hollow-inner'}));
-  addPath(portraitTree,'M565 290Q590 170 720 158Q850 170 875 290','portrait-hollow-rim');
+  portraitTree.append(el('path',{d:'M310 710C345 570 350 430 390 300C420 210 440 115 475 55Q720 8 965 55C1000 115 1020 210 1050 300C1090 430 1095 570 1130 710Z M370 575C340 510 350 315 395 215C455 95 585 115 720 115C855 115 985 95 1045 215C1090 315 1100 510 1070 575C990 630 450 630 370 575Z',class:'portrait-tree-bark','fill-rule':'evenodd'}));
+  addPath(portraitTree,'M475 60Q510 125 500 210M965 60Q930 125 940 210M390 300Q440 360 455 470M1050 300Q1000 360 985 470M350 570Q430 625 480 700M1090 570Q1010 625 960 700','portrait-tree-ridge');
+  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:365,ry:242,class:'portrait-hollow-shadow'}));
+  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:350,ry:230,class:'portrait-hollow-inner'}));
+  addPath(portraitTree,'M360 285Q420 105 720 100Q1020 105 1080 285','portrait-hollow-rim');
   s.append(portraitTree);
   // Interlocking canopy, fine twigs, individual leaves and hanging vines.
   for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
