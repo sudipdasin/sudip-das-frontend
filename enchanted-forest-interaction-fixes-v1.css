@@ -324,37 +324,6 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core img{
 }
 
 
-/* v6.9 — single elder tree, true portrait-sized oval aperture, owl recessed in the same hollow. */
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
-  position:absolute!important;left:50%!important;top:50%!important;
-  width:clamp(142px,12vw,174px)!important;height:clamp(174px,14.8vw,212px)!important;
-  max-width:none!important;aspect-ratio:auto!important;
-  transform:translate(-50%,-50%)!important;z-index:4!important;
-  border:3px solid #b89b67!important;border-radius:50%!important;
-  overflow:hidden!important;
-  background:#09140d!important;
-  box-shadow:0 0 0 5px #1b2b1c,0 0 0 8px #806b43aa,
-    inset 0 0 24px #020805,0 8px 28px #020805cc!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .core img{
-  width:100%!important;height:100%!important;object-fit:cover!important;
-  object-position:center 25%!important;border-radius:50%!important;
-  filter:saturate(.82) contrast(1.04) brightness(.93)!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-tree-bark{
-  fill:#3b2b1e!important;stroke:#796044!important;stroke-width:12!important;
-  filter:drop-shadow(0 16px 18px #020805cc)!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-hollow-shadow{
-  fill:#050b07!important;stroke:#241b13!important;stroke-width:24!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-hollow-inner{
-  fill:#08130c!important;stroke:#9a7950!important;stroke-width:15!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-hollow-rim{
-  fill:none!important;stroke:#b18b58!important;stroke-width:20!important;
-  stroke-linecap:round!important;filter:drop-shadow(0 5px 8px #020805)!important;
-}
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature{
   animation:none!important;transform-box:initial!important;
   filter:drop-shadow(0 5px 7px #020805)!important;
@@ -380,13 +349,10 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creat
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-blink{
   opacity:0!important;animation:none!important;
 }
+  46%{transform:scaleY(.08);opacity:.18}
+}
+
 @keyframes ef-owl-eye-blink{
   0%,44%,48%,100%{transform:scaleY(1);opacity:1}
   46%{transform:scaleY(.08);opacity:.18}
-}
-@media(max-width:900px){
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(132px,24vw,164px)!important;height:clamp(162px,29vw,198px)!important}
-}
-@media(max-width:560px){
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:132px!important;height:164px!important}
 }
