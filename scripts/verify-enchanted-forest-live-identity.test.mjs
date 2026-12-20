@@ -143,5 +143,10 @@ test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',
  assert.match(interactionCss,/owl-ear-tufts/);
  assert.match(audio,/function cricket\\(\\)/);
  assert.match(audio,/dataset\\.theme==='enchanted-forest'&&step%2===0/);
+ assert.match(forestHeroJs,/scale\\(\\.68\\)/);
+ assert.match(interactionCss,/carved oval portrait hollow/);
+ assert.match(interactionCss,/owl-ear-tufts/);
+ assert.match(audio,/function cricket\\(\\)/);
+ assert.match(audio,/dataset\\.theme==='enchanted-forest'&&step%2===0/);
  assert.match(forestHeroJs,/existingScene/);
 });
