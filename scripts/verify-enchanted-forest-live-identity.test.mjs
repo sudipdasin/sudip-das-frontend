@@ -161,7 +161,7 @@ test('Enchanted Forest relabelling is idempotent and cannot self-trigger a chara
 test('restored forest tree composition keeps the original owl hollow and a static owl with eye-only blinking',()=>{
  assert.match(forestHeroJs,/const trees=\[\s*\{x:25,flip:1,scale:1\.22\},\{x:205,flip:1,scale:\.72\},\{x:1375,flip:-1,scale:1\.3\},\{x:1210,flip:-1,scale:\.78\}\s*\]/);
  assert.match(forestHeroJs,/portrait-hollow-tree/);
- assert.match(forestHeroJs,/translate\(960 306\) scale\(\.9\)/);
+ assert.match(forestHeroJs,/translate\(1345 394\) scale\(\.68\)/);
  assert.match(forestHeroJs,/cx:1345,cy:392,rx:51,ry:63/);
  assert.match(interactionCss,/width:clamp\(142px,12vw,174px\)!important;height:clamp\(174px,14\.8vw,212px\)!important/);
  assert.match(interactionCss,/border-radius:50%!important/);
