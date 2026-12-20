@@ -48,18 +48,22 @@
   s.append(el('path',{d:rightOpening,class:'profile-hollow-inner'}));
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','profile-hollow-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','profile-hollow-rim');
-  // Small left-tree hollow, set slightly above the right opening, with a cute static owl head.
-  const leftHole='M65 374C64 354 76 338 94 334C113 330 131 342 135 361C139 380 127 399 108 404C88 409 68 395 65 374Z';
-  const leftOpening='M74 373C73 357 83 346 97 343C111 340 124 350 127 364C130 378 121 391 107 395C92 399 77 388 74 373Z';
-  s.append(el('path',{d:leftHole,class:'cute-owl-hollow-shadow'}),el('path',{d:leftOpening,class:'cute-owl-hollow'}));
-  addPath(s,'M69 360Q77 331 101 330Q127 331 133 361','cute-owl-hollow-rim');
-  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(101 372)'});
+  // Small owl hollow belongs on the inner tree immediately beside the portrait tree (not the far-left edge tree).
+  // This tree is the fourth foreground trunk at x=1210, mirrored and scaled to .78.
+  const owlTree=el('g',{class:'owl-neighbor-tree-detail',transform:'translate(1210 0) scale(-.78 .78)'});
+  const owlHole='M-27 365C-27 347 -14 333 4 330C23 327 39 340 42 358C45 377 31 394 12 398C-8 402 -25 386 -27 365Z';
+  const owlOpening='M-19 365C-19 350 -8 340 5 338C19 336 31 346 34 359C37 374 26 387 11 390C-4 393 -17 381 -19 365Z';
+  owlTree.append(el('path',{d:owlHole,class:'cute-owl-hollow-shadow'}));
+  owlTree.append(el('path',{d:owlOpening,class:'cute-owl-hollow'}));
+  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(7 372)'});
   addPath(cuteOwl,'M-30 15Q-35 -4 -27 -25L-14 -17Q0 -27 14 -17L27 -25Q35 -4 30 15Q24 34 0 37Q-24 34 -30 15Z','cute-owl-face');
   for(const side of [-1,1]){
    cuteOwl.append(el('circle',{cx:side*12,cy:-3,r:9,class:'cute-owl-eye-glow'}),el('ellipse',{cx:side*12,cy:-3,rx:6.5,ry:7.5,class:'cute-owl-eye'}),el('ellipse',{cx:side*12,cy:-3,rx:2,ry:5.5,class:'cute-owl-pupil'}),el('ellipse',{cx:side*12,cy:-3,rx:7,ry:1,class:'cute-owl-blink'}));
   }
   addPath(cuteOwl,'M-5 8L0 15L5 8Z','cute-owl-beak');
-  s.append(cuteOwl);
+  owlTree.append(cuteOwl);
+  addPath(owlTree,'M-30 351Q-20 326 7 324Q35 326 44 352','cute-owl-hollow-rim');
+  s.append(owlTree);
   // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
   for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
