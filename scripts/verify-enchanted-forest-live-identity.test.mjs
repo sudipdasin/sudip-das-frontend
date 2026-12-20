@@ -99,70 +99,44 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
  assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
 
-test('Enchanted Forest owl is anchored inside the same SVG coordinate system as its tree hollow',()=>{
- assert.ok(forestHeroJs.includes("class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)'"));
- assert.match(forestHeroJs,/insertBefore\(owl,hollowRim\|\|null\)[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
- assert.match(forestHeroJs,/forest-owl-aperture/);
- assert.ok(forestHeroJs.includes("'clip-path':'url(#forest-owl-aperture)'"),'owl must be clipped to the tree hollow aperture');
- assert.doesNotMatch(forestHeroJs,/forest-owl-overlay|owlLayer/);
- assert.match(forestHeroJs,/owl-hollow-shadow/);
- assert.match(forestHeroJs,/class:'portrait-hollow-tree'/);
- assert.match(forestHeroJs,/class:'portrait-tree-bark'/);
- assert.match(forestHeroJs,/class:'portrait-hollow-inner'/);
- assert.match(interactionCss,/portrait-hollow-tree/);
- assert.match(interactionCss,/portrait-hollow-inner/);
- assert.match(interactionCss,/position:relative!important;z-index:3!important/);
- assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=7\.0\.0/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=7\.0\.0/);
+test('Enchanted Forest restores the original open woodland scene without added branches, portrait frame or tree hollow',()=>{
+ assert.match(forestHeroJs,/const canopy=\[/);
+ assert.match(forestHeroJs,/const trunks=\[/);
+ assert.match(forestHeroJs,/const vines=\[/);
+ assert.match(forestHeroJs,/forest-leaf/);
+ assert.match(forestHeroJs,/forest-firefly/);
+ assert.doesNotMatch(forestHeroJs,/forest-owl|owl-hollow|portrait-hollow|portrait-tree-bark|branch-highlight|class:'branch'/);
+ assert.doesNotMatch(forestHeroCss,/\.branch\{|\.portrait-hollow|\.forest-scene-v4/);
+ assert.doesNotMatch(interactionCss,/forest-scene|portrait-hollow|\.hero-art \.core/);
+ assert.match(html,/enchanted-forest-hero-v1\.js\?v=7\.1\.0/);
 });
-test('Enchanted Forest fireflies retain natural glow and reduced-motion support',()=>{
- assert.match(forestHeroJs,/chooseWaypoint/);
- assert.match(forestHeroJs,/prefers-reduced-motion/);
- assert.match(forestHeroCss,/@keyframes ef-firefly-natural/);
+
+test('Enchanted Forest fireflies retain subtle motion and reduced-motion support',()=>{
+ assert.match(forestHeroJs,/forest-firefly/);
+ assert.match(forestHeroCss,/@keyframes forest-drift/);
  assert.match(forestHeroCss,/@media\(prefers-reduced-motion:reduce\)/);
 });
 
-test('Enchanted Forest interaction refinements keep panels readable and responsive',()=>{
- assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.6\.0/);
- for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest"] > .gh-hero-panel','project-explorer-controls','hollow-front-lip','owl-chest-feather'])assert.ok(interactionCss.includes(token),'missing '+token);
+test('Enchanted Forest visitor panels remain readable and responsive',()=>{
+ assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.7\.0/);
+ for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest"] > .gh-hero-panel','project-explorer-controls','.pv-hub-panel-v2'])assert.ok(interactionCss.includes(token),'missing '+token);
  assert.match(interactionCss,/@media\(max-width:900px\)/);
  assert.match(interactionCss,/@media\(max-width:560px\)/);
- assert.match(forestHeroJs,/owl-chest-feather/);
- assert.match(forestHeroJs,/hollow-front-lip/);
+ assert.doesNotMatch(interactionCss,/portrait-hollow|forest-scene|forest-owl|\.hero-art/);
 });
 
-test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',()=>{
+test('Cinematic atmosphere remains available without adding tree or portrait decorations',()=>{
  assert.doesNotMatch(engine,/document\.body\.dataset\.theme==='enchanted-forest'\)tier='balanced'/);
  assert.match(shaders,/u_theme==7\).*Enchanted Forest/s);
  assert.match(html,/atmosphere-shaders-v325\.js\?v=3\.62\.2/);
  assert.match(engine,/if\(tier==='cinematic'&&\(slowDevice\|\|degraded>=1\|\|!browserGPU\(\)\)\)tier='balanced'/);
- assert.match(interactionCss,/data-atmosphere-mode="cinematic".*forest-mist/s);
- assert.match(interactionCss,/@keyframes ef-bird-flap/);
- assert.match(interactionCss,/@keyframes ef-owl-blink/);
- assert.match(interactionCss,/\.pv-hub-panel-v2/);
- assert.match(forestHeroJs,/bird-wing-left/);
- assert.match(forestHeroJs,/owl-body/);
- assert.match(forestHeroJs,/owl-talons/);
- assert.ok(forestHeroJs.includes("translate(1345 394) scale(.68)"),'owl must use its recessed shared-SVG position');
- assert.ok(interactionCss.includes('carved oval portrait hollow')||interactionCss.includes('carved opening'),'portrait hollow treatment must be documented');
- assert.ok(interactionCss.includes('owl-ear-tufts'),'owl detail styles must exist');
- assert.ok(audio.includes('function cricket()'),'Enchanted Forest cricket synthesis must exist');
- assert.ok(audio.includes("dataset.theme==='enchanted-forest'&&step%2===0"),'crickets must be gated to Enchanted Forest');
- assert.match(forestHeroJs,/existingScene/);
+ assert.match(audio,/function cricket\(\)/);
+ assert.doesNotMatch(forestHeroJs,/forest-owl|portrait-hollow|branch-highlight/);
 });
 
-test('Enchanted Forest relabelling is idempotent and cannot self-trigger a characterData observer loop',()=>{
- assert.match(forestHeroJs,/const original=node\.nodeValue;const next=original[\s\S]*if\(next!==original\)node\.nodeValue=next;/);
- assert.doesNotMatch(forestHeroJs,/node\.nodeValue=node\.nodeValue\.replace/);
- assert.match(forestHeroJs,/labelObserver=new MutationObserver\(relabel\);labelObserver\.observe\(hero,\{childList:true,subtree:true,characterData:true\}\)/);
+test('Enchanted Forest scene sync is repeatable and removes old scene elements before rebuilding',()=>{
+ assert.match(forestHeroJs,/const sync=\(\)=>/);
+ assert.match(forestHeroJs,/art\.querySelectorAll\('\.forest-leaf,\.forest-firefly,\.forest-scene'\)\.forEach\(n=>n\.remove\(\)\)/);
+ assert.match(forestHeroJs,/picker\.addEventListener\('change',sync\)/);
 });
 
-test('restored forest tree composition keeps the original owl hollow and a static owl with eye-only blinking',()=>{
- assert.match(forestHeroJs,/const trees=\[\s*\{x:25,flip:1,scale:1\.22\},\{x:205,flip:1,scale:\.72\},\{x:1375,flip:-1,scale:1\.3\},\{x:1210,flip:-1,scale:\.78\}\s*\]/);
- assert.match(forestHeroJs,/portrait-hollow-tree/);
- assert.match(forestHeroJs,/translate\(1345 394\) scale\(\.68\)/);
- assert.match(forestHeroJs,/cx:1345,cy:392,rx:51,ry:63/);
- assert.match(interactionCss,/forest-owl-creature\{\s*animation:none!important/);
- assert.match(interactionCss,/@keyframes ef-owl-eye-blink/);
-});
