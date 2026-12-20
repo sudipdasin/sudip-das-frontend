@@ -111,6 +111,12 @@ test('Enchanted Forest preserves the forest hollow while removing the large port
   assert.match(forestJs,/Math\.pow\(wave,2\.6\)/);assert.match(forestJs,/Math\.cos\(t\*\.31\+p\.phase\)/);
   assert.match(forestHeroJs,/cinematic\?8/);assert.match(forestHeroJs,/tier==='eco'\?8:16/);
 });
+test('Enchanted Forest owl is fixed in its hollow; only blink and eye glow animate',()=>{
+ assert.match(forestHeroCss,/\.owl-neighbor-tree-detail,\\s*body\\.ws-parity[\\s\\S]*?animation:none!important/);
+ assert.match(forestHeroCss,/cute-owl-eye-glow\\s*\\{\\s*animation:ef-owl-eye-glow/);
+ assert.match(forestHeroCss,/cute-owl-blink\\s*\\{\\s*animation:ef-cute-owl-blink/);
+ assert.match(forestHeroCss,/cute-owl-eye-glow,[\\s\\S]*?cute-owl-blink\\{animation:none!important\\}/);
+});
 test('Enchanted Forest uses its own hero identity label and restores other themes',()=>{
  assert.match(parity,/heroEyebrow\.textContent=forest\?'Enchanted Forest':originalHeroEyebrow/);
  assert.match(parity,/themeSelect\.addEventListener\('change',syncThemeIdentity\)/);
