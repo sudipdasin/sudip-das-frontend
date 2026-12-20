@@ -44,7 +44,7 @@
   s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 389) scale(.78)'});
+  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 389) scale(.52)'});
   // Layered feather tufts and cheek plumage keep the owl organic rather than badge-like.
   addPath(owl,'M-42 23Q-57 -4 -34 -43L-18 -31Q0 -43 18 -31L34 -43Q57 -4 42 23Q34 56 0 64Q-34 56 -42 23Z','owl-feather-base');
   addPath(owl,'M-39 31Q-50 -12 -31 -49L-13 -34Q0 -45 13 -34L31 -49Q50 -12 39 31Q28 63 0 68Q-28 63 -39 31Z','owl-face');
@@ -70,12 +70,14 @@
    [[-12,-14],[2,-20],[13,-11],[-3,-5],[18,-2]].forEach(([dx,dy])=>s.append(el('circle',{cx:x+dx*k,cy:y+dy*k,r:2.8*k,class:'mushroom-spot'})));
   });
   // Soft drifting mist bands are animated independently from the tree silhouettes.
-  for(let i=0;i<3;i++)s.append(el('ellipse',{cx:420+i*330,cy:505+i*22,rx:260,ry:30,fill:'url(#ef-mist)',filter:'url(#ef-soft-glow)',class:'forest-mist mist-'+i}));
+  for(let i=0;i<8;i++)s.append(el('ellipse',{cx:170+i*165,cy:475+(i%4)*28,rx:310+(i%3)*35,ry:24+(i%3)*9,fill:'url(#ef-mist)',filter:'url(#ef-soft-glow)',class:'forest-mist mist-'+i}));
   // Small distant black birds glide in loose flocks across the open sky.
   const birdLayout=[[-70,150,.92],[-360,245,.82],[-650,105,.76]];
   birdLayout.forEach(([x,y,k],i)=>{
    const bird=el('g',{class:'forest-bird bird-'+i,transform:`translate(${x} ${y}) scale(${k})`,'data-flight-index':i});
-   addPath(bird,'M-32 2Q-17 -24 0 -5Q17 -24 32 2Q17 -9 0 10Q-17 -9 -32 2Z','bird-wing');
+   addPath(bird,'M0 1Q-18 -18 -43 -10Q-27 -5 -10 8Z','bird-wing bird-wing-left');
+   addPath(bird,'M0 1Q18 -18 43 -10Q27 -5 10 8Z','bird-wing bird-wing-right');
+   addPath(bird,'M-10 4Q0 13 10 4Q0 8 -10 4Z','bird-body');
    s.append(bird);
   });
   // Ambient pollen and firefly points are placed across the entire hero.
@@ -107,7 +109,7 @@
   birdNodes.forEach((b,i)=>{
    b.progress=(b.progress+dt/b.duration)%1;
    const x=-90+b.progress*1620;
-   const y=b.baseY+Math.sin(b.progress*Math.PI*2+b.phase)*22+Math.sin(b.progress*Math.PI*5+b.phase)*7;
+   const y=b.baseY+Math.sin(b.progress*Math.PI*2+b.phase)*8+Math.sin(b.progress*Math.PI*5+b.phase)*2;
    b.node.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${b.scale})`);
   });
   motionFrame=requestAnimationFrame(animateMotion);
@@ -122,12 +124,20 @@
  function sync(event){
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
   stopMotion();fireflyNodes=[];birdNodes=[];
-  hero.querySelectorAll('.forest-scene,.forest-firefly').forEach(n=>n.remove());
+  const existingScene=hero.querySelector('.forest-scene-v4');
+  hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
+  if(!active){
+   hero.querySelectorAll('.forest-scene').forEach(n=>n.remove());
+   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
+   labelObserver?.disconnect();labelObserver=null;delete hero.dataset.forestMotion;return;
+  }
+  // Keep the scene DOM stable across Atmosphere mode changes; rebuilding it caused visible owl/bird jumps.
+  if(!existingScene)scene();
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
-  if(!active){labelObserver?.disconnect();labelObserver=null;delete hero.dataset.forestMotion;return}
-  scene();
   // Keep the signature/dossier label truthful when this visitor-selected theme is active.
-  const relabel=()=>{const root=hero.querySelector('.ws29-hero-dossier')||hero;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(/Neon Studio/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/Neon Studio/gi,'Enchanted Forest');}};
+  const relabel=()=>{const root=hero.querySelector('.ws29-hero-dossier')||hero;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(/Neon Studio/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/Neon Studio/gi,'Enchanted Forest');
+   node.nodeValue=node.nodeValue.replace(/Digital atelier\s*\/\s*01/gi,'Enchanted Forest');
+   node.nodeValue=node.nodeValue.replace(/Creative direction\s*[·•|—-]\s*Enchanted Forest\s*Digital atelier/gi,'');}};
   relabel();
   if(labelObserver)labelObserver.disconnect();
   labelObserver=new MutationObserver(relabel);labelObserver.observe(hero,{childList:true,subtree:true,characterData:true});
@@ -145,7 +155,7 @@
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
   const svg=hero.querySelector('.forest-scene-v4');
   if(svg)svg.querySelectorAll('.forest-bird').forEach((node,i)=>{
-   const scales=[1.65,1.5,1.4],ys=[145,255,95],durations=[26000,30000,28000];
+   const scales=[.62,.54,.48],ys=[145,255,95],durations=[30000,34000,32000];
    birdNodes.push({node,scale:scales[i]||.8,baseY:ys[i]||180,duration:durations[i]||21000,progress:i*.29,phase:i*2.1});
   });
   startMotion();
