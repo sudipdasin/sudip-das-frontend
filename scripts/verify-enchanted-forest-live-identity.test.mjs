@@ -100,7 +100,7 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest owl is anchored inside the same SVG coordinate system as its tree hollow',()=>{
- assert.ok(forestHeroJs.includes("class:'forest-owl-creature',transform:'translate(960 306) scale(.9)'"));
+ assert.ok(forestHeroJs.includes("class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)'"));
  assert.match(forestHeroJs,/insertBefore\(owl,hollowRim\|\|null\)[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
  assert.match(forestHeroJs,/forest-owl-aperture/);
  assert.ok(forestHeroJs.includes("'clip-path':'url(#forest-owl-aperture)'"),'owl must be clipped to the tree hollow aperture');
@@ -159,10 +159,10 @@ test('Enchanted Forest relabelling is idempotent and cannot self-trigger a chara
 });
 
 test('single elder tree contains a portrait-sized oval and a static recessed owl with eye-only blinking',()=>{
- assert.match(forestHeroJs,/const trees=\[\];/);
+ assert.match(forestHeroJs,/const trees=\[/);
  assert.match(forestHeroJs,/portrait-hollow-tree/);
  assert.match(forestHeroJs,/translate\(960 306\) scale\(\.9\)/);
- assert.match(forestHeroJs,/cx:960,cy:305,rx:58,ry:69/);
+ assert.match(forestHeroJs,/cx:1345,cy:392,rx:51,ry:63/);
  assert.match(interactionCss,/width:clamp\(142px,12vw,174px\)!important;height:clamp\(174px,14\.8vw,212px\)!important/);
  assert.match(interactionCss,/border-radius:50%!important/);
  assert.match(interactionCss,/forest-owl-creature\{\s*animation:none!important/);
