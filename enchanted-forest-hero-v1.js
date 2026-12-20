@@ -36,6 +36,15 @@
    });
    s.append(g);
   });
+  // Broad central elder tree frames the existing portrait as a real hollow.
+  // The compound path leaves an opening; the portrait element sits above it.
+  const portraitTree=el('g',{class:'portrait-hollow-tree'});
+  portraitTree.append(el('path',{d:'M485 710C510 590 505 465 535 340C552 270 565 170 590 90Q720 45 850 90C875 170 888 270 905 340C935 465 930 590 955 710Z M615 505C600 455 600 335 620 270C642 210 680 190 720 190C760 190 798 210 820 270C840 335 840 455 825 505C795 545 645 545 615 505Z',class:'portrait-tree-bark','fill-rule':'evenodd'}));
+  addPath(portraitTree,'M590 95Q615 145 612 205M850 95Q825 145 828 205M530 355Q570 390 588 460M910 355Q870 390 852 460M548 560Q600 590 630 690M892 560Q840 590 810 690','portrait-tree-ridge');
+  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:169,ry:202,class:'portrait-hollow-shadow'}));
+  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:158,ry:190,class:'portrait-hollow-inner'}));
+  addPath(portraitTree,'M565 290Q590 170 720 158Q850 170 875 290','portrait-hollow-rim');
+  s.append(portraitTree);
   // Interlocking canopy, fine twigs, individual leaves and hanging vines.
   for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
   for(let i=0;i<12;i++){const x=45+i*118;addPath(s,`M${x} 0C${x-45} 75 ${x+35} 100 ${x-10} 180`,'hanging-vine')}
