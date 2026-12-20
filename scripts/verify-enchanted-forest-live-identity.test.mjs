@@ -111,11 +111,11 @@ test('Enchanted Forest preserves the forest hollow while removing the large port
   assert.match(forestJs,/Math\.pow\(wave,2\.6\)/);assert.match(forestJs,/Math\.cos\(t\*\.31\+p\.phase\)/);
   assert.match(forestHeroJs,/cinematic\?8/);assert.match(forestHeroJs,/tier==='eco'\?8:16/);
 });
-test('Enchanted Forest owl is fixed in its hollow; only blink and eye glow animate',()=>{
- assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail')&&forestHeroCss.includes('animation:none!important'),'owl and head must be locked against movement');
- assert.ok(forestHeroCss.includes('animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important'),'only eye glow may pulse');
- assert.ok(forestHeroCss.includes('animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important'),'only eyelids may blink');
- assert.ok(forestHeroCss.includes('cute-owl-eye-glow,')&&forestHeroCss.includes('cute-owl-blink{animation:none!important}'),'reduced motion disables both eye animations');
+test('Enchanted Forest owl is completely static and clipped inside its hollow',()=>{
+ assert.match(forestHeroJs,/ef-cute-owl-opening-clip/);
+ assert.match(forestHeroJs,/clip-path':'url\\(#ef-cute-owl-opening-clip\\)'/);
+ assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail *')&&forestHeroCss.includes('animation: none !important;'),'all owl elements must be static');
+ assert.ok(forestHeroCss.includes('transition: none !important;'),'owl must not transition or drift');
 });
 test('Enchanted Forest uses its own hero identity label and restores other themes',()=>{
  assert.match(parity,/heroEyebrow\.textContent=forest\?'Enchanted Forest':originalHeroEyebrow/);
