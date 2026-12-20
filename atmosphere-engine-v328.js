@@ -153,7 +153,7 @@
   function resolveTier(){
     let tier=requestedTier();
     if(document.body.dataset.theme==='bento')return tier;
-    if(tier==='cinematic'&&(slowDevice||degraded>=1||!browserGPU()||document.body.dataset.theme==='enchanted-forest'))tier='balanced';
+    if(tier==='cinematic'&&(slowDevice||degraded>=1||!browserGPU()))tier='balanced';
     if(tier==='balanced'&&(slowDevice||degraded>=2))tier='eco';
     return tier;
   }
