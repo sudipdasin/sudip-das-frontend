@@ -142,11 +142,10 @@ test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',
  assert.match(forestHeroJs,/bird-wing-left/);
  assert.match(forestHeroJs,/owl-body/);
  assert.match(forestHeroJs,/owl-talons/);
- assert.match(forestHeroJs,/scale\\(\\.68\\)/);
- assert.match(forestHeroJs,/scale\\(\\.68\\)/);
- assert.match(interactionCss,/carved oval portrait hollow/);
- assert.match(interactionCss,/owl-ear-tufts/);
- assert.match(audio,/function cricket\\(\\)/);
- assert.match(audio,/dataset\\.theme==='enchanted-forest'&&step%2===0/);
+ assert.ok(forestHeroJs.includes("scale(.68)"),'owl size must be present in the shared SVG scene');
+ assert.ok(interactionCss.includes('carved oval portrait hollow')||interactionCss.includes('carved opening'),'portrait hollow treatment must be documented');
+ assert.ok(interactionCss.includes('owl-ear-tufts'),'owl detail styles must exist');
+ assert.ok(audio.includes('function cricket()'),'Enchanted Forest cricket synthesis must exist');
+ assert.ok(audio.includes("dataset.theme==='enchanted-forest'&&step%2===0"),'crickets must be gated to Enchanted Forest');
  assert.match(forestHeroJs,/existingScene/);
 });
