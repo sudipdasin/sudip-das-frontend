@@ -100,7 +100,7 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest owl is anchored inside the same SVG coordinate system as its tree hollow',()=>{
- assert.match(forestHeroJs,/class:'forest-owl-creature',transform:'translate\(1345 389\) scale\(\.52\)'/);
+ assert.match(forestHeroJs,/class:'forest-owl-creature',transform:'translate\\(1345 394\\) scale\\(\\.43\\)'/);
  assert.match(forestHeroJs,/s\.append\(owl\);[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
  assert.doesNotMatch(forestHeroJs,/forest-owl-overlay|owlLayer/);
  assert.match(forestHeroJs,/owl-hollow-shadow/);
@@ -135,6 +135,8 @@ test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',
  assert.match(interactionCss,/@keyframes ef-owl-blink/);
  assert.match(interactionCss,/\.pv-hub-panel-v2/);
  assert.match(forestHeroJs,/bird-wing-left/);
- assert.match(forestHeroJs,/scale\(\.52\)/);
+ assert.match(forestHeroJs,/scale\(\.43\)/);
+ assert.match(forestHeroJs,/owl-body/);
+ assert.match(forestHeroJs,/owl-talons/);
  assert.match(forestHeroJs,/existingScene/);
 });
