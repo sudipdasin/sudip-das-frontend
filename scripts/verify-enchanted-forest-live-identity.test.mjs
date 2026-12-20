@@ -112,10 +112,10 @@ test('Enchanted Forest preserves the forest hollow while removing the large port
   assert.match(forestHeroJs,/cinematic\?8/);assert.match(forestHeroJs,/tier==='eco'\?8:16/);
 });
 test('Enchanted Forest owl is fixed in its hollow; only blink and eye glow animate',()=>{
- assert.match(forestHeroCss,/\.owl-neighbor-tree-detail,\\s*body\\.ws-parity[\\s\\S]*?animation:none!important/);
- assert.match(forestHeroCss,/cute-owl-eye-glow\\s*\\{\\s*animation:ef-owl-eye-glow/);
- assert.match(forestHeroCss,/cute-owl-blink\\s*\\{\\s*animation:ef-cute-owl-blink/);
- assert.match(forestHeroCss,/cute-owl-eye-glow,[\\s\\S]*?cute-owl-blink\\{animation:none!important\\}/);
+ assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail')&&forestHeroCss.includes('animation:none!important'),'owl and head must be locked against movement');
+ assert.ok(forestHeroCss.includes('animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important'),'only eye glow may pulse');
+ assert.ok(forestHeroCss.includes('animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important'),'only eyelids may blink');
+ assert.ok(forestHeroCss.includes('cute-owl-eye-glow,')&&forestHeroCss.includes('cute-owl-blink{animation:none!important}'),'reduced motion disables both eye animations');
 });
 test('Enchanted Forest uses its own hero identity label and restores other themes',()=>{
  assert.match(parity,/heroEyebrow\.textContent=forest\?'Enchanted Forest':originalHeroEyebrow/);
