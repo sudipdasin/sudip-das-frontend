@@ -125,10 +125,8 @@ body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-panel-v2 :is(
  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
   grid-template-columns:minmax(0,1fr) minmax(290px,.88fr)!important;gap:14px!important;
  }
- body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-width:0!important;overflow:hidden!important}
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
-  width:clamp(188px,22vw,238px)!important;max-width:100%!important;
- }
+ 
+ 
 }
 @media(max-width:900px){
 
@@ -141,8 +139,7 @@ body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-panel-v2 :is(
 
 }
 
-@keyframes ef-owl-eye-blink{
-  0%,44%,48%,100%{transform:scaleY(1);opacity:1}
+
   46%{transform:scaleY(.08);opacity:.18}
 }
 
