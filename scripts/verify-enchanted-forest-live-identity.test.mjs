@@ -114,7 +114,7 @@ test('Enchanted Forest owl is anchored inside the same SVG coordinate system as 
  assert.match(interactionCss,/position:relative!important;z-index:3!important/);
  assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
  assert.match(html,/enchanted-forest-hero-v1\.css\?v=6\.3\.0/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.8\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.9\.0/);
 });
 test('Enchanted Forest fireflies retain natural glow and reduced-motion support',()=>{
  assert.match(forestHeroJs,/chooseWaypoint/);
