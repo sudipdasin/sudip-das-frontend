@@ -55,7 +55,8 @@
   const owlOpening='M-19 365C-19 350 -8 340 5 338C19 336 31 346 34 359C37 374 26 387 11 390C-4 393 -17 381 -19 365Z';
   owlTree.append(el('path',{d:owlHole,class:'cute-owl-hollow-shadow'}));
   owlTree.append(el('path',{d:owlOpening,class:'cute-owl-hollow'}));
-  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(7 372) scale(.72)'});
+  const owlFaceClip=el('clipPath',{id:'ef-cute-owl-opening-clip'});owlFaceClip.append(el('path',{d:owlOpening}));defs.append(owlFaceClip);
+  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(7 372) scale(.72)','clip-path':'url(#ef-cute-owl-opening-clip)'});
   addPath(cuteOwl,'M-30 15Q-35 -4 -27 -25L-14 -17Q0 -27 14 -17L27 -25Q35 -4 30 15Q24 34 0 37Q-24 34 -30 15Z','cute-owl-face');
   for(const side of [-1,1]){
    cuteOwl.append(el('circle',{cx:side*12,cy:-3,r:9,class:'cute-owl-eye-glow'}),el('ellipse',{cx:side*12,cy:-3,rx:6.5,ry:7.5,class:'cute-owl-eye'}),el('ellipse',{cx:side*12,cy:-3,rx:2,ry:5.5,class:'cute-owl-pupil'}),el('ellipse',{cx:side*12,cy:-3,rx:7,ry:1,class:'cute-owl-blink'}));
