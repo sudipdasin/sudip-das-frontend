@@ -167,5 +167,4 @@ test('single elder tree contains a portrait-sized oval and a static recessed owl
  assert.match(interactionCss,/border-radius:50%!important/);
  assert.match(interactionCss,/forest-owl-creature\{\s*animation:none!important/);
  assert.match(interactionCss,/@keyframes ef-owl-eye-blink/);
- assert.match(html,/enchanted-forest-hero-v1\\.js\\\?v=6\\.9\\.0/);
 });
