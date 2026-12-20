@@ -99,12 +99,15 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
  assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
 
-test('Enchanted Forest matches Professional portfolio 2: open woodland, portrait card and separate owl tree',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.5.0','enchanted-forest-hero-v1.css?v=5.5.0'])assert.ok(html.includes(token),'missing '+token);
+test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.6.0','enchanted-forest-hero-v1.css?v=5.6.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
  assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
  for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
- for(const token of ['.forest-scene .branch{','.forest-scene .forest-owl','.hero-art .forest-leaf','.hero-art .forest-firefly','.profile-hollow-shadow','.cute-owl-head','.cute-owl-blink','ef-cute-owl-blink'])assert.ok(forestHeroCss.includes(token),'missing '+token);
+ for(const token of ['.forest-scene .branch{','.forest-scene .forest-owl','.hero-art .forest-leaf','.hero-art .forest-firefly','.profile-hollow-shadow','.cute-owl-head','.cute-owl-blink','ef-cute-owl-blink','Focused live refinement: remove the large framed portrait card','.hero-art .core{display:none!important}','@keyframes forest-firefly-natural'])assert.ok(forestHeroCss.includes(token),'missing '+token);
+  assert.match(forestJs,/cinematic\?12/);assert.match(forestJs,/eco\?8:18/);
+  assert.match(forestJs,/Math\.pow\(wave,2\.6\)/);assert.match(forestJs,/Math\.cos\(t\*\.31\+p\.phase\)/);
+  assert.match(forestHeroJs,/cinematic\?8/);assert.match(forestHeroJs,/tier==='eco'\?8:16/);
 });
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
  for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
