@@ -99,14 +99,14 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest owl is anchored inside the same SVG coordinate system as its tree hollow',()=>{
- assert.match(forestHeroJs,/class:'forest-owl-creature',transform:'translate\(1345 389\) scale\(\.78\)'/);
+ assert.match(forestHeroJs,/class:'forest-owl-creature',transform:'translate\(1345 389\) scale\\(\\.52\\)'/);
  assert.match(forestHeroJs,/s\.append\(owl\);[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
  assert.doesNotMatch(forestHeroJs,/forest-owl-overlay|owlLayer/);
  assert.match(forestHeroJs,/owl-hollow-shadow/);
  assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
  assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
- assert.match(html,/enchanted-forest-hero-v1\.css\?v=6\.2\.0/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.2\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\\.css\\?v=6\\.3\\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\\.js\\?v=6\\.3\\.0/);
 });
 test('Enchanted Forest fireflies retain natural glow and reduced-motion support',()=>{
  assert.match(forestHeroJs,/chooseWaypoint/);
@@ -116,10 +116,22 @@ test('Enchanted Forest fireflies retain natural glow and reduced-motion support'
 });
 
 test('Enchanted Forest interaction refinements keep panels readable and responsive',()=>{
- assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.0\.0/);
+ assert.match(html,/enchanted-forest-interaction-fixes-v1\\.css\\?v=1\\.1\\.0/);
  for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest"] > .gh-hero-panel','project-explorer-controls','hollow-front-lip','owl-chest-feather'])assert.ok(interactionCss.includes(token),'missing '+token);
  assert.match(interactionCss,/@media\(max-width:900px\)/);
  assert.match(interactionCss,/@media\(max-width:560px\)/);
  assert.match(forestHeroJs,/owl-chest-feather/);
  assert.match(forestHeroJs,/hollow-front-lip/);
+});
+
+test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',()=>{
+ assert.doesNotMatch(engine,/document\.body\.dataset\.theme==='enchanted-forest'\)tier='balanced'/);
+ assert.match(engine,/if\(tier==='cinematic'&&\(slowDevice\|\|degraded>=1\|\|!browserGPU\(\)\)\)tier='balanced'/);
+ assert.match(interactionCss,/data-atmosphere-mode="cinematic".*forest-mist/s);
+ assert.match(interactionCss,/@keyframes ef-bird-flap/);
+ assert.match(interactionCss,/@keyframes ef-owl-blink/);
+ assert.match(interactionCss,/\.pv-hub-panel-v2/);
+ assert.match(forestHeroJs,/bird-wing-left/);
+ assert.match(forestHeroJs,/scale\(\.52\)/);
+ assert.match(forestHeroJs,/existingScene/);
 });
