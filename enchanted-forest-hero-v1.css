@@ -634,3 +634,15 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly:nth-of-t
 body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly:nth-of-type(4n){animation-duration:9.7s}
 @keyframes forest-firefly-natural{0%,100%{transform:translate3d(0,0,0) scale(.72);opacity:.16;filter:brightness(.8);box-shadow:0 0 4px 1px #d8ff9b55,0 0 9px 2px #b9e68d22}22%{transform:translate3d(4px,-7px,0) scale(1.08);opacity:.9;filter:brightness(1.35);box-shadow:0 0 9px 3px #f0ffbbaa,0 0 21px 7px #b9e68d66}48%{transform:translate3d(-3px,-13px,0) scale(.84);opacity:.42;filter:brightness(1.05)}73%{transform:translate3d(7px,-5px,0) scale(1.16);opacity:1;filter:brightness(1.5);box-shadow:0 0 11px 4px #f0ffbbcc,0 0 25px 9px #b9e68d77}}
 @media(prefers-reduced-motion:reduce){body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly{animation:none!important;opacity:.65}}
+
+/* Smaller, richly layered owl: feather texture, warm facial discs and subtle natural highlights. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-head{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 1px 3px #000)}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-face{fill:url(#owl-feather-gradient);stroke:#e8c98d;stroke-width:1.5}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-brow{fill:none;stroke:#f1d7a1;stroke-width:2.1;stroke-linecap:round;opacity:.9}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-cheek-feather{fill:none;stroke:#8b633f;stroke-width:2;stroke-linecap:round;opacity:.9}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-chest-feather{fill:none;stroke:#f0d7a6;stroke-width:1.5;stroke-linecap:round;opacity:.88}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-feather-mark{fill:#f2d7a2;opacity:.8}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-ear-tuft{fill:#a77a4b;stroke:#e7c58d;stroke-width:1}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-freckle{fill:#f6dfb0;opacity:.9}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-eye{stroke:#fff0b0;stroke-width:.8}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-beak{filter:drop-shadow(0 0 2px #f3c36c)}
