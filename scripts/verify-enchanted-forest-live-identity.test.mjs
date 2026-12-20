@@ -103,7 +103,7 @@ test('Enchanted Forest owl is anchored inside the same SVG coordinate system as 
  assert.ok(forestHeroJs.includes("class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)'"));
  assert.match(forestHeroJs,/insertBefore\(owl,hollowRim\|\|null\)[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
  assert.match(forestHeroJs,/forest-owl-aperture/);
- assert.match(forestHeroJs,/clip-path:'url\(#forest-owl-aperture\)'/);
+ assert.ok(forestHeroJs.includes("'clip-path':'url(#forest-owl-aperture)'"),'owl must be clipped to the tree hollow aperture');
  assert.doesNotMatch(forestHeroJs,/forest-owl-overlay|owlLayer/);
  assert.match(forestHeroJs,/owl-hollow-shadow/);
  assert.match(forestHeroJs,/class:'portrait-hollow-tree'/);
