@@ -92,7 +92,7 @@
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
-  const count=cinematic?34:tier==='eco'?10:18;
+  const count=cinematic?8:tier==='eco'?8:16;
   for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
  }
