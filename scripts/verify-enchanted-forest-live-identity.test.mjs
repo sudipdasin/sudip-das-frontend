@@ -100,23 +100,11 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest matches Professional portfolio 2: open woodland, portrait card and separate owl tree',()=>{
- assert.match(html,/enchanted-forest-hero-v1\\.js\\?v=5\\.4\\.0/);
- assert.match(html,/enchanted-forest-hero-v1\\.css\\?v=5\\.4\\.0/);
- assert.doesNotMatch(html,/enchanted-forest-interaction-fixes-v1\\.css/);
- assert.match(forestHeroJs,/forest-scene-v4/);
- assert.match(forestHeroJs,/const trees=\\[/);
- assert.match(forestHeroJs,/class:'owl-hollow'/);
- assert.match(forestHeroJs,/class:'forest-owl'/);
- assert.match(forestHeroJs,/forest-leaf/);
- assert.match(forestHeroJs,/forest-firefly/);
- assert.match(forestHeroCss,/\\.forest-scene \\.branch\\{/);
- assert.match(forestHeroCss,/\\.forest-scene \\.forest-owl/);
- assert.match(forestHeroCss,/\\.hero-art \\.forest-leaf/);
- assert.match(forestHeroCss,/\\.hero-art \\.forest-firefly/);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.4.0','enchanted-forest-hero-v1.css?v=5.4.0'])assert.ok(html.includes(token),'missing '+token);
+ assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
+ for(const token of ['forest-scene-v4','const trees=[','class:\'owl-hollow\'','class:\'forest-owl\'','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
+ for(const token of ['.forest-scene .branch{','.forest-scene .forest-owl','.hero-art .forest-leaf','.hero-art .forest-firefly'])assert.ok(forestHeroCss.includes(token),'missing '+token);
 });
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
- assert.match(forestHeroJs,/picker\\.addEventListener\\('change',sync\\)/);
- assert.match(forestHeroJs,/ws-atmosphere-change/);
- assert.match(forestHeroJs,/new MutationObserver\\(sync\\)/);
- assert.match(forestHeroJs,/hero\\.prepend\\(s\\)/);
+ for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
 });
