@@ -101,7 +101,9 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 
 test('Enchanted Forest owl is anchored inside the same SVG coordinate system as its tree hollow',()=>{
  assert.ok(forestHeroJs.includes("class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)'"));
- assert.match(forestHeroJs,/s\.append\(owl\);[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
+ assert.match(forestHeroJs,/insertBefore\(owl,hollowRim\|\|null\)[\s\S]*hollow-front-lip[\s\S]*hero\.prepend\(s\);/);
+ assert.match(forestHeroJs,/forest-owl-aperture/);
+ assert.match(forestHeroJs,/clip-path:'url\(#forest-owl-aperture\)'/);
  assert.doesNotMatch(forestHeroJs,/forest-owl-overlay|owlLayer/);
  assert.match(forestHeroJs,/owl-hollow-shadow/);
  assert.match(forestHeroJs,/class:'portrait-hollow-tree'/);
@@ -112,7 +114,7 @@ test('Enchanted Forest owl is anchored inside the same SVG coordinate system as 
  assert.match(interactionCss,/position:relative!important;z-index:3!important/);
  assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
  assert.match(html,/enchanted-forest-hero-v1\.css\?v=6\.3\.0/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.6\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.7\.0/);
 });
 test('Enchanted Forest fireflies retain natural glow and reduced-motion support',()=>{
  assert.match(forestHeroJs,/chooseWaypoint/);
