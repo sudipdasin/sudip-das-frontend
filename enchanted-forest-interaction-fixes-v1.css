@@ -182,3 +182,78 @@ body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-panel-v2 :is(
  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-blink,
  body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly{animation:none!important}
 }
+
+
+/* Enchanted Forest v1.2 — owl is plumage emerging from the hollow, not a medallion. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow-shadow{
+  fill:#020805;filter:drop-shadow(0 8px 10px #000e);
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow{
+  fill:#030a06;stroke:#382b1b;stroke-width:7;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-bark-rim{
+  stroke:#765638;stroke-width:13;stroke-linecap:round;opacity:1;
+  filter:drop-shadow(0 2px 2px #000c);
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature{
+  filter:drop-shadow(0 5px 5px #000e);
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-body{
+  fill:#60442b;stroke:#2a1c12;stroke-width:5;stroke-linejoin:round;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-face{
+  fill:#9b7650;stroke:#382719;stroke-width:4;stroke-linejoin:round;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-feather-contour{
+  fill:none;stroke:#c19a68;stroke-width:4;stroke-linecap:round;opacity:.72;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-chest-feather{
+  fill:none;stroke:#d2b17d;stroke-width:2.4;stroke-linecap:round;opacity:.82;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye-mask{
+  fill:#4a3422;stroke:#2a1b12;stroke-width:2;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{
+  fill:#f9e9a1;filter:drop-shadow(0 0 4px #ffe98b) drop-shadow(0 0 8px #e9c35b);
+  transform-box:fill-box;transform-origin:center;animation:ef-owl-blink 5.7s ease-in-out infinite;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-pupil{fill:#1a120b}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-blink{
+  fill:#6b4a2d;stroke:#342315;stroke-width:1.2;transform-box:fill-box;transform-origin:center;
+  animation:ef-owl-lid 5.7s ease-in-out infinite;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-beak{
+  fill:#d18a39;stroke:#563116;stroke-width:2;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-lower-plumage{
+  fill:none;stroke:#c29a65;stroke-width:3;opacity:.75;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-talons{
+  fill:none;stroke:#d0a15c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-front-lip{
+  fill:none;stroke:#a17b4d;stroke-width:15;stroke-linecap:round;
+  filter:drop-shadow(0 -2px 3px #000c);opacity:1;
+}
+/* Keep the portrait and illustration inside the available hero column at intermediate widths. */
+@media(min-width:901px) and (max-width:1180px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
+  grid-template-columns:minmax(0,1fr) minmax(290px,.88fr)!important;gap:14px!important;
+ }
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-width:0!important;overflow:hidden!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
+  width:clamp(188px,22vw,238px)!important;max-width:100%!important;
+ }
+}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{display:flex!important;flex-direction:column!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art{
+  width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;
+ }
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
+  width:clamp(185px,42vw,250px)!important;max-width:72%!important;
+ }
+ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4{
+  inset:0!important;width:100%!important;height:100%!important;
+ }
+}
