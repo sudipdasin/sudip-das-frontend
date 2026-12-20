@@ -157,3 +157,15 @@ test('Enchanted Forest relabelling is idempotent and cannot self-trigger a chara
  assert.doesNotMatch(forestHeroJs,/node\.nodeValue=node\.nodeValue\.replace/);
  assert.match(forestHeroJs,/labelObserver=new MutationObserver\(relabel\);labelObserver\.observe\(hero,\{childList:true,subtree:true,characterData:true\}\)/);
 });
+
+test('single elder tree contains a portrait-sized oval and a static recessed owl with eye-only blinking',()=>{
+ assert.match(forestHeroJs,/const trees=\[\]; \/\/ One dominant elder tree only/);
+ assert.match(forestHeroJs,/portrait-hollow-tree/);
+ assert.match(forestHeroJs,/translate\(960 306\) scale\(\.9\)/);
+ assert.match(forestHeroJs,/cx:960,cy:305,rx:58,ry:69/);
+ assert.match(interactionCss,/width:clamp\(142px,12vw,174px\)!important;height:clamp\(174px,14\.8vw,212px\)!important/);
+ assert.match(interactionCss,/border-radius:50%!important/);
+ assert.match(interactionCss,/forest-owl-creature\{\s*animation:none!important/);
+ assert.match(interactionCss,/@keyframes ef-owl-eye-blink/);
+ assert.match(html,/enchanted-forest-hero-v1\\.js\\\?v=6\\.9\\.0/);
+});
