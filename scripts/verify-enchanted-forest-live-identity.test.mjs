@@ -100,11 +100,11 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.7.0','enchanted-forest-hero-v1.css?v=5.7.0'])assert.ok(html.includes(token),'missing '+token);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.8.0','enchanted-forest-hero-v1.css?v=5.8.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
  assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
  for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
- assert.match(forestHeroJs,/owl-neighbor-tree-detail/);assert.match(forestHeroJs,/translate\(1210 0\) scale\(-\.78 \.78\)/);
+ assert.match(forestHeroJs,/owl-neighbor-tree-detail/);assert.match(forestHeroJs,/scale\(\.72\)/);assert.match(forestHeroJs,/cute-owl-chest-feather/);assert.match(forestHeroJs,/translate\(1210 0\) scale\(-\.78 \.78\)/);
  assert.doesNotMatch(forestHeroJs,/const leftHole=/,'owl must not be placed in the far-left tree');
  for(const token of ['.forest-scene .branch{','.forest-scene .forest-owl','.hero-art .forest-leaf','.hero-art .forest-firefly','.profile-hollow-shadow','.cute-owl-head','.cute-owl-blink','ef-cute-owl-blink','Focused live refinement: remove the large framed portrait card','.hero-art .core{display:none!important}','@keyframes forest-firefly-natural'])assert.ok(forestHeroCss.includes(token),'missing '+token);
   assert.match(forestJs,/cinematic'\?12/);assert.match(forestJs,/eco'\?8:18/);
