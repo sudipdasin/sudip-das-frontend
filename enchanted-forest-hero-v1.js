@@ -44,9 +44,11 @@
   s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 394) scale(.43)'});
+  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)'});
   // Organic owl silhouette: shoulders and body disappear behind the hollow rim.
   addPath(owl,'M-48 65Q-57 34 -43 8Q-39 -12 -31 -39L-17 -28Q0 -42 17 -28L31 -39Q39 -12 43 8Q57 34 48 65Q30 83 0 84Q-30 83 -48 65Z','owl-body');
+  addPath(owl,'M-31 -22Q-43 -45 -35 -58Q-18 -51 -13 -31M31 -22Q43 -45 35 -58Q18 -51 13 -31','owl-ear-tufts');
+  addPath(owl,'M-46 31Q-57 19 -52 2M46 31Q57 19 52 2','owl-cheek-feathers');
   addPath(owl,'M-34 54Q-51 25 -34 -9Q-21 -31 0 -31Q21 -31 34 -9Q51 25 34 54Q18 68 0 68Q-18 68 -34 54Z','owl-face');
   addPath(owl,'M-43 49Q-58 28 -45 1M-35 61Q-48 42 -36 20M43 49Q58 28 45 1M35 61Q48 42 36 20','owl-feather-contour');
   for(let j=0;j<5;j++){const x=-27+j*13.5;addPath(owl,'M'+x+' 58q7 12 14 0','owl-chest-feather')}
