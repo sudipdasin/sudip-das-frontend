@@ -257,3 +257,27 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-front-lip
   inset:0!important;width:100%!important;height:100%!important;
  }
 }
+
+
+/* Enchanted Forest v1.3 — carved oval portrait hollow; deeper owl feather detail. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
+ width:clamp(248px,22vw,318px)!important;max-width:318px!important;aspect-ratio:4/5!important;
+ border-radius:50% / 43%!important;border:11px solid #5b432b!important;
+ outline:2px solid #b69a68!important;outline-offset:-5px;
+ background:radial-gradient(ellipse at 50% 35%,#284b34 0%,#142a1d 72%)!important;
+ box-shadow:0 0 0 5px #1b2c1b,0 0 0 10px #806344,0 0 0 13px #33291d,
+ inset 0 0 0 3px #d2b17a88,inset 0 0 28px #020805,0 28px 65px #000d,0 0 48px #b9e68d20!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art .core img{border-radius:50% / 43%;object-position:center 27%}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-ear-tufts{
+ fill:#765638;stroke:#302014;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #000d);
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-cheek-feathers{
+ fill:none;stroke:#d0a875;stroke-width:3.2;stroke-linecap:round;opacity:.88;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-body{filter:drop-shadow(0 5px 7px #000e)}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{
+ filter:drop-shadow(0 0 7px #fff0a8) drop-shadow(0 0 14px #e6c96c);
+}
+@media(max-width:1180px){body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(230px,25vw,292px)!important}}
+@media(max-width:900px){body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(230px,54vw,300px)!important}}
