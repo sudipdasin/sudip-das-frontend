@@ -39,17 +39,27 @@
   // Interlocking canopy, fine twigs, individual leaves and hanging vines.
   for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
   for(let i=0;i<12;i++){const x=45+i*118;addPath(s,`M${x} 0C${x-45} 75 ${x+35} 100 ${x-10} 180`,'hanging-vine')}
-  // A large old-tree hollow: only the owl's face and blinking eyes emerge from the darkness.
-  s.append(el('path',{d:'M1292 389C1291 360 1305 337 1324 329C1344 318 1374 327 1387 347C1402 370 1397 407 1382 429C1367 451 1334 457 1311 440C1295 427 1288 408 1292 389Z',class:'owl-hollow-shadow'}));
-  s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
-  addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
-  addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owl=el('g',{class:'forest-owl',transform:'translate(1345 389) scale(.78)'});
-  addPath(owl,'M-34 29Q-43 -9 -29 -43L-12 -31Q0 -40 12 -31L29 -43Q43 -9 34 29Q25 57 0 61Q-25 57 -34 29Z','owl-face');
-  for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
-  addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
-  for(let j=0;j<5;j++)addPath(owl,`M${-22+j*11} 30q5 9 10 0`,'owl-feather');
-  s.append(owl);
+  // Right-tree hollow: the existing profile portrait is fitted inside the opening.
+  const rightHole='M1292 389C1291 360 1305 337 1324 329C1344 318 1374 327 1387 347C1402 370 1397 407 1382 429C1367 451 1334 457 1311 440C1295 427 1288 408 1292 389Z';
+  const rightOpening='M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z';
+  s.append(el('path',{d:rightHole,class:'profile-hollow-shadow'}));
+  const portraitClip=el('clipPath',{id:'ef-profile-hollow-clip'});portraitClip.append(el('path',{d:rightOpening}));defs.append(portraitClip);
+  s.append(el('image',{href:'sudip-das-portrait.jpg',x:1298,y:330,width:94,height:116,preserveAspectRatio:'xMidYMid slice','clip-path':'url(#ef-profile-hollow-clip)',class:'forest-profile-in-hollow'}));
+  s.append(el('path',{d:rightOpening,class:'profile-hollow-inner'}));
+  addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','profile-hollow-rim');
+  addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','profile-hollow-rim');
+  // Small left-tree hollow, set slightly above the right opening, with a cute static owl head.
+  const leftHole='M65 374C64 354 76 338 94 334C113 330 131 342 135 361C139 380 127 399 108 404C88 409 68 395 65 374Z';
+  const leftOpening='M74 373C73 357 83 346 97 343C111 340 124 350 127 364C130 378 121 391 107 395C92 399 77 388 74 373Z';
+  s.append(el('path',{d:leftHole,class:'cute-owl-hollow-shadow'}),el('path',{d:leftOpening,class:'cute-owl-hollow'}));
+  addPath(s,'M69 360Q77 331 101 330Q127 331 133 361','cute-owl-hollow-rim');
+  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(101 372)'});
+  addPath(cuteOwl,'M-30 15Q-35 -4 -27 -25L-14 -17Q0 -27 14 -17L27 -25Q35 -4 30 15Q24 34 0 37Q-24 34 -30 15Z','cute-owl-face');
+  for(const side of [-1,1]){
+   cuteOwl.append(el('circle',{cx:side*12,cy:-3,r:9,class:'cute-owl-eye-glow'}),el('ellipse',{cx:side*12,cy:-3,rx:6.5,ry:7.5,class:'cute-owl-eye'}),el('ellipse',{cx:side*12,cy:-3,rx:2,ry:5.5,class:'cute-owl-pupil'}),el('ellipse',{cx:side*12,cy:-3,rx:7,ry:1,class:'cute-owl-blink'}));
+  }
+  addPath(cuteOwl,'M-5 8L0 15L5 8Z','cute-owl-beak');
+  s.append(cuteOwl);
   // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
   for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
