@@ -113,8 +113,8 @@ test('Enchanted Forest owl is anchored inside the same SVG coordinate system as 
  assert.match(interactionCss,/portrait-hollow-inner/);
  assert.match(interactionCss,/position:relative!important;z-index:3!important/);
  assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.9\.0/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.9\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.js\?v=7\.0\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.js\?v=7\.0\.0/);
 });
 test('Enchanted Forest fireflies retain natural glow and reduced-motion support',()=>{
  assert.match(forestHeroJs,/chooseWaypoint/);
@@ -124,7 +124,7 @@ test('Enchanted Forest fireflies retain natural glow and reduced-motion support'
 });
 
 test('Enchanted Forest interaction refinements keep panels readable and responsive',()=>{
- assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.5\.0/);
+ assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.6\.0/);
  for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest"] > .gh-hero-panel','project-explorer-controls','hollow-front-lip','owl-chest-feather'])assert.ok(interactionCss.includes(token),'missing '+token);
  assert.match(interactionCss,/@media\(max-width:900px\)/);
  assert.match(interactionCss,/@media\(max-width:560px\)/);
