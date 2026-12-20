@@ -111,6 +111,11 @@ test('Enchanted Forest preserves the forest hollow while removing the large port
   assert.match(forestJs,/Math\.pow\(wave,2\.6\)/);assert.match(forestJs,/Math\.cos\(t\*\.31\+p\.phase\)/);
   assert.match(forestHeroJs,/cinematic\?8/);assert.match(forestHeroJs,/tier==='eco'\?8:16/);
 });
+test('Enchanted Forest uses its own hero identity label and restores other themes',()=>{
+ assert.match(parity,/heroEyebrow\.textContent=forest\?'Enchanted Forest':originalHeroEyebrow/);
+ assert.match(parity,/themeSelect\.addEventListener\('change',syncThemeIdentity\)/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.68\.0/);
+});
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
  for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
 });
