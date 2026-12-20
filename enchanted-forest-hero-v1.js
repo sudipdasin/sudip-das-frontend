@@ -45,7 +45,12 @@
   addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
   addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
   const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 389) scale(.78)'});
+  // Layered feather tufts and cheek plumage keep the owl organic rather than badge-like.
+  addPath(owl,'M-42 23Q-57 -4 -34 -43L-18 -31Q0 -43 18 -31L34 -43Q57 -4 42 23Q34 56 0 64Q-34 56 -42 23Z','owl-feather-base');
   addPath(owl,'M-39 31Q-50 -12 -31 -49L-13 -34Q0 -45 13 -34L31 -49Q50 -12 39 31Q28 63 0 68Q-28 63 -39 31Z','owl-face');
+  addPath(owl,'M-34 14Q-25 4 -17 16M34 14Q25 4 17 16','owl-cheek-feathers');
+  addPath(owl,'M-27 38Q0 51 27 38','owl-brow-line');
+  for(let j=0;j<4;j++)addPath(owl,`M${-18+j*12} 48q6 8 12 0`,'owl-chest-feather');
   for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
   addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
   for(let j=0;j<5;j++)addPath(owl,`M${-22+j*11} 30q5 9 10 0`,'owl-feather');
@@ -78,6 +83,8 @@
   // Render the owl inside the exact same SVG coordinate system as its hollow.
   // This prevents independent viewport scaling from separating the creature from the tree.
   s.append(owl);
+  // A bark lip overlaps the owl's lower edge so it reads as emerging from the hollow.
+  addPath(s,'M1299 418Q1325 442 1353 438Q1377 434 1388 412','hollow-front-lip');
   hero.prepend(s);
  }
  let motionFrame=0,fireflyNodes=[],birdNodes=[],lastTime=0,labelObserver=null;
