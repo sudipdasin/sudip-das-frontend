@@ -1,60 +1,90 @@
-/* Enchanted Forest v2 — hand-drawn woodland frame and restrained fireflies. */
+/* Enchanted Forest cinematic scene v5 — shared atmosphere state and readable wildlife. */
 (()=>{'use strict';
- const body=document.body,picker=document.getElementById('theme-select');
- const art=document.querySelector('main>.hero .hero-art');
- if(!body||!picker||!art)return;
+ const body=document.body,picker=document.getElementById('theme-select'),hero=document.querySelector('main>.hero'),art=document.querySelector('main>.hero .hero-art');
+ if(!body||!picker||!hero||!art)return;
  const items=[['SYSTEMS','Built to connect'],['CRM & SQL','Structured data'],['AUTOMATION','Less repeat work'],['LINUX','Open-source tools'],['GLOBAL SUPPORT','People first'],['CREATIVE BUILDS','Ideas into tools']];
- const ns='http://www.w3.org/2000/svg';
- const svgNode=(tag,attrs)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el};
- const buildScene=()=>{
-  const svg=svgNode('svg',{class:'forest-scene',viewBox:'0 0 640 700',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
-  const defs=svgNode('defs',{});
-  const grad=svgNode('linearGradient',{id:'forest-ground',x1:'0',y1:'0',x2:'0',y2:'1'});
-  grad.append(svgNode('stop',{offset:'0','stop-color':'#244d32','stop-opacity':'.0'}),svgNode('stop',{offset:'1','stop-color':'#07170f','stop-opacity':'.92'}));
-  defs.append(grad);svg.append(defs);
-  const canopy=[
-   'M0 0H640V95C595 67 585 112 552 91C515 69 494 116 459 91C424 63 402 112 368 89C332 63 300 105 269 82C235 56 203 103 171 78C134 48 109 91 77 67C47 43 23 69 0 54Z',
-   'M0 0C40 18 30 60 71 65C104 69 112 103 92 129C67 155 31 139 0 164Z',
-   'M640 0C603 19 611 59 572 67C542 74 529 109 550 135C574 159 611 141 640 166Z'
+ const ns='http://www.w3.org/2000/svg',el=(t,a={})=>{const n=document.createElementNS(ns,t);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
+ const addPath=(p,d,c)=>p.append(el('path',{d,class:c}));
+ function scene(){
+  const s=el('svg',{class:'forest-scene forest-scene-v4',viewBox:'0 0 1440 700',preserveAspectRatio:'none','aria-hidden':'true'});
+  const defs=el('defs');
+  const grad=(id,type,attrs,stops)=>{const g=el(type,{id,...attrs});stops.forEach(([o,c,a])=>g.append(el('stop',{offset:o,'stop-color':c,'stop-opacity':a})));defs.append(g)};
+  grad('ef-sky','linearGradient',{x1:0,y1:0,x2:0,y2:1},[['0%','#07150f','.08'],['55%','#102b1b','.12'],['100%','#06120c','.96']]);
+  grad('ef-moon','radialGradient',{},[['0%','#fffbdc','.58'],['28%','#e5f4bd','.23'],['100%','#d5efa0','0']]);
+  grad('ef-mist','linearGradient',{x1:0,y1:0,x2:1,y2:0},[['0%','#a9d98b','0'],['50%','#b8e9a2','.18'],['100%','#a9d98b','0']]);
+  const blur=el('filter',{id:'ef-soft-glow',x:'-100%',y:'-100%',width:'300%',height:'300%'});blur.append(el('feGaussianBlur',{stdDeviation:12}));defs.append(blur);
+  s.append(defs,el('rect',{width:1440,height:700,fill:'url(#ef-sky)'}));
+  // Distant layered woodland silhouettes establish atmospheric depth.
+  addPath(s,'M0 365Q110 205 205 348Q300 168 405 350Q520 210 620 350Q740 165 850 350Q960 210 1060 350Q1170 155 1280 345Q1360 235 1440 350V700H0Z','forest-ridge far-ridge');
+  addPath(s,'M0 445Q110 320 220 430Q335 270 470 438Q590 305 710 430Q850 260 980 430Q1120 300 1240 432Q1360 310 1440 420V700H0Z','forest-ridge mid-ridge');
+  // Moon gets its own uncluttered opening in the upper-right sky.
+  s.append(el('circle',{cx:1115,cy:145,r:116,fill:'url(#ef-moon)',class:'moon-aura'}));
+  s.append(el('circle',{cx:1115,cy:145,r:54,fill:'#e8f2ca',class:'forest-moon'}));
+  s.append(el('circle',{cx:1138,cy:124,r:48,fill:'#0c2418',class:'moon-shadow'}));
+  for(let i=0;i<24;i++){const x=760+(i*83%620),y=35+(i*47%245);s.append(el('circle',{cx:x,cy:y,r:i%5===0?2:1.15,class:'forest-star',style:'--delay:'+(-i*.37)+'s'}))}
+  // Giant foreground trees with bark ridges, branching crowns and distinct leaf clusters.
+  const trees=[
+   {x:25,flip:1,scale:1.22},{x:205,flip:1,scale:.72},{x:1375,flip:-1,scale:1.3},{x:1210,flip:-1,scale:.78}
   ];
-  canopy.forEach(d=>svg.append(svgNode('path',{d,class:'canopy'})));
-  const trunks=[
-   'M-12 0C27 95 5 157 33 235C50 286 39 356 4 440',
-   'M-5 132C58 137 83 177 115 224M23 194C-2 220 -4 258 -2 286',
-   'M652 -8C605 90 632 164 600 236C581 286 597 358 638 442',
-   'M617 152C565 158 548 193 520 231M608 218C637 242 641 275 642 300'
-  ];
-  trunks.forEach((d,i)=>svg.append(svgNode('path',{d,class:'trunk'})));
-  const highlights=['M-5 10C30 111 13 169 40 237','M644 4C609 99 625 169 591 239'];
-  highlights.forEach(d=>svg.append(svgNode('path',{d,class:'trunk-highlight'})));
-  const vines=[
-   'M53 8C93 65 49 93 91 129C113 149 117 169 104 190',
-   'M586 8C544 57 586 91 548 128C525 151 521 171 537 192',
-   'M86 80C111 66 126 70 142 91M550 75C524 59 506 66 492 87'
-  ];
-  vines.forEach(d=>svg.append(svgNode('path',{d,class:'vine'})));
-  const ground=svgNode('path',{d:'M0 535C104 498 173 551 265 526C366 497 448 548 640 510V700H0Z',class:'ground'});
-  svg.append(ground);
-  const glows=[[98,270],[545,294],[145,438],[493,454],[315,170],[390,360],[245,565],[565,540]];
-  glows.forEach(([cx,cy],i)=>svg.append(svgNode('circle',{cx,cy,r:i%3===0?2.6:1.8,class:'glow'})));
-  art.prepend(svg);
- };
- const sync=()=>{
-  const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
-  art.querySelectorAll('.forest-leaf,.forest-firefly,.forest-scene').forEach(n=>n.remove());
-  if(!active)return;
-  buildScene();
-  items.forEach(([label,value],index)=>{
-   const leaf=document.createElement('span');leaf.className='forest-leaf';leaf.dataset.leaf=String(index+1);leaf.setAttribute('aria-hidden','true');
-   const small=document.createElement('small'),strong=document.createElement('strong');
-   small.textContent=label;strong.textContent=value;leaf.append(small,strong);art.append(leaf);
+  trees.forEach((t,i)=>{
+   const g=el('g',{class:'forest-tree tree-'+i,transform:`translate(${t.x} 0) scale(${t.flip*t.scale} ${t.scale})`});
+   addPath(g,'M-42 730C-18 560 -58 400 -12 240C4 170 15 92 4 -30L104 -30C78 130 90 218 67 320C40 460 85 592 82 730Z','tree-trunk');
+   for(let k=0;k<8;k++)addPath(g,`M${-24+k*15} 690Q${-48+k*13} 430 ${-5+k*12} 180Q${18+k*8} 60 ${12+k*11} -10`,'bark-ridge');
+   [[55,145,1],[90,210,0],[4,255,1],[98,300,0],[42,85,0],[120,95,1]].forEach(([x,y,j])=>{
+    addPath(g,`M55 260Q${x+(j?75:-70)} ${y-45} ${x+(j?130:-125)} ${y-90}`,'tree-branch');
+    for(let n=0;n<9;n++){const lx=x+(n%3)*19-18,ly=y+Math.floor(n/3)*16-18;g.append(el('ellipse',{cx:lx,cy:ly,rx:25-(n%3)*3,ry:12,transform:`rotate(${(n%2?28:-24)} ${lx} ${ly})`,class:'detailed-leaf'}))}
+   });
+   s.append(g);
   });
-  [[12,29],[86,33],[20,63],[82,70],[48,17],[66,84],[34,85],[91,48]].forEach(([x,y],i)=>{
-   const dot=document.createElement('i');dot.className='forest-firefly';dot.setAttribute('aria-hidden','true');
-   dot.style.left=x+'%';dot.style.top=y+'%';dot.style.animationDelay=(-i*.61)+'s';art.append(dot);
+  // Interlocking canopy, fine twigs, individual leaves and hanging vines.
+  for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
+  for(let i=0;i<12;i++){const x=45+i*118;addPath(s,`M${x} 0C${x-45} 75 ${x+35} 100 ${x-10} 180`,'hanging-vine')}
+  // A large old-tree hollow: only the owl's face and blinking eyes emerge from the darkness.
+  s.append(el('path',{d:'M1292 389C1291 360 1305 337 1324 329C1344 318 1374 327 1387 347C1402 370 1397 407 1382 429C1367 451 1334 457 1311 440C1295 427 1288 408 1292 389Z',class:'owl-hollow-shadow'}));
+  s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
+  addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
+  addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
+  const owl=el('g',{class:'forest-owl',transform:'translate(1345 389) scale(.78)'});
+  addPath(owl,'M-34 29Q-43 -9 -29 -43L-12 -31Q0 -40 12 -31L29 -43Q43 -9 34 29Q25 57 0 61Q-25 57 -34 29Z','owl-face');
+  for(const side of [-1,1]){owl.append(el('circle',{cx:side*15,cy:-4,r:12,class:'owl-eye-ring'}),el('ellipse',{cx:side*15,cy:-4,rx:7.5,ry:8.5,class:'owl-eye'}),el('ellipse',{cx:side*15,cy:-4,rx:2.4,ry:6.5,class:'owl-pupil'}),el('ellipse',{cx:side*15,cy:-4,rx:8,ry:1,class:'owl-blink'}))}
+  addPath(owl,'M-6 9L0 20L6 9Z','owl-beak');
+  for(let j=0;j<5;j++)addPath(owl,`M${-22+j*11} 30q5 9 10 0`,'owl-feather');
+  s.append(owl);
+  // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
+  addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
+  for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
+  for(let i=0;i<18;i++){const x=35+i*79,y=575+(i%4)*19;s.append(el('ellipse',{cx:x,cy:y,rx:12,ry:5,transform:`rotate(${i*19} ${x} ${y})`,class:'ground-leaf'}))}
+  // Dense grass blades and layered shrubs add a natural foreground edge.
+  for(let i=0;i<105;i++){const x=(i*43)%1440,y=625+(i%5)*13,h=18+(i*17%43),lean=(i%2?1:-1)*(5+i%11);addPath(s,`M${x} ${y+48}Q${x+lean} ${y+20} ${x+lean*1.7} ${y-h}`,'grass-blade')}
+  [[55,620,1.1],[285,650,.8],[470,625,.72],[930,640,.9],[1120,630,.8],[1380,615,1.1]].forEach(([x,y,k])=>{const bush=el('g',{class:'forest-shrub',transform:`translate(${x} ${y}) scale(${k})`});for(let n=0;n<11;n++){const a=n*Math.PI*2/11;const cx=Math.cos(a)*24,cy=Math.sin(a)*13;bush.append(el('ellipse',{cx,cy,rx:24,ry:14,transform:`rotate(${n*29} ${cx} ${cy})`,class:'shrub-leaf'}))}s.append(bush)});
+  // Fly agaric clusters: ivory stems, vivid red caps and natural white flecks.
+  [[100,610,1],[1320,605,.82],[1250,635,.62],[190,640,.72],[1390,650,.48]].forEach(([x,y,k])=>{
+   s.append(el('path',{d:`M${x-9*k} ${y-2*k}Q${x-10*k} ${y+17*k} ${x-5*k} ${y+23*k}L${x+7*k} ${y+23*k}Q${x+12*k} ${y+14*k} ${x+9*k} ${y-2*k}Z`,class:'mushroom-stem'}));
+   s.append(el('path',{d:`M${x-25*k} ${y}Q${x-22*k} ${y-27*k} ${x} ${y-28*k}Q${x+22*k} ${y-27*k} ${x+25*k} ${y}Q${x+13*k} ${y+8*k} ${x} ${y+7*k}Q${x-13*k} ${y+8*k} ${x-25*k} ${y}Z`,class:'mushroom-cap'}));
+   [[-12,-14],[2,-20],[13,-11],[-3,-5],[18,-2]].forEach(([dx,dy])=>s.append(el('circle',{cx:x+dx*k,cy:y+dy*k,r:2.8*k,class:'mushroom-spot'})));
   });
- };
- picker.addEventListener('change',sync);
- new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme']});
- sync();window.addEventListener('pageshow',sync);
+  // Soft drifting mist bands are animated independently from the tree silhouettes.
+  for(let i=0;i<3;i++)s.append(el('ellipse',{cx:420+i*330,cy:505+i*22,rx:260,ry:30,fill:'url(#ef-mist)',filter:'url(#ef-soft-glow)',class:'forest-mist mist-'+i}));
+  // Small distant black birds glide in loose flocks across the open sky.
+  const birdLayout=[[520,145,.78],[690,88,.72],[865,205,.86],[1040,112,.74],[1225,230,.68]];
+  birdLayout.forEach(([x,y,k],i)=>{
+   const bird=el('g',{class:'forest-bird bird-'+i,style:`--bird-index:${i}`,transform:`translate(${x} ${y}) scale(${k})`});
+   addPath(bird,'M-19 1Q-9 -14 0 -2Q9 -14 19 1Q9 -5 0 6Q-9 -5 -19 1Z','bird-wing');
+   s.append(bird);
+  });
+  // Ambient pollen and firefly points are placed across the entire hero.
+  for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
+  hero.prepend(s);
+ }
+ function sync(event){const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());if(!active){delete hero.dataset.forestMotion;return}scene();
+  items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
+  const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
+  const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
+  const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
+  const cinematic=mode==='cinematic';
+  const count=cinematic?34:tier==='eco'?10:18;
+  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
+  hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
+ }
+ picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',event=>requestAnimationFrame(()=>sync(event)));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
