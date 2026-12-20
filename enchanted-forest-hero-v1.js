@@ -39,22 +39,22 @@
   // Broad central elder tree frames the existing portrait as a real hollow.
   // The compound path leaves an opening; the portrait element sits above it.
   const portraitTree=el('g',{class:'portrait-hollow-tree'});
-  portraitTree.append(el('path',{d:'M310 710C345 570 350 430 390 300C420 210 440 115 475 55Q720 8 965 55C1000 115 1020 210 1050 300C1090 430 1095 570 1130 710Z M370 575C340 510 350 315 395 215C455 95 585 115 720 115C855 115 985 95 1045 215C1090 315 1100 510 1070 575C990 630 450 630 370 575Z',class:'portrait-tree-bark','fill-rule':'evenodd'}));
-  addPath(portraitTree,'M475 60Q510 125 500 210M965 60Q930 125 940 210M390 300Q440 360 455 470M1050 300Q1000 360 985 470M350 570Q430 625 480 700M1090 570Q1010 625 960 700','portrait-tree-ridge');
-  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:365,ry:242,class:'portrait-hollow-shadow'}));
-  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:350,ry:230,class:'portrait-hollow-inner'}));
-  addPath(portraitTree,'M360 285Q420 105 720 100Q1020 105 1080 285','portrait-hollow-rim');
+  portraitTree.append(el('path',{d:'M205 710C250 565 265 425 315 285C350 180 390 90 465 28Q720 -28 975 28C1050 90 1090 180 1125 285C1175 425 1190 565 1235 710Z M300 590C255 500 270 300 340 190C425 72 565 82 720 82C875 82 1015 72 1100 190C1170 300 1185 500 1140 590C1030 655 410 655 300 590Z',class:'portrait-tree-bark','fill-rule':'evenodd'}));
+  addPath(portraitTree,'M465 30Q500 120 480 235M975 30Q940 120 960 235M315 285Q395 365 425 505M1125 285Q1045 365 1015 505M260 570Q390 660 500 700M1180 570Q1050 660 940 700','portrait-tree-ridge');
+  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:405,ry:270,class:'portrait-hollow-shadow'}));
+  portraitTree.append(el('ellipse',{cx:720,cy:350,rx:386,ry:252,class:'portrait-hollow-inner'}));
+  addPath(portraitTree,'M315 285Q410 72 720 68Q1030 72 1125 285','portrait-hollow-rim');
   s.append(portraitTree);
   // Interlocking canopy, fine twigs, individual leaves and hanging vines.
   for(let i=0;i<42;i++){const x=i*37,y=25+(i%5)*19;addPath(s,`M${x} ${y}q${(i%2?1:-1)*55} 35 ${(i%2?1:-1)*105} 22`,'canopy-twig');s.append(el('ellipse',{cx:x+(i%2?58:-58),cy:y+25,rx:17,ry:7,transform:`rotate(${i%2?35:-35} ${x} ${y})`,class:'canopy-leaf'}))}
   for(let i=0;i<12;i++){const x=45+i*118;addPath(s,`M${x} 0C${x-45} 75 ${x+35} 100 ${x-10} 180`,'hanging-vine')}
   // A large old-tree hollow: only the owl's face and blinking eyes emerge from the darkness.
-  s.append(el('path',{d:'M1292 389C1291 360 1305 337 1324 329C1344 318 1374 327 1387 347C1402 370 1397 407 1382 429C1367 451 1334 457 1311 440C1295 427 1288 408 1292 389Z',class:'owl-hollow-shadow'}));
-  s.append(el('path',{d:'M1302 389C1301 365 1313 345 1330 338C1348 331 1370 338 1381 354C1392 372 1388 402 1375 420C1362 438 1338 444 1320 431C1307 421 1300 405 1302 389Z',class:'owl-hollow'}));
-  addPath(s,'M1298 360Q1311 328 1342 326Q1378 324 1390 359','hollow-bark-rim');
-  addPath(s,'M1300 421Q1322 452 1352 445Q1378 439 1388 412','hollow-bark-rim');
-  const owlClip=el('clipPath',{id:'forest-owl-aperture'});owlClip.append(el('ellipse',{cx:1345,cy:392,rx:51,ry:63}));defs.append(owlClip);
-  const owl=el('g',{class:'forest-owl-creature',transform:'translate(1345 394) scale(.68)','clip-path':'url(#forest-owl-aperture)'});
+  s.append(el('path',{d:'M900 310C898 274 916 246 940 236C965 224 997 233 1014 256C1032 282 1027 324 1008 350C990 374 954 381 927 359C909 344 898 328 900 310Z',class:'owl-hollow-shadow'}));
+  s.append(el('path',{d:'M910 310C909 280 924 258 944 250C964 242 989 250 1003 269C1017 290 1013 321 998 341C982 361 955 365 934 349C918 337 908 325 910 310Z',class:'owl-hollow'}));
+  addPath(s,'M906 275Q925 232 960 230Q1000 229 1018 274','hollow-bark-rim');
+  addPath(s,'M908 340Q935 382 970 375Q1002 369 1018 337','hollow-bark-rim');
+  const owlClip=el('clipPath',{id:'forest-owl-aperture'});owlClip.append(el('ellipse',{cx:960,cy:305,rx:58,ry:69}));defs.append(owlClip);
+  const owl=el('g',{class:'forest-owl-creature',transform:'translate(960 306) scale(.9)','clip-path':'url(#forest-owl-aperture)'});
   // Organic owl silhouette: shoulders and body disappear behind the hollow rim.
   addPath(owl,'M-48 65Q-57 34 -43 8Q-39 -12 -31 -39L-17 -28Q0 -42 17 -28L31 -39Q39 -12 43 8Q57 34 48 65Q30 83 0 84Q-30 83 -48 65Z','owl-body');
   addPath(owl,'M-31 -22Q-43 -45 -35 -58Q-18 -51 -13 -31M31 -22Q43 -45 35 -58Q18 -51 13 -31','owl-ear-tufts');
@@ -101,7 +101,7 @@
   const hollowRim=s.querySelector('.hollow-bark-rim');
   s.insertBefore(owl,hollowRim||null);
   // Foreground bark overlaps the clipped lower plumage so the owl is recessed in the trunk.
-  addPath(s,'M1299 418Q1325 442 1353 438Q1377 434 1388 412','hollow-front-lip');
+  addPath(s,'M908 338Q940 373 975 367Q1005 362 1018 335','hollow-front-lip');
   hero.prepend(s);
  }
  let motionFrame=0,fireflyNodes=[],birdNodes=[],lastTime=0,labelObserver=null;
