@@ -15,6 +15,19 @@
     if (content !== undefined) el.textContent = content;
     return el;
   };
+  // The Enchanted Forest hero uses its own identity label, never Neon Studio
+  // or the generic digital-atelier reference caption. Restore the original
+  // portfolio eyebrow when visitors switch to another theme.
+  const heroEyebrow=document.querySelector('main>.hero .hero-text>.eyebrow');
+  const originalHeroEyebrow=heroEyebrow?.textContent||'';
+  const syncThemeIdentity=()=>{
+    if(!heroEyebrow)return;
+    const forest=(document.body.dataset.theme||themeSelect.value)==='enchanted-forest';
+    heroEyebrow.textContent=forest?'Enchanted Forest':originalHeroEyebrow;
+    heroEyebrow.setAttribute('aria-label',forest?'Enchanted Forest':originalHeroEyebrow);
+  };
+  themeSelect.addEventListener('change',syncThemeIdentity);
+  syncThemeIdentity();
   // The old utility banner was removed: the portfolio header is the identity.
   // Visitor Quick Actions: local theme choice and read-only section navigation ONLY.
   // No settings, uploads, exports, server writes, or owner management.
