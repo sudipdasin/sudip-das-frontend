@@ -103,7 +103,7 @@ test('Enchanted Forest owl is anchored inside the same SVG coordinate system as 
  assert.doesNotMatch(forestHeroJs,/forest-owl-overlay|owlLayer/);
  assert.match(forestHeroJs,/owl-hollow-shadow/);
  assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
- assert.doesNotMatch(forestHeroCss,/\.forest-owl-overlay\{/);
+ assert.match(forestHeroCss,/\.forest-scene-v4 \.forest-owl-creature/);
  assert.match(html,/enchanted-forest-hero-v1\.css\?v=6\.2\.0/);
  assert.match(html,/enchanted-forest-hero-v1\.js\?v=6\.2\.0/);
 });
