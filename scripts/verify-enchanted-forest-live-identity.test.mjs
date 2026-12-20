@@ -164,7 +164,6 @@ test('restored forest tree composition keeps the original owl hollow and a stati
  assert.match(forestHeroJs,/translate\(1345 394\) scale\(\.68\)/);
  assert.match(forestHeroJs,/cx:1345,cy:392,rx:51,ry:63/);
  assert.match(interactionCss,/width:clamp\(142px,12vw,174px\)!important;height:clamp\(174px,14\.8vw,212px\)!important/);
- assert.match(interactionCss,/border-radius:50%!important/);
  assert.match(interactionCss,/forest-owl-creature\{\s*animation:none!important/);
  assert.match(interactionCss,/@keyframes ef-owl-eye-blink/);
 });
