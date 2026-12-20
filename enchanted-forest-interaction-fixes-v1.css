@@ -1,22 +1,28 @@
 /* Enchanted Forest interaction and responsive refinements v1. */
 body.ws-parity[data-theme="enchanted-forest"] #ws-atmosphere-control{position:relative;z-index:2700}
+
 body.ws-parity[data-theme="enchanted-forest"] #ws-atmosphere-control .ws-atmo-menu{
   width:min(360px,calc(100vw - 28px));max-height:min(72dvh,620px);overflow:auto;
   overscroll-behavior:contain;background:#102b1e!important;color:#f1f5e9!important;
   border:1px solid #a9d18a88!important;box-shadow:0 18px 48px #020b08b8!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] #ws-atmosphere-control .ws-atmo-choice{
   background:linear-gradient(145deg,#214b32,#173b29)!important;border-color:#a7c98a66!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] #ws-atmosphere-control .ws-atmo-choice:has(input:checked){
   border-color:#d1f28f!important;box-shadow:0 0 0 1px #d1f28f66,0 5px 18px #020b0870!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] #ws-atmosphere-control .ws-atmo-status{
   position:sticky;bottom:0;z-index:2;margin:12px 0 0;padding:12px;
   border:1px solid #a8ce8b88;border-radius:10px;background:#0b2117!important;
   color:#eaf6d9!important;font-size:.76rem;line-height:1.45;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] #ws-atmosphere-control .ws-atmo-safety{color:#c3d9bd!important;font-size:.72rem}
+
 body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal{
   --gh-bg:#102b1d;--gh-surface:#102b1d;--gh-ink:#f0f5e8;--gh-muted:#c3d7bc;
   --gh-edge:#8bbd75;--gh-accent:#d0f18e;--gh-focus:#e7ffb7;
@@ -26,215 +32,94 @@ body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-por
   background:#102b1d!important;color:#f0f5e8!important;
   border:1px solid #8bbd75!important;box-shadow:0 18px 48px #020b08a8!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal :is(.gh-repo-card,.gh-stat,.gh-repo,.gh-hero-inner){
   background-color:#173b29!important;border-color:#86ad7766!important;color:#edf5e6!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal :is(p,small,.gh-muted){color:#c3d7bc!important}
+
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-panel{
   max-width:100%;padding:clamp(18px,2.4vw,30px);border-radius:16px;
   background:linear-gradient(145deg,#102b1d,#0d2419)!important;border-color:#91b97a70!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls{
   display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(2,minmax(135px,.8fr)) auto;
   gap:10px;align-items:stretch;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls :is(input,select,button){
   min-width:0;min-height:44px;border-radius:9px;border:1px solid #8bbd756e;
   background:#0b2117!important;color:#f0f5e8!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-card{
   background:linear-gradient(145deg,#173b29,#102b1d)!important;border-color:#8bbd756e!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-card-stats>div,
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-facts>div,
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-evidence-facts>div{
   background:#0b2117!important;border-color:#8bbd754d!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] .project-explorer-panel :is(button,input,select,a):focus-visible{
   outline:3px solid #d7f6a0!important;outline-offset:3px!important;
 }
-body.ws-parity[data-theme="enchanted-forest"] .hero-art{min-width:0;overflow:hidden!important}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene{inset:0!important;width:100%!important;height:100%!important}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow-shadow{fill:#07130d;filter:drop-shadow(0 5px 8px #020805)}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow{fill:#050e09;stroke:#563f28;stroke-width:5}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-bark-rim{fill:none;stroke:#9b8050;stroke-width:8;stroke-linecap:round;opacity:.95}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-face{
-  fill:#8b6842;stroke:#3e2b1d;stroke-width:5;stroke-linejoin:round;
-  filter:drop-shadow(0 4px 5px #000b);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye-ring{fill:#d5b56b;stroke:#5b4327;stroke-width:2}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{fill:#f6e8a6}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-pupil{fill:#1a1710}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-beak{fill:#d88d3c;stroke:#59351c;stroke-width:1.5}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-feather{fill:none;stroke:#503923;stroke-width:2.2;stroke-linecap:round}
 @media(max-width:900px){
+
  body.ws-parity[data-theme="enchanted-forest"] main>.hero{height:auto!important;min-height:0!important;grid-template-columns:1fr!important}
- body.ws-parity[data-theme="enchanted-forest"] .hero-art{height:clamp(360px,66vw,480px)!important;min-height:0!important}
+
  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+
  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-search{grid-column:1/-1}
+
+
 }
 @media(max-width:560px){
- body.ws-parity[data-theme="enchanted-forest"] .hero-art{height:390px!important;min-height:0!important}
+
  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls{grid-template-columns:1fr}
+
  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-search{grid-column:auto}
+
  body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal{max-height:62dvh!important}
-}
-
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-feather-base{
- fill:#755535;stroke:#3e2b1d;stroke-width:5;stroke-linejoin:round;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-cheek-feathers{
- fill:none;stroke:#c49a61;stroke-width:3;stroke-linecap:round;opacity:.8;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-brow-line{
- fill:none;stroke:#4b321e;stroke-width:3;stroke-linecap:round;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-chest-feather{
- fill:none;stroke:#d2ad72;stroke-width:2;stroke-linecap:round;opacity:.78;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-front-lip{
- fill:none;stroke:#6b4d30;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;
- filter:drop-shadow(0 3px 3px #020805);pointer-events:none;
-}
 
 
-/* Enchanted Forest v1.1 — stable creature, cinematic depth and theme-matched visitor controls. */
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature{
-  animation:none!important;transform-box:fill-box;transform-origin:50% 50%;
 }
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye-ring{
-  fill:#d8b96e;filter:drop-shadow(0 0 3px #f3d98788);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{
-  fill:#fff2ad;filter:drop-shadow(0 0 5px #fff0a8) drop-shadow(0 0 9px #e6c96c);
-  transform-box:fill-box;transform-origin:center;animation:ef-owl-blink 6.2s ease-in-out infinite;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-pupil{
-  fill:#21180e;filter:drop-shadow(0 0 3px #fff0a8);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-blink{
-  fill:#765536;stroke:#4b321e;stroke-width:1.4;transform-box:fill-box;transform-origin:center;
-  animation:ef-owl-lid 6.2s ease-in-out infinite;
-}
-@keyframes ef-owl-blink{
-  0%,43%,47%,100%{opacity:1}44%,46%{opacity:.15}
-}
-@keyframes ef-owl-lid{
-  0%,43%,47%,100%{transform:scaleY(.04);opacity:0}
-  44%,46%{transform:scaleY(1);opacity:1}
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-face{
-  filter:drop-shadow(0 2px 4px #000c) drop-shadow(0 0 5px #d8b56b33);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird{
-  fill:#050b08;filter:drop-shadow(0 1px 2px #0009);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird .bird-wing{
-  fill:#030806;stroke:#18251b;stroke-width:1;transform-box:fill-box;transform-origin:50% 50%;
-  animation:ef-bird-flap .72s ease-in-out infinite alternate;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird .bird-wing-right{animation-delay:-.36s}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird .bird-body{fill:#030806}
+
 @keyframes ef-bird-flap{
   from{transform:scaleY(.38) rotate(-7deg)}
   to{transform:scaleY(1) rotate(8deg)}
 }
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-mist{opacity:.12;animation:ef-mist-drift 32s ease-in-out infinite alternate}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-mist:nth-of-type(2n){animation-duration:39s;animation-direction:alternate-reverse}
+
 @keyframes ef-mist-drift{from{transform:translateX(-42px);opacity:.08}to{transform:translateX(48px);opacity:.24}}
-body.ws-parity[data-theme="enchanted-forest"][data-atmosphere-mode="cinematic"] .forest-scene-v4 .forest-mist{
-  opacity:.62;animation-duration:22s;filter:blur(3px) drop-shadow(0 0 12px #c5e9b8aa);
-}
-body.ws-parity[data-theme="enchanted-forest"][data-atmosphere-mode="cinematic"] .forest-scene-v4 .forest-mist:nth-of-type(2n){opacity:.48}
-body.ws-parity[data-theme="enchanted-forest"][data-atmosphere-mode="cinematic"] .hero-art:before{
-  background:radial-gradient(ellipse at 52% 70%,#c9e9c044 0%,transparent 58%),
-    linear-gradient(180deg,#b7d6c00a 0%,#a9cbb42b 62%,#c2d8c01e 100%)!important;
-  filter:blur(18px)!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly{
-  opacity:.72;box-shadow:0 0 7px 3px #e5ffad99,0 0 17px 6px #b9e68d44;
-  animation:ef-firefly-glow 2.8s ease-in-out infinite alternate!important;
-}
+
 @keyframes ef-firefly-glow{
   from{opacity:.22;filter:brightness(.8);box-shadow:0 0 5px 2px #e5ffad66,0 0 12px 4px #b9e68d33}
   to{opacity:1;filter:brightness(1.5);box-shadow:0 0 10px 4px #f0ffbbaa,0 0 23px 8px #b9e68d77}
 }
+
 body.ws-parity[data-theme="enchanted-forest"] .gh-hero-trigger{
   background:linear-gradient(145deg,#214b32,#173b29)!important;
   border-color:#a7c98a!important;color:#f0f5e8!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2{
   --pv-hub-accent:#c9f36a;--ws-accent:#c9f36a;--panel:#102b1d;--panel2:#173b29;
   --bg:#0b2117;--ink:#f0f5e8;--muted:#c3d7bc;--ws-edge:#8bbd75;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-panel-v2{
   background:linear-gradient(145deg,#173b29f5,#0b2117f7)!important;
   border-color:#a7c98a!important;color:#f0f5e8!important;
   box-shadow:0 24px 68px #020b08c9,inset 0 1px 0 #d9efb522,0 0 26px #b9e68d22!important;
 }
+
 body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-panel-v2 :is(.pv-hub-tab,.pv-hub-tool,.ws-visitor-quick-links a,.ws-visitor-quick-themes button){
   border-color:#8bbd7555!important;color:#eaf4e1!important;
 }
-@media(prefers-reduced-motion:reduce){
- body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-bird .bird-wing,
- body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-mist,
- body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye,
- body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-blink,
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly{animation:none!important}
-}
 
-
-/* Enchanted Forest v1.2 — owl is plumage emerging from the hollow, not a medallion. */
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow-shadow{
-  fill:#020805;filter:drop-shadow(0 8px 10px #000e);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-hollow{
-  fill:#030a06;stroke:#382b1b;stroke-width:7;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-bark-rim{
-  stroke:#765638;stroke-width:13;stroke-linecap:round;opacity:1;
-  filter:drop-shadow(0 2px 2px #000c);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature{
-  filter:drop-shadow(0 5px 5px #000e);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-body{
-  fill:#60442b;stroke:#2a1c12;stroke-width:5;stroke-linejoin:round;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-face{
-  fill:#9b7650;stroke:#382719;stroke-width:4;stroke-linejoin:round;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-feather-contour{
-  fill:none;stroke:#c19a68;stroke-width:4;stroke-linecap:round;opacity:.72;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-chest-feather{
-  fill:none;stroke:#d2b17d;stroke-width:2.4;stroke-linecap:round;opacity:.82;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye-mask{
-  fill:#4a3422;stroke:#2a1b12;stroke-width:2;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{
-  fill:#f9e9a1;filter:drop-shadow(0 0 4px #ffe98b) drop-shadow(0 0 8px #e9c35b);
-  transform-box:fill-box;transform-origin:center;animation:ef-owl-blink 5.7s ease-in-out infinite;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-pupil{fill:#1a120b}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-blink{
-  fill:#6b4a2d;stroke:#342315;stroke-width:1.2;transform-box:fill-box;transform-origin:center;
-  animation:ef-owl-lid 5.7s ease-in-out infinite;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-beak{
-  fill:#d18a39;stroke:#563116;stroke-width:2;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-lower-plumage{
-  fill:none;stroke:#c29a65;stroke-width:3;opacity:.75;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-talons{
-  fill:none;stroke:#d0a15c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-front-lip{
-  fill:none;stroke:#a17b4d;stroke-width:15;stroke-linecap:round;
-  filter:drop-shadow(0 -2px 3px #000c);opacity:1;
-}
 /* Keep the portrait and illustration inside the available hero column at intermediate widths. */
 @media(min-width:901px) and (max-width:1180px){
  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
@@ -246,113 +131,18 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .hollow-front-lip
  }
 }
 @media(max-width:900px){
+
  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{display:flex!important;flex-direction:column!important}
- body.ws-parity[data-theme="enchanted-forest"] .hero-art{
-  width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;
- }
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
-  width:clamp(185px,42vw,250px)!important;max-width:72%!important;
- }
- body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4{
-  inset:0!important;width:100%!important;height:100%!important;
- }
-}
 
 
-/* Enchanted Forest v1.3 — carved oval portrait hollow; deeper owl feather detail. */
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
- width:clamp(248px,22vw,318px)!important;max-width:318px!important;aspect-ratio:4/5!important;
- border-radius:50% / 43%!important;border:11px solid #5b432b!important;
- outline:2px solid #b69a68!important;outline-offset:-5px;
- background:radial-gradient(ellipse at 50% 35%,#284b34 0%,#142a1d 72%)!important;
- box-shadow:0 0 0 5px #1b2c1b,0 0 0 10px #806344,0 0 0 13px #33291d,
- inset 0 0 0 3px #d2b17a88,inset 0 0 28px #020805,0 28px 65px #000d,0 0 48px #b9e68d20!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .core img{border-radius:50% / 43%;object-position:center 27%}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-ear-tufts{
- fill:#765638;stroke:#302014;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #000d);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-cheek-feathers{
- fill:none;stroke:#d0a875;stroke-width:3.2;stroke-linecap:round;opacity:.88;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-body{filter:drop-shadow(0 5px 7px #000e)}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{
- filter:drop-shadow(0 0 7px #fff0a8) drop-shadow(0 0 14px #e6c96c);
-}
-@media(max-width:1180px){body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(230px,25vw,292px)!important}}
-@media(max-width:900px){body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(230px,54vw,300px)!important}}
-
-
-/* Enchanted Forest v1.4 — portrait is seated in the elder tree's carved opening. */
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-hollow-tree{opacity:1}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-tree-bark{
-  fill:#302719;stroke:#80643b;stroke-width:15;stroke-linejoin:round;
-  filter:drop-shadow(0 15px 16px #000b);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-tree-ridge{
-  fill:none;stroke:#9b7b49;stroke-width:10;stroke-linecap:round;opacity:.66;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-hollow-shadow{
-  fill:#090e09;stroke:#1a2115;stroke-width:13;filter:blur(3px);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-hollow-inner{
-  fill:#10170f;stroke:#b08a4e;stroke-width:9;filter:drop-shadow(0 0 9px #000d);
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .portrait-hollow-rim{
-  fill:none;stroke:#c19a5a;stroke-width:17;stroke-linecap:round;opacity:.88;
-  filter:drop-shadow(0 4px 5px #000c);
-}
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{
-  position:relative!important;z-index:3!important;
-  width:clamp(270px,21vw,310px)!important;
-  aspect-ratio:1!important;border-radius:50% / 44%!important;
-  border:7px solid #9a7542!important;
-  outline:2px solid #d0b078!important;outline-offset:-11px;
-  box-shadow:inset 0 0 0 5px #211b12,0 0 0 9px #382b19,
-    0 16px 34px #000c,0 0 46px #b4d47b22!important;
-  background:#10170f!important;overflow:hidden!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .hero-art .core img{
-  width:100%!important;height:100%!important;object-fit:cover!important;
-  object-position:center 27%!important;border-radius:50% / 44%!important;
-}
-@media(max-width:900px){
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(250px,40vw,300px)!important}
-}
-@media(max-width:560px){
- body.ws-parity[data-theme="enchanted-forest"] .hero-art .core{width:clamp(220px,64vw,270px)!important}
 }
 
-
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature{
-  animation:none!important;transform-box:initial!important;
-  filter:drop-shadow(0 5px 7px #020805)!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-body,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-face{
-  fill:#55432d!important;stroke:#b08c5a!important;stroke-width:2.5!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-ear-tufts,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-cheek-feathers,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-feather-contour,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-chest-feather{
-  stroke:#c5a777!important;stroke-width:2.2!important;fill:none!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-eye{
-  fill:#fff0a0!important;filter:drop-shadow(0 0 7px #fff0a0) drop-shadow(0 0 16px #ffca50)!important;
-  transform-box:fill-box!important;transform-origin:center!important;
-  animation:ef-owl-eye-blink 6.4s infinite!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-pupil{
-  fill:#16130c!important;filter:drop-shadow(0 0 4px #fff0a0)!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl-creature .owl-blink{
-  opacity:0!important;animation:none!important;
-}
   46%{transform:scaleY(.08);opacity:.18}
+
 }
 
 @keyframes ef-owl-eye-blink{
   0%,44%,48%,100%{transform:scaleY(1);opacity:1}
   46%{transform:scaleY(.08);opacity:.18}
 }
+
