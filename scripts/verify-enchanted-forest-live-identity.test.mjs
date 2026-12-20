@@ -10,6 +10,7 @@ const forestHeroCss=await read('enchanted-forest-hero-v1.css');
 const interactionCss=await read('enchanted-forest-interaction-fixes-v1.css');
 const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
+const shaders=await read('atmosphere-shaders-v325.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
 const liveWorld=await read('personal-native-live-world-v1.js'),liveEffects=await read('personal-native-live-effects-v1.js');
 const parity=await read('webstudio-parity.js'),svg=await read('webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg');
@@ -126,6 +127,8 @@ test('Enchanted Forest interaction refinements keep panels readable and responsi
 
 test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',()=>{
  assert.doesNotMatch(engine,/document\.body\.dataset\.theme==='enchanted-forest'\)tier='balanced'/);
+ assert.match(shaders,/u_theme==7\).*Enchanted Forest/s);
+ assert.match(html,/atmosphere-shaders-v325\.js\?v=3\.62\.2/);
  assert.match(engine,/if\(tier==='cinematic'&&\(slowDevice\|\|degraded>=1\|\|!browserGPU\(\)\)\)tier='balanced'/);
  assert.match(interactionCss,/data-atmosphere-mode="cinematic".*forest-mist/s);
  assert.match(interactionCss,/@keyframes ef-bird-flap/);
