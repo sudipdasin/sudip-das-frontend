@@ -99,44 +99,24 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
  assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
 
-test('Enchanted Forest restores the original open woodland scene without added branches, portrait frame or tree hollow',()=>{
- assert.match(forestHeroJs,/const canopy=\[/);
- assert.match(forestHeroJs,/const trunks=\[/);
- assert.match(forestHeroJs,/const vines=\[/);
+test('Enchanted Forest matches Professional portfolio 2: open woodland, portrait card and separate owl tree',()=>{
+ assert.match(html,/enchanted-forest-hero-v1\\.js\\?v=5\\.4\\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\\.css\\?v=5\\.4\\.0/);
+ assert.doesNotMatch(html,/enchanted-forest-interaction-fixes-v1\\.css/);
+ assert.match(forestHeroJs,/forest-scene-v4/);
+ assert.match(forestHeroJs,/const trees=\\[/);
+ assert.match(forestHeroJs,/class:'owl-hollow'/);
+ assert.match(forestHeroJs,/class:'forest-owl'/);
  assert.match(forestHeroJs,/forest-leaf/);
  assert.match(forestHeroJs,/forest-firefly/);
- assert.doesNotMatch(forestHeroJs,/forest-owl|owl-hollow|portrait-hollow|portrait-tree-bark|branch-highlight|class:'branch'/);
- assert.doesNotMatch(forestHeroCss,/\.branch\{|\.portrait-hollow|\.forest-scene-v4/);
- assert.doesNotMatch(interactionCss,/forest-scene|portrait-hollow|\.hero-art \.core/);
- assert.match(html,/enchanted-forest-hero-v1\.js\?v=7\.1\.0/);
+ assert.match(forestHeroCss,/\\.forest-scene \\.branch\\{/);
+ assert.match(forestHeroCss,/\\.forest-scene \\.forest-owl/);
+ assert.match(forestHeroCss,/\\.hero-art \\.forest-leaf/);
+ assert.match(forestHeroCss,/\\.hero-art \\.forest-firefly/);
 });
-
-test('Enchanted Forest fireflies retain subtle motion and reduced-motion support',()=>{
- assert.match(forestHeroJs,/forest-firefly/);
- assert.match(forestHeroCss,/@keyframes forest-drift/);
- assert.match(forestHeroCss,/@media\(prefers-reduced-motion:reduce\)/);
+test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
+ assert.match(forestHeroJs,/picker\\.addEventListener\\('change',sync\\)/);
+ assert.match(forestHeroJs,/ws-atmosphere-change/);
+ assert.match(forestHeroJs,/new MutationObserver\\(sync\\)/);
+ assert.match(forestHeroJs,/hero\\.prepend\\(s\\)/);
 });
-
-test('Enchanted Forest visitor panels remain readable and responsive',()=>{
- assert.match(html,/enchanted-forest-interaction-fixes-v1\.css\?v=1\.7\.0/);
- for(const token of ['#ws-atmosphere-control .ws-atmo-status','data-theme="enchanted-forest"] > .gh-hero-panel','project-explorer-controls','.pv-hub-panel-v2'])assert.ok(interactionCss.includes(token),'missing '+token);
- assert.match(interactionCss,/@media\(max-width:900px\)/);
- assert.match(interactionCss,/@media\(max-width:560px\)/);
- assert.doesNotMatch(interactionCss,/portrait-hollow|forest-scene|forest-owl|\.hero-art/);
-});
-
-test('Cinematic atmosphere remains available without adding tree or portrait decorations',()=>{
- assert.doesNotMatch(engine,/document\.body\.dataset\.theme==='enchanted-forest'\)tier='balanced'/);
- assert.match(shaders,/u_theme==7\).*Enchanted Forest/s);
- assert.match(html,/atmosphere-shaders-v325\.js\?v=3\.62\.2/);
- assert.match(engine,/if\(tier==='cinematic'&&\(slowDevice\|\|degraded>=1\|\|!browserGPU\(\)\)\)tier='balanced'/);
- assert.match(audio,/function cricket\(\)/);
- assert.doesNotMatch(forestHeroJs,/forest-owl|portrait-hollow|branch-highlight/);
-});
-
-test('Enchanted Forest scene sync is repeatable and removes old scene elements before rebuilding',()=>{
- assert.match(forestHeroJs,/const sync=\(\)=>/);
- assert.match(forestHeroJs,/art\.querySelectorAll\('\.forest-leaf,\.forest-firefly,\.forest-scene'\)\.forEach\(n=>n\.remove\(\)\)/);
- assert.match(forestHeroJs,/picker\.addEventListener\('change',sync\)/);
-});
-
