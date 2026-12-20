@@ -151,3 +151,9 @@ test('Cinematic mode remains eligible for Enchanted Forest GPU shaders and fog',
  assert.ok(audio.includes("dataset.theme==='enchanted-forest'&&step%2===0"),'crickets must be gated to Enchanted Forest');
  assert.match(forestHeroJs,/existingScene/);
 });
+
+test('Enchanted Forest relabelling is idempotent and cannot self-trigger a characterData observer loop',()=>{
+ assert.match(forestHeroJs,/const original=node\.nodeValue;const next=original[\s\S]*if\(next!==original\)node\.nodeValue=next;/);
+ assert.doesNotMatch(forestHeroJs,/node\.nodeValue=node\.nodeValue\.replace/);
+ assert.match(forestHeroJs,/labelObserver=new MutationObserver\(relabel\);labelObserver\.observe\(hero,\{childList:true,subtree:true,characterData:true\}\)/);
+});
