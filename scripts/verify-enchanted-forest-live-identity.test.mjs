@@ -176,5 +176,5 @@ test('Enchanted Forest preserves native hero actions and scopes the owl animatio
  assert.doesNotMatch(forestHeroCss,/\.hero-text>\.actions>\*\{display:none!important\}/);
  assert.match(forestHeroCss,/\.hero-text>\.actions>a\.button\{\s*display:inline-flex!important/);
  assert.match(forestHeroCss,/\.cute-owl-blink\{\s*transform-box:fill-box!important;transform-origin:center!important;/);
- assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.17\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.18\.0/);
 });
