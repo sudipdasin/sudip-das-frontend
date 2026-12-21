@@ -99,7 +99,7 @@ body.ws-parity[data-theme="enchanted-forest"] .ticker{
 }
 body.ws-parity[data-theme="enchanted-forest"] .ticker span{color:#c3d9c9}
 body.ws-parity[data-theme="enchanted-forest"] .ticker b{color:#bdff85}
-body.ws-parity[data-theme="enchanted-forest"] section{padding-block:clamp(76px,8vw,112px)}
+body.ws-parity[data-theme="enchanted-forest"] main section{padding-block:clamp(76px,8vw,112px)}
 body.ws-parity[data-theme="enchanted-forest"] .intro-stamp{
  border-color:#bdff85;color:#bdff85;
 }
