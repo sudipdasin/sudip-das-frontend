@@ -101,6 +101,20 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
  assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
 
+test('Enchanted Forest restores the portfolio CTA and GitHub explorer initializes its interactions',()=>{
+ assert.match(parity,/Explore selected projects and experience\\./);
+ assert.match(parity,/Practical software, systems, service and creative technology\\./);
+ for(const href of ["#projects","#experience","#contact"])assert.ok(parity.includes(href),'missing restored CTA destination '+href);
+ assert.match(parity,/theme-select\.addEventListener\('change', syncForestCta\)/);
+ assert.match(forestHeroCss,/\.ws-forest-cta-actions a\.ws-forest-cta-primary/);
+ assert.match(githubHero,/const brief=CREATE\('small','gh-hero-profile-brief'/);
+ assert.doesNotMatch(githubHero,/words\.querySelector/);
+ assert.match(githubHero,/trigger\.addEventListener\('click'/);
+ assert.match(githubHero,/refresh\.addEventListener\('click'/);
+ assert.match(html,/github-hero-explorer-v324\.js\?v=3\.27\.0/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.72\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.18\.0/);
+});
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
  for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.17.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
