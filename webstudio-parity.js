@@ -29,7 +29,7 @@
     const paired=nodes.filter(el=>{
       const value=textOf(el);
       return value.includes('digital atelier')&&/\b0?1\b/.test(value);
-    }).filter(el=>!nodes.some(parent=>parent!==el&&parent.contains(el)&&textOf(parent).includes('digital atelier')&&/\b0?1\b/.test(textOf(parent))));
+    }).filter(el=>!nodes.some(child=>child!==el&&el.contains(child)&&textOf(child).includes('digital atelier')&&/\b0?1\b/.test(textOf(child))));
     for(const el of paired)el.remove();
     const remaining=[...hero.querySelectorAll('*')].filter(el=>{
       const value=textOf(el);
