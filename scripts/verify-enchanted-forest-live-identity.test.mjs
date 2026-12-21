@@ -188,7 +188,7 @@ test('Enchanted Forest preserves native hero actions and scopes the owl animatio
 test('Enchanted Forest label cleanup cannot remove hero actions and GitHub trigger uses woodland tokens',()=>{
  assert.match(parity,/el\.children\.length===0&&obsoleteLabels\.has\(textOf\(el\)\)/);
  assert.doesNotMatch(parity,/lowerDossier\.remove\(\)|for\(const el of paired\)el\.remove\(\)/);
- assert.match(githubCss,/data-theme="enchanted-forest"\] \.gh-hero-shell/);
+ assert.match(githubCss,/body\.ws-parity \.hero \.actions \.gh-hero-shell/);
  assert.match(githubCss,/--gh-bg:#142f21;--gh-surface:#0b1d14/);
  assert.match(githubCss,/--gh-accent:#c9e99a/);
 });
