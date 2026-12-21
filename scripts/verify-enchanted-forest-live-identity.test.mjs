@@ -109,7 +109,8 @@ test('Enchanted Forest restores the portfolio CTA and GitHub explorer initialize
  assert.match(forestHeroCss,/\.ws-forest-cta-actions a\.ws-forest-cta-primary/);
  assert.match(githubHero,/const brief=CREATE\('small','gh-hero-profile-brief'/);
  assert.match(githubHero,/const directLink=original/);
- assert.match(githubHero,/directLink\.href/);
+ assert.match(githubHero,/directLink\.classList\.add\('gh-profile-direct'\)/);
+ assert.match(githubHero,/a\[href=\"https:\/\/github\.com\/sudipdasin\"\]/);
  assert.match(githubHero,/shell\.append\(directLink,trigger,panel\)/);
  assert.match(githubHero,/Explore repos/);
  assert.match(githubHero,/trigger\.addEventListener\('click'/);
