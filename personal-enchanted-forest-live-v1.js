@@ -65,3 +65,23 @@
  reduce?.addEventListener?.('change',sync);window.addEventListener('pagehide',()=>{observer?.disconnect();remove()},{once:true});
  sync();window.EnchantedForestLive=Object.freeze({version:'1.1.0',fireflies:()=>active,refresh:sync});
 })();
+
+/* Remove the obsolete Creative Direction block only while Enchanted Forest
+   is the active theme. Exact-heading match avoids hiding unrelated sections. */
+(()=>{
+ const body=document.body;
+ if(!body)return;
+ const clean=()=>{
+  if(body.dataset.theme!=='enchanted-forest')return;
+  document.querySelectorAll('main h1,main h2,main h3,main h4').forEach(heading=>{
+   if((heading.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase()!=='creative direction')return;
+   const section=heading.closest('section');
+   if(section)section.remove();
+   else heading.closest('.section,.content-block,.creative-direction')?.remove();
+  });
+ };
+ clean();
+ const observer=new MutationObserver(clean);
+ observer.observe(document.querySelector('main')||body,{childList:true,subtree:true});
+ new MutationObserver(clean).observe(body,{attributes:true,attributeFilter:['data-theme']});
+})();
