@@ -153,7 +153,7 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
  assert.match(forestHeroCss,/\.actions>\.gh-hero-shell\s*\{\s*display:flex!important/,'GitHub action must be visible in Enchanted Forest');
  assert.match(parity,/digital atelier/);
  assert.ok(parity.includes('digital atelier')&&parity.includes('0?1'),'top Digital Atelier / 01 label should be matched as a unit');
- assert.match(parity,/value==='digital atelier'/);
+ assert.match(parity,/obsoleteLabels\.has\(textOf\(el\)\)/);
  assert.match(parity,/creative direction/);
  assert.match(parity,/identityObserver\.observe\(document\.body/);
  assert.match(parity,/themeSelect\.addEventListener\('change',syncThemeIdentity\)/);
