@@ -684,3 +684,13 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-blink {
   animation: none !important;
   transition: none !important;
 }
+
+
+/* Highest-specificity static lock: override the older eye animation rules too. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow,
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink,
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-head,
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail {
+  animation: none !important;
+  transition: none !important;
+}
