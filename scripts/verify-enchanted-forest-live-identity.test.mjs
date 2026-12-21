@@ -13,7 +13,9 @@ const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere
 const shaders=await read('atmosphere-shaders-v325.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
 const liveWorld=await read('personal-native-live-world-v1.js'),liveEffects=await read('personal-native-live-effects-v1.js');
-const parity=await read('webstudio-parity.js'),svg=await read('webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg');
+const parity=await read('webstudio-parity.js');
+const githubHero=await read('github-hero-explorer-v324.js'),githubPortal=await read('github-hero-portal-v3312.css'),githubOpaque=await read('github-hero-opaque-v3313.css');
+const svg=await read('webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg');
 
 test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra selectable theme',()=>{
  assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
@@ -135,9 +137,21 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
  assert.match(parity,/removeForestBrandStrip/);
  assert.match(parity,/creative direction/);
  assert.match(parity,/digital atelier/);
+ assert.match(parity,/value\.includes\('digital atelier'\)&&\/\\\\b0\?1\\\\b\//);
+ assert.match(parity,/value==='digital atelier'/);
+ assert.match(parity,/creative direction/);
  assert.match(parity,/identityObserver\.observe\(document\.body/);
  assert.match(parity,/themeSelect\.addEventListener\('change',syncThemeIdentity\)/);
  assert.match(html,/webstudio-parity\.js\?v=3\.70\.0/);
+});
+test('Enchanted Forest removes both obsolete atelier labels and restores a themed GitHub popup',()=>{
+ assert.match(githubHero,/if\(!original&&actions/,'GitHub action should be restored if another adapter removed it');
+ assert.match(githubHero,/knownThemes=new Set\(\[[^\]]*'enchanted-forest'/,'GitHub popup must recognize the forest theme');
+ assert.match(githubPortal,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs woodland palette tokens');
+ assert.match(githubOpaque,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs an opaque woodland surface');
+ assert.match(html,/github-hero-explorer-v324\.js\?v=3\.25\.0/);
+ assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
+ assert.match(html,/github-hero-opaque-v3313\.css\?v=3\.31\.4/);
 });
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
  for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
