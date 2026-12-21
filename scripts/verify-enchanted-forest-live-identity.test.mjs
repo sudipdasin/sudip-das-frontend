@@ -114,7 +114,7 @@ test('Enchanted Forest preserves the forest hollow while removing the large port
 test('Enchanted Forest owl stays fixed in its hollow while only its eyes blink and glow',()=>{
  assert.match(forestHeroJs,/ef-cute-owl-opening-clip/);
  assert.ok(forestHeroJs.includes("'clip-path':'url(#ef-cute-owl-opening-clip)'"),'owl head must be clipped to the hollow opening');
- assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail *:not(.cute-owl-eye-glow):not(.cute-owl-blink)')&&forestHeroCss.includes('animation:none!important;'),'owl body and non-eye elements must remain static');
+ assert.ok(forestHeroCss.includes('.forest-scene-v4 :is(.owl-neighbor-tree-detail,.cute-owl-head')&&forestHeroCss.includes('animation:none!important;'),'owl body and non-eye elements must remain static');
  assert.ok(forestHeroCss.includes('animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;'),'eye glow is the only allowed light animation');
  assert.ok(forestHeroCss.includes('animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;'),'eyelids are allowed to blink');
   assert.match(forestHeroJs,/translate\(7 356\) scale\(\.72\)/,'owl must remain anchored to the opening');
