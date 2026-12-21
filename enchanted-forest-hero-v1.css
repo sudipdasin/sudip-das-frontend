@@ -684,11 +684,6 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-blink {
   animation:none!important;
   transition:none!important;
 }
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-head {
-  transform:translate(7px,356px) scale(.72)!important;
-  transform-origin:0 0!important;
-  animation:none!important;transition:none!important;
-}
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow {
   animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;
   transition:none!important;
