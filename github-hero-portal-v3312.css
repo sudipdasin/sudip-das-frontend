@@ -58,6 +58,12 @@ body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="neon-studio"
   --gh-focus:#c0faff;--gh-radius:16px;--gh-inner-radius:9px;
   --gh-gloss:#9c5ced59;
 }
+body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] {
+  --gh-bg:#0b281f;--gh-surface:#133e32;--gh-ink:#f3f5df;
+  --gh-muted:#b4d5c4;--gh-edge:#bdff8566;--gh-accent:#bdff85;
+  --gh-focus:#e5ffbd;--gh-radius:18px;--gh-inner-radius:12px;
+  --gh-gloss:#bdff8526;
+}
 body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="design-2"] {
   --gh-bg:#1a2043;--gh-surface:#1c1740;--gh-ink:#f4efff;
   --gh-muted:#d5c7ed;--gh-edge:#9878ca;--gh-accent:#dbc2ff;
