@@ -165,12 +165,12 @@
    // Four leaves descend beside the owl tree, below its hollow; the remaining
    // two continue below the portrait hollow on the outer tree.
    const layouts=[
-    {left:'77%',top:'49%',tilt:'-9deg',stem:'18px'},
-    {left:'79%',top:'62%',tilt:'7deg',stem:'24px'},
-    {left:'76%',top:'75%',tilt:'-6deg',stem:'18px'},
-    {left:'80%',top:'87%',tilt:'8deg',stem:'23px'},
-    {left:'91%',top:'61%',tilt:'-8deg',stem:'20px'},
-    {left:'89%',top:'78%',tilt:'7deg',stem:'25px'}
+    {left:'84%',top:'49%',tilt:'-7deg',stem:'18px'},
+    {left:'86%',top:'62%',tilt:'6deg',stem:'24px'},
+    {left:'83%',top:'75%',tilt:'-5deg',stem:'18px'},
+    {left:'85%',top:'87%',tilt:'7deg',stem:'23px'},
+    {left:'91%',top:'70%',tilt:'-6deg',stem:'20px'},
+    {left:'89%',top:'82%',tilt:'6deg',stem:'25px'}
    ][i];
    Object.assign(n.style,{left:layouts.left,top:layouts.top,right:'auto',bottom:'auto',transform:'rotate('+layouts.tilt+')','--hang-length':layouts.stem});
    art.append(n);
