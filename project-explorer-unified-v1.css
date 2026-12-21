@@ -1,5 +1,4 @@
 /* Project Explorer trigger: retain native WebStudio button styling and follow the two existing hero actions. */
-.project-explorer-trigger{order:3!important}
 body.ws-parity main>.hero.hd-hero .hero-text.ws-signature-host > .actions.ws-signature-actions > button.button.primary.project-explorer-trigger{
   order:3!important;
   min-height:86px!important;
