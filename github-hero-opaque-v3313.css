@@ -37,10 +37,10 @@ body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal[data-gh-theme="neon-
   background:#101e36!important;
 }
 body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"]:not([hidden]) {
-  background:linear-gradient(145deg,#174936,#0b281f)!important;
-  background-color:#0b281f!important;
-  border-color:#bdff8566!important;
-  color:#f3f5df!important;
+  background:linear-gradient(155deg,#10281b 0%,#0b1d14 100%)!important;
+  background-color:#0b1d14!important;
+  border-color:#789b62!important;
+  color:#f2f5e8!important;
 }
 body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal[data-gh-theme="design-2"]:not([hidden]) {
   background:#1c1740!important;
