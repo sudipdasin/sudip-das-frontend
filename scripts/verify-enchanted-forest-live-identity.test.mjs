@@ -136,6 +136,7 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
  assert.match(parity,/label=forest\?'Enchanted Forest':originalHeroEyebrow/);
  assert.match(parity,/removeForestBrandStrip/);
  assert.match(parity,/creative direction/);
+ assert.match(forestHeroCss,/\.actions>\.gh-hero-shell\s*\{\s*display:flex!important/,'GitHub action must be visible in Enchanted Forest');
  assert.match(parity,/digital atelier/);
  assert.match(parity,/value\.includes\('digital atelier'\)&&\/\\\\b0\?1\\\\b\//);
  assert.match(parity,/value==='digital atelier'/);
