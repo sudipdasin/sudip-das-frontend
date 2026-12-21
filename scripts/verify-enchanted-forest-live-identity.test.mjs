@@ -119,7 +119,7 @@ test('Enchanted Forest owl stays fixed in its hollow while only its eyes blink a
  assert.ok(forestHeroCss.includes('animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;'),'eyelids are allowed to blink');
   assert.match(forestHeroJs,/translate\(7 356\) scale\(\.72\)/,'owl must be raised into the opening');
   assert.match(forestHeroCss,/owl-neighbor-tree-detail\s*\{/);
- assert.ok(forestHeroCss.includes('transition: none !important;'),'owl must not transition or drift');
+ assert.ok(forestHeroCss.includes('transition:none!important;'),'owl must not transition or drift');
 });
 test('Enchanted Forest uses its own hero identity label and restores other themes',()=>{
  assert.match(parity,/heroEyebrow\.textContent!==label/);
