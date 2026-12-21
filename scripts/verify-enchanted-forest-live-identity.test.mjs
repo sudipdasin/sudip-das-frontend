@@ -100,7 +100,7 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.10.0','enchanted-forest-hero-v1.css?v=5.12.0'])assert.ok(html.includes(token),'missing '+token);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.13.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
  assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
  for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
@@ -117,9 +117,15 @@ test('Enchanted Forest owl stays fixed in its hollow while only its eyes blink a
  assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail *:not(.cute-owl-eye-glow):not(.cute-owl-blink)')&&forestHeroCss.includes('animation:none!important;'),'owl body and non-eye elements must remain static');
  assert.ok(forestHeroCss.includes('animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;'),'eye glow is the only allowed light animation');
  assert.ok(forestHeroCss.includes('animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;'),'eyelids are allowed to blink');
-  assert.match(forestHeroJs,/translate\(7 356\) scale\(\.72\)/,'owl must be raised into the opening');
+  assert.match(forestHeroJs,/translate\(7 356\) scale\(\.72\)/,'owl must remain anchored to the opening');
+ assert.match(forestHeroJs,/M-26 9C-26 -6 -15 -16 -2 -18C12 -20 24 -10 27 3C30 18 19 31 4 34C-11 37 -24 25 -26 9Z/,'owl clip must match the opening in head-local coordinates');
+ assert.match(forestHeroJs,/if\(!hero\.querySelector\('\.forest-scene-v4'\)\)scene\(\)/,'atmosphere updates must not rebuild and jump the owl');
+ assert.doesNotMatch(forestHeroJs,/hero\.querySelectorAll\('\.forest-scene,\.forest-firefly,\.forest-owl-overlay'\)\.forEach\(n=>n\.remove\(\)\);art\.querySelectorAll/,'active sync must not remove the whole forest scene');
   assert.match(forestHeroCss,/owl-neighbor-tree-detail\s*\{/);
  assert.ok(forestHeroCss.includes('transition:none!important;'),'owl must not transition or drift');
+ assert.match(forestHeroCss,/\.cute-owl-head\{transform-box:view-box!important;transform-origin:0 0!important/,'owl transform origin must use the SVG viewBox origin');
+ assert.doesNotMatch(forestHeroCss,/\.cute-owl-head\{transform-box:fill-box;transform-origin:center/,'center transform origin must not shift the owl');
+ assert.match(forestHeroCss,/\.forest-owl,\.owl-body,\.owl-face,\.owl-wing,\.owl-claws,\.owl-perch,\.owl-blink\)\s*\{\s*animation:none!important/,'legacy owl animation classes must be disabled');
 });
 test('Enchanted Forest uses its own hero identity label and restores other themes',()=>{
  assert.match(parity,/heroEyebrow\.textContent!==label/);
