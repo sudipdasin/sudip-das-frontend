@@ -123,9 +123,9 @@ test('Enchanted Forest restores the portfolio CTA and GitHub explorer initialize
  assert.doesNotMatch(githubHero,/words\.querySelector/);
  assert.match(githubHero,/trigger\.addEventListener\('click'/);
  assert.match(githubHero,/refresh\.addEventListener\('click'/);
- assert.match(html,/github-hero-explorer-v324\.js\?v=3\.27\.0/);
- assert.match(html,/webstudio-parity\.js\?v=3\.72\.0/);
- assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.18\.0/);
+ assert.match(html,/github-hero-explorer-v324\.js\?v=3\.28\.0/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.73\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.19\.0/);
 });
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
  for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.18.0'])assert.ok(html.includes(token),'missing '+token);
@@ -169,14 +169,14 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
  assert.match(parity,/creative direction/);
  assert.match(parity,/identityObserver\.observe\(document\.body/);
  assert.match(parity,/themeSelect\.addEventListener\('change',syncThemeIdentity\)/);
- assert.match(html,/webstudio-parity\.js\?v=3\.72\.0/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.73\.0/);
 });
 test('Enchanted Forest removes both obsolete atelier labels and restores a themed GitHub popup',()=>{
  assert.match(githubHero,/if\(!original&&actions/,'GitHub action should be restored if another adapter removed it');
  assert.match(githubHero,/knownThemes=new Set\(\[[^\]]*'enchanted-forest'/,'GitHub popup must recognize the forest theme');
  assert.match(githubPortal,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs woodland palette tokens');
  assert.match(githubOpaque,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs an opaque woodland surface');
- assert.match(html,/github-hero-explorer-v324\.js\?v=3\.27\.0/);
+ assert.match(html,/github-hero-explorer-v324\.js\?v=3\.28\.0/);
  assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
  assert.match(html,/github-hero-opaque-v3313\.css\?v=3\.31\.4/);
 });
@@ -188,5 +188,5 @@ test('Enchanted Forest preserves native hero actions and scopes the owl animatio
  assert.doesNotMatch(forestHeroCss,/\.hero-text>\.actions>\*\{display:none!important\}/);
  assert.match(forestHeroCss,/\.hero-text>\.actions>a\.button\{\s*display:inline-flex!important/);
  assert.match(forestHeroCss,/\.cute-owl-blink\{\s*transform-box:fill-box!important;transform-origin:center!important;/);
- assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.18\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.19\.0/);
 });
