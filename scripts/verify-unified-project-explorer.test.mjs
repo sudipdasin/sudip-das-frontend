@@ -19,6 +19,13 @@ test('professional-introduction hero action row exposes the single Project Explo
   assert.match(js, /Issues & roadmap/);
   assert.doesNotMatch(js, /create\('dialog'/);
   assert.match(js, /trigger\.classList\.add\('button', 'primary', 'project-explorer-trigger'\)/);
+  assert.match(css, /\.project-explorer-trigger\{order:3!important\}/);
+  assert.match(css, /button\.button\.primary\.project-explorer-trigger/);
+  assert.match(css, /background:var\(--sig-primary\)!important/);
+  assert.match(css, /border-radius:var\(--sig-radius\)!important/);
+  assert.match(css, /portfolio-gallery-hero-launch\{order:4!important\}/);
+  assert.match(css, /pv-intro-tile\{order:5!important\}/);
+  assert.doesNotMatch(css, /linear-gradient\(110deg,var\(--lime\)/);
   assert.match(html, /aria-controls="project-explorer-panel"/);
   assert.match(html, /project-explorer-unified-v1\.js/);
   assert.equal((html.match(/id="project-explorer-open"/g) || []).length, 1);
