@@ -31,6 +31,9 @@
       return value.includes('digital atelier')&&/\b0?1\b/.test(value);
     }).filter(el=>!nodes.some(child=>child!==el&&el.contains(child)&&textOf(child).includes('digital atelier')&&/\b0?1\b/.test(textOf(child))));
     for(const el of paired)el.remove();
+    // Remove the entire lower atelier dossier, not just its label, so its border and reserved space disappear.
+    const lowerDossier=hero.querySelector('.ws-signature-dossier,.ws29-hero-dossier');
+    if(lowerDossier&&textOf(lowerDossier).includes('digital atelier'))lowerDossier.remove();
     const remaining=[...hero.querySelectorAll('*')].filter(el=>{
       const value=textOf(el);
       return value==='digital atelier'||value==='digital atelier / 01'||
