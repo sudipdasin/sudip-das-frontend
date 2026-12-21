@@ -105,7 +105,7 @@ test('Enchanted Forest restores the portfolio CTA and GitHub explorer initialize
  assert.match(parity,/Explore selected projects and experience\./);
  assert.match(parity,/Practical software, systems, service and creative technology\./);
  for(const href of ["#projects","#experience","#contact"])assert.ok(parity.includes(href),'missing restored CTA destination '+href);
- assert.match(parity,/theme-select\.addEventListener\('change', syncForestCta\)/);
+ assert.ok(parity.includes("themeSelect.addEventListener('change', syncForestCta)"));
  assert.match(forestHeroCss,/\.ws-forest-cta-actions a\.ws-forest-cta-primary/);
  assert.match(githubHero,/const brief=CREATE\('small','gh-hero-profile-brief'/);
  assert.doesNotMatch(githubHero,/words\.querySelector/);
