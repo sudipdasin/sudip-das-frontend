@@ -5,8 +5,19 @@
 (() => {
   'use strict';
   if (window.__wsGithubHero324) return;
-  const original = document.querySelector('.hero .actions a[href="https://github.com/sudipdasin"]');
-  if (!original) return;
+  const actions=document.querySelector('.hero .actions');
+  let original=document.querySelector('.hero .actions a[href="https://github.com/sudipdasin"]');
+  // Restore the GitHub action if another theme adapter removed the source anchor.
+  if(!original&&actions&&!actions.querySelector('.gh-hero-shell')){
+    original=document.createElement('a');
+    original.className='button';
+    original.href='https://github.com/sudipdasin';
+    original.target='_blank';
+    original.rel='noopener noreferrer';
+    original.textContent='GitHub profile';
+    actions.append(original);
+  }
+  if(!original) return;
   const OWNER='sudipdasin';
   const PROFILE='https://github.com/'+OWNER;
   const API='https://api.github.com/users/'+OWNER;
@@ -48,6 +59,8 @@
   };
   const shell=CREATE('div','gh-hero-shell');
   shell.id='gh-hero-explorer';
+  // Match the compact GitHub profile button from the live portfolio.
+  // The click opens the public-repository preview; the panel receives the forest palette.
   const trigger=CREATE('button','button gh-hero-trigger');
   trigger.type='button';
   trigger.id='gh-hero-trigger';
@@ -71,7 +84,8 @@
   panel.setAttribute('aria-labelledby',trigger.id);
   const header=CREATE('div','gh-hero-panel-head');
   const heading=CREATE('div','gh-hero-panel-heading');
-  heading.append(CREATE('span','gh-kicker','PUBLIC DEVELOPMENT'),CREATE('h3','','Code, progress & projects'));
+  const brief=CREATE('small','gh-hero-profile-brief','Public GitHub profile');
+  heading.append(CREATE('span','gh-kicker','PUBLIC DEVELOPMENT'),CREATE('h3','','Code, progress & projects'),brief);
   const profileLink=CREATE('a','gh-profile-link','GitHub ↗');
   profileLink.href=PROFILE;
   profileLink.target='_blank';
@@ -110,7 +124,7 @@
   original.replaceWith(shell);
   const hover=window.matchMedia?.('(hover: hover) and (pointer: fine)');
   let open=false,pinned=false,suppressFocusOpen=false,closeId=0,loading=null,loaded=null,updatedAt=0;
-  const brief=words.querySelector('small');
+
   const dateLabel=date=>{
     if(!date)return '';
     const d=new Date(date);
@@ -248,7 +262,7 @@
   }
   // Portaled disclosure: viewport anchored, isolated from hero/ticker layers.
   // Theme selection drives the panel skin independently of its DOM parent.
-  const knownThemes=new Set(['orbit','editorial','terminal','aurora-peak','neon-studio','design-2']);
+  const knownThemes=new Set(['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','enchanted-forest']);
   const themePicker=document.getElementById('theme-select');
   const liveTheme=()=>{
     const selected=themePicker?.value;

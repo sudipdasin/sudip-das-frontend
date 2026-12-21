@@ -262,3 +262,20 @@ body.ws-parity[data-atmosphere-tier="off"] .gh-hero-shell *{
     forced-color-adjust:auto;border:1px solid CanvasText;background:Canvas;color:CanvasText;
   }
 }
+
+/* Enchanted Forest — retain the exact native GitHub control geometry,
+   while replacing only its theme tokens. Neon Studio remains untouched. */
+body.ws-parity[data-theme="enchanted-forest"] .gh-hero-shell{
+  --gh-bg:#142f21;--gh-surface:#0b1d14;--gh-ink:#f2f5e8;
+  --gh-muted:#c2d4b7;--gh-edge:#789b62;--gh-accent:#c9e99a;
+  --gh-focus:#e6f7bd;--gh-radius:15px;--gh-inner-radius:9px;
+  --gh-gloss:#b9e68d30;
+}
+body.ws-parity[data-theme="enchanted-forest"] .gh-hero-trigger:is(:hover,:focus-visible),
+body.ws-parity[data-theme="enchanted-forest"] .gh-hero-shell[data-open="true"] .gh-hero-trigger{
+  border-color:#c9e99a!important;
+  box-shadow:0 8px 24px #020b0877,0 0 0 1px #c9e99a!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .gh-hero-icon{
+  border-color:#789b62;background:#142f21;color:#c9e99a;
+}

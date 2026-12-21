@@ -15,6 +15,37 @@
     if (content !== undefined) el.textContent = content;
     return el;
   };
+  // The Enchanted Forest hero uses its own identity label, never Neon Studio
+  // or the generic digital-atelier reference caption. Restore the original
+  // portfolio eyebrow when visitors switch to another theme.
+  const hero=document.querySelector('main>.hero');
+  const originalHeroEyebrow=hero?.querySelector('.hero-text>.eyebrow')?.textContent||'';
+  const removeForestBrandStrip=()=>{
+    if(!hero||document.body.dataset.theme!=='enchanted-forest')return;
+    const textOf=el=>(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+    // Remove only standalone label leaves. Never remove a wrapper, hero-text,
+    // action rail, or dossier based on descendant text.
+    const obsoleteLabels=new Set(['digital atelier','digital atelier / 01','creative direction']);
+    for(const el of [...hero.querySelectorAll('*')]){
+      if(el.children.length===0&&obsoleteLabels.has(textOf(el)))el.remove();
+    }
+  };
+  const syncThemeIdentity=()=>{
+    if(!hero)return;
+    const heroEyebrow=hero.querySelector('.hero-text>.eyebrow');
+    const forest=(document.body.dataset.theme||themeSelect.value)==='enchanted-forest';
+    if(heroEyebrow){
+      const label=forest?'Enchanted Forest':originalHeroEyebrow;
+      if(heroEyebrow.textContent!==label)heroEyebrow.textContent=label;
+      if(heroEyebrow.getAttribute('aria-label')!==label)heroEyebrow.setAttribute('aria-label',label);
+    }
+    removeForestBrandStrip();
+  };
+  themeSelect.addEventListener('change',syncThemeIdentity);
+  const identityObserver=new MutationObserver(syncThemeIdentity);
+  identityObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
+  if(hero)identityObserver.observe(hero,{childList:true,subtree:true});
+  syncThemeIdentity();
   // The old utility banner was removed: the portfolio header is the identity.
   // Visitor Quick Actions: local theme choice and read-only section navigation ONLY.
   // No settings, uploads, exports, server writes, or owner management.
@@ -299,7 +330,36 @@
       cell.append(node('b', '', heading), document.createTextNode(detail));
       row.append(cell);
     }
-    ticker.insertAdjacentElement('afterend', row);
+    ticker.insertAdjacentElement('beforebegin', row);
+
+    // Enchanted Forest gets the same three useful destination actions as the
+    // approved portfolio CTA, without importing Neon Studio's feature grid.
+    const forestCta = node('section', 'ws-forest-cta wrap');
+    forestCta.setAttribute('aria-label', 'Explore projects and experience');
+    const forestCtaCopy = node('div', 'ws-forest-cta-copy');
+    forestCtaCopy.append(
+      node('strong', '', 'Explore selected projects and experience.'),
+      node('small', '', 'Practical software, systems, service and creative technology.')
+    );
+    const forestCtaActions = node('nav', 'ws-forest-cta-actions');
+    forestCtaActions.setAttribute('aria-label', 'Portfolio destinations');
+    for (const [label, href, primary] of [
+      ['Explore my work', '#projects', true],
+      ['Experience', '#experience', false],
+      ['Get in touch', '#contact', false]
+    ]) {
+      const link = node('a', primary ? 'ws-forest-cta-primary' : '', label);
+      link.href = href;
+      forestCtaActions.append(link);
+    }
+    forestCta.append(forestCtaCopy, forestCtaActions);
+    const syncForestCta = () => {
+      const shouldMount = (document.body.dataset.theme || themeSelect.value) === 'enchanted-forest';
+      if (shouldMount && !forestCta.isConnected) hero?.insertAdjacentElement('afterend', forestCta);
+      else if (!shouldMount && forestCta.isConnected) forestCta.remove();
+    };
+    themeSelect.addEventListener('change', syncForestCta);
+    syncForestCta();
 
     // WebStudio Aurora composition: a 1+4 information band, six compact
     // feature tiles and a three-action strip. Reuse only PUBLIC, already

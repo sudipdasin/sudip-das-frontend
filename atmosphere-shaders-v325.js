@@ -144,6 +144,27 @@ void main(){
       +vec3(.84,.96,.87)*star*sky*.83
       +vec3(.25,.39,.39)*haze*.12;
     opacity=.065+min(.36,curtain*.21+edge*.13+second*.07+violet*.055+star*.25+sun*.045);
+  }else if(u_theme==7){ /* Enchanted Forest: moonlit canopy, layered mist and firefly-like stars */
+    float canopy=fbm(vec2(p.x*3.2+time*.006,p.y*2.0));
+    float ridge=.18+.10*sin(p.x*2.7+time*.018)+.045*sin(p.x*7.4-time*.011)+canopy*.10;
+    float fogA=exp(-abs(p.y-ridge)*8.0);
+    float fogB=exp(-abs(p.y-(ridge-.22+.035*sin(p.x*4.0-time*.012)))*12.0);
+    float fogC=exp(-abs(p.y-(ridge-.43+.04*sin(p.x*2.0+time*.009)))*9.0);
+    float moon=exp(-8.0*length(p-vec2(.53,.34)));
+    float shafts=pow(max(0.0,sin(p.x*13.0+canopy*5.0+time*.025)),12.0)
+                 *smoothstep(-.12,.48,p.y)*moon;
+    vec2 cell=(uv+vec2(.8,.5))*vec2(118.,82.);
+    vec2 cellId=floor(cell);
+    float seed=hash(cellId);
+    vec2 delta=abs(fract(cell)-vec2(.25+.5*hash(cellId+3.0),.25+.5*hash(cellId+9.0)));
+    float firefly=step(.986,seed)*exp(-length(delta)*23.0);
+    firefly*=.55+.45*sin(time*1.8+seed*70.0);
+    float mist=clamp(fogA*.25+fogB*.34+fogC*.24,0.0,1.0);
+    color=vec3(.12,.34,.23)*mist
+      +vec3(.43,.68,.43)*(fogA*.18+fogB*.14)
+      +vec3(.77,.86,.58)*(moon*.19+shafts*.16)
+      +vec3(.72,.96,.48)*firefly*.7;
+    opacity=.10+min(.34,mist*.24+moon*.07+firefly*.16);
   }else{ /* Cosmic: gravitational lens simulation, stars and nebula */
     float dist=length(p-vec2(.16,.02));
     vec2 warped=p+(p-vec2(.16,.02))*(.06/(dist*dist+.13));

@@ -38,11 +38,24 @@
   g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g);g.connect(master);o.start(now);o.stop(now+duration+.035);
   o.onended=()=>{try{o.disconnect();g.disconnect()}catch{}};return true;
  }
+ function cricket(){
+  if(body.dataset.theme!=='enchanted-forest'||!ctx||ctx.state!=='running'||!audible())return;
+  const now=ctx.currentTime,chirps=2+(step%3);
+  for(let i=0;i<chirps;i++){
+   const start=now+i*.105,osc=ctx.createOscillator(),amp=ctx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(4700+(i%2)*260,start);
+   osc.frequency.exponentialRampToValueAtTime(3900,start+.045);
+   amp.gain.setValueAtTime(.0001,start);amp.gain.exponentialRampToValueAtTime(.018,start+.008);
+   amp.gain.exponentialRampToValueAtTime(.0001,start+.055);
+   osc.connect(amp);amp.connect(master);osc.start(start);osc.stop(start+.065);
+   osc.onended=()=>{try{osc.disconnect();amp.disconnect()}catch{}};
+  }
+ }
  function clear(){if(timer){clearTimeout(timer);timer=0}}
  function tick(){
   clear();if(!audible()||document.visibilityState==='hidden'||!sessionConsent||!ctx||ctx.state!=='running')return;
   const t=theme(),n=t.intervals[step%t.intervals.length],octave=step%8>=5?.5:1,f=t.base*Math.pow(2,n/12)*octave;
-  note(f,2.8,t.type==='square'?.11:.22,t.type);if(step%4===0&&t.type!=='square')note(f*.5,3.3,.10,'sine');
+  note(f,2.8,t.type==='square'?.11:.22,t.type);if(step%4===0&&t.type!=='square')note(f*.5,3.3,.10,'sine');if(body.dataset.theme==='enchanted-forest'&&step%2===0)cricket();
   step=(step+1)%80;timer=setTimeout(tick,t.type==='square'?1700:3000);
  }
  async function toggle(){
