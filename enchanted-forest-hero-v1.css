@@ -636,7 +636,7 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly:nth-of-t
 @media(prefers-reduced-motion:reduce){body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly{animation:none!important;opacity:.65}}
 
 /* Smaller, richly layered owl: feather texture, warm facial discs and subtle natural highlights. */
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-head{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 1px 3px #000)}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-head{transform-box:view-box!important;transform-origin:0 0!important;filter:drop-shadow(0 1px 3px #000)}
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-face{fill:url(#owl-feather-gradient);stroke:#e8c98d;stroke-width:1.5}
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-brow{fill:none;stroke:#f1d7a1;stroke-width:2.1;stroke-linecap:round;opacity:.9}
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-cheek-feather{fill:none;stroke:#8b633f;stroke-width:2;stroke-linecap:round;opacity:.9}
@@ -648,41 +648,17 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-eye{str
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-beak{filter:drop-shadow(0 0 2px #f3c36c)}
 
 
-/* Owl stability lock: the owl is a fixed ornament inside its hollow.
-   Only eyelid blinking and the eye's light pulse are allowed to animate. */
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-head,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-face,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-pupil,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-beak,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-brow,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-cheek-feather,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-chest-feather,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-feather-mark,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-ear-tuft,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-freckle {
-  animation:none!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow {
-  animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink {
-  animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;
-}
-@media(prefers-reduced-motion:reduce){
-  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow,
-  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink{animation:none!important}
-}
-
-
-/* Owl perch lock: keep the head and body fixed; animate only eyelid and eye glow. */
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail *:not(.cute-owl-eye-glow):not(.cute-owl-blink),
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-blink {
+/* Single authoritative owl motion contract.
+   SVG placement stays in the SVG viewBox coordinate system. The body/head never animate;
+   only eye glow and eyelids may animate. Legacy owl classes are explicitly neutralized. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 :is(.owl-neighbor-tree-detail,.cute-owl-head,.cute-owl-face,.cute-owl-eye,.cute-owl-pupil,.cute-owl-beak,.cute-owl-brow,.cute-owl-cheek-feather,.cute-owl-chest-feather,.cute-owl-feather-mark,.cute-owl-ear-tuft,.cute-owl-freckle,.forest-owl,.owl-body,.owl-face,.owl-wing,.owl-claws,.owl-perch,.owl-blink) {
   animation:none!important;
   transition:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-head {
+  transform-box:view-box!important;
+  transform-origin:0 0!important;
+  will-change:auto!important;
 }
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow {
   animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;
@@ -692,7 +668,9 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tre
   animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;
   transition:none!important;
 }
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce) {
   body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow,
-  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink{animation:none!important}
+  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink {
+    animation:none!important;
+  }
 }
