@@ -189,6 +189,6 @@ test('Enchanted Forest label cleanup cannot remove hero actions and GitHub trigg
  assert.match(parity,/el\.children\.length===0&&obsoleteLabels\.has\(textOf\(el\)\)/);
  assert.doesNotMatch(parity,/lowerDossier\.remove\(\)|for\(const el of paired\)el\.remove\(\)/);
  assert.match(githubCss,/body\.ws-parity \.hero \.actions \.gh-hero-shell/);
- assert.match(githubCss,/--gh-bg:#142f21;--gh-surface:#0b1d14/);
- assert.match(githubCss,/--gh-accent:#c9e99a/);
+ assert.match(consistency,/body\.ws-parity\[data-theme="enchanted-forest"\] \.gh-hero-shell\{--gh-bg:#0b281f;--gh-surface:#133e32/);
+ assert.match(consistency,/--gh-accent:#bdff85/);
 });
