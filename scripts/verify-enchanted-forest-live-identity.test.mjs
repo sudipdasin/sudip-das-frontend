@@ -117,6 +117,7 @@ test('Enchanted Forest owl is completely static and clipped inside its hollow',(
  assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail *')&&forestHeroCss.includes('animation: none !important;'),'all owl elements must be static');
   assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail .cute-owl-eye-glow')&&forestHeroCss.includes('.owl-neighbor-tree-detail .cute-owl-blink'),'specificity override must disable legacy eye animations');
   assert.match(forestHeroJs,/translate\(7 356\) scale\(\.72\)/,'owl must be raised into the opening');
+  assert.match(forestHeroCss,/owl-neighbor-tree-detail\s*\{/);
  assert.ok(forestHeroCss.includes('transition: none !important;'),'owl must not transition or drift');
 });
 test('Enchanted Forest uses its own hero identity label and restores other themes',()=>{
