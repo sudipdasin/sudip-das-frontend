@@ -14,7 +14,7 @@ const shaders=await read('atmosphere-shaders-v325.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
 const liveWorld=await read('personal-native-live-world-v1.js'),liveEffects=await read('personal-native-live-effects-v1.js');
 const parity=await read('webstudio-parity.js');
-const githubHero=await read('github-hero-explorer-v324.js'),githubPortal=await read('github-hero-portal-v3312.css'),githubOpaque=await read('github-hero-opaque-v3313.css');
+const githubHero=await read('github-hero-explorer-v324.js'),githubCss=await read('github-hero-explorer-v324.css'),githubPortal=await read('github-hero-portal-v3312.css'),githubOpaque=await read('github-hero-opaque-v3313.css');
 const svg=await read('webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg');
 
 test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra selectable theme',()=>{
@@ -182,4 +182,13 @@ test('Enchanted Forest preserves native hero actions and scopes the owl animatio
  assert.match(forestHeroCss,/\.hero-text>\.actions>a\.button\{\s*display:inline-flex!important/);
  assert.match(forestHeroCss,/\.cute-owl-blink\{\s*transform-box:fill-box!important;transform-origin:center!important;/);
  assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.18\.0/);
+});
+
+
+test('Enchanted Forest label cleanup cannot remove hero actions and GitHub trigger uses woodland tokens',()=>{
+ assert.match(parity,/el\.children\.length===0&&obsoleteLabels\.has\(textOf\(el\)\)/);
+ assert.doesNotMatch(parity,/lowerDossier\.remove\(\)|for\(const el of paired\)el\.remove\(\)/);
+ assert.match(githubCss,/data-theme="enchanted-forest" \.gh-hero-shell/);
+ assert.match(githubCss,/--gh-bg:#142f21;--gh-surface:#0b1d14/);
+ assert.match(githubCss,/--gh-accent:#c9e99a/);
 });
