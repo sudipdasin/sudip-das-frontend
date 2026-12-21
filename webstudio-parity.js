@@ -22,13 +22,22 @@
   const originalHeroEyebrow=hero?.querySelector('.hero-text>.eyebrow')?.textContent||'';
   const removeForestBrandStrip=()=>{
     if(!hero||document.body.dataset.theme!=='enchanted-forest')return;
-    const matches=[...hero.querySelectorAll('*')].filter(el=>{
-      const value=(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
-      if(!value.includes('creative direction'))return false;
-      return value.includes('neon studio')||value.includes('digital atelier');
+    const nodes=[...hero.querySelectorAll('*')];
+    const textOf=el=>(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+    // Remove the old top "Digital Atelier / 01" badge as one unit when its
+    // wrapper contains both the label and index; remove the standalone lower label too.
+    const paired=nodes.filter(el=>{
+      const value=textOf(el);
+      return value.includes('digital atelier')&&/\\b0?1\\b/.test(value);
+    }).filter(el=>!nodes.some(parent=>parent!==el&&parent.contains(el)&&textOf(parent).includes('digital atelier')&&/\\b0?1\\b/.test(textOf(parent))));
+    for(const el of paired)el.remove();
+    const remaining=[...hero.querySelectorAll('*')].filter(el=>{
+      const value=textOf(el);
+      return value==='digital atelier'||value==='digital atelier / 01'||
+        (value.includes('creative direction')&&(value.includes('neon studio')||value.includes('digital atelier')));
     });
-    for(const el of matches){
-      if(![...el.children].some(child=>matches.includes(child)))el.remove();
+    for(const el of remaining){
+      if(![...el.children].some(child=>remaining.includes(child)))el.remove();
     }
   };
   const syncThemeIdentity=()=>{
