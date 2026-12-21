@@ -622,7 +622,7 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-eye{fil
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-pupil{fill:#172016}
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-blink{fill:#795a38;transform:scaleY(0);transform-origin:center;animation:ef-cute-owl-blink 6.8s ease-in-out infinite}
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-beak{fill:#e8ad58;stroke:#f7d28c;stroke-width:.8}
-@keyframes ef-cute-owl-blink{0%,43%,47%,100%{transform:scaleY(0)}45%,46%{transform:scaleY(7)}}
+@keyframes ef-cute-owl-blink{0%,94%{transform:scaleY(0)}96.5%,98%{transform:scaleY(7)}100%{transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-blink{animation:none!important}}
 
 
@@ -661,11 +661,11 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .cute-owl-head {
   will-change:auto!important;
 }
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow {
-  animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;
+  animation:ef-owl-eye-glow 4.8s ease-in-out infinite alternate!important;
   transition:none!important;
 }
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink {
-  animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;
+  animation:ef-cute-owl-blink 12s linear infinite!important;
   transition:none!important;
 }
 @media(prefers-reduced-motion:reduce) {
