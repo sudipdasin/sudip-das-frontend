@@ -75,7 +75,8 @@
   panel.setAttribute('aria-labelledby',trigger.id);
   const header=CREATE('div','gh-hero-panel-head');
   const heading=CREATE('div','gh-hero-panel-heading');
-  heading.append(CREATE('span','gh-kicker','PUBLIC DEVELOPMENT'),CREATE('h3','','Code, progress & projects'));
+  const brief=CREATE('small','gh-hero-profile-brief','Public GitHub profile');
+  heading.append(CREATE('span','gh-kicker','PUBLIC DEVELOPMENT'),CREATE('h3','','Code, progress & projects'),brief);
   const profileLink=CREATE('a','gh-profile-link','GitHub ↗');
   profileLink.href=PROFILE;
   profileLink.target='_blank';
