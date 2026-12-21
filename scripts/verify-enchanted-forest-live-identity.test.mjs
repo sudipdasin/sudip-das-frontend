@@ -102,7 +102,7 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.15.0'])assert.ok(html.includes(token),'missing '+token);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.16.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
  assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
  for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
@@ -156,4 +156,14 @@ test('Enchanted Forest removes both obsolete atelier labels and restores a theme
 });
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
  for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
+});
+
+test('Enchanted Forest final cascade keeps the live-style GitHub button, removes the atelier dossier, and anchors owl blink to its eyelids',()=>{
+ assert.doesNotMatch(forestHeroCss,/\.hero-text>\.actions>\*\{display:none!important\}/,'no blanket action rule may hide every action');
+ assert.match(forestHeroCss,/\.ws-signature-dossier,[\s\S]*?\.ws29-hero-dossier\{[\s\S]*?display:none!important/,'lower atelier dossier must not leave an empty box');
+ assert.match(forestHeroCss,/\.cute-owl-blink\{\s*transform-box:fill-box!important;transform-origin:center!important;/,'eyelid must scale around its own bounds');
+ assert.match(githubHero,/GitHub profile; open public repository preview/);
+ assert.match(githubHero,/CREATE\('span','arrow','↗'\)/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.16\.0/);
+ assert.match(html,/github-hero-explorer-v324\.js\?v=3\.26\.0/);
 });
