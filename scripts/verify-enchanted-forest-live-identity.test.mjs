@@ -115,8 +115,10 @@ test('Enchanted Forest owl stays fixed in its hollow while only its eyes blink a
  assert.match(forestHeroJs,/ef-cute-owl-opening-clip/);
  assert.ok(forestHeroJs.includes("'clip-path':'url(#ef-cute-owl-opening-clip)'"),'owl head must be clipped to the hollow opening');
  assert.ok(forestHeroCss.includes('.forest-scene-v4 :is(.owl-neighbor-tree-detail,.cute-owl-head')&&forestHeroCss.includes('animation:none!important;'),'owl body and non-eye elements must remain static');
- assert.ok(forestHeroCss.includes('animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;'),'eye glow is the only allowed light animation');
- assert.ok(forestHeroCss.includes('animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;'),'eyelids are allowed to blink');
+ assert.ok(forestHeroCss.includes('animation:ef-owl-eye-glow 4.8s ease-in-out infinite alternate!important;'),'eye glow is the only allowed light animation');
+ assert.ok(forestHeroCss.includes('animation:ef-cute-owl-blink 12s linear infinite!important;'),'owl blink must have a long pause between blinks');
+ assert.ok(forestHeroCss.includes('@keyframes ef-cute-owl-blink{0%,94%{transform:scaleY(0)}96.5%,98%{transform:scaleY(7)}100%{transform:scaleY(0)}}'),'owl eyelids should close briefly near the end of the long cycle');
+ assert.ok(forestHeroCss.includes('animation:ef-owl-eye-glow 4.8s ease-in-out infinite alternate!important;'),'eyes should glow softly throughout the open-eye pause');
   assert.match(forestHeroJs,/translate\(7 356\) scale\(\.72\)/,'owl must remain anchored to the opening');
  assert.match(forestHeroJs,/M-26 9C-26 -6 -15 -16 -2 -18C12 -20 24 -10 27 3C30 18 19 31 4 34C-11 37 -24 25 -26 9Z/,'owl clip must match the opening in head-local coordinates');
  assert.match(forestHeroJs,/if\(!hero\.querySelector\('\.forest-scene-v4'\)\)scene\(\)/,'atmosphere updates must not rebuild and jump the owl');
