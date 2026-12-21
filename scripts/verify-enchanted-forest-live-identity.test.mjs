@@ -108,6 +108,17 @@ test('Enchanted Forest restores the portfolio CTA and GitHub explorer initialize
  assert.ok(parity.includes("themeSelect.addEventListener('change', syncForestCta)"));
  assert.match(forestHeroCss,/\.ws-forest-cta-actions a\.ws-forest-cta-primary/);
  assert.match(githubHero,/const brief=CREATE\('small','gh-hero-profile-brief'/);
+ assert.match(githubHero,/const directLink=original/);
+ assert.match(githubHero,/directLink\.href/);
+ assert.match(githubHero,/shell\.append\(directLink,trigger,panel\)/);
+ assert.match(githubHero,/Explore repos/);
+ assert.match(githubHero,/trigger\.addEventListener\('click'/);
+ assert.match(githubHero,/refresh\.addEventListener\('click'/);
+ assert.ok(parity.includes("ticker.insertAdjacentElement('beforebegin', row)"),'marquee must remain the final first-page element');
+ assert.match(html,/github-hero-explorer-v324\.js\?v=3\.28\.0/);
+ assert.match(html,/github-hero-explorer-v324\.css\?v=3\.25\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.19\.0/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.73\.0/);
  assert.doesNotMatch(githubHero,/words\.querySelector/);
  assert.match(githubHero,/trigger\.addEventListener\('click'/);
  assert.match(githubHero,/refresh\.addEventListener\('click'/);
