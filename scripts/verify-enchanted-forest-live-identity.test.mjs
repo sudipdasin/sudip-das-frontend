@@ -137,7 +137,7 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
  assert.match(parity,/digital atelier/);
  assert.match(parity,/identityObserver\.observe\(document\.body/);
  assert.match(parity,/themeSelect\.addEventListener\('change',syncThemeIdentity\)/);
- assert.match(html,/webstudio-parity\.js\?v=3\.69\.0/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.70\.0/);
 });
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
  for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
