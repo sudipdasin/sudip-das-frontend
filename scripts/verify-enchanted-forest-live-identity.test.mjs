@@ -100,7 +100,7 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.8.0','enchanted-forest-hero-v1.css?v=5.9.0'])assert.ok(html.includes(token),'missing '+token);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.9.0','enchanted-forest-hero-v1.css?v=5.10.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
  assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
  for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
@@ -113,7 +113,7 @@ test('Enchanted Forest preserves the forest hollow while removing the large port
 });
 test('Enchanted Forest owl is completely static and clipped inside its hollow',()=>{
  assert.match(forestHeroJs,/ef-cute-owl-opening-clip/);
- assert.match(forestHeroJs,/clip-path':'url\\(#ef-cute-owl-opening-clip\\)'/);
+ assert.ok(forestHeroJs.includes("'clip-path':'url(#ef-cute-owl-opening-clip)'"),'owl head must be clipped to the hollow opening');
  assert.ok(forestHeroCss.includes('.owl-neighbor-tree-detail *')&&forestHeroCss.includes('animation: none !important;'),'all owl elements must be static');
  assert.ok(forestHeroCss.includes('transition: none !important;'),'owl must not transition or drift');
 });
