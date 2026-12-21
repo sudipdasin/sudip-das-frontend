@@ -59,21 +59,15 @@
   };
   const shell=CREATE('div','gh-hero-shell');
   shell.id='gh-hero-explorer';
-  // Preserve the original direct GitHub profile link as a real navigation action.
-  // The adjacent compact trigger opens the public-repository explorer.
-  const directLink=original;
-  directLink.classList.add('gh-profile-direct');
-  directLink.textContent='GitHub profile ↗';
-  directLink.setAttribute('aria-label','Open Sudip Das public GitHub profile in a new tab');
-  directLink.target='_blank';
-  directLink.rel='noopener noreferrer';
+  // Match the compact GitHub profile button from the live portfolio.
+  // The click opens the public-repository preview; the panel receives the forest palette.
   const trigger=CREATE('button','button gh-hero-trigger');
   trigger.type='button';
   trigger.id='gh-hero-trigger';
   trigger.setAttribute('aria-controls','gh-hero-panel');
   trigger.setAttribute('aria-expanded','false');
   trigger.setAttribute('aria-label','GitHub profile; open public repository preview');
-  trigger.append(CREATE('span','','Explore repos'),CREATE('span','arrow','⌄'));
+  trigger.append(CREATE('span','','GitHub profile'),CREATE('span','arrow','↗'));
   const panel=CREATE('section','gh-hero-panel');
   panel.id='gh-hero-panel';
   panel.hidden=true;
@@ -117,7 +111,7 @@
   browse.rel='noopener noreferrer';
   footer.append(browse);
   panel.append(header,description,stats,headingRow,list,status,footer);
-  shell.append(directLink,trigger,panel);
+  shell.append(trigger,panel);
   original.replaceWith(shell);
   const hover=window.matchMedia?.('(hover: hover) and (pointer: fine)');
   let open=false,pinned=false,suppressFocusOpen=false,closeId=0,loading=null,loaded=null,updatedAt=0;
