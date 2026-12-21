@@ -134,3 +134,25 @@ body.ws-parity[data-theme="enchanted-forest"] .ws-forest-cta{
 @media(prefers-reduced-motion:reduce){
   body.ws-parity[data-theme="enchanted-forest"] *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Mobile woodland staging: preserve the scene's proportions and keep every hanging leaf inside the artwork. */
+@media(max-width:760px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.forest-scene-v4{
+  inset:0 0 auto!important;width:100%!important;height:clamp(310px,82vw,390px)!important;
+ }
+ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art{
+  flex:0 0 auto!important;height:clamp(300px,76vw,380px)!important;
+ }
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf{
+  width:clamp(68px,16vw,92px)!important;max-width:clamp(68px,16vw,92px)!important;
+  min-height:42px!important;padding:5px 6px!important;gap:2px!important;
+ }
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf small{font-size:clamp(.31rem,.8vw,.42rem)!important;letter-spacing:.08em!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{font-size:clamp(.48rem,1.2vw,.62rem)!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="1"]{left:66%!important;top:43%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="2"]{left:74%!important;top:55%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="3"]{left:66%!important;top:68%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="4"]{left:74%!important;top:81%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="5"]{left:82%!important;top:59%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="6"]{left:82%!important;top:76%!important}
+}
