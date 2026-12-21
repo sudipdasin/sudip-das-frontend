@@ -128,7 +128,7 @@ test('Enchanted Forest restores the portfolio CTA and GitHub explorer initialize
  assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.19\.0/);
 });
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.18.0'])assert.ok(html.includes(token),'missing '+token);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.19.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
  assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
  for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
