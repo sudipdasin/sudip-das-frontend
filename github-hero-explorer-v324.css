@@ -262,36 +262,3 @@ body.ws-parity[data-atmosphere-tier="off"] .gh-hero-shell *{
     forced-color-adjust:auto;border:1px solid CanvasText;background:Canvas;color:CanvasText;
   }
 }
-
-/* Enchanted Forest popup palette — applied to the portaled GitHub disclosure. */
-body.ws-parity[data-theme="enchanted-forest"] .gh-hero-panel[data-gh-theme="enchanted-forest"]{
-  --gh-bg:#142f21;
-  --gh-surface:#0b1d14;
-  --gh-ink:#f2f5e8;
-  --gh-muted:#c2d4b7;
-  --gh-edge:#789b62;
-  --gh-accent:#c9e99a;
-  --gh-focus:#e6f7bd;
-  --gh-gloss:#b9e68d30;
-  --gh-radius:15px;
-  --gh-inner-radius:9px;
-  background:linear-gradient(155deg,#10281b 0%,#0b1d14 100%)!important;
-  color:var(--gh-ink)!important;
-  border-color:var(--gh-edge)!important;
-  box-shadow:0 22px 65px #000b,0 0 0 1px #b9e68d22!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .gh-hero-panel[data-gh-theme="enchanted-forest"] .gh-hero-stats>div,
-body.ws-parity[data-theme="enchanted-forest"] .gh-hero-panel[data-gh-theme="enchanted-forest"] .gh-repo-link,
-body.ws-parity[data-theme="enchanted-forest"] .gh-hero-panel[data-gh-theme="enchanted-forest"] .gh-refresh{
-  background:#173725!important;
-  border-color:#668b55!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .gh-hero-panel[data-gh-theme="enchanted-forest"] .gh-hero-panel-footer{
-  border-color:#668b55!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .gh-hero-panel[data-gh-theme="enchanted-forest"] :is(.gh-kicker,.gh-hero-stats dd,.gh-repo-arrow,.gh-repo-meta,.gh-profile-link,.gh-browse){
-  color:#c9e99a!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .gh-hero-panel[data-gh-theme="enchanted-forest"] :is(.gh-hero-description,.gh-hero-stats dt,.gh-repo-description,.gh-hero-status,.gh-hero-panel-footer span){
-  color:#c2d4b7!important;
-}
