@@ -102,7 +102,7 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
- for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.14.0'])assert.ok(html.includes(token),'missing '+token);
+ for(const token of ['enchanted-forest-hero-v1.js?v=5.11.0','enchanted-forest-hero-v1.css?v=5.15.0'])assert.ok(html.includes(token),'missing '+token);
  assert.ok(!html.includes('enchanted-forest-interaction-fixes-v1.css'),'later visual overrides must not load');
  assert.ok(!forestHeroJs.includes("class:'forest-owl'"),'old owl renderer must be removed');
  for(const token of ['forest-scene-v4','const trees=[','class:\'profile-hollow-shadow\'','class:\'cute-owl-head\'','class:\'cute-owl-hollow\'','sudip-das-portrait.jpg','forest-leaf','forest-firefly'])assert.ok(forestHeroJs.includes(token),'missing '+token);
@@ -138,7 +138,7 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
  assert.match(parity,/creative direction/);
  assert.match(forestHeroCss,/\.actions>\.gh-hero-shell\s*\{\s*display:flex!important/,'GitHub action must be visible in Enchanted Forest');
  assert.match(parity,/digital atelier/);
- assert.ok(parity.includes("value.includes('digital atelier')")&&parity.includes("textOf(el)"),'top Digital Atelier / 01 label should be matched as a unit');
+ assert.ok(parity.includes('digital atelier')&&parity.includes('0?1'),'top Digital Atelier / 01 label should be matched as a unit');
  assert.match(parity,/value==='digital atelier'/);
  assert.match(parity,/creative direction/);
  assert.match(parity,/identityObserver\.observe\(document\.body/);
