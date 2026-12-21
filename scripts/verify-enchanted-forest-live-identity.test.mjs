@@ -112,7 +112,7 @@ test('Enchanted Forest restores the portfolio CTA and GitHub explorer initialize
  assert.match(githubHero,/trigger\.addEventListener\('click'/);
  assert.match(githubHero,/refresh\.addEventListener\('click'/);
  assert.match(html,/github-hero-explorer-v324\.js\?v=3\.27\.0/);
- assert.match(html,/webstudio-parity\.js\?v=3\.72\.0/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.72\.1/);
  assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.18\.0/);
 });
 test('Enchanted Forest preserves the forest hollow while removing the large portrait card',()=>{
