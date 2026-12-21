@@ -773,26 +773,3 @@ body.ws-parity[data-theme="enchanted-forest"] .ws-forest-cta-actions a:focus-vis
  }
  body.ws-parity[data-theme="enchanted-forest"] .ws-forest-cta-actions{justify-content:flex-start!important}
 }
-
-
-/* Forest GitHub pair: preserve a true profile link and a separate explorer action. */
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell{
- display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;
- gap:8px!important;min-height:0!important;height:auto!important;padding:0!important;
- border:0!important;background:transparent!important;box-shadow:none!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .hero-text>.actions .gh-profile-direct{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:1 1 auto!important;min-width:0!important;min-height:40px!important;padding:9px 13px!important;
- border:1px solid #b8d79b88!important;border-radius:999px!important;background:#173b29!important;
- color:#f4f5e8!important;font-size:.77rem!important;white-space:nowrap!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] .hero-text>.actions>.gh-hero-shell .gh-hero-trigger{
- display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
- min-height:40px!important;padding:9px 12px!important;white-space:nowrap!important;
-}
-@media(max-width:560px){
- body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell{flex-wrap:wrap!important}
- body.ws-parity[data-theme="enchanted-forest"] .hero-text>.actions .gh-profile-direct,
- body.ws-parity[data-theme="enchanted-forest"] .hero-text>.actions>.gh-hero-shell .gh-hero-trigger{flex:1 1 100%!important}
-}
