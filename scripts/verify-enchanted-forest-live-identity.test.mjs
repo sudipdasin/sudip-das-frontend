@@ -150,7 +150,7 @@ test('Enchanted Forest removes both obsolete atelier labels and restores a theme
  assert.match(githubHero,/knownThemes=new Set\(\[[^\]]*'enchanted-forest'/,'GitHub popup must recognize the forest theme');
  assert.match(githubPortal,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs woodland palette tokens');
  assert.match(githubOpaque,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs an opaque woodland surface');
- assert.match(html,/github-hero-explorer-v324\.js\?v=3\.25\.0/);
+ assert.match(html,/github-hero-explorer-v324\\.js\\?v=3\\.26\\.0/);
  assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
  assert.match(html,/github-hero-opaque-v3313\.css\?v=3\.31\.4/);
 });
@@ -165,5 +165,5 @@ test('Enchanted Forest final cascade keeps the live-style GitHub button, removes
  assert.match(githubHero,/GitHub profile; open public repository preview/);
  assert.match(githubHero,/CREATE\('span','arrow','↗'\)/);
  assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.16\.0/);
- assert.match(html,/github-hero-explorer-v324\.js\?v=3\.26\.0/);
+ assert.match(html,/github-hero-explorer-v324\\.js\\?v=3\\.26\\.0/);
 });
