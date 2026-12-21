@@ -56,7 +56,7 @@
   owlTree.append(el('path',{d:owlHole,class:'cute-owl-hollow-shadow'}));
   owlTree.append(el('path',{d:owlOpening,class:'cute-owl-hollow'}));
   const owlFaceClip=el('clipPath',{id:'ef-cute-owl-opening-clip',clipPathUnits:'userSpaceOnUse'});owlFaceClip.append(el('path',{d:'M-36 -10C-36 -31 -21 -44 -3 -47C17 -50 33 -36 38 -18C42 3 26 21 6 25C-15 29 -33 13 -36 -10Z'}));defs.append(owlFaceClip);
-  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(7 372) scale(.72)','clip-path':'url(#ef-cute-owl-opening-clip)'});
+  const cuteOwl=el('g',{class:'cute-owl-head',transform:'translate(7 356) scale(.72)','clip-path':'url(#ef-cute-owl-opening-clip)'});
   addPath(cuteOwl,'M-30 15Q-35 -4 -27 -25L-14 -17Q0 -27 14 -17L27 -25Q35 -4 30 15Q24 34 0 37Q-24 34 -30 15Z','cute-owl-face');
   for(const side of [-1,1]){
    cuteOwl.append(el('circle',{cx:side*12,cy:-3,r:9,class:'cute-owl-eye-glow'}),el('ellipse',{cx:side*12,cy:-3,rx:6.5,ry:7.5,class:'cute-owl-eye'}),el('ellipse',{cx:side*12,cy:-3,rx:2,ry:5.5,class:'cute-owl-pupil'}),el('ellipse',{cx:side*12,cy:-3,rx:7,ry:1,class:'cute-owl-blink'}));
