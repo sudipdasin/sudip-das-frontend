@@ -104,7 +104,20 @@
   for(let i=0;i<38;i++){const x=35+(i*97%1370),y=170+(i*71%430);s.append(el('circle',{cx:x,cy:y,r:i%4===0?2.5:1.4,class:'forest-pollen',style:'--delay:'+(-i*.29)+'s'}))}
   hero.prepend(s);
  }
- function sync(event){const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());if(!active){delete hero.dataset.forestMotion;return}scene();
+ function sync(event){
+  const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
+  if(!active){
+   hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
+   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
+   delete hero.dataset.forestMotion;
+   return;
+  }
+  // Keep the SVG scene (and its owl) mounted. Rebuilding it on every
+  // atmosphere event caused visible disappearance/reappearance and apparent jumps.
+  if(!hero.querySelector('.forest-scene-v4'))scene();
+  hero.querySelectorAll('.forest-owl-overlay').forEach(n=>n.remove());
+  art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
+  hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
   items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
