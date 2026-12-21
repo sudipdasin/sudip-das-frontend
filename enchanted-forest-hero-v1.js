@@ -118,6 +118,46 @@
   hero.querySelectorAll('.forest-owl-overlay').forEach(n=>n.remove());
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
   hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
+  if(!document.getElementById('forest-hanging-leaf-style')){
+   const style=document.createElement('style');style.id='forest-hanging-leaf-style';
+   style.textContent=`
+    body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf{
+     z-index:6!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;
+     gap:3px;width:clamp(104px,8.8vw,126px)!important;min-height:58px!important;
+     padding:9px 12px!important;box-sizing:border-box;color:#f5f5df;
+     background:linear-gradient(145deg,#4f7944 0%,#294f31 48%,#173923 100%)!important;
+     border:1px solid #c5df91!important;border-radius:0!important;
+     clip-path:polygon(0 50%,13% 18%,43% 4%,76% 12%,100% 50%,76% 88%,43% 96%,13% 82%);
+     box-shadow:0 8px 18px #020b0877!important;backdrop-filter:none!important;
+     transform:rotate(var(--leaf-angle,0deg));pointer-events:none;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf:before{
+     content:"";position:absolute;left:50%;top:-25px;width:1.5px;height:27px;
+     background:linear-gradient(#b9d98a,#6f995b);box-shadow:0 0 3px #d7efad66;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf:after{
+     content:"";position:absolute;left:15%;right:14%;top:50%;height:1px;
+     background:#d8e9a9a8;transform:rotate(-8deg);transform-origin:center;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf small{
+     color:#dcebbd!important;font:700 .47rem/1.1 system-ui,sans-serif!important;letter-spacing:.13em!important;
+     text-shadow:0 1px 2px #102516;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{
+     color:#fffce9!important;font:600 clamp(.66rem,.78vw,.78rem)/1.12 Georgia,serif!important;
+     text-align:center;text-shadow:0 1px 3px #102516;
+    }
+    @media(max-width:900px){
+     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf{width:100px!important;min-height:49px!important;padding:7px 9px!important}
+     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{font-size:.62rem!important}
+    }
+    @media(max-width:560px){
+     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf{width:76px!important;min-height:40px!important;padding:5px 6px!important}
+     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf small{font-size:.34rem!important}
+     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{font-size:.49rem!important}
+    }`;
+   document.head.append(style);
+  }
   items.forEach(([a,b],i)=>{
    const n=document.createElement('span');n.className='forest-leaf forest-hanging-leaf';n.dataset.leaf=String(i+1);
    n.dataset.leafZone=i<4?'owl-tree':'portrait-tree';n.setAttribute('aria-hidden','true');
