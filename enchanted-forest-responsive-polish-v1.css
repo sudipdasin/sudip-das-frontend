@@ -1,0 +1,136 @@
+/* Enchanted Forest responsive composition repair — preview-only, theme-scoped. */
+body.ws-parity[data-theme="enchanted-forest"]{
+  overflow-x:clip!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] *,
+body.ws-parity[data-theme="enchanted-forest"] *::before,
+body.ws-parity[data-theme="enchanted-forest"] *::after{box-sizing:border-box}
+body.ws-parity[data-theme="enchanted-forest"] :is(main,header,section,.wrap,.nav,.hero,.hero-text,.hero-art,.section-head,.intro-grid,.project-grid,.work-grid,.foundation-summary,.cap-grid,.contact-card,.pv-connect-grid,.pv-connect-primary,.project-explorer-panel,.project-explorer-controls,.project-explorer-card){
+  min-width:0;max-width:100%;
+}
+body.ws-parity[data-theme="enchanted-forest"] .wrap{
+  width:min(1160px,calc(100% - 40px))!important;margin-inline:auto!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .reveal{
+  opacity:1!important;transform:none!important;visibility:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .project-explorer-panel{
+  width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls{
+  grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,.8fr))!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls>*{min-width:0!important;width:100%!important}
+body.ws-parity[data-theme="enchanted-forest"] .project-explorer-card{
+  width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(.project-explorer-card-stats,.project-explorer-facts,.project-explorer-evidence-facts){
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;min-width:0!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(.project-explorer-card-stats>div,.project-explorer-facts>div,.project-explorer-evidence-facts>div){
+  min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(.project-explorer-panel p,.project-explorer-panel a,.project-explorer-panel strong,.project-explorer-panel small){
+  overflow-wrap:anywhere;
+}
+body.ws-parity[data-theme="enchanted-forest"] .nav{gap:clamp(8px,1.5vw,18px)!important}
+body.ws-parity[data-theme="enchanted-forest"] .nav-actions{min-width:0!important;max-width:100%!important}
+body.ws-parity[data-theme="enchanted-forest"] .nav-actions :is(label,select){min-width:0!important;max-width:100%!important}
+body.ws-parity[data-theme="enchanted-forest"] .navlinks{gap:clamp(10px,2vw,24px)!important}
+body.ws-parity[data-theme="enchanted-forest"] .section-head{min-width:0!important}
+body.ws-parity[data-theme="enchanted-forest"] .section-head>p{min-width:0!important}
+body.ws-parity[data-theme="enchanted-forest"] .foundation-summary,
+body.ws-parity[data-theme="enchanted-forest"] .work-aside,
+body.ws-parity[data-theme="enchanted-forest"] .cap,
+body.ws-parity[data-theme="enchanted-forest"] .contact-card{min-width:0!important;max-width:100%!important}
+body.ws-parity[data-theme="enchanted-forest"] .ws-forest-cta{
+  width:min(1160px,calc(100% - 40px))!important;max-width:100%!important;
+}
+@media(max-width:900px){
+  body.ws-parity[data-theme="enchanted-forest"] .nav{gap:10px!important}
+  body.ws-parity[data-theme="enchanted-forest"] .navlinks{gap:12px!important}
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions{gap:8px!important}
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions .language-control>span,
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions .theme-control>span{display:none!important}
+  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-search{grid-column:1/-1!important}
+}
+@media(max-width:760px){
+  body.ws-parity[data-theme="enchanted-forest"] .wrap{width:calc(100% - 32px)!important}
+  body.ws-parity[data-theme="enchanted-forest"] .topbar{height:auto!important;min-height:64px!important}
+  body.ws-parity[data-theme="enchanted-forest"] .nav{
+    min-height:64px!important;height:auto!important;flex-wrap:wrap!important;padding-block:9px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .brand{margin-right:auto!important}
+  body.ws-parity[data-theme="enchanted-forest"] .menu{display:block!important;flex:0 0 auto!important}
+  body.ws-parity[data-theme="enchanted-forest"] .navlinks{
+    order:5!important;left:0!important;right:0!important;top:100%!important;width:100%!important;
+    margin:0!important;padding:16px!important;z-index:40!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions{
+    order:4!important;display:flex!important;flex:1 1 100%!important;justify-content:flex-end!important;
+    gap:8px!important;padding:0 0 4px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions select{
+    min-height:34px!important;padding:6px 9px!important;font-size:.7rem!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    height:auto!important;min-height:0!important;gap:12px!important;padding:14px 0 22px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-art{
+    order:0!important;width:100%!important;max-width:100%!important;min-height:clamp(290px,68vw,420px)!important;
+    height:auto!important;margin:0!important;overflow:hidden!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text{
+    order:1!important;width:100%!important;max-width:100%!important;margin:0!important;padding:14px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .hero-text>.actions{width:100%!important}
+  body.ws-parity[data-theme="enchanted-forest"] .hero-text>.actions>*{min-width:0!important;max-width:100%!important}
+  body.ws-parity[data-theme="enchanted-forest"] .section-head{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-bottom:26px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .section-head>p{margin:0!important}
+  body.ws-parity[data-theme="enchanted-forest"] .intro-grid,
+  body.ws-parity[data-theme="enchanted-forest"] .work-grid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:22px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .work-aside{position:static!important}
+  body.ws-parity[data-theme="enchanted-forest"] .project-grid{grid-template-columns:minmax(0,1fr)!important}
+  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-controls{
+    grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-search{grid-column:auto!important}
+  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-card-stats,
+  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-facts,
+  body.ws-parity[data-theme="enchanted-forest"] .project-explorer-evidence-facts{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.ws-parity[data-theme="enchanted-forest"] .contact-card{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .pv-connect-primary,
+  body.ws-parity[data-theme="enchanted-forest"] .pv-connect-grid{min-width:0!important;max-width:100%!important}
+  body.ws-parity[data-theme="enchanted-forest"] .ws-forest-cta{
+    align-items:flex-start!important;flex-direction:column!important;width:calc(100% - 32px)!important;
+    padding:16px!important;gap:12px!important;
+  }
+  body.ws-parity[data-theme="enchanted-forest"] .ws-forest-cta-actions{justify-content:flex-start!important}
+  body.ws-parity[data-theme="enchanted-forest"] section{padding-block:clamp(54px,10vw,76px)!important}
+}
+@media(max-width:420px){
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions{justify-content:space-between!important}
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions label{flex:1 1 0!important}
+  body.ws-parity[data-theme="enchanted-forest"] .nav-actions select{width:100%!important}
+  body.ws-parity[data-theme="enchanted-forest"] .cap-grid{grid-template-columns:minmax(0,1fr)!important}
+  body.ws-parity[data-theme="enchanted-forest"] :is(.project-explorer-card-stats,.project-explorer-facts,.project-explorer-evidence-facts){
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.ws-parity[data-theme="enchanted-forest"] *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
