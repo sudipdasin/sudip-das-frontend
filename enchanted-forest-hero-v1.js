@@ -118,7 +118,23 @@
   hero.querySelectorAll('.forest-owl-overlay').forEach(n=>n.remove());
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
   hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
-  items.forEach(([a,b],i)=>{const n=document.createElement('span');n.className='forest-leaf';n.dataset.leaf=String(i+1);n.setAttribute('aria-hidden','true');const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);art.append(n)});
+  items.forEach(([a,b],i)=>{
+   const n=document.createElement('span');n.className='forest-leaf forest-hanging-leaf';n.dataset.leaf=String(i+1);
+   n.dataset.leafZone=i<4?'owl-tree':'portrait-tree';n.setAttribute('aria-hidden','true');
+   const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);
+   // Four leaves descend beside the owl tree, below its hollow; the remaining
+   // two continue below the portrait hollow on the outer tree.
+   const layouts=[
+    {left:'77%',top:'49%',tilt:'-9deg',stem:'18px'},
+    {left:'79%',top:'62%',tilt:'7deg',stem:'24px'},
+    {left:'76%',top:'75%',tilt:'-6deg',stem:'18px'},
+    {left:'80%',top:'87%',tilt:'8deg',stem:'23px'},
+    {left:'91%',top:'61%',tilt:'-8deg',stem:'20px'},
+    {left:'89%',top:'78%',tilt:'7deg',stem:'25px'}
+   ][i];
+   Object.assign(n.style,{left:layouts.left,top:layouts.top,right:'auto',bottom:'auto',transform:'rotate('+layouts.tilt+')','--hang-length':layouts.stem});
+   art.append(n);
+  });
   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
