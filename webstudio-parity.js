@@ -343,7 +343,7 @@
       cell.append(node('b', '', heading), document.createTextNode(detail));
       row.append(cell);
     }
-    ticker.insertAdjacentElement('afterend', row);
+    ticker.insertAdjacentElement('beforebegin', row);
 
     // Enchanted Forest gets the same three useful destination actions as the
     // approved portfolio CTA, without importing Neon Studio's feature grid.
