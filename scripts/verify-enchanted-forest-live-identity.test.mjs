@@ -102,8 +102,8 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
 });
 
 test('Enchanted Forest restores the portfolio CTA and GitHub explorer initializes its interactions',()=>{
- assert.match(parity,/Explore selected projects and experience\\./);
- assert.match(parity,/Practical software, systems, service and creative technology\\./);
+ assert.match(parity,/Explore selected projects and experience\./);
+ assert.match(parity,/Practical software, systems, service and creative technology\./);
  for(const href of ["#projects","#experience","#contact"])assert.ok(parity.includes(href),'missing restored CTA destination '+href);
  assert.match(parity,/theme-select\.addEventListener\('change', syncForestCta\)/);
  assert.match(forestHeroCss,/\.ws-forest-cta-actions a\.ws-forest-cta-primary/);
