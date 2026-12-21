@@ -345,6 +345,35 @@
     }
     ticker.insertAdjacentElement('afterend', row);
 
+    // Enchanted Forest gets the same three useful destination actions as the
+    // approved portfolio CTA, without importing Neon Studio's feature grid.
+    const forestCta = node('section', 'ws-forest-cta wrap');
+    forestCta.setAttribute('aria-label', 'Explore projects and experience');
+    const forestCtaCopy = node('div', 'ws-forest-cta-copy');
+    forestCtaCopy.append(
+      node('strong', '', 'Explore selected projects and experience.'),
+      node('small', '', 'Practical software, systems, service and creative technology.')
+    );
+    const forestCtaActions = node('nav', 'ws-forest-cta-actions');
+    forestCtaActions.setAttribute('aria-label', 'Portfolio destinations');
+    for (const [label, href, primary] of [
+      ['Explore my work', '#projects', true],
+      ['Experience', '#experience', false],
+      ['Get in touch', '#contact', false]
+    ]) {
+      const link = node('a', primary ? 'ws-forest-cta-primary' : '', label);
+      link.href = href;
+      forestCtaActions.append(link);
+    }
+    forestCta.append(forestCtaCopy, forestCtaActions);
+    const syncForestCta = () => {
+      const shouldMount = (document.body.dataset.theme || themeSelect.value) === 'enchanted-forest';
+      if (shouldMount && !forestCta.isConnected) hero?.insertAdjacentElement('afterend', forestCta);
+      else if (!shouldMount && forestCta.isConnected) forestCta.remove();
+    };
+    themeSelect.addEventListener('change', syncForestCta);
+    syncForestCta();
+
     // WebStudio Aurora composition: a 1+4 information band, six compact
     // feature tiles and a three-action strip. Reuse only PUBLIC, already
     // approved site themes/skills/navigation; no fictional demo claims,
