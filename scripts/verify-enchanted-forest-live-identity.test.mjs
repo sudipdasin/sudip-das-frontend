@@ -161,6 +161,9 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
 });
 test('Enchanted Forest removes both obsolete atelier labels and restores a themed GitHub popup',()=>{
  assert.match(githubHero,/if\(!original&&actions/,'GitHub action should be restored if another adapter removed it');
+ assert.match(githubHero,/GitHub/,'GitHub control should retain the live button label');
+ assert.match(githubHero,/Explore public work/,'GitHub control should match the live button subtitle');
+ assert.match(githubHero,/gh-hero-icon/,'GitHub control should retain the live icon');
  assert.match(githubHero,/knownThemes=new Set\(\[[^\]]*'enchanted-forest'/,'GitHub popup must recognize the forest theme');
  assert.match(githubPortal,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs woodland palette tokens');
  assert.match(githubPortal,/#0b1d14/,'forest popup must use the revised deep-woodland surface');
