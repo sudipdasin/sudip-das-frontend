@@ -114,7 +114,7 @@
   original.replaceWith(shell);
   const hover=window.matchMedia?.('(hover: hover) and (pointer: fine)');
   let open=false,pinned=false,suppressFocusOpen=false,closeId=0,loading=null,loaded=null,updatedAt=0;
-  const brief=words.querySelector('small');
+
   const dateLabel=date=>{
     if(!date)return '';
     const d=new Date(date);
