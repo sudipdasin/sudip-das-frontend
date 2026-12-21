@@ -262,3 +262,22 @@ body.ws-parity[data-atmosphere-tier="off"] .gh-hero-shell *{
     forced-color-adjust:auto;border:1px solid CanvasText;background:Canvas;color:CanvasText;
   }
 }
+
+/* Keep the direct GitHub profile destination visible beside its repository explorer. */
+body.ws-parity .hero .actions .gh-hero-shell{
+ display:flex!important;align-items:stretch!important;gap:8px!important;flex:1 1 260px!important;
+ min-width:0!important;max-width:100%!important;
+}
+body.ws-parity .hero .actions .gh-profile-direct{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;
+}
+body.ws-parity .hero .actions .gh-hero-shell .gh-hero-trigger{
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:48px!important;
+ justify-content:center!important;white-space:nowrap!important;
+}
+@media(max-width:720px){
+ body.ws-parity .hero .actions .gh-hero-shell{flex-wrap:wrap!important}
+ body.ws-parity .hero .actions .gh-profile-direct,
+ body.ws-parity .hero .actions .gh-hero-shell .gh-hero-trigger{flex:1 1 100%!important}
+}
