@@ -23,13 +23,13 @@
   const removeForestBrandStrip=()=>{
     if(!hero||document.body.dataset.theme!=='enchanted-forest')return;
     const nodes=[...hero.querySelectorAll('*')];
-    const textOf=el=>(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+    const textOf=el=>(el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
     // Remove the old top "Digital Atelier / 01" badge as one unit when its
     // wrapper contains both the label and index; remove the standalone lower label too.
     const paired=nodes.filter(el=>{
       const value=textOf(el);
-      return value.includes('digital atelier')&&/\\b0?1\\b/.test(value);
-    }).filter(el=>!nodes.some(parent=>parent!==el&&parent.contains(el)&&textOf(parent).includes('digital atelier')&&/\\b0?1\\b/.test(textOf(parent))));
+      return value.includes('digital atelier')&&/\b0?1\b/.test(value);
+    }).filter(el=>!nodes.some(parent=>parent!==el&&parent.contains(el)&&textOf(parent).includes('digital atelier')&&/\b0?1\b/.test(textOf(parent))));
     for(const el of paired)el.remove();
     const remaining=[...hero.querySelectorAll('*')].filter(el=>{
       const value=textOf(el);
