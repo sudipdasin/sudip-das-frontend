@@ -716,40 +716,19 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions
 }
 
 
-/* Enchanted Forest final cascade repair: supersedes legacy compact/signature experiments. */
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text.ws-signature-host>.actions.ws-signature-actions{
- display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
- gap:12px!important;width:auto!important;max-width:100%!important;min-height:0!important;height:auto!important;
- margin:10px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;box-shadow:none!important;overflow:visible!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>*{display:none!important;visibility:visible!important;opacity:1!important}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>a.button.primary,
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell{display:inline-flex!important;visibility:visible!important;opacity:1!important}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell{
- flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;position:relative!important;z-index:80!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell .gh-hero-trigger{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
- width:auto!important;min-width:0!important;max-width:100%!important;min-height:51px!important;padding:13px 19px!important;
- border:1px solid #bdff8566!important;border-radius:16px!important;background:linear-gradient(145deg,#174936,#0b281f)!important;
- color:#f3f5df!important;box-shadow:0 9px 24px #0005!important;font:750 .87rem/1.3 var(--sans,system-ui)!important;
- text-align:center!important;transform:none!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell .gh-hero-trigger::before{display:none!important}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell .gh-hero-trigger .arrow{display:inline-block!important;color:#bdff85!important;font-size:1.1rem!important;line-height:1!important}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell .gh-hero-trigger:is(:hover,:focus-visible){
- border-color:#bdff85!important;box-shadow:0 0 0 2px #bdff8533,0 10px 26px #0006!important;transform:translateY(-1px)!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .ws-signature-dossier,
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text .ws29-hero-dossier{
- display:none!important;visibility:hidden!important;max-height:0!important;min-height:0!important;height:0!important;
- margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;
-}
+/* Removed the over-broad action/dossier overrides; retain native hero layout and controls. */
 /* Scale each eyelid around its own bounds, not the SVG viewBox origin. */
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink{
  transform-box:fill-box!important;transform-origin:center!important;animation:ef-cute-owl-blink 12s linear infinite!important;transition:none!important;
 }
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow{
  animation:ef-owl-eye-glow 4.8s ease-in-out infinite alternate!important;transition:none!important;
+}
+
+/* Restore every native hero action and the GitHub disclosure without changing layout geometry. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>a.button{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell{
+ display:flex!important;visibility:visible!important;opacity:1!important;
 }
