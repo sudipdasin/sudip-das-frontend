@@ -18,15 +18,32 @@
   // The Enchanted Forest hero uses its own identity label, never Neon Studio
   // or the generic digital-atelier reference caption. Restore the original
   // portfolio eyebrow when visitors switch to another theme.
-  const heroEyebrow=document.querySelector('main>.hero .hero-text>.eyebrow');
-  const originalHeroEyebrow=heroEyebrow?.textContent||'';
+  const hero=document.querySelector('main>.hero');
+  const originalHeroEyebrow=hero?.querySelector('.hero-text>.eyebrow')?.textContent||'';
+  const removeForestBrandStrip=()=>{
+    if(!hero||document.body.dataset.theme!=='enchanted-forest')return;
+    const matches=[...hero.querySelectorAll('*')].filter(el=>{
+      const value=(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+      if(!value.includes('creative direction'))return false;
+      return value.includes('neon studio')||value.includes('digital atelier');
+    });
+    for(const el of matches){
+      if(![...el.children].some(child=>matches.includes(child)))el.remove();
+    }
+  };
   const syncThemeIdentity=()=>{
-    if(!heroEyebrow)return;
+    if(!hero)return;
+    const heroEyebrow=hero.querySelector('.hero-text>.eyebrow');
     const forest=(document.body.dataset.theme||themeSelect.value)==='enchanted-forest';
-    heroEyebrow.textContent=forest?'Enchanted Forest':originalHeroEyebrow;
-    heroEyebrow.setAttribute('aria-label',forest?'Enchanted Forest':originalHeroEyebrow);
+    if(heroEyebrow){
+      heroEyebrow.textContent=forest?'Enchanted Forest':originalHeroEyebrow;
+      heroEyebrow.setAttribute('aria-label',forest?'Enchanted Forest':originalHeroEyebrow);
+    }
+    removeForestBrandStrip();
   };
   themeSelect.addEventListener('change',syncThemeIdentity);
+  const identityObserver=new MutationObserver(syncThemeIdentity);
+  identityObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme'],childList:true,subtree:true});
   syncThemeIdentity();
   // The old utility banner was removed: the portfolio header is the identity.
   // Visitor Quick Actions: local theme choice and read-only section navigation ONLY.
