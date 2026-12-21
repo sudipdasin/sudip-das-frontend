@@ -676,21 +676,28 @@ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tre
 }
 
 
-/* Final owl correction: fully static, with the head clipped to the hollow opening. */
+/* Owl perch lock: keep the head and body fixed; animate only eyelid and eye glow. */
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail *,
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail *:not(.cute-owl-eye-glow):not(.cute-owl-blink),
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .forest-owl,
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-blink {
-  animation: none !important;
-  transition: none !important;
+  animation:none!important;
+  transition:none!important;
 }
-
-
-/* Highest-specificity static lock: override the older eye animation rules too. */
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-head,
-body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail {
-  animation: none !important;
-  transition: none !important;
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-head {
+  transform:translate(7px,356px) scale(.72)!important;
+  transform-origin:0 0!important;
+  animation:none!important;transition:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow {
+  animation:ef-owl-eye-glow 3.6s ease-in-out infinite alternate!important;
+  transition:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink {
+  animation:ef-cute-owl-blink 6.8s ease-in-out infinite!important;
+  transition:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-eye-glow,
+  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .owl-neighbor-tree-detail .cute-owl-blink{animation:none!important}
 }
