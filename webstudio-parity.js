@@ -36,14 +36,16 @@
     const heroEyebrow=hero.querySelector('.hero-text>.eyebrow');
     const forest=(document.body.dataset.theme||themeSelect.value)==='enchanted-forest';
     if(heroEyebrow){
-      heroEyebrow.textContent=forest?'Enchanted Forest':originalHeroEyebrow;
-      heroEyebrow.setAttribute('aria-label',forest?'Enchanted Forest':originalHeroEyebrow);
+      const label=forest?'Enchanted Forest':originalHeroEyebrow;
+      if(heroEyebrow.textContent!==label)heroEyebrow.textContent=label;
+      if(heroEyebrow.getAttribute('aria-label')!==label)heroEyebrow.setAttribute('aria-label',label);
     }
     removeForestBrandStrip();
   };
   themeSelect.addEventListener('change',syncThemeIdentity);
   const identityObserver=new MutationObserver(syncThemeIdentity);
-  identityObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme'],childList:true,subtree:true});
+  identityObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
+  if(hero)identityObserver.observe(hero,{childList:true,subtree:true});
   syncThemeIdentity();
   // The old utility banner was removed: the portfolio header is the identity.
   // Visitor Quick Actions: local theme choice and read-only section navigation ONLY.
