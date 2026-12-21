@@ -170,8 +170,8 @@ test('Enchanted Forest removes both obsolete atelier labels and restores a theme
  assert.match(githubOpaque,/data-gh-theme="enchanted-forest"/,'portaled GitHub popup needs an opaque woodland surface');
  assert.match(githubOpaque,/#0b1d14/,'opaque forest popup must use the revised woodland surface');
  assert.match(html,/github-hero-explorer-v324\.js\?v=3\.27\.0/);
- assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
- assert.match(html,/github-hero-opaque-v3313\.css\?v=3\.31\.4/);
+ assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.5/);
+ assert.match(html,/github-hero-opaque-v3313\.css\?v=3\.31\.6/);
 });
 test('Enchanted Forest renderer preserves the original video-reference scene lifecycle',()=>{
  for(const token of ["picker.addEventListener('change',sync)","ws-atmosphere-change","new MutationObserver(sync)","hero.prepend(s)"])assert.ok(forestHeroJs.includes(token),'missing '+token);
