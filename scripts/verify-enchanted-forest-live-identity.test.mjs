@@ -157,7 +157,7 @@ test('Enchanted Forest uses its own hero identity label and restores other theme
  assert.match(parity,/creative direction/);
  assert.match(parity,/identityObserver\.observe\(document\.body/);
  assert.match(parity,/themeSelect\.addEventListener\('change',syncThemeIdentity\)/);
- assert.match(html,/webstudio-parity\.js\?v=3\.72\.0/);
+ assert.match(html,/webstudio-parity\.js\?v=3\.72\.1/);
 });
 test('Enchanted Forest removes both obsolete atelier labels and restores a themed GitHub popup',()=>{
  assert.match(githubHero,/if\(!original&&actions/,'GitHub action should be restored if another adapter removed it');
