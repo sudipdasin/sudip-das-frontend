@@ -14,7 +14,7 @@ const db=(theme='chrono-bloom',revision=1796627325289)=>({
 });
 const assets={fetch:async()=>new Response(original,{headers:{'Content-Type':'text/html'}})};
 test('explicit personal preview link opens only current D1-verified staged theme',async()=>{
- const stage=await homepage({request:new Request(root+'?theme=chrono-bloom'),
+ const stage=await homepage({request:new Request(root+'?studio-preview=1&theme=chrono-bloom'),
   env:{ASSETS:assets,WS_DB:db()}});
  assert.equal(stage.status,200);
  const html=await stage.text();
@@ -22,8 +22,8 @@ test('explicit personal preview link opens only current D1-verified staged theme
  assert.match(html,/personal-preview-staged-open-v1.js\?v=1\.0\.0/);
  assert.match(html,/\?theme=chrono-bloom/);
  assert.match(html,/id="projects"/);assert.match(html,/id="private-details"/);
- for(const bad of ['?theme=velvet-singularity','?theme=../../secret',
-  '?theme=javascript:alert(1)','?theme=chrono-bloom&theme=evil']){
+ for(const bad of ['?studio-preview=1&theme=velvet-singularity','?studio-preview=1&theme=../../secret',
+  '?studio-preview=1&theme=javascript:alert(1)','?studio-preview=1&theme=chrono-bloom&theme=evil']){
   const r=await homepage({request:new Request(root+bad),env:{ASSETS:assets,WS_DB:db()}});
   assert.equal(r.status,200);
   const h=await r.text();
