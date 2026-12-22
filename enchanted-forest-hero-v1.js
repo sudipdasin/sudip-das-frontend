@@ -201,12 +201,12 @@
   }
   items.forEach(([a,b],i)=>{
    const layouts=[
-    {left:'43%',top:'27%',tilt:'-15deg',stemAngle:'-24deg'},
-    {left:'84%',top:'55%',tilt:'13deg',stemAngle:'22deg'},
-    {left:'48%',top:'45%',tilt:'-11deg',stemAngle:'-18deg'},
-    {left:'84%',top:'40%',tilt:'11deg',stemAngle:'18deg'},
-    {left:'53%',top:'65%',tilt:'-8deg',stemAngle:'-14deg'},
-    {left:'85%',top:'73%',tilt:'9deg',stemAngle:'16deg'}
+    {left:'70%',top:'40%',tilt:'-12deg',stemAngle:'-20deg'},
+    {left:'82%',top:'40%',tilt:'10deg',stemAngle:'18deg'},
+    {left:'70%',top:'55%',tilt:'-9deg',stemAngle:'-16deg'},
+    {left:'82%',top:'55%',tilt:'9deg',stemAngle:'16deg'},
+    {left:'70%',top:'70%',tilt:'-7deg',stemAngle:'-13deg'},
+    {left:'82%',top:'70%',tilt:'7deg',stemAngle:'13deg'}
    ][i];
    const sprig=document.createElement('span');sprig.className='forest-hanging-sprig';
    sprig.dataset.leaf=String(i+1);sprig.setAttribute('aria-hidden','true');
@@ -235,17 +235,17 @@
    const field=document.createElement('div');field.className='forest-firefly-field';field.setAttribute('aria-hidden','true');
    Object.assign(field.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:index===0?'2':'1'});
    section.append(field);
-   const amount=index===0?(cinematic?42:eco?12:28):(eco?2:index===0?0:cinematic?7:4);
+   const amount=index===0?(cinematic?34:eco?10:22):(eco?2:index===0?0:cinematic?5:3);
    const bounds=section.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
    const particles=[];
    for(let i=0;i<amount;i++){
     const node=document.createElement('i');node.className='forest-firefly';node.setAttribute('aria-hidden','true');
     const large=i%9===0,medium=i%3===0,size=large?8:medium?5:3;
     Object.assign(node.style,{position:'absolute',left:'0',top:'0',width:size+'px',height:size+'px',borderRadius:'50%',pointerEvents:'none',
-     background:large?'#fff8c7':'#eaffb5',opacity:'0',
+     background:large?'#e5ffb0':'#baff70',opacity:'0',
      filter:'blur('+ (large?'.2px':'0px') +')',
-     boxShadow:large?'0 0 5px 3px #fffbdc,0 0 16px 8px #efffa8,0 0 34px 18px #c9f77acc,0 0 66px 30px #a6df7080':
-      medium?'0 0 4px 2px #fffbdc,0 0 12px 6px #eaffad,0 0 24px 12px #c8f68bcc':'0 0 3px 1px #fffbdc,0 0 9px 4px #eaffad,0 0 18px 8px #c8f68b99',
+     boxShadow:large?'0 0 5px 3px #dfff9a,0 0 16px 8px #a9f35b,0 0 34px 18px #79e34acc,0 0 66px 30px #58c96b80':
+      medium?'0 0 4px 2px #dfff9a,0 0 12px 6px #a9f35b,0 0 24px 12px #69dc79cc':'0 0 3px 1px #dfff9a,0 0 9px 4px #a9f35b,0 0 18px 8px #69dc7999',
      willChange:'transform,opacity'});
     field.append(node);
     const seed=(index+1)*97+i*31,angle=(seed*2.399)%6.283;
