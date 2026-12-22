@@ -108,13 +108,18 @@
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
   if(!active){
    hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
-   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
+   art.querySelectorAll('.forest-leaf,.forest-cinematic-fog').forEach(n=>n.remove());
    delete hero.dataset.forestMotion;
    return;
   }
   // Keep the SVG scene (and its owl) mounted. Rebuilding it on every
   // atmosphere event caused visible disappearance/reappearance and apparent jumps.
   if(!hero.querySelector('.forest-scene-v4'))scene();
+  let fog=art.querySelector('.forest-cinematic-fog');
+  if(!fog){fog=document.createElement('div');fog.className='forest-cinematic-fog';fog.setAttribute('aria-hidden','true');
+   for(const layer of ['ground','mid','beam']){const span=document.createElement('span');span.className='forest-fog-'+layer;fog.append(span)}
+   art.prepend(fog);
+  }
   hero.querySelectorAll('.forest-owl-overlay').forEach(n=>n.remove());
   art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
   hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
@@ -179,9 +184,39 @@
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
-  const count=cinematic?8:tier==='eco'?8:16;
-  for(let i=0;i<count;i++){const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');n.style.left=(4+(i*37%92))+'%';n.style.top=(18+(i*53%70))+'%';n.style.animationDelay=(-i*.43)+'s';n.style.setProperty('--drift',((i%2?1:-1)*(8+i%5*4))+'px');hero.append(n)}
+  // One set of fireflies with independent continuously-steered trajectories.
+  const count=cinematic?18:tier==='eco'?8:14;
+  const rect=hero.getBoundingClientRect(),W=Math.max(1,rect.width),H=Math.max(1,rect.height);
+  const flies=[];
+  for(let i=0;i<count;i++){
+   const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');
+   n.style.left='0px';n.style.top='0px';n.style.animation='none';
+   hero.append(n);
+   const seed=i+1,angle=(seed*2.399)%6.283,speed=cinematic?12+(i%5)*5:7+(i%4)*4;
+   flies.push({el:n,x:(.08+((i*37)%83)/100)*W,y:(.12+((i*29)%72)/100)*H,
+    vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed*.7,tx:Math.cos(angle)*speed,ty:Math.sin(angle)*speed*.7,
+    next:performance.now()+900+(i*317)%2600,phase:i*1.71});
+  }
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
+  if(mode!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   let last=performance.now(),frame=0;
+   const flyFrame=now=>{
+    if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'){cancelAnimationFrame(frame);return}
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    const bounds=hero.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
+    for(const p of flies){
+     if(now>=p.next){const a=Math.random()*Math.PI*2,s=cinematic?12+Math.random()*14:7+Math.random()*10;p.tx=Math.cos(a)*s;p.ty=Math.sin(a)*s*.72;p.next=now+1300+Math.random()*3300}
+     if(p.x<18)p.tx=Math.abs(p.tx)+5;if(p.x>w-18)p.tx=-Math.abs(p.tx)-5;
+     if(p.y<18)p.ty=Math.abs(p.ty)+4;if(p.y>h-18)p.ty=-Math.abs(p.ty)-4;
+     const ease=1-Math.exp(-dt/1.1);p.vx+=(p.tx-p.vx)*ease;p.vy+=(p.ty-p.vy)*ease;
+     p.x=Math.max(5,Math.min(w-5,p.x+p.vx*dt));p.y=Math.max(5,Math.min(h-5,p.y+p.vy*dt));
+     p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0)';
+     p.el.style.opacity=String(.45+.5*(.5+.5*Math.sin(now/420+p.phase)));
+    }
+    frame=requestAnimationFrame(flyFrame);
+   };
+   frame=requestAnimationFrame(flyFrame);
+  }
  }
  picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',event=>requestAnimationFrame(()=>sync(event)));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
