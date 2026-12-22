@@ -3,9 +3,9 @@
  */
 (()=>{'use strict';
  const body=document.body;
- if(!body?.classList.contains('ws-parity')||location.hostname!=='sudipdas.is-a.dev'||
-    window.PORTFOLIO_PREVIEW_MODE===true||body.dataset.wsLiveNativeApproved!=='true'||
-    body.dataset.wsCatalogRelease!=='enchanted-forest')return;
+ const previewHost=location.hostname==='sudip-das-preview.pages.dev';
+ const approvedLive=location.hostname==='sudipdas.is-a.dev'&&body?.dataset.wsLiveNativeApproved==='true'&&body?.dataset.wsCatalogRelease==='enchanted-forest';
+ if(!body?.classList.contains('ws-parity')||(!previewHost&&!approvedLive))return;
  const picker=document.getElementById('theme-select');if(!picker)return;
  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)');
  const saveData=()=>navigator.connection?.saveData===true;
