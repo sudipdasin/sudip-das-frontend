@@ -8,6 +8,7 @@ const forestCss=await read('personal-enchanted-forest-live-v1.css');
 const forestHero=await read('enchanted-forest-hero-v1.js');
 const tree=await read('enchanted-forest-tree-v1.svg');
 const forestJs=await read('personal-enchanted-forest-live-v1.js');
+const githubPortal=await read('github-hero-portal-v3312.css');
 const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
@@ -76,6 +77,9 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.match(forestCss,/forest-owl-blink/);
  assert.match(forestCss,/forest-leaf\[data-leaf="6"\]/);
  assert.match(forestCss,/d9c9a4/);
+ assert.match(githubPortal,/data-gh-theme="enchanted-forest"/);
+ assert.match(githubPortal,/--gh-surface:#493a2a/);
+ assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
  assert.ok(tree.startsWith('<svg'));assert.match(tree,/Hollow rim/);assert.match(forestJs,/data-atmosphere-mode/);
  assert.match(forestJs,/prefers-reduced-motion/);assert.match(forestJs,/navigator\.connection/);assert.match(forestJs,/MutationObserver/);
  assert.doesNotMatch(forestJs,/picker\.value\s*=\s*['"]enchanted-forest/);
