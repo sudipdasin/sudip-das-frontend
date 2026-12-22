@@ -118,6 +118,46 @@
    if(i%3===0)labelBough.append(el('path',{d:`M${x-8} ${y+2}Q${x} ${y-1} ${x+9} ${y-3}`,
     fill:'none',stroke:'#c4d99a','stroke-width':'.8',opacity:'.72'}));
   });
+  // Slender creepers descend from the bough and braid into the six hanging-label supports.
+  // Their two main stems follow the label columns, with small tendrils visibly wrapping each hanger.
+  const labelVines=el('g',{class:'forest-label-creepers','aria-hidden':'true'});
+  const vinePathA='M1007 244C988 274 1018 293 1006 326C994 359 1018 381 1006 414C994 448 1018 469 1004 516';
+  const vinePathB='M1100 247C1120 277 1088 300 1102 332C1116 365 1090 386 1105 419C1120 452 1093 476 1108 518';
+  [vinePathA,vinePathB].forEach(d=>{
+   labelVines.append(el('path',{d,fill:'none',stroke:'#0a2117','stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round',opacity:'.82'}));
+   labelVines.append(el('path',{d,fill:'none',stroke:'#416f3d','stroke-width':5.2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+   labelVines.append(el('path',{d,fill:'none',stroke:'#a4c978','stroke-width':1.15,'stroke-linecap':'round','stroke-dasharray':'9 17',opacity:'.78'}));
+  });
+  // Fine spirals clasp the three hanging stems in each column rather than stopping beside them.
+  [
+   'M1007 310C1022 299 1031 314 1020 325C1010 334 997 325 1003 315',
+   'M1006 390C1021 379 1032 394 1020 405C1009 414 997 405 1003 395',
+   'M1004 470C1019 459 1030 474 1018 485C1007 494 995 485 1001 475',
+   'M1101 316C1086 305 1077 320 1088 331C1098 340 1111 331 1105 321',
+   'M1103 396C1088 385 1077 400 1089 411C1100 420 1112 411 1106 401',
+   'M1106 476C1091 465 1080 480 1092 491C1103 500 1115 491 1109 481'
+  ].forEach(d=>{
+   labelVines.append(el('path',{d,fill:'none',stroke:'#315c34','stroke-width':4.2,'stroke-linecap':'round'}));
+   labelVines.append(el('path',{d,fill:'none',stroke:'#b5d58a','stroke-width':1,'stroke-linecap':'round',opacity:'.8'}));
+  });
+  // Small paired leaves mark each clasp and let the creepers merge into the canopy.
+  [
+   [1000,286,-34],[1018,348,28],[995,367,-28],[1018,430,34],[994,449,-30],[1016,505,28],
+   [1108,287,32],[1090,350,-30],[1115,370,28],[1090,432,-32],[1117,451,30],[1095,507,-28],
+   [1040,257,-24],[1070,267,28],[960,258,-32],[1142,265,26]
+  ].forEach(([x,y,a],i)=>{
+   labelVines.append(el('ellipse',{cx:x,cy:y,rx:i%3===0?10:8,ry:i%3===0?4.8:4,
+    transform:`rotate(${a} ${x} ${y})`,fill:i%2?'#4d7d43':'#6f984f',
+    stroke:'#b0cb7d','stroke-width':'.7',opacity:'.94'}));
+  });
+  // A few fine tendrils curl outward from the main vines, keeping the growth organic and airy.
+  [
+   'M1004 342C978 337 974 355 986 361C994 365 1000 358 996 352',
+   'M1005 426C979 421 975 439 987 445C995 449 1001 442 997 436',
+   'M1104 350C1130 345 1134 363 1122 369C1114 373 1108 366 1112 360',
+   'M1105 434C1131 429 1135 447 1123 453C1115 457 1109 450 1113 444'
+  ].forEach(d=>labelVines.append(el('path',{d,fill:'none',stroke:'#6f984f','stroke-width':2.1,'stroke-linecap':'round',opacity:'.9'})));
+  s.append(labelVines);
   s.append(labelBough);
   // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
