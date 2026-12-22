@@ -16,6 +16,11 @@ export async function onRequest({request,env}){
   return env.ASSETS.fetch(request);
  if(request.method!=='GET'&&request.method!=='HEAD')
   return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+ // The canonical personal preview is a production-faithful staging copy.
+ // Serve the exact checked-in website by default; WebStudio's optional
+ // diagnostic/theme-preview overlay requires an explicit owner opt-in.
+ if(url.hostname===PREVIEW_HOST&&url.searchParams.get('studio-preview')!=='1')
+  return env.ASSETS.fetch(request);
  if(url.hostname===PREVIEW_HOST){
   // The Pages root is the owner's designated PREVIEW, regardless of
   // Cloudflare's internal production-branch assignment for static assets.
