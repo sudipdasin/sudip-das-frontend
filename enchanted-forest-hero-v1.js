@@ -157,18 +157,22 @@
     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-sprig .forest-hanging-leaf{
      position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
      display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;
-     width:100%!important;min-height:58px!important;margin-top:35px;padding:9px 12px!important;
-     box-sizing:border-box;color:#f5f5df;
-     background:linear-gradient(145deg,#628c4d 0%,#315f38 48%,#1b432a 100%)!important;
-     border:1px solid #c5df91!important;border-radius:76% 12% 76% 12% / 52% 10% 52% 10%!important;
-     clip-path:none!important;overflow:visible!important;
-     box-shadow:inset 0 1px 5px #d7efad55,0 8px 18px #020b0877!important;
+     width:100%!important;min-height:62px!important;margin-top:31px;padding:9px 13px!important;
+     box-sizing:border-box;color:#f5f5df;position:relative!important;
+     background:
+      radial-gradient(ellipse at 32% 24%,#e6f6c65c 0%,transparent 42%),
+      linear-gradient(145deg,#5c8748 0%,#315f38 48%,#173d28 100%)!important;
+     border:0!important;border-radius:0!important;
+     clip-path:polygon(0 50%,10% 37%,25% 18%,50% 3%,75% 18%,90% 37%,100% 50%,90% 63%,75% 82%,50% 97%,25% 82%,10% 63%)!important;
+     overflow:visible!important;
+     filter:drop-shadow(0 7px 9px #020b0877)!important;
+     box-shadow:inset 0 1px 5px #d7efad55!important;
      backdrop-filter:none!important;transform:rotate(var(--leaf-angle,0deg));
     }
     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-sprig .forest-hanging-leaf:before{
-     content:"";position:absolute;left:13%;right:13%;top:50%;height:1px;
-     background:linear-gradient(90deg,transparent,#d8e9a9d8 45%,transparent);
-     transform:rotate(-8deg);transform-origin:center;
+     content:"";position:absolute;left:7%;right:7%;top:50%;height:1px;
+     background:linear-gradient(90deg,transparent,#e5f2c8 18%,#d8e9a9ee 50%,#e5f2c8 82%,transparent);
+     transform:rotate(-5deg);transform-origin:center;
     }
     body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-sprig .forest-hanging-leaf:after{
      content:"";position:absolute;right:10%;top:22%;width:16%;height:24%;
@@ -198,12 +202,12 @@
   }
   items.forEach(([a,b],i)=>{
    const layouts=[
-    {left:'57%',top:'27%',tilt:'-15deg',stemAngle:'-24deg'},
-    {left:'73%',top:'22%',tilt:'13deg',stemAngle:'22deg'},
-    {left:'63%',top:'45%',tilt:'-11deg',stemAngle:'-18deg'},
-    {left:'81%',top:'40%',tilt:'11deg',stemAngle:'18deg'},
-    {left:'69%',top:'65%',tilt:'-8deg',stemAngle:'-14deg'},
-    {left:'82%',top:'73%',tilt:'9deg',stemAngle:'16deg'}
+    {left:'25%',top:'23%',tilt:'-13deg',stemAngle:'-20deg'},
+    {left:'51%',top:'17%',tilt:'9deg',stemAngle:'16deg'},
+    {left:'78%',top:'25%',tilt:'-8deg',stemAngle:'-13deg'},
+    {left:'34%',top:'55%',tilt:'10deg',stemAngle:'17deg'},
+    {left:'62%',top:'59%',tilt:'-9deg',stemAngle:'-15deg'},
+    {left:'82%',top:'76%',tilt:'12deg',stemAngle:'19deg'}
    ][i];
    const sprig=document.createElement('span');sprig.className='forest-hanging-sprig';
    sprig.dataset.leaf=String(i+1);sprig.setAttribute('aria-hidden','true');
@@ -267,6 +271,13 @@
     else if(/digital atelier/i.test(value))node.nodeValue=value.replace(/digital atelier/i,'Moonlit woodland · cinematic nature');
     else if(/neon studio/i.test(value))node.nodeValue=value.replace(/neon studio/i,'Enchanted Forest');
    });
+   const titleNode=nodes.find(node=>(node.nodeValue||'').includes('Moonlit woodland · cinematic nature'));
+   if(titleNode?.parentNode){
+    let stamp=titleNode.parentNode.querySelector?.('.forest-theme-build');
+    if(!stamp){stamp=document.createElement('span');stamp.className='forest-theme-build';titleNode.parentNode.insertBefore(stamp,titleNode.nextSibling);}
+    stamp.textContent=' · v3.76.3';
+    Object.assign(stamp.style,{display:'inline-block',marginLeft:'5px',color:'#d5e9b9',font:'600 .68rem/1.2 ui-monospace,monospace',letterSpacing:'.04em',whiteSpace:'nowrap',opacity:'.9'});
+   }
   };
   updateForestIdentity();
   const identityObserver=new MutationObserver(()=>{if(body.dataset.theme==='enchanted-forest')updateForestIdentity()});
