@@ -29,10 +29,10 @@ At initialization, staging must match the live main baseline in routes, content,
 
 ## Data and secrets isolation
 
-- The dedicated preview project currently has the shared WS_DB binding only.
-- The live project has production-only WS_LIVE_DB in addition to WS_DB.
-- Never attach WS_LIVE_DB, production secrets, production credentials, or production data to the preview project.
-- Keep any preview-only records clearly disposable and separate from production state. Do not run destructive migrations or seed scripts against production.
+- The dedicated preview project currently has the WS_DB binding only; the live project has WS_DB plus production-only WS_LIVE_DB.
+- Cloudflare readback confirms both projects currently reference the same WS_DB D1 resource ID (`87cd6668-d8ec-448a-ae07-464cc85f8fd9`). The absence of WS_LIVE_DB in preview is useful separation, but the shared WS_DB means the environments are not fully database-isolated.
+- Until source inspection confirms preview access to WS_DB is read-only, or a dedicated preview D1 is provisioned, populated safely and verified, do not exercise preview write flows, run destructive migrations, seed data, or perform mutating tests against WS_DB.
+- Never attach WS_LIVE_DB, production secrets, production credentials, or production-only data to the preview project.
 - Read back Cloudflare project configuration after any binding change. Never infer isolation from project names alone.
 
 ## Development workflow
@@ -73,3 +73,13 @@ Use free, already-authorized Cloudflare/GitHub source operations and manual/sour
 - Live project and custom domain were not modified.
 - Prior experimental branch recovery/enchanted-forest-stable-baseline-20261222 remains preserved separately.
 - New staging deployment must complete and canonical-root parity must be visually verified before claiming staging is ready. If that verification is blocked, mark it NOT VERIFIED.
+
+
+## Verified baseline checkpoint — 22 December 2026
+
+- Live main baseline: `35e649671d453dfdb212699f9f923a1bfca37a84`.
+- Staging branch head: `8e6d67f906ae4d695bf4e05ef7c7e761aac1a28d`.
+- Git compare: staging is two commits ahead, zero behind; changed files are only `README.md` and `docs/PREVIEW-AND-RELEASE-BLUEPRINT.md`. Thus the website source files match the live baseline at this checkpoint.
+- Preview Cloudflare deployment: `b6d6c5c2-4bfa-4068-a0a3-69b83a126980`; build and deploy stages both succeeded. The dedicated project's configured domain is `sudip-das-preview.pages.dev`.
+- Live Pages project remains on `main` with `sudipdas.is-a.dev`; no live project settings or production deployment were changed by this staging setup.
+- This proves source-baseline parity and deployment success, not rendered visual parity. Desktop/mobile browser inspection at the canonical preview URL is still NOT VERIFIED until performed and recorded.
