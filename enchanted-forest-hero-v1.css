@@ -97,7 +97,7 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly{
 }
 body.ws-parity[data-theme="enchanted-forest"] .hero-art .forest-firefly:nth-of-type(2n){animation-delay:-2.3s}
 @keyframes forest-drift{from{transform:translate3d(0,5px,0);opacity:.25}to{transform:translate3d(9px,-13px,0);opacity:.95}}
-body.ws-parity[data-theme="enchanted-forest"] .hero-art>:not(.core):not(.portrait-caption):not(.forest-leaf):not(.forest-scene):not(.forest-firefly){display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>:not(.core):not(.portrait-caption):not(.forest-leaf):not(.forest-hanging-sprig):not(.forest-scene):not(.forest-firefly){display:none!important}
 body.ws-parity[data-theme="enchanted-forest"] .ticker{background:#10231a;border-color:#b4d49b28}
 body.ws-parity[data-theme="enchanted-forest"] .projects{background:#101e17;border-color:#b4d49b28}
 @media(max-width:900px){
