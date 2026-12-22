@@ -66,18 +66,20 @@
  sync();window.EnchantedForestLive=Object.freeze({version:'1.1.0',fireflies:()=>active,refresh:sync});
 })();
 
-/* Remove the obsolete Creative Direction block only while Enchanted Forest
-   is the active theme. Exact-heading match avoids hiding unrelated sections. */
+/* Remove the Creative Direction card only while Enchanted Forest is active. */
 (()=>{
  const body=document.body;
  if(!body)return;
  const clean=()=>{
   if(body.dataset.theme!=='enchanted-forest')return;
   document.querySelectorAll('main h1,main h2,main h3,main h4').forEach(heading=>{
-   if((heading.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase()!=='creative direction')return;
+   const title=(heading.textContent||'').trim().toLowerCase();
+   if(!title.startsWith('creative direction'))return;
+   const card=heading.closest('[class*="creative-direction"],[data-creative-direction],.content-block');
+   if(card){card.remove();return;}
    const section=heading.closest('section');
    if(section)section.remove();
-   else heading.closest('.section,.content-block,.creative-direction')?.remove();
+   else heading.closest('.section')?.remove();
   });
  };
  clean();
