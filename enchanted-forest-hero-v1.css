@@ -908,3 +908,68 @@ body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly{
 @media(prefers-reduced-motion:reduce){
  body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray{animation:none!important}
 }
+
+
+/* Enchanted Forest — branch-integrated profile leaves.
+   The six labels form two staggered botanical runs that follow the canopy,
+   rather than floating in the open centre of the scene. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf{
+  position:absolute!important;
+  left:var(--leaf-x,50%)!important;top:var(--leaf-y,50%)!important;
+  right:auto!important;bottom:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;
+  width:clamp(112px,10.2vw,148px)!important;min-height:62px!important;
+  padding:10px 15px!important;box-sizing:border-box!important;
+  clip-path:polygon(0 50%,10% 25%,27% 10%,48% 3%,72% 10%,91% 28%,100% 50%,91% 72%,72% 90%,48% 97%,27% 90%,10% 75%)!important;
+  border:0!important;border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 34% 24%,#d4e9a52a 0%,transparent 48%),
+    linear-gradient(145deg,#456d3edc 0%,#294f31f2 46%,#173a27f5 100%)!important;
+  box-shadow:0 8px 20px #020b0870!important;
+  backdrop-filter:blur(3px)!important;
+  transform:translate(-50%,-50%) rotate(var(--leaf-angle,0deg))!important;
+  transform-origin:center!important;
+  isolation:isolate!important;overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf:before{
+  content:""!important;position:absolute!important;
+  left:var(--stem-side,1)!important;top:50%!important;
+  width:32px!important;height:1.5px!important;
+  background:linear-gradient(90deg,#a7c77b00,#c5df91c9)!important;
+  box-shadow:0 0 4px #d5efaa55!important;
+  transform:rotate(var(--stem-angle,0deg))!important;
+  transform-origin:left center!important;z-index:-1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf:after{
+  content:""!important;position:absolute!important;
+  left:18%!important;right:18%!important;top:50%!important;height:1px!important;
+  background:linear-gradient(90deg,#d9edb300,#e3f0bdc9 45%,#d9edb300)!important;
+  transform:rotate(-8deg)!important;transform-origin:center!important;
+  box-shadow:0 0 3px #e3f0bd55!important;pointer-events:none!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf small{
+  position:relative!important;z-index:1!important;
+  color:#dcebbd!important;font:700 .46rem/1.1 system-ui,sans-serif!important;
+  letter-spacing:.15em!important;text-shadow:0 1px 3px #102516!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{
+  position:relative!important;z-index:1!important;
+  color:#fffce9!important;font:600 clamp(.67rem,.76vw,.79rem)/1.12 Georgia,serif!important;
+  text-align:center!important;text-shadow:0 1px 3px #102516!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="1"]{--leaf-x:57%;--leaf-y:27%}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="2"]{--leaf-x:73%;--leaf-y:22%}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="3"]{--leaf-x:63%;--leaf-y:45%}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="4"]{--leaf-x:81%;--leaf-y:40%}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="5"]{--leaf-x:69%;--leaf-y:65%}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="6"]{--leaf-x:82%;--leaf-y:73%}
+@media(max-width:900px){
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf{width:clamp(96px,13vw,118px)!important;min-height:54px!important;padding:8px 10px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{font-size:.63rem!important}
+}
+@media(max-width:560px){
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf{width:82px!important;min-height:45px!important;padding:6px 7px!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf small{font-size:.34rem!important;letter-spacing:.1em!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{font-size:.49rem!important}
+}
