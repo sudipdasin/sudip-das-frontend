@@ -43,3 +43,8 @@ body[data-theme="living-woodland"] .living-status:before{content:"";width:6px;he
 @media(max-width:920px){body[data-theme="living-woodland"] .living-section-mark{opacity:.32}}
 @media(max-width:600px){body[data-theme="living-woodland"] .living-section-mark:before{width:75vw;height:75vw;right:-30%}body[data-theme="living-woodland"] .living-forest-firefly{display:none}body[data-theme="living-woodland"] .living-leaf-nav{animation-duration:11s}}
 @media(prefers-reduced-motion:reduce){body[data-theme="living-woodland"] .living-leaf-nav,body[data-theme="living-woodland"] .living-status:before{animation:none!important}body[data-theme="living-woodland"] .living-forest-firefly{display:none}}
+
+body[data-theme="living-woodland"] .living-world-label{position:relative;z-index:2;margin:0 0 13px;color:#d9edaa;font:500 .65rem var(--mono);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 14px #020b08}
+body[data-theme="living-woodland"] .living-world-label:before{content:"✧";margin-right:9px;color:#e8d19a}
+body[data-theme="living-woodland"] .section-head .living-world-label{flex-basis:100%}
+body[data-theme="living-woodland"] .contact-card .living-world-label{grid-column:1/-1}
