@@ -30,8 +30,8 @@ At initialization, staging must match the live main baseline in routes, content,
 ## Data and secrets isolation
 
 - The dedicated preview project currently has the WS_DB binding only; the live project has WS_DB plus production-only WS_LIVE_DB.
-- Cloudflare readback confirms both projects currently reference the same WS_DB D1 resource ID (`87cd6668-d8ec-448a-ae07-464cc85f8fd9`). The absence of WS_LIVE_DB in preview is useful separation, but the shared WS_DB means the environments are not fully database-isolated.
-- Code inspection of all current personal-site Pages Functions (`functions/index.js`, `functions/preview-themes.js`, and `functions/api/webstudio-live-status.js`) confirms preview reads only preview-scoped rows from WS_DB using SELECT; the preview path contains no D1 write operation. This is application-level read-only behavior, not storage-level isolation because the D1 resource ID is shared. Preserve the preview scope predicate and SELECT-only contract with regression tests. Do not add preview writes, destructive migrations or seed jobs against the shared binding. Any future write requirement needs an isolated storage design and explicit review.
+- Cloudflare readback confirms both projects reference the same WS_DB D1 resource ID (`87cd6668-d8ec-448a-ae07-464cc85f8fd9`); only live has WS_LIVE_DB. This is not storage-level database isolation.
+- The canonical preview root now passes through the static asset response and does not access WS_DB or WS_LIVE_DB. The optional owner-only Studio diagnostic mode (`studio-preview=1`) reads only preview-scoped rows from WS_DB using SELECT; no preview D1 write operation exists. Preserve that scope predicate and SELECT-only contract. Do not add writes, destructive migrations or seed jobs against the shared binding without a separately reviewed isolation design.
 - Never attach WS_LIVE_DB, production secrets, production credentials, or production-only data to the preview project.
 - Read back Cloudflare project configuration after any binding change. Never infer isolation from project names alone.
 
