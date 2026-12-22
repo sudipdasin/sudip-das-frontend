@@ -1,0 +1,79 @@
+/* Living Woodland theme — original lightweight vector scene, isolated from all existing themes. */
+body[data-theme="living-woodland"]{--bg:#08170f;--panel:#10271a;--panel2:#183a27;--ink:#f3f2df;--muted:#b7c7aa;--line:rgba(210,235,177,.2);--lime:#d5efa0;--forest-gold:#e9c982}
+body[data-theme="living-woodland"]:before{background:radial-gradient(ellipse at 50% 0%,#254d3266,transparent 54%),linear-gradient(180deg,#07150e,#0b2015 46%,#07140e)}
+body[data-theme="living-woodland"] .topbar{background:#091a12df;border-color:#b6d68b35}
+body[data-theme="living-woodland"] .brand-mark{border-color:#c6e69b;color:#e2f3bd}
+body[data-theme="living-woodland"] .navlinks a:hover,body[data-theme="living-woodland"] .nav-cta:hover{color:#e4f2bd;border-color:#c4e49a}
+body[data-theme="living-woodland"] main#top{position:relative;isolation:isolate;background:linear-gradient(180deg,#0a2016 0%,#0c2418 54%,#08170f 100%)}
+body[data-theme="living-woodland"] main#top:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 8%,#c5eaa51a,transparent 45%),linear-gradient(180deg,transparent 0 70%,#06110bd9 100%)}
+body[data-theme="living-woodland"] .hero{min-height:720px;grid-template-columns:.9fr 1.1fr;gap:25px;padding-top:70px;padding-bottom:78px}
+body[data-theme="living-woodland"] .hero-text{position:relative;z-index:5}
+body[data-theme="living-woodland"] .hero .eyebrow,body[data-theme="living-woodland"] .kicker{color:#d8edaa}
+body[data-theme="living-woodland"] .hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.065em;line-height:.95;text-shadow:0 4px 32px #020a06}
+body[data-theme="living-woodland"] .hero h1 .neon-name-gradient{background:linear-gradient(110deg,#f6f1d9,#c8e8a1 55%,#f0d49a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-theme="living-woodland"] .hero-role{color:#e1e9c9;font-family:Georgia,serif;font-size:1.45rem}
+body[data-theme="living-woodland"] .hero-copy{color:#c6d4bb;max-width:48ch}
+body[data-theme="living-woodland"] .button{border-color:#b4d48b66;background:#183624;color:#f3f1df;border-radius:999px}
+body[data-theme="living-woodland"] .button.primary{background:#d5e9a3;color:#172416;border-color:#e6f2c2}
+body[data-theme="living-woodland"] .hero-art{min-height:600px;overflow:visible;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#c8e9a51e,transparent 66%)}
+body[data-theme="living-woodland"] .hero-art .core{z-index:4;width:clamp(190px,19vw,260px);aspect-ratio:4/4.7;border-radius:48% 48% 17% 17%;border:3px solid #d6e9b4;background:#183824;box-shadow:0 0 0 9px #d3eaa41a,0 24px 70px #020b08c9,0 0 70px #d2eaa426}
+body[data-theme="living-woodland"] .hero-art .core img{object-position:center 28%;filter:saturate(.82) contrast(1.05)}
+body[data-theme="living-woodland"] .hero-art .orbit,body[data-theme="living-woodland"] .hero-art .float-card,body[data-theme="living-woodland"] .hero-art .portrait-caption{display:none!important}
+body[data-theme="living-woodland"] .living-woodland-scene{position:absolute;z-index:1;inset:-7% -8% -3%;width:116%;height:110%;overflow:visible;pointer-events:none}
+body[data-theme="living-woodland"] .lw-moon{fill:#f0edc8;filter:drop-shadow(0 0 28px #d9eebc88)}
+body[data-theme="living-woodland"] .lw-halo{fill:#e2f0bb;opacity:.12;filter:blur(13px)}
+body[data-theme="living-woodland"] .lw-ridge{fill:#173b28}body[data-theme="living-woodland"] .lw-ridge.back{fill:#102d20}
+body[data-theme="living-woodland"] .lw-trunk{fill:#193c29;stroke:#55784a;stroke-width:2}
+body[data-theme="living-woodland"] .lw-bark{fill:none;stroke:#a1bd78;stroke-width:2;stroke-opacity:.27;stroke-linecap:round}
+body[data-theme="living-woodland"] .lw-branch{fill:none;stroke:#315b3b;stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+body[data-theme="living-woodland"] .lw-branch-light{fill:none;stroke:#a7c77d;stroke-width:2;stroke-opacity:.65;stroke-linecap:round}
+body[data-theme="living-woodland"] .lw-leaf{fill:#315e3c;stroke:#a3c47a;stroke-width:1;stroke-opacity:.55}
+body[data-theme="living-woodland"] .lw-leaf-light{fill:#91b96e}
+body[data-theme="living-woodland"] .lw-vine{fill:none;stroke:#9dbd70;stroke-width:3;stroke-linecap:round}
+body[data-theme="living-woodland"] .lw-fog{fill:#c6e7a0;opacity:.1;filter:blur(13px);animation:lw-fog-drift 26s ease-in-out infinite alternate}
+body[data-theme="living-woodland"] .lw-ray{fill:#e4f1c0;opacity:.07;animation:lw-ray-breathe 13s ease-in-out infinite alternate}
+body[data-theme="living-woodland"] .lw-star{fill:#f2f4d2;opacity:.7}
+body[data-theme="living-woodland"] .lw-firefly{fill:#e8ffad;filter:drop-shadow(0 0 5px #dfff9a);animation:lw-firefly 7s ease-in-out infinite alternate}
+body[data-theme="living-woodland"] .lw-owl{transform-origin:845px 285px;animation:lw-owl-look 12s ease-in-out infinite}
+body[data-theme="living-woodland"] .lw-owl-eye{fill:#f6d98c}body[data-theme="living-woodland"] .lw-owl-pupil{fill:#1c2719}
+body[data-theme="living-woodland"] .lw-owl-blink{fill:#345137;transform:scaleY(0);transform-origin:center;animation:lw-blink 7s ease-in-out infinite}
+body[data-theme="living-woodland"] .lw-fox{transform-origin:285px 555px;animation:lw-fox-curious 14s ease-in-out infinite}
+body[data-theme="living-woodland"] .lw-deer{opacity:.72}
+body[data-theme="living-woodland"] .lw-bird{fill:none;stroke:#0a1a11;stroke-width:4;stroke-linecap:round;animation:lw-bird-glide 18s ease-in-out infinite alternate}
+body[data-theme="living-woodland"] .lw-floor{fill:#0a1b11}
+body[data-theme="living-woodland"] .lw-root{fill:none;stroke:#315a37;stroke-width:13;stroke-linecap:round}
+body[data-theme="living-woodland"] .lw-fern{fill:none;stroke:#79a85c;stroke-width:3;stroke-linecap:round}
+body[data-theme="living-woodland"] .lw-mushroom{fill:#c96e4f;stroke:#e5c69a;stroke-width:1}
+body[data-theme="living-woodland"] .living-leaf-nav{position:absolute;z-index:6;display:grid;gap:2px;min-width:116px;padding:10px 16px 10px 19px;color:#f6f1dd;text-align:center;background:linear-gradient(145deg,#315d3b,#173b29);border:1px solid #c5e29a99;border-radius:70% 12% 70% 12%/60% 12% 60% 12%;box-shadow:0 10px 26px #020b0877,0 0 20px #c7e9a01a;transform:rotate(var(--tilt));transition:transform .35s,box-shadow .35s,border-color .35s;pointer-events:auto}
+body[data-theme="living-woodland"] .living-leaf-nav:before{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:#d8edb888;transform:rotate(-12deg)}
+body[data-theme="living-woodland"] .living-leaf-nav small{font:500 .55rem var(--mono);letter-spacing:.13em;color:#c7dda9}
+body[data-theme="living-woodland"] .living-leaf-nav strong{font:600 .82rem Georgia,serif}
+body[data-theme="living-woodland"] .living-leaf-nav:hover,body[data-theme="living-woodland"] .living-leaf-nav:focus-visible{transform:translateY(-5px) rotate(0);border-color:#f1e8b2;box-shadow:0 14px 32px #020b0899,0 0 24px #d9efa566;outline:none}
+body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="1"]{top:14%;left:2%;--tilt:-8deg}
+body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="2"]{top:14%;right:2%;--tilt:8deg}
+body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="3"]{top:43%;left:-3%;--tilt:5deg}
+body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="4"]{top:43%;right:-3%;--tilt:-5deg}
+body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="5"]{bottom:10%;left:4%;--tilt:-7deg}
+body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="6"]{bottom:10%;right:4%;--tilt:7deg}
+body[data-theme="living-woodland"] .ticker{background:#102a1c;border-color:#b9d99444}
+body[data-theme="living-woodland"] .ticker-in{animation-duration:54s}
+body[data-theme="living-woodland"] section{position:relative}
+body[data-theme="living-woodland"] #about{background:linear-gradient(180deg,#0a1b12,#10291a)}
+body[data-theme="living-woodland"] #projects{background:linear-gradient(180deg,#10291a,#0b1e14);border-color:#b9d99430}
+body[data-theme="living-woodland"] #experience{background:linear-gradient(180deg,#0b1e14,#10281a)}
+body[data-theme="living-woodland"] #capabilities{background:linear-gradient(180deg,#10281a,#0a1c12);border-color:#b9d99430}
+body[data-theme="living-woodland"] #contact{background:linear-gradient(180deg,#0a1c12,#07150e)}
+body[data-theme="living-woodland"] .project,body[data-theme="living-woodland"] .cap{background:linear-gradient(145deg,#193a28dd,#10271bdc);border-color:#b6d58c44}
+body[data-theme="living-woodland"] .project:hover{border-color:#d8eda7}
+body[data-theme="living-woodland"] .contact-card{background:linear-gradient(130deg,#1e432d,#10291b);border-color:#b8d68c77}
+body[data-theme="living-woodland"] .timeline{border-color:#a6c77c}
+body[data-theme="living-woodland"] .role:before{background:#d9eaa9;box-shadow:0 0 0 5px #10271a}
+@keyframes lw-fog-drift{to{transform:translateX(55px);opacity:.16}}@keyframes lw-ray-breathe{to{opacity:.14}}
+@keyframes lw-firefly{0%{opacity:.12;transform:translate(0,0)}50%{opacity:.95}100%{opacity:.18;transform:translate(16px,-23px)}}
+@keyframes lw-blink{0%,42%,45%,100%{transform:scaleY(0)}43.5%{transform:scaleY(1)}}
+@keyframes lw-owl-look{0%,35%,100%{transform:rotate(0)}40%,48%{transform:rotate(5deg)}55%{transform:rotate(-3deg)}}
+@keyframes lw-fox-curious{0%,55%,100%{transform:rotate(0)}60%,68%{transform:rotate(-3deg)}}
+@keyframes lw-bird-glide{to{transform:translate(36px,-15px)}}
+@media(max-width:920px){body[data-theme="living-woodland"] .hero{grid-template-columns:1fr;gap:0;padding-top:38px}body[data-theme="living-woodland"] .hero-art{grid-row:1;min-height:520px}body[data-theme="living-woodland"] .hero-text{grid-row:2}body[data-theme="living-woodland"] .hero-art .core{width:220px}}
+@media(max-width:600px){body[data-theme="living-woodland"] .hero-art{min-height:390px;margin:0 -14px}body[data-theme="living-woodland"] .hero-art .core{width:160px}body[data-theme="living-woodland"] .living-leaf-nav{min-width:83px;padding:7px 8px 7px 10px}body[data-theme="living-woodland"] .living-leaf-nav small{font-size:.42rem}body[data-theme="living-woodland"] .living-leaf-nav strong{font-size:.65rem}body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="1"],body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="2"]{top:8%}body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="3"],body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="4"]{top:43%}body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="5"],body[data-theme="living-woodland"] .living-leaf-nav[data-leaf="6"]{bottom:7%}}
+@media(prefers-reduced-motion:reduce){body[data-theme="living-woodland"] *,body[data-theme="living-woodland"] *:before,body[data-theme="living-woodland"] *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
