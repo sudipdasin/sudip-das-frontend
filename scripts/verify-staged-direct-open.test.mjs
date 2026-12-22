@@ -31,7 +31,7 @@ test('explicit personal preview link opens only current D1-verified staged theme
   if(bad.includes('&theme='))assert.doesNotMatch(h,/data-ws-preview-open-theme=/);
   else assert.doesNotMatch(h,/data-ws-preview-open-theme=/);
  }
- const noStage=await homepage({request:new Request(root+'?theme=chrono-bloom'),env:{ASSETS:assets}});
+ const noStage=await homepage({request:new Request(root+'?studio-preview=1&theme=chrono-bloom'),env:{ASSETS:assets}});
  assert.doesNotMatch(await noStage.text(),/data-ws-preview-open-theme=/);
  assert.doesNotMatch(original,/personal-preview-staged-open-v1.js/);
 });
