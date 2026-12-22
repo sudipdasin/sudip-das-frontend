@@ -9,6 +9,7 @@ import {HOSTS,OWNER_ORIGIN} from '../shared/live-release-state.mjs';
 import {defaultPersonalBundle} from '../shared/personal-release-contract.mjs';
 const original=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const previewURL='https://sudip-das-preview.pages.dev/';
+const studioPreviewURL=previewURL+'?studio-preview=1';
 const liveURL='https://sudipdas.is-a.dev/';
 const content=()=>new Response(original,{headers:{'Content-Type':'text/html; charset=utf-8'}});
 const assets={fetch:async()=>content()};
@@ -31,10 +32,17 @@ test('only the owner-designated Pages root is PREVIEW; custom domain is LIVE',()
  assert.deepEqual([...HOSTS],['sudipdas.is-a.dev']);
  assert.equal(OWNER_ORIGIN,'https://webstudio-v2.webstudio-admin.pages.dev');
 });
-test('Pages root renders approved preview candidate without touching production D1 or replacing native portfolio',async()=>{
+test('canonical preview root is the exact original website and performs no D1 reads',async()=>{
+ const env={ASSETS:assets,WS_DB:{prepare(){throw Error('CANONICAL_PREVIEW_MUST_NOT_READ_D1')}},
+  WS_LIVE_DB:{prepare(){throw Error('CANONICAL_PREVIEW_MUST_NOT_READ_LIVE_D1')}}};
+ const r=await homepage({request:new Request(previewURL),env});
+ assert.equal(r.status,200);assert.equal(await r.text(),original);
+ assert.equal(r.headers.get('X-WebStudio-Environment'),null);
+});
+test('explicit Studio preview mode renders approved preview candidate without touching production D1 or replacing native portfolio',async()=>{
  let liveCalls=0;
  const env={ASSETS:assets,WS_DB:staging(),WS_LIVE_DB:{prepare(){liveCalls++;throw Error('PREVIEW_MUST_NOT_READ_LIVE')}}};
- const r=await homepage({request:new Request(previewURL),env});
+ const r=await homepage({request:new Request(studioPreviewURL),env});
  assert.equal(r.status,200);assert.equal(r.headers.get('X-WebStudio-Environment'),'preview');
  assert.match(r.headers.get('X-Robots-Tag'),/noindex/);
  assert.equal(r.headers.get('X-WebStudio-Preview-Theme'),'enchanted-forest');
@@ -53,18 +61,18 @@ test('Pages root renders approved preview candidate without touching production 
  assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
  assert.doesNotMatch(html,/data-ws-live-native-approved|data-ws-catalog-release/);
  assert.equal(liveCalls,0,'the Pages preview cannot read the live registry');
- const head=await homepage({request:new Request(previewURL,{method:'HEAD'}),env});
+ const head=await homepage({request:new Request(studioPreviewURL,{method:'HEAD'}),env});
  assert.equal(head.status,200);assert.equal(await head.text(),'');
 });
 test('staged Preview links technical evidence and local inquiries from the first screen without touching LIVE',async()=>{
- const rendered=await homepage({request:new Request(previewURL),
+ const rendered=await homepage({request:new Request(studioPreviewURL),
   env:{ASSETS:assets,WS_DB:staging('velvet-singularity')}});
  const html=await rendered.text();
  assert.equal((html.match(/href="#ws-source-cases-heading"/g)||[]).length,1);
  assert.equal((html.match(/href="#ws-preview-opportunity-brief"/g)||[]).length,1);
  assert.match(html,/Review public README-backed engineering evidence/);
  assert.match(html,/Prepare a private local project inquiry/);
- const empty=await homepage({request:new Request(previewURL),env:{ASSETS:assets}});
+ const empty=await homepage({request:new Request(studioPreviewURL),env:{ASSETS:assets}});
  const noStage=await empty.text();
  assert.doesNotMatch(noStage,/href="#ws-source-cases-heading"/);
  assert.doesNotMatch(noStage,/href="#ws-preview-opportunity-brief"/);
@@ -78,7 +86,7 @@ test('without valid staging binding or matching D1 revisions Pages stays a safe 
    {revision,approval_state:'staged',bundle_json:'not-json'}:
    {theme_id:'enchanted-forest',updated_at_ms:revision}}}}}
  }]){
-  const r=await homepage({request:new Request(previewURL),env:{ASSETS:assets,WS_DB:db}});
+  const r=await homepage({request:new Request(studioPreviewURL),env:{ASSETS:assets,WS_DB:db}});
   assert.equal(r.status,200);
   const html=await r.text();
   assert.match(html,/window\.PORTFOLIO_PREVIEW_MODE=true/);
@@ -144,7 +152,7 @@ function executeDeferredNativeSelector(html){
 }
 test('REGRESSION: published Velvet Singularity is actually installed after the full preview document bootstraps',async()=>{
  const currentRevision=1796608850198;
- const source=await homepage({request:new Request(previewURL),
+ const source=await homepage({request:new Request(studioPreviewURL),
   env:{ASSETS:assets,WS_DB:staging('velvet-singularity',currentRevision)}});
  assert.equal(source.status,200);
  assert.equal(source.headers.get('X-WebStudio-Preview-Theme'),'velvet-singularity');
@@ -160,7 +168,7 @@ test('REGRESSION: published Velvet Singularity is actually installed after the f
  assert.equal(runtime.theme,'neon-studio','original selected/default theme must stay unchanged');
 });
 test('preview no-stage and live original keep all original portfolio choices and never install a random theme',async()=>{
- const preview=await homepage({request:new Request(previewURL),env:{ASSETS:assets}});
+ const preview=await homepage({request:new Request(studioPreviewURL),env:{ASSETS:assets}});
  const previewRuntime=executeDeferredNativeSelector(await preview.text());
  assert.equal(previewRuntime.mode,true);
  assert.equal(previewRuntime.options.length,8,'the original seven plus Enchanted Forest are present before any D1 preview stage');
