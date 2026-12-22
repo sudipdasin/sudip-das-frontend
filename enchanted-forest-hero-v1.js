@@ -90,6 +90,35 @@
   owlTree.append(cuteOwl);
   addPath(owlTree,'M-30 351Q-20 326 7 324Q35 326 44 352','cute-owl-hollow-rim');
   s.append(owlTree);
+  // A living bough grows out from the owl's tree and arches over both hanging-label columns.
+  // It sits in the SVG woodland layer, behind the HTML label cards and their stems.
+  const labelBough=el('g',{class:'forest-label-bough','aria-hidden':'true'});
+  const boughPath='M1190 304C1155 270 1127 244 1088 238C1046 231 1015 255 976 248C940 242 918 219 887 208';
+  labelBough.append(el('path',{d:boughPath,fill:'none',stroke:'#10291b','stroke-width':19,'stroke-linecap':'round','stroke-linejoin':'round',opacity:'.72'}));
+  labelBough.append(el('path',{d:boughPath,fill:'none',stroke:'#315b36','stroke-width':13,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labelBough.append(el('path',{d:boughPath,fill:'none',stroke:'#829b5b','stroke-width':2.1,'stroke-linecap':'round','stroke-dasharray':'24 42',opacity:'.8'}));
+  [
+   'M1144 266Q1118 226 1080 216','M1092 240Q1078 203 1050 188',
+   'M1044 242Q1014 211 986 204','M994 249Q970 276 945 280',
+   'M958 238Q937 203 911 194','M916 226Q894 247 871 246',
+   'M1080 239Q1093 276 1121 291'
+  ].forEach((d,i)=>{
+   labelBough.append(el('path',{d,fill:'none',stroke:'#426b3e','stroke-width':i===6?5:4,'stroke-linecap':'round'}));
+  });
+  const boughLeaves=[
+   [1112,220,-32],[1090,210,24],[1061,190,-28],[1038,198,22],
+   [1000,207,-35],[984,218,25],[962,278,-24],[946,269,30],
+   [914,193,-28],[895,202,26],[877,244,-20],[1120,290,34],
+   [1150,277,-24],[1070,265,30],[1018,229,-18],[932,215,28]
+  ];
+  boughLeaves.forEach(([x,y,a],i)=>{
+   labelBough.append(el('ellipse',{cx:x,cy:y,rx:i%3===0?17:13,ry:i%3===0?7:5.5,
+    transform:`rotate(${a} ${x} ${y})`,fill:i%2?'#416d40':'#5f8549',
+    stroke:'#a3bd72','stroke-width':'.8',opacity:i%4===0?'.96':'.82'}));
+   if(i%3===0)labelBough.append(el('path',{d:`M${x-8} ${y+2}Q${x} ${y-1} ${x+9} ${y-3}`,
+    fill:'none',stroke:'#c4d99a','stroke-width':'.8',opacity:'.72'}));
+  });
+  s.append(labelBough);
   // Mossy ground plane, roots, fern fans, mushrooms and foreground foliage.
   addPath(s,'M0 560Q180 500 340 555T700 548T1080 540T1440 555V700H0Z','forest-floor');
   for(let side=0;side<2;side++)for(let j=0;j<7;j++){const x=side?1390-j*20:35+j*20,y=620-j*8;addPath(s,`M${x} 700Q${x+(side?-55:55)} ${y-80} ${x+(side?-100:100)} ${y-120}`,'fern-stem');for(let k=1;k<6;k++)s.append(el('ellipse',{cx:x+(side?-k*17:k*17),cy:y-k*14,rx:20,ry:7,transform:`rotate(${side?-28:28} ${x} ${y})`,class:'fern-frond'}))}
