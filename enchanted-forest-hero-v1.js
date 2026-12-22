@@ -199,7 +199,7 @@
   items.forEach(([a,b],i)=>{
    const layouts=[
     {left:'57%',top:'27%',tilt:'-15deg',stemAngle:'-24deg'},
-    {left:'73%',top:'22%',tilt:'13deg',stemAngle:'22deg'},
+    {left:'73%',top:'34%',tilt:'13deg',stemAngle:'22deg'},
     {left:'63%',top:'45%',tilt:'-11deg',stemAngle:'-18deg'},
     {left:'81%',top:'40%',tilt:'11deg',stemAngle:'18deg'},
     {left:'69%',top:'65%',tilt:'-8deg',stemAngle:'-14deg'},
