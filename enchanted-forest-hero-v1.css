@@ -801,3 +801,21 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="5"]{bottom:7%!important;left:2%!important}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="6"]{bottom:7%!important;right:2%!important}
 }
+
+
+/* Desktop width parity with Neon Studio.
+   Neon uses a 1715px hero above 1520px viewport width and a 64px gutter
+   from 1100px through 1520px. Match those exact breakpoints and gutters;
+   leave tablet/mobile sizing to the existing responsive rules. */
+@media(min-width:1521px){
+  body.ws-parity[data-theme="enchanted-forest"] main>.hero{
+    width:min(1715px,calc(100% - 112px))!important;
+    max-width:none!important;
+  }
+}
+@media(min-width:1100px) and (max-width:1520px){
+  body.ws-parity[data-theme="enchanted-forest"] main>.hero{
+    width:calc(100% - 64px)!important;
+    max-width:none!important;
+  }
+}
