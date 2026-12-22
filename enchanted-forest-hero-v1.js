@@ -275,7 +275,7 @@
    if(titleNode?.parentNode){
     let stamp=titleNode.parentNode.querySelector?.('.forest-theme-build');
     if(!stamp){stamp=document.createElement('span');stamp.className='forest-theme-build';titleNode.parentNode.insertBefore(stamp,titleNode.nextSibling);}
-    stamp.textContent=' · v3.76.3';
+    stamp.textContent=' · v3.76.2';
     Object.assign(stamp.style,{display:'inline-block',marginLeft:'5px',color:'#d5e9b9',font:'600 .68rem/1.2 ui-monospace,monospace',letterSpacing:'.04em',whiteSpace:'nowrap',opacity:'.9'});
    }
   };
