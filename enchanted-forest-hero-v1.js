@@ -22,6 +22,18 @@
   s.append(el('circle',{cx:1115,cy:145,r:54,fill:'#e8f2ca',class:'forest-moon'}));
   s.append(el('circle',{cx:1138,cy:124,r:48,fill:'#0c2418',class:'moon-shadow'}));
   for(let i=0;i<24;i++){const x=760+(i*83%620),y=35+(i*47%245);s.append(el('circle',{cx:x,cy:y,r:i%5===0?2:1.15,class:'forest-star',style:'--delay:'+(-i*.37)+'s'}))}
+  // Moonlight shafts: broad, translucent rays break through the canopy and drift subtly.
+  const rayGroup=el('g',{class:'moonlight-rays'});
+  const rayDefs=el('linearGradient',{id:'ef-moon-ray',x1:'0',y1:'0',x2:'0',y2:'1'});
+  rayDefs.append(el('stop',{offset:'0%','stop-color':'#f4ffd8','stop-opacity':'.30'}),el('stop',{offset:'48%','stop-color':'#dff6b6','stop-opacity':'.12'}),el('stop',{offset:'100%','stop-color':'#c8ef9b','stop-opacity':'0'}));
+  defs.append(rayDefs);
+  [
+   'M1080 175L1110 175L790 555L690 555Z',
+   'M1120 178L1144 180L1000 565L910 565Z',
+   'M1150 184L1170 190L1260 550L1190 550Z',
+   'M1060 185L1078 180L560 500L500 500Z'
+  ].forEach((d,i)=>rayGroup.append(el('path',{d,fill:'url(#ef-moon-ray)',class:'moon-ray ray-'+i})));
+  s.append(rayGroup);
   // Giant foreground trees with bark ridges, branching crowns and distinct leaf clusters.
   const trees=[
    {x:25,flip:1,scale:1.22},{x:205,flip:1,scale:.72},{x:1375,flip:-1,scale:1.3},{x:1210,flip:-1,scale:.78}
@@ -185,12 +197,12 @@
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
   // One set of fireflies with independent continuously-steered trajectories.
-  const count=cinematic?18:tier==='eco'?8:14;
+  const count=cinematic?30:tier==='eco'?14:24;
   const rect=hero.getBoundingClientRect(),W=Math.max(1,rect.width),H=Math.max(1,rect.height);
   const flies=[];
   for(let i=0;i<count;i++){
    const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');
-   n.style.left='0px';n.style.top='0px';n.style.animation='none';
+   n.style.left='0px';n.style.top='0px';n.style.animation='none';n.style.width=(cinematic?7:6)+'px';n.style.height=(cinematic?7:6)+'px';n.style.borderRadius='50%';n.style.background='#fffbdc';n.style.pointerEvents='none';n.style.filter='brightness(1.8) saturate(1.35)';n.style.boxShadow='0 0 5px 3px #fffbdc,0 0 14px 8px #eaffad,0 0 30px 15px #c8f68bcc,0 0 54px 22px #a6df7066';
    hero.append(n);
    const seed=i+1,angle=(seed*2.399)%6.283,speed=cinematic?12+(i%5)*5:7+(i%4)*4;
    flies.push({el:n,x:(.08+((i*37)%83)/100)*W,y:(.12+((i*29)%72)/100)*H,
@@ -211,12 +223,29 @@
      const ease=1-Math.exp(-dt/1.1);p.vx+=(p.tx-p.vx)*ease;p.vy+=(p.ty-p.vy)*ease;
      p.x=Math.max(5,Math.min(w-5,p.x+p.vx*dt));p.y=Math.max(5,Math.min(h-5,p.y+p.vy*dt));
      p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0)';
-     p.el.style.opacity=String(.45+.5*(.5+.5*Math.sin(now/420+p.phase)));
+     const pulse=.62+.38*(.5+.5*Math.sin(now/390+p.phase));p.el.style.opacity=String(pulse);p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) scale('+(0.82+pulse*.42)+')';
     }
     frame=requestAnimationFrame(flyFrame);
    };
    frame=requestAnimationFrame(flyFrame);
   }
  }
+
+  // Forest identity copy belongs to the separate signature dossier, not the top-left edition marker.
+  const updateForestIdentity=()=>{
+   const dossier=hero.querySelector('.ws-signature-dossier');
+   if(!dossier)return;
+   const walker=document.createTreeWalker(dossier,NodeFilter.SHOW_TEXT);
+   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+   nodes.forEach(node=>{
+    const value=node.nodeValue||'';
+    if(/creative direction/i.test(value))node.nodeValue=value.replace(/creative direction\s*[·|—-]?\s*neon studio/i,'WOODLAND CREATIVE · ENCHANTED FOREST');
+    else if(/digital atelier/i.test(value))node.nodeValue=value.replace(/digital atelier/i,'Moonlit woodland · cinematic nature');
+    else if(/neon studio/i.test(value))node.nodeValue=value.replace(/neon studio/i,'Enchanted Forest');
+   });
+  };
+  updateForestIdentity();
+  const identityObserver=new MutationObserver(()=>{if(body.dataset.theme==='enchanted-forest')updateForestIdentity()});
+  identityObserver.observe(hero,{subtree:true,childList:true,characterData:true});
  picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',event=>requestAnimationFrame(()=>sync(event)));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
