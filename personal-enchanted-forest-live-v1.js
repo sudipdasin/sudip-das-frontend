@@ -1,7 +1,8 @@
 /* Enchanted Forest v2.1 — organic firefly flight and forest-only volumetric fog.
  * Uses the shared Atmosphere state; no sound, controls, network calls or sitewide effects.
  */
-(()=>{'use strict';
+(()=>{'use strict';return; // Superseded by enchanted-forest-hero-v1.js; retained for release compatibility.
+
  const body=document.body,previewHost=location.hostname==='sudip-das-preview.pages.dev';
  const approvedLive=location.hostname==='sudipdas.is-a.dev'&&body?.dataset.wsLiveNativeApproved==='true'&&body?.dataset.wsCatalogRelease==='enchanted-forest';
  if(!body?.classList.contains('ws-parity')||(!previewHost&&!approvedLive))return;
