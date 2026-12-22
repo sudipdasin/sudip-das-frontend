@@ -179,17 +179,18 @@
    const n=document.createElement('span');n.className='forest-leaf forest-hanging-leaf';n.dataset.leaf=String(i+1);
    n.dataset.leafZone=i<4?'owl-tree':'portrait-tree';n.setAttribute('aria-hidden','true');
    const x=document.createElement('small'),y=document.createElement('strong');x.textContent=a;y.textContent=b;n.append(x,y);
-   // Four leaves descend beside the owl tree, below its hollow; the remaining
-   // two continue below the portrait hollow on the outer tree.
+   // Six botanical name-leaves follow two natural branch lines through the canopy.
+   // Their coordinates are percentage anchors on the artwork, not viewport pixels.
    const layouts=[
-    {left:'77%',top:'49%',tilt:'-9deg',stem:'18px'},
-    {left:'79%',top:'62%',tilt:'7deg',stem:'24px'},
-    {left:'76%',top:'75%',tilt:'-6deg',stem:'18px'},
-    {left:'80%',top:'87%',tilt:'8deg',stem:'23px'},
-    {left:'91%',top:'61%',tilt:'-8deg',stem:'20px'},
-    {left:'89%',top:'78%',tilt:'7deg',stem:'25px'}
+    {left:'57%',top:'27%',tilt:'-15deg',stemAngle:'-24deg',stemSide:'-1'},
+    {left:'73%',top:'22%',tilt:'13deg',stemAngle:'22deg',stemSide:'1'},
+    {left:'63%',top:'45%',tilt:'-11deg',stemAngle:'-18deg',stemSide:'-1'},
+    {left:'81%',top:'40%',tilt:'11deg',stemAngle:'18deg',stemSide:'1'},
+    {left:'69%',top:'65%',tilt:'-8deg',stemAngle:'-14deg',stemSide:'-1'},
+    {left:'82%',top:'73%',tilt:'9deg',stemAngle:'16deg',stemSide:'1'}
    ][i];
-   Object.assign(n.style,{left:layouts.left,top:layouts.top,right:'auto',bottom:'auto',transform:'rotate('+layouts.tilt+')','--hang-length':layouts.stem});
+   Object.assign(n.style,{left:layouts.left,top:layouts.top,right:'auto',bottom:'auto',
+    '--leaf-angle':layouts.tilt,'--stem-angle':layouts.stemAngle,'--stem-side':layouts.stemSide});
    art.append(n);
   });
   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
