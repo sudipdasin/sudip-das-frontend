@@ -264,7 +264,7 @@
    nodes.forEach(node=>{
     const value=node.nodeValue||'';
     if(/creative direction/i.test(value))node.nodeValue=value.replace(/creative direction\s*[·|—-]?\s*neon studio/i,'WOODLAND CREATIVE · ENCHANTED FOREST');
-    else if(/digital atelier/i.test(value))node.nodeValue=value.replace(/digital atelier/i,'Moonlit woodland · cinematic nature');
+    else if(/digital atelier/i.test(value))node.nodeValue=value.replace(/digital atelier/i,'Moonlit woodland · cinematic nature · v3.76.2');
     else if(/neon studio/i.test(value))node.nodeValue=value.replace(/neon studio/i,'Enchanted Forest');
    });
   };
