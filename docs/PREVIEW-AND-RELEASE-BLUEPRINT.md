@@ -1,51 +1,75 @@
 # Preview and Release Blueprint — Sudip Das Personal Website
 
-**Status:** Owner-review workflow; preview only until explicit approval.
-**Last verified:** 16 December 2026
+**Effective date:** 22 December 2026  
+**Model:** Production-faithful staging with explicit, reviewed promotion.
 
-## Canonical review URL
+## Canonical URLs
 
-The one and only user-facing website preview/review URL is:
+- **Only owner-facing preview:** https://sudip-das-preview.pages.dev/
+- **Published live website:** https://sudipdas.is-a.dev/
 
-**https://sudip-das-frontend.pages.dev/**
+Do not substitute deployment-ID URLs, branch aliases, WebStudio previews, or the live site's Pages origin for the canonical preview URL.
 
-Always share this exact URL, without tracking parameters. Do not send deployment-ID URLs (for example, `<deployment-id>.sudip-das-frontend.pages.dev`), branch aliases, or temporary build URLs as the review link. Those are diagnostic deployment endpoints, not the canonical review destination. Never append `utm_source=chatgpt.com`.
+## Repository and Cloudflare project boundaries
 
-The owner has explicitly identified the root Pages URL above as the preview where the newly imported WebStudio themes are visible. It supersedes earlier assistant-shared deployment-ID URLs as the review link.
+Both Pages projects use the public repository sudipdasin/sudip-das-frontend, but they have independent deployment targets:
 
-## Important Cloudflare configuration reconciliation
+| Purpose | Cloudflare Pages project | Branch | Public URL |
+|---|---|---|---|
+| Live production | sudip-das-frontend | main | https://sudipdas.is-a.dev/ |
+| Personal staging | sudip-das-preview | staging/personal-preview | https://sudip-das-preview.pages.dev/ |
 
-Cloudflare Pages API metadata inspected on 16 December 2026 reports:
-- Pages project: `sudip-das-frontend`
-- project subdomain: `sudip-das-frontend.pages.dev`
-- production branch: `main`
-- connected custom domain: `sudipdas.is-a.dev`
-- canonical deployment metadata: environment `production`, branch `main`, commit `ae6e362fc6107e76051053ae5b94a13ea37b411b`
-- the latest visual-repair branch deployment is a separate `preview` deployment and has a generated deployment URL/branch alias.
+The dedicated preview project is configured to deploy only its staging production branch; automatic preview-branch deployments are disabled. The live project must remain on main. Do not change the live project's branch, custom domain, DNS, Access policy, build configuration, secrets, or bindings as part of preview work.
 
-This conflicts with the owner's description of the root Pages URL as the sole preview. Do not silently treat a generated deployment URL as interchangeable with the root URL, and do not change production branch, domains, DNS, or Access policy to resolve the discrepancy without owner approval. Before any promotion, inspect the actual root URL's content and Cloudflare Pages deployment/alias routing, then reconcile the environment labels and workflow so the canonical review URL reliably serves the intended preview build. Until then, the root URL remains the sole URL to give the owner for their review, while deployment-ID URLs remain internal diagnostics only.
+The staging branch was created from the live main baseline commit 35e649671d453dfdb212699f9f923a1bfca37a84. The previous experimental branch recovery/enchanted-forest-stable-baseline-20261222 is preserved and is 326 commits ahead of main; it is not the new staging baseline and must not be merged wholesale. Any desired work from that branch must be reviewed and selectively ported.
 
-## Deployment and review rules
+## Baseline parity requirement
 
-1. Keep development changes isolated on a named preview branch and draft PR. Do not merge to `main`, change the production branch, or publish to the live custom domain before explicit owner approval.
-2. The owner-facing review URL is always the canonical URL above. Refresh and verify its served commit/content before announcing that new changes are available. A successful deployment under a generated ID does not prove that the canonical root URL updated.
-3. If the canonical URL does not show the intended changes, stop and diagnose Pages routing, branch aliases, cache behavior, Access, and deployment configuration. Do not send another generated URL as a substitute.
-4. Keep Cloudflare Access protection intact. Use only an already-authorized authentication path for automated inspection; never bypass Access or invent credentials.
-5. Record build/test evidence separately from browser/visual evidence. A passing Pages build or automated test suite is not a visual QA pass.
-6. Visual QA must cover the canonical URL at desktop, tablet, 390px mobile, and 320px mobile; all imported themes; hero and marquee; project/capability/video panels; navigation and quick hub; typography, contrast, responsive overflow, focus states, and reduced motion.
-7. If Browser Rendering is rate-limited or receives the Access login page, mark visual QA **BLOCKED / NOT VERIFIED**. Do not claim screenshots, computed-style checks, or visual inspection were completed.
-8. After owner approval only, promote the reviewed commit through the approved release path, verify the live custom domain and root Pages URL, and record the resulting commit/deployment IDs.
+At initialization, staging must match the live main baseline in routes, content, assets, styling, scripts, interactions, responsive behavior, accessibility and metadata. Compare against the exact live deployment commit, not merely the current branch name. A code-level branch match is not visual verification; the canonical URL must be checked after deployment.
 
-## Current review record — 16 December 2026
+## Data and secrets isolation
 
-- Preview repair PR: [#167](https://github.com/sudipdasin/sudip-das-frontend/pull/167), draft/open, not merged.
-- Preview branch: `preview-visual-repair-2026-12`.
-- Latest branch deployment observed: commit `941b3172c3f961c057fcdbb393377e97063e9e90`, deployment ID `3533f7c2-5d8a-450b-b752-ba9710730dd4`, build/deploy stages successful.
-- This deployment ID is recorded for diagnostics only; **do not use its URL as the owner-facing review URL**.
-- Automated test gate: Pages build command is `node --test scripts/verify-webstudio-live-release.test.mjs`; PR records 120/120 tests passing on the latest deployed commit.
-- Visual inspection: **NOT VERIFIED in the latest check**. Cloudflare Browser Rendering returned HTTP 429 rate limiting; earlier attempts also encountered Cloudflare Access authentication. No claim of current desktop/mobile screenshots or theme computed-style inspection is valid until a successful authorized run occurs.
-- Production/live promotion: not approved; PR remains unmerged.
+- The dedicated preview project currently has the shared WS_DB binding only.
+- The live project has production-only WS_LIVE_DB in addition to WS_DB.
+- Never attach WS_LIVE_DB, production secrets, production credentials, or production data to the preview project.
+- Keep any preview-only records clearly disposable and separate from production state. Do not run destructive migrations or seed scripts against production.
+- Read back Cloudflare project configuration after any binding change. Never infer isolation from project names alone.
 
-## Change-control note
+## Development workflow
 
-Any change to the canonical review URL, Pages project, production branch, custom domain, Access policy, or promotion process must be reflected here and in the PR description in the same change. The canonical URL must be tested before sharing it.
+1. Start from staging/personal-preview, which is initialized from the exact live main baseline.
+2. Make all personal-site experiments and improvements on staging/personal-preview or a short-lived branch based on it. Never edit main for preview-only work.
+3. Deploy only to the dedicated sudip-das-preview Pages project.
+4. Verify that the canonical preview root URL serves the intended staging commit. Generated deployment URLs are diagnostics only.
+5. Record source/build tests separately from browser/visual QA. Do not call a change visually verified without actually inspecting the canonical URL.
+6. Keep the live site unchanged while the owner reviews preview work.
+
+## Promotion to live
+
+Promotion is a separate, deliberate release:
+
+1. Compare staging with live main and isolate only the owner-approved files/commits. Do not merge the full staging branch blindly.
+2. Review the exact diff for content, assets, scripts, privacy, security, production data and binding implications.
+3. Run available source/build checks and visual QA at desktop, tablet, 390px mobile and 320px mobile.
+4. Prepare a narrow PR or equivalent reviewable release commit targeting main. Do not merge or deploy until the owner explicitly approves that release.
+5. Preserve the pre-release live commit and deployment as rollback evidence.
+6. After approval, verify the live custom domain and record the resulting commit/deployment. Preview remains a staging environment and is not automatically synchronized from live.
+
+## WebStudio boundary
+
+WebStudio is a separate product/workspace. Its editor UI, branding, gallery, customer demo, generated-site preview and private workspace data must not be copied into the personal website unless explicitly requested. WebStudio-generated personal-site changes may be exported as source changes to staging, then reviewed and selectively promoted under this blueprint. WebStudio does not own the personal site's live release process.
+
+## CI and tooling constraints
+
+Use free, already-authorized Cloudflare/GitHub source operations and manual/source-level verification. Do not enable or run GitHub Actions or CircleCI unless separately approved; do not use TinyFish. A successful Cloudflare Pages build does not prove visual correctness. Do not create paid resources, request payment details, or expose secrets in client code.
+
+## Current implementation record — 22 December 2026
+
+- Dedicated Pages project: sudip-das-preview.
+- Source repository: sudipdasin/sudip-das-frontend.
+- Preview production branch readback: staging/personal-preview.
+- Preview deployment target: production environment of the dedicated preview Pages project, mapped to the canonical preview hostname.
+- Preview configuration readback: WS_DB only; no WS_LIVE_DB binding present.
+- Live project and custom domain were not modified.
+- Prior experimental branch recovery/enchanted-forest-stable-baseline-20261222 remains preserved separately.
+- New staging deployment must complete and canonical-root parity must be visually verified before claiming staging is ready. If that verification is blocked, mark it NOT VERIFIED.
