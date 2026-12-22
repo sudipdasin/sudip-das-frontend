@@ -163,7 +163,7 @@ test('REGRESSION: published Velvet Singularity is actually installed after the f
  const runtime=executeDeferredNativeSelector(html);
  assert.equal(runtime.mode,true,'late bootstrap must retain preview mode until deferred script runs');
  assert.equal(runtime.registry?.ids.length,10,'all ten D1-approved preview themes are registered');
- assert.equal(runtime.options.length,17,'ten approved themes plus original seven');
+ assert.equal(runtime.options.length,18,'ten approved themes plus original seven and the separately approved Living Woodland preview theme');
  assert.equal(runtime.options.at(-1),'velvet-singularity');
  assert.equal(runtime.theme,'neon-studio','original selected/default theme must stay unchanged');
 });
@@ -171,7 +171,7 @@ test('preview no-stage and live original keep all original portfolio choices and
  const preview=await homepage({request:new Request(studioPreviewURL),env:{ASSETS:assets}});
  const previewRuntime=executeDeferredNativeSelector(await preview.text());
  assert.equal(previewRuntime.mode,true);
- assert.equal(previewRuntime.options.length,8,'the original seven plus Enchanted Forest are present before any D1 preview stage');
+ assert.equal(previewRuntime.options.length,9,'the original seven, Enchanted Forest and separately approved Living Woodland preview theme are present before any D1 preview stage');
  assert.equal(previewRuntime.registry,undefined);
  const liveDB={prepare(){return {bind(){return {first:async()=>({release_id:'original',generation:2})}}}}};
  const live=await homepage({request:new Request(liveURL),env:{ASSETS:assets,WS_LIVE_DB:liveDB}});
