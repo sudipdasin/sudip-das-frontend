@@ -83,3 +83,13 @@ Use free, already-authorized Cloudflare/GitHub source operations and manual/sour
 - Preview Cloudflare deployment: `b6d6c5c2-4bfa-4068-a0a3-69b83a126980`; build and deploy stages both succeeded. The dedicated project's configured domain is `sudip-das-preview.pages.dev`.
 - Live Pages project remains on `main` with `sudipdas.is-a.dev`; no live project settings or production deployment were changed by this staging setup.
 - This proves source-baseline parity and deployment success, not rendered visual parity. Desktop/mobile browser inspection at the canonical preview URL is still NOT VERIFIED until performed and recorded.
+
+
+## Canonical root parity implementation — 22 December 2026
+
+- The staging-only route guard in `functions/index.js` now serves `env.ASSETS.fetch(request)` on the canonical preview root by default. It does not read either D1 binding and does not inject the WebStudio gallery/banner, staged theme overlay, diagnostic panels or preview scripts.
+- The live Pages project currently reads `ws_personal_live_pointer` as `original`; its live route therefore returns the original static homepage. At the current baseline, the preview's static files are unchanged from `main`, so the canonical preview root and live original homepage use the same source HTML/assets.
+- WebStudio's legacy theme overlay and `/preview-themes` showroom are retained only as explicit owner opt-in via `studio-preview=1`. They are diagnostics, not the personal website's default UI and not a substitute for source edits on staging.
+- The staged `velvet-singularity` record in the preview-scoped D1 rows was inspected but not modified or deleted. It is ignored by the default canonical root.
+- The staging diff contains only deployment/readme/blueprint/test/routing files; the public homepage HTML, stylesheets, images and content assets remain unchanged from the live baseline. Do not merge the staging branch wholesale; promote only owner-approved website changes.
+- The Cloudflare Browser Rendering inspection request was rate-limited, so visual screenshot QA remains NOT VERIFIED. The source-level routing and D1 readback support the baseline behavior but do not replace desktop/mobile rendered inspection.
