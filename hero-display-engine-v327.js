@@ -14,7 +14,6 @@
  if(!hero||!text||!art||!picker)return;
  const PROFILES=Object.freeze({
   'neon-studio':Object.freeze({layout:'neon',label:'DIGITAL ATELIER / 01',detail:'DESIGN × SYSTEMS',geometry:'glass split-stage'}),
-  'enchanted-forest':Object.freeze({layout:'forest',label:'ENCHANTED FOREST / PROFILE',detail:'WOODLAND · CINEMATIC ATMOSPHERE',geometry:'layered woodland'}),
   orbit:Object.freeze({layout:'orbit',label:'PORTFOLIO / ORBIT 01',detail:'PEOPLE ↔ SYSTEMS',geometry:'mission-control split'}),
   editorial:Object.freeze({layout:'editorial',label:'THE PROFILE / EDITION 01',detail:'IDEAS IN PRACTICE',geometry:'asymmetric print folio'}),
   terminal:Object.freeze({layout:'terminal',label:'~/portfolio $ overview',detail:'OPEN SOURCE / SYSTEMS',geometry:'console workstation'}),
