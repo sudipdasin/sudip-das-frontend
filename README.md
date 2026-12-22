@@ -12,3 +12,8 @@ This public branch contains only approved static website assets, a non-secret Ci
 Deployment requires the Cloudflare Pages project to follow the **correct Git repository and `main` branch**, using the repository root as the output directory and no development build command. If it is instead connected to the private source repository, use `node scripts/build.mjs` with `dist/` output and authorized non-secret `TURNSTILE_SITE_KEY`/`PUBLIC_API_BASE` build variables; do not switch repository or DNS without reviewing the Cloudflare project configuration.
 
 `site-release.json` is a public, non-secret release fingerprint. This branch deliberately does not contain developer tests, Workers source, LifeSphere modules, or private CI credentials.
+
+
+## Canonical staging behavior
+
+The canonical root at https://sudip-das-preview.pages.dev/ serves the original personal website asset response by default, matching the live site's current original-homepage state. WebStudio's optional diagnostic overlay and theme showroom require the explicit `studio-preview=1` opt-in and are not part of the canonical personal site. Preview-only changes belong on `staging/personal-preview`; production remains `main` and requires narrow reviewed promotion plus explicit owner approval. See [Preview and Release Blueprint](docs/PREVIEW-AND-RELEASE-BLUEPRINT.md).
