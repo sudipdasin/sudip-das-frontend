@@ -23,6 +23,10 @@ export async function onRequest({request,env}){
   return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
  if(!['GET','HEAD'].includes(request.method))
   return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+ // This WebStudio showroom is not part of the personal website. Keep it
+ // unreachable from the canonical preview unless explicitly opted into.
+ if(url.searchParams.get('studio-preview')!=='1')
+  return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
  let approved=null;
  try{approved=(await selectedPreview(env?.WS_DB))?.themeId||null}catch{}
  if(!ids.has(approved))approved=null;
