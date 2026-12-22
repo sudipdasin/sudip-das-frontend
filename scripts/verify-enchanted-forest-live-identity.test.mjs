@@ -4,6 +4,9 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext, Script} from 'node:vm';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const html=await read('index.html'),consistency=await read('webstudio-live-theme-consistency-v1.css');
+const forestCss=await read('personal-enchanted-forest-live-v1.css');
+const forestHero=await read('enchanted-forest-hero-v1.js');
+const tree=await read('enchanted-forest-tree-v1.svg');
 const forestJs=await read('personal-enchanted-forest-live-v1.js');
 const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
@@ -64,7 +67,16 @@ test('native registry feeds the approved theme into the visitor gallery and shar
  assert.match(library,/\.topbar \.nav-actions/);assert.match(engine,/\.topbar \.nav-actions/);
 });
 test('forest visuals follow shared Atmosphere without independent sound/effect controls',()=>{
- assert.match(forestJs,/__wsAtmosphere328/);assert.match(forestJs,/data-atmosphere-mode/);
+ assert.match(forestJs,/__wsAtmosphere328/);
+ assert.match(forestJs,/sudip-das-preview\.pages\.dev/);
+ assert.match(forestJs,/approvedLive/);
+ assert.match(forestHero,/enchanted-forest-tree-v1\.svg/);
+ assert.match(forestHero,/Technology · Systems · Open source/);
+ assert.match(forestHero,/forest-owl/);
+ assert.match(forestCss,/forest-owl-blink/);
+ assert.match(forestCss,/forest-leaf\[data-leaf="6"\]/);
+ assert.match(forestCss,/d9c9a4/);
+ assert.ok(tree.startsWith('<svg'));assert.match(tree,/Hollow rim/);assert.match(forestJs,/data-atmosphere-mode/);
  assert.match(forestJs,/prefers-reduced-motion/);assert.match(forestJs,/navigator\.connection/);assert.match(forestJs,/MutationObserver/);
  assert.doesNotMatch(forestJs,/picker\.value\s*=\s*['"]enchanted-forest/);
  assert.doesNotMatch(forestJs,/Fireflies on|Forest sound|AudioContext|createElement\(['"]button/);
@@ -82,6 +94,7 @@ test('theme palette is coherent across signature, journey, GitHub and Atmosphere
 test('live browser scripts parse without syntax errors',()=>{
  assert.doesNotThrow(()=>new Script(approval));
  assert.doesNotThrow(()=>new Script(forestJs));
+ assert.doesNotThrow(()=>new Script(forestHero));
  assert.doesNotThrow(()=>new Script(audio));
 });
 test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
