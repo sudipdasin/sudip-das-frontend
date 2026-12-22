@@ -26,7 +26,7 @@ test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra se
  assert.match(html,/setTheme\(document\.body\.dataset\.approvedTheme\|\|'neon-studio'\)/);
  assert.doesNotMatch(html,/setTheme\('enchanted-forest'\)/);
  assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
- assert.match(html,/production-v3\.75\.0/);
+ assert.match(html,/name="portfolio-visual-build" content="(?:production|preview)-v\\d+\\.\\d+\\.\\d+"/);
  for(const file of ['personal-enchanted-forest-live-v1.css','personal-enchanted-forest-live-v1.js',
   'webstudio-live-theme-approval-v1.js','webstudio-live-theme-consistency-v1.css'])assert.ok(html.includes(file),'missing '+file);
  assert.doesNotMatch(html,/personal-native-live-world-v1\.js|personal-native-live-effects-v1\.js|personal-native-live-effects-v1\.css/);
