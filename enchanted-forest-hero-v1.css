@@ -973,3 +973,10 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[dat
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf small{font-size:.34rem!important;letter-spacing:.1em!important}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf strong{font-size:.49rem!important}
 }
+
+/* Petiole detail stays inside the leaf silhouette so clipping never cuts it off. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf:before{
+ left:12%!important;right:auto!important;top:50%!important;width:25px!important;height:1.5px!important;
+ transform:rotate(var(--stem-angle,0deg))!important;transform-origin:left center!important;
+ background:linear-gradient(90deg,#c5df9188,#e3efbdcc)!important;z-index:1!important;
+}
