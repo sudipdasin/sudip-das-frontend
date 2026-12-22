@@ -40,7 +40,7 @@ At initialization, staging must match the live main baseline in routes, content,
 1. Start from staging/personal-preview, which is initialized from the exact live main baseline.
 2. Make all personal-site experiments and improvements on staging/personal-preview or a short-lived branch based on it. Never edit main for preview-only work.
 3. Deploy only to the dedicated sudip-das-preview Pages project.
-4. Verify that the canonical preview root URL serves the intended staging commit. Generated deployment URLs are diagnostics only.
+4. Verify that the canonical preview root URL serves the intended staging commit and matches the live site when the staging source contains no approved site changes. The default root is a byte-preserving static pass-through; WebStudio diagnostic overlays require explicit `studio-preview=1` opt-in and are not the canonical acceptance surface. Generated deployment URLs are diagnostics only.
 5. Record source/build tests separately from browser/visual QA. Do not call a change visually verified without actually inspecting the canonical URL.
 6. Keep the live site unchanged while the owner reviews preview work.
 
