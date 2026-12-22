@@ -199,11 +199,11 @@
   items.forEach(([a,b],i)=>{
    const layouts=[
     {left:'43%',top:'27%',tilt:'-15deg',stemAngle:'-24deg'},
-    {left:'93%',top:'55%',tilt:'13deg',stemAngle:'22deg'},
+    {left:'84%',top:'55%',tilt:'13deg',stemAngle:'22deg'},
     {left:'48%',top:'45%',tilt:'-11deg',stemAngle:'-18deg'},
-    {left:'93%',top:'40%',tilt:'11deg',stemAngle:'18deg'},
+    {left:'84%',top:'40%',tilt:'11deg',stemAngle:'18deg'},
     {left:'53%',top:'65%',tilt:'-8deg',stemAngle:'-14deg'},
-    {left:'94%',top:'73%',tilt:'9deg',stemAngle:'16deg'}
+    {left:'85%',top:'73%',tilt:'9deg',stemAngle:'16deg'}
    ][i];
    const sprig=document.createElement('span');sprig.className='forest-hanging-sprig';
    sprig.dataset.leaf=String(i+1);sprig.setAttribute('aria-hidden','true');
@@ -220,34 +220,70 @@
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
-  // One set of fireflies with independent continuously-steered trajectories.
-  const count=cinematic?38:tier==='eco'?18:30;
-  const rect=hero.getBoundingClientRect(),W=Math.max(1,rect.width),H=Math.max(1,rect.height);
-  const flies=[];
-  for(let i=0;i<count;i++){
-   const n=document.createElement('i');n.className='forest-firefly';n.setAttribute('aria-hidden','true');
-   n.style.left='0px';n.style.top='0px';n.style.animation='none';n.style.width=(cinematic?8:7)+'px';n.style.height=(cinematic?8:7)+'px';n.style.borderRadius='50%';n.style.background='#f7ffd0';n.style.pointerEvents='none';n.style.filter='brightness(1.35) saturate(1.65)';n.style.boxShadow='0 0 4px 2px #fffbdc,0 0 12px 6px #eaffad,0 0 25px 12px #c8f68bcc,0 0 42px 18px #a6df7080';
-   hero.append(n);
-   const seed=i+1,angle=(seed*2.399)%6.283,speed=cinematic?10+(i%5)*4:6+(i%4)*3;
-   flies.push({el:n,x:(.08+((i*37)%83)/100)*W,y:(.12+((i*29)%72)/100)*H,
-    vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed*.7,tx:Math.cos(angle)*speed,ty:Math.sin(angle)*speed*.7,
-    next:performance.now()+900+(i*317)%2600,phase:i*1.71});
-  }
+  // Layered forest fireflies: bright bioluminescent blooms, long dim phases,
+  // independent drift/orbit/dart behaviours, and sparse continuation through page sections.
+  const main=document.querySelector('main');
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const eco=tier==='eco';
+  const fields=[];
+  const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
+  targets.forEach((section,index)=>{
+   if(index>0){const pos=getComputedStyle(section).position;if(pos==='static')section.style.position='relative'}
+   const field=document.createElement('div');field.className='forest-firefly-field';field.setAttribute('aria-hidden','true');
+   Object.assign(field.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:index===0?'2':'1'});
+   section.append(field);
+   const amount=index===0?(cinematic?42:eco?12:28):(eco?2:index===0?0:cinematic?7:4);
+   const bounds=section.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
+   const particles=[];
+   for(let i=0;i<amount;i++){
+    const node=document.createElement('i');node.className='forest-firefly';node.setAttribute('aria-hidden','true');
+    const large=i%9===0,medium=i%3===0,size=large?8:medium?5:3;
+    Object.assign(node.style,{position:'absolute',left:'0',top:'0',width:size+'px',height:size+'px',borderRadius:'50%',pointerEvents:'none',
+     background:large?'#fff8c7':'#eaffb5',opacity:'0',
+     filter:'blur('+ (large?'.2px':'0px') +')',
+     boxShadow:large?'0 0 5px 3px #fffbdc,0 0 16px 8px #efffa8,0 0 34px 18px #c9f77acc,0 0 66px 30px #a6df7080':
+      medium?'0 0 4px 2px #fffbdc,0 0 12px 6px #eaffad,0 0 24px 12px #c8f68bcc':'0 0 3px 1px #fffbdc,0 0 9px 4px #eaffad,0 0 18px 8px #c8f68b99',
+     willChange:'transform,opacity'});
+    field.append(node);
+    const seed=(index+1)*97+i*31,angle=(seed*2.399)%6.283;
+    particles.push({el:node,x:(.05+((seed*17)%89)/100)*w,y:(.08+((seed*29)%83)/100)*h,
+     phase:(seed%997)/997*6.283,kind:i%5,orbit:14+(seed%38),speed:(cinematic?1.1:.65)+(seed%9)*.16,
+     next:performance.now()+seed%4000,burst:0,baseX:(.05+((seed*17)%89)/100)*w,baseY:(.08+((seed*29)%83)/100)*h,
+     vx:Math.cos(angle)*8,vy:Math.sin(angle)*7,angle});
+   }
+   fields.push({section,field,particles,index});
+  });
   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
-  if(mode!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   let last=performance.now(),frame=0;
+  if(mode!=='off'&&!reducedMotion){
+   let last=performance.now(),frame=0,lastPaint=0,stopped=false;
    const flyFrame=now=>{
     if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'){cancelAnimationFrame(frame);return}
-    const dt=Math.min(.05,(now-last)/1000);last=now;
-    const bounds=hero.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
-    for(const p of flies){
-     if(now>=p.next){const a=Math.random()*Math.PI*2,s=cinematic?10+Math.random()*12:6+Math.random()*8;p.tx=Math.cos(a)*s;p.ty=Math.sin(a)*s*.72;p.next=now+1300+Math.random()*3300}
-     if(p.x<18)p.tx=Math.abs(p.tx)+5;if(p.x>w-18)p.tx=-Math.abs(p.tx)-5;
-     if(p.y<18)p.ty=Math.abs(p.ty)+4;if(p.y>h-18)p.ty=-Math.abs(p.ty)-4;
-     const ease=1-Math.exp(-dt/1.1);p.vx+=(p.tx-p.vx)*ease;p.vy+=(p.ty-p.vy)*ease;
-     p.x=Math.max(5,Math.min(w-5,p.x+p.vx*dt));p.y=Math.max(5,Math.min(h-5,p.y+p.vy*dt));
-     p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0)';
-     const pulse=.18+.82*(.5+.5*Math.sin(now/610+p.phase));p.el.style.opacity=String(pulse);p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) scale('+(0.68+pulse*.48)+')';
+    if(document.hidden){frame=requestAnimationFrame(flyFrame);return}
+    if(now-lastPaint<32){frame=requestAnimationFrame(flyFrame);return}
+    const dt=Math.min(.045,(now-last)/1000);last=now;lastPaint=now;
+    for(const group of fields){
+     const bounds=group.section.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
+     for(const p of group.particles){
+      const age=now/1000*p.speed+p.phase;
+      // Every fifth light darts; others meander, orbit, or hover with gentle independent drift.
+      if(p.kind===0){p.x=p.baseX+Math.sin(age*.42)*p.orbit*2.1;p.y=p.baseY+Math.cos(age*.31)*p.orbit*1.4}
+      else if(p.kind===1){p.x=p.baseX+Math.cos(age*.55)*p.orbit;p.y=p.baseY+Math.sin(age*.55)*p.orbit*.75}
+      else{
+       if(now>p.next){p.angle+=(Math.random()-.5)*(p.kind===2?2.1:1.25);p.vx=Math.cos(p.angle)*(p.kind===2?24:10+Math.random()*17);p.vy=Math.sin(p.angle)*(p.kind===2?20:8+Math.random()*14);p.next=now+(p.kind===2?500:1300)+Math.random()*2600}
+       p.x+=p.vx*dt;p.y+=p.vy*dt;
+       if(p.x<8||p.x>w-8){p.vx*=-1;p.baseX=Math.max(12,Math.min(w-12,p.x))}
+       if(p.y<8||p.y>h-8){p.vy*=-1;p.baseY=Math.max(12,Math.min(h-12,p.y))}
+      }
+      p.x=Math.max(4,Math.min(w-4,p.x));p.y=Math.max(4,Math.min(h-4,p.y));
+      // Long dark intervals punctuated by luminous, breathing bursts.
+      const wave=(Math.sin(now/(p.kind===0?1550:p.kind===1?980:1250)+p.phase)+1)/2;
+      const envelope=Math.pow(Math.max(0,wave),p.kind===2?1.25:2.7);
+      const glint=(Math.sin(now/190+p.phase*2)+1)/2;
+      const opacity=.025+envelope*(p.kind===2?.96:.82)+glint*.06;
+      const scale=.58+envelope*(p.kind===2?1.05:.62);
+      p.el.style.opacity=String(Math.min(1,opacity));
+      p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) scale('+scale+')';
+     }
     }
     frame=requestAnimationFrame(flyFrame);
    };
