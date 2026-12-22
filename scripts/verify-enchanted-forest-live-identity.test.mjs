@@ -77,7 +77,7 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.doesNotMatch(forestJs,/p\.y-=p\.speed/);
  assert.doesNotMatch(forestJs,/p\.x\+=Math\.sin/);
  assert.match(forestCss,/ef-fog-low/);assert.match(forestCss,/ef-fog-mid/);assert.match(forestCss,/ef-fog-beam/);
- assert.match(forestCss,/hd-edition-index\\{display:none!important\\}/);
+ assert.match(forestCss,/hd-edition-index\{display:none!important\}/);
  assert.match(heroDisplay,/'enchanted-forest':Object\.freeze\(\{layout:'forest'/);
  assert.match(heroDisplay,/WOODLAND · CINEMATIC ATMOSPHERE/);
  assert.match(html,/personal-enchanted-forest-live-v1\.css\?v=1\.1\.0/);
@@ -118,6 +118,7 @@ test('live browser scripts parse without syntax errors',()=>{
  assert.doesNotThrow(()=>new Script(approval));
  assert.doesNotThrow(()=>new Script(forestJs));
  assert.doesNotThrow(()=>new Script(forestHero));
+ assert.doesNotThrow(()=>new Script(heroDisplay));
  assert.doesNotThrow(()=>new Script(audio));
 });
 test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
