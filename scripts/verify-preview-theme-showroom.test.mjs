@@ -14,8 +14,10 @@ const stageDb=()=>({prepare(sql){return{bind(scope){
   ?{bundle_json:JSON.stringify(defaultPersonalBundle('velvet-singularity')),revision:REV,approval_state:'staged'}
   :{theme_id:'velvet-singularity',updated_at_ms:REV}};
 }}}});
-const req=(path='/',host='sudip-das-preview.pages.dev',method='GET')=>
- new Request('https://'+host+path,{method});
+const req=(path='/preview-themes',host='sudip-das-preview.pages.dev',method='GET')=>{
+ const target=path+(path.includes('?')?'&':'?')+'studio-preview=1';
+ return new Request('https://'+host+target,{method});
+};
 
 test('gallery exposes all ten original checked-in standalone packages, not ten D1 stages',async()=>{
  const catalog=JSON.parse(await read('webstudio/complete-themes/catalog.json'));
