@@ -66,24 +66,40 @@
  sync();window.EnchantedForestLive=Object.freeze({version:'1.1.0',fireflies:()=>active,refresh:sync});
 })();
 
-/* Remove the Creative Direction card only while Enchanted Forest is active. */
+/* Remove only the obsolete Creative Direction panel on the designated public preview.
+ * Match its complete visible copy, then remove the smallest containing card.
+ * Never run on the published personal website or other themes.
+ */
 (()=>{
+ 'use strict';
  const body=document.body;
- if(!body)return;
- const clean=()=>{
-  if(body.dataset.theme!=='enchanted-forest')return;
-  document.querySelectorAll('main h1,main h2,main h3,main h4').forEach(heading=>{
-   const title=(heading.textContent||'').trim().toLowerCase();
-   if(!title.startsWith('creative direction'))return;
-   const card=heading.closest('[class*="creative-direction"],[data-creative-direction],.content-block');
-   if(card){card.remove();return;}
-   const section=heading.closest('section');
-   if(section)section.remove();
-   else heading.closest('.section')?.remove();
-  });
+ if(!body||location.hostname!=='sudip-das-preview.pages.dev')return;
+ const normalize=el=>(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+ const matches=el=>{
+  const text=normalize(el);
+  return text.includes('creative direction')&&
+   text.includes('enchanted forest')&&
+   text.includes('cinematic woodland layers')&&
+   text.includes('luminous lime')&&
+   text.includes('sweeping organic layout');
  };
- clean();
- const observer=new MutationObserver(clean);
+ const removePanel=()=>{
+  if(body.dataset.theme!=='enchanted-forest')return;
+  const candidates=[...document.querySelectorAll('main *')].filter(matches);
+  for(const candidate of candidates){
+   // Descend to the smallest element that still contains the complete card copy.
+   let target=candidate;
+   while(target.children.length){
+    const child=[...target.children].find(matches);
+    if(!child)break;
+    target=child;
+   }
+   if(target!==document.querySelector('main')&&target.parentElement)target.remove();
+  }
+ };
+ removePanel();
+ const observer=new MutationObserver(removePanel);
  observer.observe(document.querySelector('main')||body,{childList:true,subtree:true});
- new MutationObserver(clean).observe(body,{attributes:true,attributeFilter:['data-theme']});
+ new MutationObserver(removePanel).observe(body,{attributes:true,attributeFilter:['data-theme']});
+ window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
 })();
