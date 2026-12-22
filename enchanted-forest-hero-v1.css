@@ -801,18 +801,3 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="5"]{bottom:7%!important;left:2%!important}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="6"]{bottom:7%!important;right:2%!important}
 }
-
-
-/* Match the wider desktop canvas used by the other portfolio themes. */
-@media(min-width:761px){
- body.ws-parity[data-theme="enchanted-forest"] .wrap{
-  width:min(1320px,calc(100% - 64px))!important;
-  max-width:1320px!important;
- }
-}
-@media(max-width:760px){
- body.ws-parity[data-theme="enchanted-forest"] .wrap{
-  width:calc(100% - 36px)!important;
-  max-width:none!important;
- }
-}
