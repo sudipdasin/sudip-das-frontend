@@ -199,14 +199,29 @@
     }`;
    document.head.append(style);
   }
+  if(!document.getElementById('forest-bioluminescence-style')){
+   const glowStyle=document.createElement('style');glowStyle.id='forest-bioluminescence-style';
+   glowStyle.textContent=`
+    body[data-theme="enchanted-forest"] .forest-firefly-field .forest-firefly{
+     background:radial-gradient(circle at 38% 34%,#f0ffd1 0%,#caff75 24%,#69f58b 58%,#16a85e 100%)!important;
+     border:1px solid #cfff91!important;
+     filter:drop-shadow(0 0 3px #baff72) drop-shadow(0 0 8px #63f58a) drop-shadow(0 0 17px #25dc75)!important;
+     box-shadow:0 0 4px 2px #dfff9a,0 0 12px 6px #a9f35b,0 0 25px 12px #42e77dcc,0 0 48px 22px #19c96a88!important;
+    }
+    body[data-theme="enchanted-forest"] .forest-scene-v4 .forest-pollen{
+     fill:#9cff70!important;opacity:.82!important;
+     filter:drop-shadow(0 0 3px #aaff69) drop-shadow(0 0 8px #35dc73)!important;
+    }`;
+   document.head.append(glowStyle);
+  }
   items.forEach(([a,b],i)=>{
    const layouts=[
-    {left:'70%',top:'40%',tilt:'-12deg',stemAngle:'-20deg'},
-    {left:'82%',top:'40%',tilt:'10deg',stemAngle:'18deg'},
-    {left:'70%',top:'55%',tilt:'-9deg',stemAngle:'-16deg'},
-    {left:'82%',top:'55%',tilt:'9deg',stemAngle:'16deg'},
-    {left:'70%',top:'70%',tilt:'-7deg',stemAngle:'-13deg'},
-    {left:'82%',top:'70%',tilt:'7deg',stemAngle:'13deg'}
+    {left:'44%',top:'40%',tilt:'-12deg',stemAngle:'-20deg'},
+    {left:'70%',top:'40%',tilt:'10deg',stemAngle:'18deg'},
+    {left:'44%',top:'55%',tilt:'-9deg',stemAngle:'-16deg'},
+    {left:'70%',top:'55%',tilt:'9deg',stemAngle:'16deg'},
+    {left:'44%',top:'70%',tilt:'-7deg',stemAngle:'-13deg'},
+    {left:'70%',top:'70%',tilt:'7deg',stemAngle:'13deg'}
    ][i];
    const sprig=document.createElement('span');sprig.className='forest-hanging-sprig';
    sprig.dataset.leaf=String(i+1);sprig.setAttribute('aria-hidden','true');
