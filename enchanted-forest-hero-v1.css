@@ -891,3 +891,20 @@ body.ws-parity[data-theme="enchanted-forest"] main>.hero[data-forest-motion="cin
     0 0 62px 23px #a8e87970!important;
   filter:brightness(1.45) saturate(1.25)!important;
 }
+
+
+/* Moonlit canopy: controlled shafts of cool silver-green light, forest theme only. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moonlight-rays{opacity:.9;mix-blend-mode:screen;pointer-events:none}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray{filter:blur(10px);opacity:.7;animation:moon-ray-breathe 11s ease-in-out infinite alternate;transform-origin:1115px 145px}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray.ray-1{animation-delay:-3s;opacity:.55}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray.ray-2{animation-delay:-6s;opacity:.45}
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray.ray-3{animation-delay:-8s;opacity:.5}
+@keyframes moon-ray-breathe{from{opacity:.28;transform:translateX(-5px)}to{opacity:.78;transform:translateX(7px)}}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly{
+ width:6px!important;height:6px!important;background:#fffbdc!important;
+ box-shadow:0 0 5px 3px #fffbdc,0 0 14px 8px #eaffad,0 0 30px 15px #c8f68bcc,0 0 54px 22px #a6df7066!important;
+ filter:brightness(1.8) saturate(1.35)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray{animation:none!important}
+}
