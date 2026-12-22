@@ -19,6 +19,12 @@ const req=(path='/preview-themes',host='sudip-das-preview.pages.dev',method='GET
  return new Request('https://'+host+target,{method});
 };
 
+test('WebStudio showroom is hidden from the canonical personal preview unless explicitly opted in',async()=>{
+ const hidden=await gallery({request:new Request('https://sudip-das-preview.pages.dev/preview-themes'),
+  env:{WS_DB:{prepare(){throw Error('DEFAULT_ROUTE_MUST_NOT_READ_D1')}}}});
+ assert.equal(hidden.status,404);
+});
+
 test('gallery exposes all ten original checked-in standalone packages, not ten D1 stages',async()=>{
  const catalog=JSON.parse(await read('webstudio/complete-themes/catalog.json'));
  const ids=SHOWROOM_THEMES.map(x=>x[0]);
