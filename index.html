@@ -3,7 +3,7 @@
 <head>
 
   <meta name="portfolio-environment" content="production">
-  <meta name="portfolio-visual-build" content="preview-v3.76.2">
+  <meta name="portfolio-visual-build" content="preview-v3.76.3">
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -576,27 +576,6 @@
   <script type="module" src="project-explorer-unified-v1.js?v=1.0.0"></script>
 
   <script src="personal-enchanted-forest-live-v1.js?v=2.1.0" defer></script>
-  <script src="enchanted-forest-hero-v1.js?v=5.21.0" defer></script>
-  <script>
-    (() => {
-      const meta = document.querySelector('meta[name="portfolio-visual-build"]');
-      if (!meta) return;
-      const badge = document.createElement('div');
-      badge.id = 'portfolio-build-stamp';
-      badge.textContent = 'PREVIEW BUILD · ' + meta.content.replace(/^preview-/, '');
-      badge.title = 'Active preview build identifier';
-      badge.setAttribute('aria-label', 'Active preview build ' + meta.content);
-      Object.assign(badge.style, {
-        position: 'fixed', right: '12px', bottom: '10px', zIndex: '99999',
-        padding: '5px 9px', border: '1px solid rgba(190,218,166,.48)',
-        borderRadius: '999px', background: 'rgba(8,27,18,.86)',
-        color: '#dcebc8', font: '10px/1.2 ui-monospace,monospace',
-        letterSpacing: '.08em', boxShadow: '0 3px 14px rgba(0,0,0,.22)',
-        pointerEvents: 'none', backdropFilter: 'blur(8px)'
-      });
-      document.addEventListener('DOMContentLoaded', () => document.body.append(badge), { once: true });
-      if (document.readyState !== 'loading') document.body.append(badge);
-    })();
-  </script>
+  <script src="enchanted-forest-hero-v1.js?v=5.22.0" defer></script>
 </body>
 </html>
