@@ -74,7 +74,12 @@
   active=true;resize();body.dataset.wsForestFireflies='active';last=0;
   if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
  }
- function sync(){if(selected()&&allowed()&&!reduce?.matches&&!saveData())start();else remove()}
+ function updateEdition(){
+  const detail=document.querySelector('main>.hero.hd-hero .hd-edition-detail');
+  if(detail&&selected())detail.textContent='ENCHANTED FOREST · CINEMATIC WOODLAND';
+ }
+ const anchorSync=()=>{updateEdition();if(selected()&&allowed()&&!reduce?.matches&&!saveData())start();else remove()};
+ function sync(){if(selected()){updateEdition();if(allowed()&&!reduce?.matches&&!saveData())start();else remove()}else remove()}
  picker.addEventListener('change',()=>queueMicrotask(sync));window.addEventListener('ws-atmosphere-change',sync);
  const observer=window.MutationObserver?new MutationObserver(sync):null;
  observer?.observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier','data-ws-live-native-approved','data-ws-catalog-release']});
