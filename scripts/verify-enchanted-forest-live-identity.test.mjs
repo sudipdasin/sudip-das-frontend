@@ -79,7 +79,7 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.match(forestHeroCss,/\.forest-leaf/);
  assert.match(forestHeroCss,/cute-owl-hollow/);
  assert.match(forestHeroCss,/ef-owl-blink/);
- assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.21\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.22\.0/);
  assert.match(githubPortal,/data-gh-theme="enchanted-forest"/);
  assert.match(githubPortal,/--gh-surface:#493a2a/);
  assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
