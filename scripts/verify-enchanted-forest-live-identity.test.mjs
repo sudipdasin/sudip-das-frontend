@@ -79,7 +79,11 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.match(forestHeroCss,/\.forest-leaf/);
  assert.match(forestHeroCss,/cute-owl-hollow/);
  assert.match(forestHeroCss,/ef-owl-blink/);
- assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.22\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.23\.0/);
+ assert.match(forestHeroCss,/@media\\(min-width:1521px\\)/);
+ assert.match(forestHeroCss,/width:min\\(1715px,calc\\(100% - 112px\\)\\)!important/);
+ assert.match(forestHeroCss,/@media\\(min-width:1100px\\) and \\(max-width:1520px\\)/);
+ assert.match(forestHeroCss,/width:calc\\(100% - 64px\\)!important/);
   assert.match(forestHeroCss,/@media\\(min-width:1521px\\)/);
   assert.match(forestHeroCss,/width:min\\(1715px,calc\\(100% - 112px\\)\\)!important/);
   assert.match(forestHeroCss,/@media\\(min-width:1100px\\) and \\(max-width:1520px\\)/);
