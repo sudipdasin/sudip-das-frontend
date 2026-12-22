@@ -819,3 +819,54 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-leaf[data-leaf="
     max-width:none!important;
   }
 }
+
+
+/* Corrected forest-only cinematic atmosphere and non-looping firefly flight. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-cinematic-fog{
+ display:block!important;position:absolute!important;inset:-5% -10% -2%!important;z-index:2!important;
+ pointer-events:none!important;overflow:hidden!important;opacity:.9!important;mix-blend-mode:screen!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-cinematic-fog>span{
+ position:absolute;display:block;pointer-events:none;will-change:transform,opacity;filter:blur(28px);
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-fog-ground{
+ left:-15%;right:-15%;bottom:4%;height:48%;
+ background:radial-gradient(ellipse at 24% 55%,#d9f5c76b 0%,#c1e9b44a 28%,transparent 70%),
+ radial-gradient(ellipse at 76% 62%,#d9f5c75c 0%,transparent 66%);
+ animation:forest-fog-roll 23s ease-in-out infinite alternate;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-fog-mid{
+ left:-10%;right:-10%;top:35%;height:38%;
+ background:radial-gradient(ellipse at 48% 52%,#e2f4cf55 0%,#c2e7b333 36%,transparent 72%);
+ animation:forest-fog-drift 31s ease-in-out infinite alternate;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-fog-beam{
+ top:-12%;bottom:12%;left:36%;width:38%;
+ background:linear-gradient(112deg,transparent 4%,#f1f8d72e 38%,#e8f4d755 52%,transparent 82%);
+ filter:blur(17px)!important;transform:skewX(-14deg);
+ animation:forest-fog-beam 27s ease-in-out infinite alternate;
+}
+@keyframes forest-fog-roll{to{transform:translate3d(7%,-9%,0) scale(1.16);opacity:.95}}
+@keyframes forest-fog-drift{to{transform:translate3d(-8%,5%,0) scale(1.12);opacity:.9}}
+@keyframes forest-fog-beam{to{transform:translate3d(9%,-2%,0) skewX(-8deg);opacity:1}}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero[data-forest-motion="cinematic"] .forest-cinematic-fog{opacity:1!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero[data-forest-motion="cinematic"] .forest-fog-ground{filter:blur(20px)!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero[data-forest-motion="cinematic"] .forest-fog-mid{filter:blur(18px)!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly{
+ display:block!important;position:absolute!important;left:0;top:0;z-index:7!important;
+ width:4px;height:4px;border-radius:50%;background:#f5ffd0;
+ box-shadow:0 0 9px 3px #dfff9c,0 0 22px 8px #c6f18b99;
+ pointer-events:none!important;animation:none!important;will-change:transform,opacity;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero[data-forest-motion="cinematic"] .forest-firefly{
+ width:5px;height:5px;box-shadow:0 0 12px 4px #eaffb9,0 0 28px 10px #c6f18bcc;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-cinematic-fog~.core{z-index:4!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-cinematic-fog~.forest-leaf{z-index:6!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-cinematic-fog{isolation:isolate}
+body.ws-parity[data-theme="enchanted-forest"] .hd-edition-index{display:none!important;visibility:hidden!important}
+body.ws-parity[data-theme="enchanted-forest"] .hd-edition-detail{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="enchanted-forest"] .forest-cinematic-fog>span{animation:none!important}
+ body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly{animation:none!important}
+}
