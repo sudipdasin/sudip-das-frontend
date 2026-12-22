@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none" role="img" aria-label="A single ancient woodland tree with broad natural branches and an oval hollow">
+<defs>
+ <linearGradient id="bark" x1="180" y1="130" x2="920" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#9b7950"/><stop offset=".34" stop-color="#60472f"/><stop offset=".72" stop-color="#382d22"/><stop offset="1" stop-color="#201f18"/></linearGradient>
+ <linearGradient id="edge" x1="280" y1="260" x2="960" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#d4b27a"/><stop offset=".5" stop-color="#826443"/><stop offset="1" stop-color="#493a2a"/></linearGradient>
+ <linearGradient id="moss" x1="300" y1="180" x2="900" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#a4bd70"/><stop offset="1" stop-color="#466b42"/></linearGradient>
+ <filter id="shadow" x="0" y="0" width="1200" height="900" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<ellipse cx="604" cy="812" rx="390" ry="46" fill="#061710" opacity=".55" filter="url(#shadow)"/>
+<!-- One continuous, wide trunk and its natural branches. -->
+<path d="M474 900C448 808 437 735 448 652C414 623 357 590 292 562C222 532 156 518 68 540C149 478 232 458 315 483C371 499 414 529 456 558C436 488 407 416 356 346C309 281 248 242 177 216C277 220 356 262 413 327C453 372 482 429 507 490C509 402 498 319 465 245C441 191 405 142 352 91C446 126 510 198 543 286C564 344 571 402 570 468C619 393 675 329 745 284C807 244 875 222 955 229C866 253 807 296 755 352C704 408 664 474 635 544C704 496 781 466 859 463C943 459 1016 486 1093 536C1000 511 924 513 856 540C779 570 710 621 649 679C656 753 647 827 624 900Z" fill="url(#bark)" stroke="url(#edge)" stroke-width="15" stroke-linejoin="round"/>
+<!-- Broad branch ridges, restrained bark grain and moss. -->
+<g stroke="#c2a174" stroke-linecap="round" opacity=".48">
+ <path d="M475 605C383 545 283 506 173 505M468 540C430 426 380 332 300 267M566 536C618 425 702 339 814 292M641 604C747 526 851 494 969 508" stroke-width="8"/>
+ <path d="M494 745C477 671 478 610 499 552M594 746C606 676 598 614 573 554" stroke-width="6"/>
+ <path d="M426 480C386 418 348 371 302 337M690 450C740 385 791 345 848 316M365 560C291 538 231 535 167 547" stroke-width="4"/>
+</g>
+<g fill="url(#moss)" opacity=".88">
+ <path d="M143 500c27-42 72-49 103-23 24-39 76-35 93 7-24 37-73 52-110 35-31 22-64 17-86-19Z"/>
+ <path d="M296 286c12-47 55-65 89-40 30-34 79-17 87 25-33 30-74 36-108 18-26 23-52 22-68-3Z"/>
+ <path d="M741 326c22-43 66-50 94-20 31-26 75-8 78 33-38 24-78 21-106-4-29 16-53 12-66-9Z"/>
+ <path d="M905 493c27-35 71-37 96-6 37-18 73 8 67 48-42 16-80 3-101-25-32 9-53-1-62-17Z"/>
+</g>
+<!-- Hollow rim: intentionally leaves the center clear for the portrait. -->
+<path d="M410 551C413 475 476 426 551 430C631 434 686 493 681 567C677 638 624 690 548 691C468 691 407 631 410 551Z" fill="#1a2119" stroke="#a9875c" stroke-width="20"/>
+<path d="M432 554C435 493 483 454 548 457C612 459 660 503 658 565C656 625 610 665 550 665C485 665 430 615 432 554Z" stroke="#d1b27d" stroke-width="5" opacity=".72"/>
+<path d="M443 497C466 469 502 455 541 456" stroke="#e2c895" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+<!-- Roots fan outward without creating competing trunks. -->
+<g fill="none" stroke="url(#edge)" stroke-linecap="round">
+ <path d="M488 794C399 814 337 854 279 900M526 825C492 851 472 876 457 900M585 814C662 831 723 864 772 900M611 785C714 789 816 830 902 900" stroke-width="24"/>
+</g>
+</svg>
