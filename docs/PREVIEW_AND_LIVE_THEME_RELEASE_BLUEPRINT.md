@@ -132,3 +132,19 @@ The immutable WebStudio package release mechanism is distinct from ordinary pers
 ## 10. Documentation branch deployment status
 
 The blueprint PR's branch is not a deployed preview. Cloudflare metadata showed the docs-branch deployment event skipped because preview deployments are disabled. The active preview remains tied to the staging branch commit above. The documentation update changes no live or preview application files; its branch deployment state must not be represented as a successful browser preview.
+
+
+## 11. Pinned production source observations for Forest — 2026-12-24
+
+Cloudflare metadata identifies the production Pages deployment as commit `70055e58b47f445ee310fd6df202717e0b07744b`. Its public `index.html` blob is `fe4b2a3d5dd0de284b94edf413457045548b449d`.
+
+In that exact source snapshot:
+- The body starts with `ws-parity`, `data-theme="neon-studio"` and `data-approved-theme="neon-studio"`.
+- The theme selector contains the Forest option; the inline allowlist also contains the stable ID `enchanted-forest`.
+- The live approval script runs before the native-world registry. It is guarded by the exact live hostname, non-preview mode and Neon Studio approved base. When no release attributes are already present, it adds the Forest approval/release/world/effect/shader/motion data attributes and injects first-party live effects assets.
+- The native registry consumes those release attributes, validates the existing seven-theme selector options and required page IDs, then publishes `window.WebStudioNativeWorlds`.
+- The hero display engine constructs its profile table once from the registry and later listens for selector/body-theme changes. The engine is ordered after the registry in the inspected HTML.
+- The personal Forest effects and Forest hero renderers require the selected body theme and visible selector value to both equal `enchanted-forest`. The effects layer additionally requires the production approval attributes.
+- The bridge synchronizes its host from the native selector/body state and listens to selector and custom theme events.
+
+This is a pinned source chain, not a successful runtime test. The matching incident record contains the exact guards, sequence and the difference from an earlier HTML snapshot. No root cause is confirmed. A browser acceptance record must capture every stage before a Forest change is promoted.
