@@ -17,7 +17,7 @@ test('Living Woodland is an optional theme and Neon Studio remains the untouched
   assert.match(html,/const setTheme=\(theme\)=>\{const value=\[[^\]]*'living-woodland'/);
   assert.match(html,/living-woodland-theme-v1\.css\?v=1\.0\.0/);
   assert.match(html,/living-woodland-theme-v2\.css\?v=2\.1\.0/);
-  assert.match(html,/living-woodland-theme-v3\.css\?v=3\.2\.0/);
+  assert.match(html,/living-woodland-theme-v3\.css\?v=3\.3\.0/);
   assert.match(html,/living-woodland-theme-v1\.js\?v=1\.0\.0/);
   assert.match(html,/living-woodland-theme-v2\.js\?v=2\.1\.0/);
 });
@@ -60,4 +60,13 @@ test('SVG scene, leaf navigation, section markers and interaction hooks are them
   assert.ok(css3.includes('.living-section-art'));
   assert.ok(css3.includes('.lw-art-root'));
   assert.ok(js2.includes('prefers-reduced-motion: reduce'));
+});
+
+test('v3.3 fixes navigation control layout, mobile menu flow and connected project trail',()=>{
+  assert.ok(css3.includes('.nav-actions{display:flex'));
+  assert.ok(css3.includes('.navlinks.open~.nav-actions'));
+  assert.ok(css3.includes('.project-grid:before'));
+  assert.ok(css3.includes('.project:nth-child(even)'));
+  assert.ok(css3.includes('@media(max-width:600px)'));
+  assert.ok(css3.includes('.hero{min-height:540px'));
 });
