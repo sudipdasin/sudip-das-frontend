@@ -433,3 +433,37 @@ body.ws-parity[data-theme="enchanted-forest"] .hd-edition-detail{
  body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog>span{animation:none!important}
  body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog{opacity:.58}
 }
+
+
+/* Enchanted Forest — unify remaining utility panels and secondary controls by color only. */
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-connect-card,.pv-connect-compact,.pv-connect-suite,
+ .ws29-engine-rack,.project-discovery,.human-ci-panel #human-ci-content,
+ .project-explorer-panel,.project-explorer-card,.signature-panel,
+ .ws-utility,.pv-theme-card
+){
+ background:linear-gradient(145deg,#174936,#0b281f)!important;
+ color:#f3f5df!important;border-color:#bdff8566!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-connect-card,.pv-connect-compact,.pv-connect-suite,
+ .ws29-engine-action,.ws29-audit-button,.ws29-audit-export,
+ .pv-theme-close,.pv-theme-restore,.project-discovery button,
+ .human-ci-panel #human-ci-content button,
+ .project-explorer-panel button,.project-explorer-card button,
+ .signature-panel button,.ws-utility button,
+ main .button:not(.primary),main button
+){
+ background:#174936!important;color:#f3f5df!important;border-color:#bdff8566!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-connect-card a,.pv-connect-compact a,.pv-connect-suite a,
+ .ws29-engine-action:hover,.ws29-audit-button:hover,.ws29-audit-export:hover,
+ .pv-theme-close:hover,.pv-theme-restore:hover,.project-discovery button:hover,
+ .human-ci-panel #human-ci-content button:hover,
+ .project-explorer-panel button:hover,.project-explorer-card button:hover,
+ .signature-panel button:hover,.ws-utility button:hover,
+ main .button:not(.primary):hover,main button:hover
+){
+ background:#bdff85!important;color:#071c18!important;border-color:#bdff85!important;
+}
