@@ -94,3 +94,21 @@ body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-fo
 body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] :is(h3,h4,.gh-repo-top strong){
  font-family:Georgia,"Times New Roman",serif!important;
 }
+
+
+/* Enchanted Forest portal popup: deep moss and leaf-lit green, not walnut. */
+body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"]{
+ --gh-bg:#0b281f;--gh-surface:#133e32;--gh-ink:#f3f5df;
+ --gh-muted:#c3d9c9;--gh-edge:#bdff8577;--gh-accent:#bdff85;
+ --gh-focus:#d9ffad;--gh-gloss:#bdff8524;
+ background:linear-gradient(145deg,#174936,#0b281f)!important;
+ color:#f3f5df!important;border-color:#bdff8577!important;
+}
+body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] .gh-repo-link,
+body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] .gh-refresh{
+ background:#0b281f!important;color:#f3f5df!important;border-color:#bdff8555!important;
+}
+body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] .gh-repo-link:hover,
+body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] .gh-refresh:hover{
+ background:#20583e!important;color:#f7f8e9!important;border-color:#bdff85!important;
+}
