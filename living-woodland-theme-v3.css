@@ -164,3 +164,65 @@ body[data-theme="living-woodland"] .contact-card{position:relative;z-index:1}
  body[data-theme="living-woodland"] #contact .living-section-art{right:-25%;bottom:0}
 }
 @media(prefers-reduced-motion:reduce){body[data-theme="living-woodland"] .living-section-art{filter:none}}
+
+/* v3.3 — structural release: uncluttered controls, connected trail layout and tighter rhythm. */
+body[data-theme="living-woodland"] .nav{gap:clamp(12px,1.5vw,22px)}
+body[data-theme="living-woodland"] .navlinks{gap:clamp(11px,1.35vw,20px);font-size:.82rem;white-space:nowrap}
+body[data-theme="living-woodland"] .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
+body[data-theme="living-woodland"] .nav-actions .language-control,
+body[data-theme="living-woodland"] .nav-actions .theme-control{gap:6px;font-size:.58rem;letter-spacing:.06em}
+body[data-theme="living-woodland"] .nav-actions select{max-width:132px;padding:9px 24px 9px 9px;font-size:.72rem}
+body[data-theme="living-woodland"] .hero{min-height:540px;padding-top:30px;padding-bottom:38px;gap:clamp(24px,4vw,54px)}
+body[data-theme="living-woodland"] section{padding:66px 0}
+body[data-theme="living-woodland"] .section-head{margin-bottom:25px}
+body[data-theme="living-woodland"] .project-grid{position:relative;gap:22px 28px}
+body[data-theme="living-woodland"] .project-grid:before{content:"";position:absolute;z-index:0;left:50%;top:4%;bottom:4%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,#b8d58a55 12%,#b8d58a33 88%,transparent);pointer-events:none}
+body[data-theme="living-woodland"] .project{z-index:1;min-height:242px;border-radius:28px 6px 28px 6px;background:linear-gradient(145deg,#193a27eF,#0e2418ee);border-color:#b7d58c44;padding:25px 27px}
+body[data-theme="living-woodland"] .project:nth-child(even){transform:translateY(18px)}
+body[data-theme="living-woodland"] .project:nth-child(even):hover{transform:translateY(12px) rotate(-.15deg)}
+body[data-theme="living-woodland"] .project:before{content:"";position:absolute;left:-7px;top:34px;width:12px;height:12px;border:2px solid #d4e9a7;border-radius:50%;background:#193a27;box-shadow:0 0 0 5px #193a2777,0 0 16px #d4e9a755}
+body[data-theme="living-woodland"] .project:after{right:10px;bottom:-32px;font-size:8rem;color:#d4e9a009}
+body[data-theme="living-woodland"] .foundation-pillar-list li{padding:14px 0}
+body[data-theme="living-woodland"] .cap{min-height:154px}
+@media(max-width:1100px){
+ body[data-theme="living-woodland"] .navlinks{gap:10px;font-size:.74rem}
+ body[data-theme="living-woodland"] .nav-actions .language-control>span,
+ body[data-theme="living-woodland"] .nav-actions .theme-control>span{display:none}
+ body[data-theme="living-woodland"] .nav-actions select{max-width:112px}
+}
+@media(max-width:860px){
+ body[data-theme="living-woodland"] .nav{position:relative;gap:12px}
+ body[data-theme="living-woodland"] .menu{display:block;border-radius:999px;border-color:#a9c78377;color:#eaf2d8}
+ body[data-theme="living-woodland"] .navlinks{display:none;position:absolute;top:100%;left:0;right:0;z-index:20;padding:18px 20px 22px;background:linear-gradient(145deg,#173522f5,#0c1f14f7);border:1px solid #a9c78355;border-radius:0 0 16px 16px;box-shadow:0 18px 35px #020b0877;align-items:stretch;gap:13px;white-space:normal;font-size:.9rem}
+ body[data-theme="living-woodland"] .navlinks.open{display:flex}
+ body[data-theme="living-woodland"] .navlinks.open~.nav-actions{display:none}
+ body[data-theme="living-woodland"] .navlinks a{padding:5px 0}
+ body[data-theme="living-woodland"] .navlinks .nav-cta{align-self:flex-start;padding:9px 14px}
+ body[data-theme="living-woodland"] .nav-actions{margin-left:auto}
+ body[data-theme="living-woodland"] .hero{min-height:0;padding-top:24px;padding-bottom:32px}
+ body[data-theme="living-woodland"] .project:nth-child(even){transform:none}
+ body[data-theme="living-woodland"] .project:nth-child(even):hover{transform:translateY(-4px)}
+}
+@media(max-width:600px){
+ body[data-theme="living-woodland"] .topbar{height:auto;min-height:66px}
+ body[data-theme="living-woodland"] .nav{height:auto;min-height:66px;flex-wrap:wrap;padding:8px 0 10px;row-gap:7px}
+ body[data-theme="living-woodland"] .nav-actions{order:3;width:100%;justify-content:flex-end;gap:8px;padding:0 1px 2px}
+ body[data-theme="living-woodland"] .nav-actions .language-control>span,
+ body[data-theme="living-woodland"] .nav-actions .theme-control>span{display:inline;font-size:.53rem}
+ body[data-theme="living-woodland"] .nav-actions select{max-width:124px;padding:8px 20px 8px 8px;font-size:.68rem}
+ body[data-theme="living-woodland"] .navlinks{top:100%}
+ body[data-theme="living-woodland"] .navlinks.open~.nav-actions{display:none}
+ body[data-theme="living-woodland"] .hero{padding:16px 0 28px;gap:0}
+ body[data-theme="living-woodland"] .hero-art{min-height:350px}
+ body[data-theme="living-woodland"] section{padding:46px 0}
+ body[data-theme="living-woodland"] .project-grid{grid-template-columns:1fr;gap:14px}
+ body[data-theme="living-woodland"] .project-grid:before{left:7px;top:10px;bottom:10px}
+ body[data-theme="living-woodland"] .project{min-height:0;padding:22px 20px 22px 27px;margin-left:9px}
+ body[data-theme="living-woodland"] .project:before{left:-7px;top:28px;width:10px;height:10px}
+ body[data-theme="living-woodland"] .project h3{margin-top:17px}
+ body[data-theme="living-woodland"] .foundation-pillar-list{margin:18px 0}
+ body[data-theme="living-woodland"] .cap{min-height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-theme="living-woodland"] .project:nth-child(even){transform:none}
+}
