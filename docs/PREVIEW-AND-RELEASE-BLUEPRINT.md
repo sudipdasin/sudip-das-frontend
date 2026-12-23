@@ -49,3 +49,15 @@ This conflicts with the owner's description of the root Pages URL as the sole pr
 ## Change-control note
 
 Any change to the canonical review URL, Pages project, production branch, custom domain, Access policy, or promotion process must be reflected here and in the PR description in the same change. The canonical URL must be tested before sharing it.
+
+
+## Enchanted Forest live-port preparation — 24 December 2026
+
+- Canonical source preview: `https://sudip-das-preview.pages.dev/`, Pages project `sudip-das-preview`, branch `staging/personal-preview`, source commit `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`.
+- Restored live baseline: `https://sudipdas.is-a.dev/`, deployment `9fc7cddb-d304-423c-ad95-3a7c2b2fda98`, source commit `35e649671d453dfdb212699f9f923a1bfca37a84`.
+- Release branch: `port/enchanted-forest-preview-to-live-20261224`, based on current `main` (`70055e58b47f445ee310fd6df202717e0b07744b`). The staging branch is divergent from current main; no staging-history merge was made. The release branch contains a selective nine-file diff only.
+- Ported the current preview Forest scene CSS/JS, Forest palette, GitHub popup portal skin/viewport anchoring, and opt-in cricket ambience. Kept the original GitHub trigger stylesheet unchanged; preserved Neon Studio as the default theme and made no D1, Functions, project-binding, domain, DNS, or Cloudflare project-configuration changes.
+- Applied explicit prior acceptance constraints: hide the entire top-left edition marker and the Creative Direction dossier in Forest; place the CRM & SQL hanging leaf directly below Linux; leave the preview's owl/scene code and CSS unchanged.
+- Source checks: changed JavaScript parses; changed CSS brace checks balance; the release regression test was updated to assert the above constraints. No GitHub Actions or CircleCI jobs were run.
+- Browser/visual QA: **BLOCKED / NOT VERIFIED**. Cloudflare Browser Rendering returned HTTP 429 rate limiting. No desktop/mobile screenshots or rendered-layout checks are claimed.
+- Production: unchanged. This branch is prepared for review; do not merge or deploy until browser QA is completed and the release is explicitly approved.
