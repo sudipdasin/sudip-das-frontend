@@ -1,3 +1,15 @@
+# OWNER OVERRIDE — canonical personal-site preview (2026-12-24)
+
+**Only authorised preview URL:** https://sudip-das-preview.pages.dev/
+
+**Explicitly prohibited as a preview:** https://sudip-das-frontend.pages.dev/. Do not inspect, test, share, link, deploy to, or recommend this URL as the personal-site preview. It must not be used as a substitute even if it is a Pages hostname or appears in older deployment metadata.
+
+The designated Cloudflare Pages preview project is sudip-das-preview, sourced from sudipdasin/sudip-das-frontend branch staging/personal-preview. Verify its current deployment commit and status from Cloudflare before each preview QA session. The production project/custom domain is separate and protected. No production change without explicit owner approval.
+
+This owner directive supersedes every conflicting preview URL, root Pages URL, branch alias, or review-link rule in the historical content below. Preserve older records for audit history but treat them as historical only.
+
+---
+
 # Preview and Release Blueprint — Sudip Das Personal Website
 
 **Status:** Owner-review workflow; preview only until explicit approval.
@@ -49,3 +61,12 @@ This conflicts with the owner's description of the root Pages URL as the sole pr
 ## Change-control note
 
 Any change to the canonical review URL, Pages project, production branch, custom domain, Access policy, or promotion process must be reflected here and in the PR description in the same change. The canonical URL must be tested before sharing it.
+
+
+## Cross-chat persistent agent memory
+
+Follow the central [Agent Operating Memory System](https://github.com/sudipdasin/sudip-das-profile/blob/main/docs/AGENT_OPERATING_MEMORY_SYSTEM.md). Start with [AGENTS.md](../AGENTS.md), then read this blueprint, latest session record, and relevant incident records. Repository/provider evidence outranks stale notes; latest explicit owner instructions outrank historical preview instructions.
+
+Every meaningful session must append a dated record under docs/agent-memory/sessions/, update this blueprint's current state and next action, update docs/agent-memory/README.md, and verify the resulting commit. Separate OBSERVED, TESTED, BROWSER-VERIFIED, INFERRED, PLANNED, BLOCKED, UNVERIFIED, and STALE. Never claim browser verification from source inspection or a build result.
+
+Latest adoption record: [2026-12-24 agent memory and preview authority](agent-memory/sessions/2026-12-24-01-agent-memory-adoption.md).
