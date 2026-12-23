@@ -281,3 +281,34 @@ body.ws-parity > .pv-hub-v2 .pv-hub-mini-previews{margin-top:8px!important;}
 @media (prefers-reduced-motion:reduce){
  body.ws-parity > .pv-hub-v2 .pv-hub-tabs{scroll-behavior:auto!important;}
 }
+
+
+/* Enchanted Forest — recolor Quick Hub surfaces and controls only. */
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2{
+ --pv-hub-accent:#bdff85!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-panel-v2{
+ background:linear-gradient(145deg,#174936,#0b281f)!important;
+ color:#f3f5df!important;border-color:#bdff8577!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tabs{
+ background:#071c18!important;border-color:#bdff8544!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tab,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tool,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-links a,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-themes button,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-connect-link,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-chapter,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-cta{
+ background:#123b2b!important;color:#f3f5df!important;border-color:#bdff8555!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tab[aria-selected="true"],
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tool:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-links a:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-themes button:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-connect-link:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-chapter[aria-pressed="true"],
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-cta:hover{
+ background:#bdff85!important;color:#071c18!important;border-color:#bdff85!important;
+}
