@@ -173,3 +173,27 @@ This is a pinned source chain, not a successful runtime test. The matching incid
 - Capture `window.PORTFOLIO_PREVIEW_MODE`, `body.dataset.wsPreviewAvailableTheme`, `body.dataset.wsLiveNativeApproved`, `body.dataset.wsCatalogRelease`, `window.WebStudioNativeWorlds`, hero engine profile membership and rendered Forest DOM in a real browser.
 - Verify live separately: live hostname, default Neon Studio, live approval attributes, one eligible registry theme, then visible Forest selection.
 - Keep status **runtime not verified** until browser evidence exists. This source-level mismatch should not be used to claim that production Forest is broken or repaired.
+
+
+## 2026-12-24 follow-up — preview entrypoint/test integration gap
+
+A further source comparison confirms that the preview registry implementation exists, but the designated preview page does not load it.
+
+- The preview branch's actual `index.html` script list loads `personal-native-worlds-v1.js?v=1.1.0` (the live/production registry) and does not load `personal-native-preview-registry-v1.js`.
+- The live registry is gated by `wsLiveNativeApproved/wsCatalogRelease` when `PORTFOLIO_PREVIEW_MODE` is false. The preview approval script exits on the preview hostname. This repeats the deterministic no-candidate path described above.
+- The repository does contain `personal-native-preview-registry-v1.js`, whose preview path expects `wsPreviewOnly=true`, `PORTFOLIO_PREVIEW_MODE=true`, and the preview available-theme attributes. The intended preview-only registry is therefore implemented as a file but is not wired into the actual preview page entrypoint in the pinned source.
+- `scripts/verify-webstudio-live-release.test.mjs` unit-tests the preview registry directly (including ten-theme and one-candidate behavior) and separately checks live registry behavior. Those tests do not establish that the actual preview `index.html` loads the preview registry or that its global preview flags/attributes are wired before execution. The same test file exists on the pinned staging branch.
+- The current HTML's test assertions include the live registry script reference; the unit test for the preview registry is not an end-to-end page-entrypoint assertion.
+
+**Finding classification:** Confirmed source-level preview wiring gap: the preview page loads the live registry instead of the existing preview registry, and its preview-mode flag is false. The standalone unit tests can pass while the real preview page fails to publish the native preview registry. This explains why source/unit test success alone is insufficient. It remains unverified whether this is the sole cause of every visible Forest activation symptom; browser runtime evidence is still required.
+
+### Required narrow correction proposal (not implemented)
+
+1. On the preview branch only, wire the preview page to the preview registry and define its explicit preview-only candidate/allowlist state before that registry executes.
+2. Set preview mode true only for the designated preview host/build, never by changing production HTML or shared code paths indiscriminately.
+3. Keep the live registry and live approval guard unchanged for production.
+4. Add a page-entrypoint integration test that parses the actual preview HTML and asserts: preview mode true; preview-only registry loaded before the hero profile consumer; exactly the intended candidate/allowlist present; live approval script cannot authorize preview; no production D1 pointer or live approval attributes are written.
+5. Add a separate production entrypoint assertion that the production HTML loads the live registry, retains Neon Studio as the default, and exposes only the approved single native theme.
+6. Test actual preview browser selection, switch-away/back, reload, clean session and renderer status before considering the correction accepted.
+
+Do not apply this correction in the documentation PR. It requires a separate small implementation PR and preview verification.
