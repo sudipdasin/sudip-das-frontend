@@ -82,3 +82,12 @@ body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="terminal"]
     background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;
   }
 }
+
+/* Enchanted Forest GitHub disclosure: native woodland palette. The trigger
+   retains the original live button styles; only the portalled panel is themed. */
+body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] {
+  --gh-bg:#123b2b;--gh-surface:#0b281f;--gh-ink:#f3f5df;
+  --gh-muted:#d2dfc4;--gh-edge:#bdff8580;--gh-accent:#bdff85;
+  --gh-focus:#e5ffb8;--gh-radius:18px;--gh-inner-radius:10px;
+  --gh-gloss:#bdff8540;
+}
