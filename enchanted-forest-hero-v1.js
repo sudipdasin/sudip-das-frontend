@@ -384,21 +384,15 @@
   }
  }
 
-  // Forest identity copy belongs to the separate signature dossier, not the top-left edition marker.
-  const updateForestIdentity=()=>{
-   const dossier=hero.querySelector('.ws-signature-dossier');
-   if(!dossier)return;
-   const walker=document.createTreeWalker(dossier,NodeFilter.SHOW_TEXT);
-   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-   nodes.forEach(node=>{
-    const value=node.nodeValue||'';
-    if(/creative direction/i.test(value))node.nodeValue=value.replace(/creative direction\s*[·|—-]?\s*neon studio/i,'WOODLAND CREATIVE · ENCHANTED FOREST');
-    else if(/digital atelier/i.test(value))node.nodeValue=value.replace(/digital atelier/i,'Moonlit woodland · cinematic nature · v3.76.2');
-    else if(/neon studio/i.test(value))node.nodeValue=value.replace(/neon studio/i,'Enchanted Forest');
-   });
+  // The Forest theme intentionally has no signature/edition identity panel.
+  // Remove the complete panel rather than renaming its label or metadata.
+  const removeForestIdentity=()=>{
+   hero.querySelector('.ws-signature-dossier')?.remove();
   };
-  updateForestIdentity();
-  const identityObserver=new MutationObserver(()=>{if(body.dataset.theme==='enchanted-forest')updateForestIdentity()});
-  identityObserver.observe(hero,{subtree:true,childList:true,characterData:true});
+  removeForestIdentity();
+  const identityObserver=new MutationObserver(()=>{
+   if(body.dataset.theme==='enchanted-forest')removeForestIdentity();
+  });
+  identityObserver.observe(hero,{subtree:true,childList:true});
  picker.addEventListener('change',sync);window.addEventListener('ws-atmosphere-change',event=>requestAnimationFrame(()=>sync(event)));new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-theme','data-atmosphere-mode','data-atmosphere-tier']});sync();window.addEventListener('pageshow',sync);
 })();
