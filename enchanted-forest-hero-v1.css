@@ -1139,3 +1139,10 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-copy strong
   grid-template-columns:1fr!important;gap:12px!important;
  }
 }
+
+/* Remove the entire top-left edition marker in Enchanted Forest. Hiding only
+   its text nodes left the positioned marker container visible. */
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hd-edition{
+ display:none!important;
+ visibility:hidden!important;
+}
