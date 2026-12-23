@@ -312,3 +312,25 @@ body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-chapter[
 body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-cta:hover{
  background:#bdff85!important;color:#071c18!important;border-color:#bdff85!important;
 }
+
+
+/* Forest correction: normalize every selected-state convention used by Quick Hub. */
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 :is(
+ .pv-hub-tab[aria-selected="true"],
+ .pv-hub-tab[aria-pressed="true"],
+ .pv-hub-tab[aria-current="page"],
+ .pv-hub-tab.active,.pv-hub-tab.is-active,
+ .pv-hub-tab[data-active="true"]
+){
+ background:#bdff85!important;
+ background-image:none!important;
+ color:#071c18!important;
+ border-color:#bdff85!important;
+ box-shadow:0 0 0 1px #bdff8540,inset 0 1px #ffffff55!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 :is(
+ .pv-hub-tab,.pv-hub-tool,.pv-hub-connect-link,.pv-hub-mini-chapter,
+ .pv-hub-mini-cta,.ws-visitor-quick-links a,.ws-visitor-quick-themes button
+):focus-visible{
+ outline:2px solid #bdff85!important;outline-offset:2px;
+}
