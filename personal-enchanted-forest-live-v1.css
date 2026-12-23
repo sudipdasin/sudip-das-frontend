@@ -99,7 +99,7 @@ body.ws-parity[data-theme="enchanted-forest"] .ticker{
 }
 body.ws-parity[data-theme="enchanted-forest"] .ticker span{color:#c3d9c9}
 body.ws-parity[data-theme="enchanted-forest"] .ticker b{color:#bdff85}
-body.ws-parity[data-theme="enchanted-forest"] section{padding-block:clamp(76px,8vw,112px)}
+body.ws-parity[data-theme="enchanted-forest"] main section{padding-block:clamp(76px,8vw,112px)}
 body.ws-parity[data-theme="enchanted-forest"] .intro-stamp{
  border-color:#bdff85;color:#bdff85;
 }
@@ -385,3 +385,116 @@ body.ws-parity[data-theme="enchanted-forest"] :is(
  .pv-theme-card,.ws29-engine-action,.project-discovery,
  .human-ci-panel #human-ci-content,.pv-hub-panel-v2
 ) :is(h1,h2,h3,h4,strong){font-family:Georgia,"Times New Roman",serif!important}
+
+
+/* Forest-only volumetric atmosphere: layered, depth-separated fog remains behind
+   the portrait, hanging leaves and controls. The live controller mounts it only
+   while Enchanted Forest is selected and shared Atmosphere permits motion. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.ws-enchanted-fog{
+ position:absolute!important;inset:-7% -8% -4%!important;z-index:2!important;
+ display:block!important;overflow:hidden!important;pointer-events:none!important;
+ isolation:isolate;opacity:.9;mix-blend-mode:screen;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 82%,transparent 100%);
+ mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 82%,transparent 100%);
+}
+body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog>span{
+ position:absolute;display:block;inset:auto;pointer-events:none;
+ filter:blur(22px);will-change:transform,opacity;
+}
+body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog-low{
+ left:-22%;right:-18%;bottom:5%;height:42%;
+ background:radial-gradient(ellipse at 28% 55%,#d8f5bd38 0%,#a8d99b20 34%,transparent 72%),
+            radial-gradient(ellipse at 74% 48%,#c4e8b52b 0%,transparent 67%);
+ animation:ef-fog-low 68s ease-in-out infinite alternate;
+}
+body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog-mid{
+ left:-15%;right:-20%;top:32%;height:35%;
+ background:radial-gradient(ellipse at 52% 48%,#ccebb52b 0%,#a7d9a51a 38%,transparent 72%),
+            radial-gradient(ellipse at 16% 62%,#d7efbd18 0%,transparent 62%);
+ animation:ef-fog-mid 83s ease-in-out infinite alternate;
+}
+body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog-beam{
+ top:-10%;bottom:16%;left:38%;width:34%;
+ background:linear-gradient(112deg,transparent 0%,#e5f5c70a 25%,#e5f5c71b 48%,#d7efbd08 70%,transparent 100%);
+ filter:blur(18px);opacity:.72;transform:skewX(-13deg);
+ animation:ef-fog-beam 74s ease-in-out infinite alternate;
+}
+@keyframes ef-fog-low{0%{transform:translate3d(-3%,2%,0) scale(1);opacity:.56}100%{transform:translate3d(5%,-4%,0) scale(1.12);opacity:.9}}
+@keyframes ef-fog-mid{0%{transform:translate3d(4%,0,0) scale(.96);opacity:.42}100%{transform:translate3d(-5%,3%,0) scale(1.08);opacity:.78}}
+@keyframes ef-fog-beam{0%{transform:translate3d(-5%,1%,0) skewX(-13deg);opacity:.32}100%{transform:translate3d(7%,-2%,0) skewX(-8deg);opacity:.68}}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.ws-enchanted-fog~#ws-enchanted-fireflies{z-index:2!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.ws-enchanted-fog{order:0}
+body.ws-parity[data-theme="enchanted-forest"] .hd-edition-index{display:none!important}
+body.ws-parity[data-theme="enchanted-forest"] .hd-edition-detail{
+ color:#d7e9c7!important;letter-spacing:.13em!important;
+ text-shadow:0 1px 8px #071c18!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog>span{animation:none!important}
+ body.ws-parity[data-theme="enchanted-forest"] .ws-enchanted-fog{opacity:.58}
+}
+
+
+/* Enchanted Forest — unify remaining utility panels and secondary controls by color only. */
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-connect-card,.pv-connect-compact,.pv-connect-suite,
+ .ws29-engine-rack,.project-discovery,.human-ci-panel #human-ci-content,
+ .project-explorer-panel,.project-explorer-card,.signature-panel,
+ .ws-utility,.pv-theme-card
+){
+ background:linear-gradient(145deg,#174936,#0b281f)!important;
+ color:#f3f5df!important;border-color:#bdff8566!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-connect-card,.pv-connect-compact,.pv-connect-suite,
+ .ws29-engine-action,.ws29-audit-button,.ws29-audit-export,
+ .pv-theme-close,.pv-theme-restore,.project-discovery button,
+ .human-ci-panel #human-ci-content button,
+ .project-explorer-panel button,.project-explorer-card button,
+ .signature-panel button,.ws-utility button,
+ main .button:not(.primary),main button
+){
+ background:#174936!important;color:#f3f5df!important;border-color:#bdff8566!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pv-connect-card a,.pv-connect-compact a,.pv-connect-suite a,
+ .ws29-engine-action:hover,.ws29-audit-button:hover,.ws29-audit-export:hover,
+ .pv-theme-close:hover,.pv-theme-restore:hover,.project-discovery button:hover,
+ .human-ci-panel #human-ci-content button:hover,
+ .project-explorer-panel button:hover,.project-explorer-card button:hover,
+ .signature-panel button:hover,.ws-utility button:hover,
+ main .button:not(.primary):hover,main button:hover
+){
+ background:#bdff85!important;color:#071c18!important;border-color:#bdff85!important;
+}
+
+
+/* Enchanted Forest — Professional Introduction panel surfaces.
+   Apply to the existing native introduction components, not page-wide cards. */
+body.ws-parity[data-theme="enchanted-forest"] .intro-grid{
+  color:#f3f5df!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .intro-grid > :is(
+  .intro-stamp,.intro-copy
+){
+  box-sizing:border-box;
+  background:linear-gradient(145deg,#174936,#0b281f)!important;
+  background-image:linear-gradient(145deg,#174936,#0b281f)!important;
+  color:#f3f5df!important;
+  border:1px solid #bdff8566!important;
+  border-radius:20px!important;
+  box-shadow:0 18px 42px #0004,inset 0 1px #ffffff12!important;
+  padding:clamp(20px,3vw,32px)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .intro-grid .intro-stamp{
+  color:#bdff85!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .intro-grid .intro-copy{
+  color:#f3f5df!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .intro-grid .intro-copy :is(
+  p,li,small
+){color:#c3d9c9!important;}
+body.ws-parity[data-theme="enchanted-forest"] .intro-grid .intro-copy strong{
+  color:#bdff85!important;
+}
