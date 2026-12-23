@@ -16,6 +16,7 @@ import './verify-preview-opportunity-brief.test.mjs';
 import './verify-preview-source-cases.test.mjs';
 import './verify-personal-design-parity.test.mjs';
 import './verify-preview-live-effects-parity.test.mjs';
+import './verify-living-woodland-theme.test.mjs';
 import './verify-obsidian-canvas2d-fallback.test.mjs';
 import assert from 'node:assert/strict';
 import {createHash,webcrypto} from 'node:crypto';
