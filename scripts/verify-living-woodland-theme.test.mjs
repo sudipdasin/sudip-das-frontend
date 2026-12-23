@@ -19,7 +19,7 @@ test('Living Woodland is an optional theme and Neon Studio remains the untouched
   assert.match(html,/living-woodland-theme-v2\.css\?v=2\.1\.0/);
   assert.match(html,/living-woodland-theme-v3\.css\?v=3\.2\.0/);
   assert.match(html,/living-woodland-theme-v1\.js\?v=1\.0\.0/);
-  assert.match(html,/living-woodland-theme-v2\.js\?v=2\.0\.0/);
+  assert.match(html,/living-woodland-theme-v2\.js\?v=2\.1\.0/);
 });
 
 test('all Living Woodland styles are isolated to the selected theme and support reduced motion',()=>{
