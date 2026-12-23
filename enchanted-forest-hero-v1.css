@@ -1006,3 +1006,50 @@ body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-scene-v4 .fores
 @media(prefers-reduced-motion:reduce){
  body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly-field .forest-firefly{filter:none!important}
 }
+
+
+/* FINAL hero firefly correction: emerald particle cores, not ivory centres.
+   Scoped to the actual hero field so lower-page atmosphere remains unchanged. */
+body[data-theme="enchanted-forest"] main>.hero .forest-firefly-field{
+  z-index:8!important;
+  isolation:isolate!important;
+  mix-blend-mode:screen!important;
+  pointer-events:none!important;
+}
+body[data-theme="enchanted-forest"] main>.hero .forest-firefly-field .forest-firefly{
+  width:5px!important;height:5px!important;
+  background:radial-gradient(circle at 42% 38%,
+    #54ff91 0%,#31f47b 24%,#18d66c 48%,#0ca653 73%,#08713f 100%)!important;
+  border:1px solid #67ff9b!important;
+  box-shadow:
+    0 0 3px 2px #46ff8b,
+    0 0 10px 5px #20ed76,
+    0 0 22px 10px #12c968e8,
+    0 0 42px 18px #08a957a8!important;
+  filter:drop-shadow(0 0 4px #28f27b)
+         drop-shadow(0 0 12px #0ed36b)
+         drop-shadow(0 0 24px #079c55)!important;
+}
+body[data-theme="enchanted-forest"] main>.hero[data-forest-motion="cinematic"] .forest-firefly-field .forest-firefly{
+  width:6px!important;height:6px!important;
+  background:radial-gradient(circle at 42% 38%,
+    #5dff98 0%,#36f47f 22%,#17d96b 49%,#0ba451 76%,#075e39 100%)!important;
+  box-shadow:
+    0 0 4px 2px #50ff91,
+    0 0 13px 6px #23ef78,
+    0 0 29px 13px #12cf6be8,
+    0 0 52px 22px #079b55b0!important;
+}
+body[data-theme="enchanted-forest"] main>.hero .forest-scene-v4 .forest-star{
+  fill:#75f59b!important;opacity:.78!important;
+  filter:drop-shadow(0 0 3px #42ed83) drop-shadow(0 0 9px #13b95f)!important;
+}
+body[data-theme="enchanted-forest"] main>.hero .forest-scene-v4 .forest-pollen{
+  fill:#8aff9c!important;opacity:.88!important;
+  filter:drop-shadow(0 0 4px #42f28a) drop-shadow(0 0 12px #13c66a)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-theme="enchanted-forest"] main>.hero .forest-firefly-field .forest-firefly{
+    filter:none!important;
+  }
+}
