@@ -129,3 +129,38 @@ body[data-theme="living-woodland"] .living-forest-firefly{mix-blend-mode:screen}
 /* v3.1 source-aligned finish: the live experience and contact markup use foundation/pv-connect components. */
 @media(max-width:920px){body[data-theme="living-woodland"] .foundation-summary{padding:22px}}
 @media(max-width:600px){body[data-theme="living-woodland"] .foundation-summary{padding:20px 16px}body[data-theme="living-woodland"] .foundation-summary:before{left:10px}body[data-theme="living-woodland"] .foundation-pillar-list{padding-left:8px}body[data-theme="living-woodland"] .foundation-location{margin-left:8px;padding:13px}}
+
+/* v3.2 — original vector ecology inside each section, all decorative and pointer-safe. */
+body[data-theme="living-woodland"] .living-section-mark{opacity:1}
+body[data-theme="living-woodland"] .living-section-art{position:absolute;z-index:0;width:min(54vw,620px);height:auto;max-height:72%;overflow:visible;pointer-events:none;opacity:.24;filter:drop-shadow(0 8px 22px #020b0855)}
+body[data-theme="living-woodland"] .living-section-art .lw-art-root,
+body[data-theme="living-woodland"] .living-section-art .lw-art-branch,
+body[data-theme="living-woodland"] .living-section-art .lw-art-trunk,
+body[data-theme="living-woodland"] .living-section-art .lw-art-vine{fill:none;stroke:#83a96b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+body[data-theme="living-woodland"] .living-section-art .lw-art-root{stroke:#9a8058;stroke-width:8;opacity:.7}
+body[data-theme="living-woodland"] .living-section-art .lw-art-trunk{stroke:#92734e;stroke-width:15}
+body[data-theme="living-woodland"] .living-section-art .lw-art-path{fill:none;stroke:#d2c18b;stroke-width:2;stroke-dasharray:4 11;opacity:.7}
+body[data-theme="living-woodland"] .living-section-art .lw-art-leaves{fill:#9fbe76;stroke:#d1e5a0;stroke-width:1.2;stroke-opacity:.65}
+body[data-theme="living-woodland"] #about .living-section-art{left:-7%;bottom:-5%;width:min(55vw,600px)}
+body[data-theme="living-woodland"] #projects .living-section-art{right:-8%;bottom:-4%;width:min(58vw,650px);opacity:.2}
+body[data-theme="living-woodland"] #experience .living-section-art{right:-4%;top:0;width:min(48vw,560px);opacity:.22}
+body[data-theme="living-woodland"] #capabilities .living-section-art{left:-7%;top:-3%;width:min(55vw,620px);opacity:.19}
+body[data-theme="living-woodland"] #contact .living-section-art{right:-6%;bottom:-4%;width:min(54vw,600px);opacity:.2}
+body[data-theme="living-woodland"] .living-section-mark:before,
+body[data-theme="living-woodland"] .living-section-mark:after{z-index:-1}
+body[data-theme="living-woodland"] .section-head,
+body[data-theme="living-woodland"] .intro-grid,
+body[data-theme="living-woodland"] .proof-row,
+body[data-theme="living-woodland"] .project-grid,
+body[data-theme="living-woodland"] .work-grid,
+body[data-theme="living-woodland"] .cap-grid,
+body[data-theme="living-woodland"] .contact-card{position:relative;z-index:1}
+@media(max-width:700px){
+ body[data-theme="living-woodland"] .living-section-art{width:88vw;max-height:48%;opacity:.13}
+ body[data-theme="living-woodland"] #about .living-section-art{left:-25%;bottom:0}
+ body[data-theme="living-woodland"] #projects .living-section-art{right:-28%;bottom:0}
+ body[data-theme="living-woodland"] #experience .living-section-art{right:-22%;top:0}
+ body[data-theme="living-woodland"] #capabilities .living-section-art{left:-24%;top:0}
+ body[data-theme="living-woodland"] #contact .living-section-art{right:-25%;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){body[data-theme="living-woodland"] .living-section-art{filter:none}}
