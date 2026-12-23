@@ -4,7 +4,13 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext, Script} from 'node:vm';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const html=await read('index.html'),consistency=await read('webstudio-live-theme-consistency-v1.css');
+const forestCss=await read('personal-enchanted-forest-live-v1.css');
+const forestHeroCss=await read('enchanted-forest-hero-v1.css');
+const forestHero=await read('enchanted-forest-hero-v1.js');
 const forestJs=await read('personal-enchanted-forest-live-v1.js');
+const heroDisplay=await read('hero-display-engine-v327.js');
+const githubPortal=await read('github-hero-portal-v3312.css');
+const githubExplorerCss=await read('github-hero-explorer-v324.css');
 const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
@@ -21,7 +27,7 @@ test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra se
  assert.match(html,/setTheme\(document\.body\.dataset\.approvedTheme\|\|'neon-studio'\)/);
  assert.doesNotMatch(html,/setTheme\('enchanted-forest'\)/);
  assert.doesNotMatch(html,/data-ws-live-native-approved="true"/);
- assert.match(html,/production-v3\.75\.0/);
+ assert.match(html,/name="portfolio-visual-build" content="(?:production|preview)-v[0-9]+[.][0-9]+[.][0-9]+"/);
  for(const file of ['personal-enchanted-forest-live-v1.css','personal-enchanted-forest-live-v1.js',
   'webstudio-live-theme-approval-v1.js','webstudio-live-theme-consistency-v1.css'])assert.ok(html.includes(file),'missing '+file);
  assert.doesNotMatch(html,/personal-native-live-world-v1\.js|personal-native-live-effects-v1\.js|personal-native-live-effects-v1\.css/);
@@ -64,7 +70,40 @@ test('native registry feeds the approved theme into the visitor gallery and shar
  assert.match(library,/\.topbar \.nav-actions/);assert.match(engine,/\.topbar \.nav-actions/);
 });
 test('forest visuals follow shared Atmosphere without independent sound/effect controls',()=>{
- assert.match(forestJs,/__wsAtmosphere328/);assert.match(forestJs,/data-atmosphere-mode/);
+ assert.match(forestJs,/__wsAtmosphere328/);
+ assert.match(forestJs,/sudip-das-preview\.pages\.dev/);
+ assert.match(forestJs,/approvedLive/);
+ assert.match(forestJs,/ws-enchanted-fog/);
+ assert.match(forestJs,/chooseDirection/);
+ assert.doesNotMatch(forestJs,/p\.y-=p\.speed/);
+ assert.doesNotMatch(forestJs,/p\.x\+=Math\.sin/);
+ assert.match(forestCss,/ef-fog-low/);assert.match(forestCss,/ef-fog-mid/);assert.match(forestCss,/ef-fog-beam/);
+ assert.match(forestCss,/\.hd-edition\{display:none!important\}/);
+ assert.match(forestCss,/\.ws29-hero-dossier\{display:none!important\}/);
+ assert.match(forestJs,/ENCHANTED FOREST · CINEMATIC WOODLAND/);
+ assert.match(html,/personal-enchanted-forest-live-v1\.css\?v=1\.1\.0/);
+ assert.match(html,/personal-enchanted-forest-live-v1\.js\?v=2\.1\.0/);
+ assert.match(html,/hero-display-engine-v327\.js\?v=3\.62\.1/);
+ assert.match(forestHero,/forest-scene-v4/);
+ assert.match(forestHero,/const items=\[\['SYSTEMS','Built to connect'\],\['LINUX','Open-source tools'\],\['AUTOMATION','Less repeat work'\],\['CRM & SQL','Structured data'\]/);
+ assert.match(forestHero,/forest-hanging-leaf/);
+ assert.match(forestHero,/forest-moon/);
+ assert.match(forestHero,/forest-owl-overlay/);
+ assert.match(forestHeroCss,/forest-scene-v4/);
+ assert.match(forestHeroCss,/\.forest-leaf/);
+ assert.match(forestHeroCss,/cute-owl-hollow/);
+ assert.match(forestHeroCss,/ef-owl-blink/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.23\.0/);
+  assert.match(forestHeroCss,/@media\(min-width:1521px\)/);
+  assert.match(forestHeroCss,/width:min\(1715px,calc\(100% - 112px\)\)!important/);
+  assert.match(forestHeroCss,/@media\(min-width:1100px\) and \(max-width:1520px\)/);
+  assert.match(forestHeroCss,/width:calc\(100% - 64px\)!important/);
+ assert.match(githubPortal,/data-gh-theme="enchanted-forest"/);
+ assert.match(githubExplorerCss,/--gh-bg:#0e3040/);
+ assert.doesNotMatch(githubExplorerCss,/data-theme="enchanted-forest"/);
+ assert.match(githubPortal,/--gh-surface:#493a2a/);
+ assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
+assert.match(forestJs,/data-atmosphere-mode/);
  assert.match(forestJs,/prefers-reduced-motion/);assert.match(forestJs,/navigator\.connection/);assert.match(forestJs,/MutationObserver/);
  assert.doesNotMatch(forestJs,/picker\.value\s*=\s*['"]enchanted-forest/);
  assert.doesNotMatch(forestJs,/Fireflies on|Forest sound|AudioContext|createElement\(['"]button/);
@@ -82,6 +121,8 @@ test('theme palette is coherent across signature, journey, GitHub and Atmosphere
 test('live browser scripts parse without syntax errors',()=>{
  assert.doesNotThrow(()=>new Script(approval));
  assert.doesNotThrow(()=>new Script(forestJs));
+ assert.doesNotThrow(()=>new Script(forestHero));
+ assert.doesNotThrow(()=>new Script(heroDisplay));
  assert.doesNotThrow(()=>new Script(audio));
 });
 test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
