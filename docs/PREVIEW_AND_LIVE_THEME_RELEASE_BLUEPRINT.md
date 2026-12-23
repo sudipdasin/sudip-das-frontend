@@ -167,9 +167,9 @@ This is a pinned source chain, not a successful runtime test. The matching incid
 
 ### Required verification and correction design
 
-- Decide and document the exact preview allowlist source for one staged theme. The existing registry contract expects `PORTFOLIO_PREVIEW_MODE=true` plus `body.dataset.wsPreviewAvailableTheme=<stable-id>`.
+- Decide and document the exact preview allowlist source for one staged theme. The preview registry contract expects `PORTFOLIO_PREVIEW_MODE=true`, `body.dataset.wsPreviewOnly='true'` and an explicit `body.dataset.wsPreviewAvailableThemes` allowlist. The current source test expects all 10 catalog-approved IDs in that allowlist; `body.dataset.wsPreviewAvailableTheme` identifies the selected/staged theme and is also supported as a single-candidate fallback.
 - Verify that the preview build sets that mode and attribute before the registry executes, and that the live approval module remains inert on preview.
-- Assert in source tests that the preview candidate is exactly one allowed theme and that no live approval attributes or production pointer are written.
+- Assert in source tests that the preview registry exposes only the explicit allowlisted IDs and the selected ID belongs to that allowlist and that no live approval attributes or production pointer are written.
 - Capture `window.PORTFOLIO_PREVIEW_MODE`, `body.dataset.wsPreviewAvailableTheme`, `body.dataset.wsLiveNativeApproved`, `body.dataset.wsCatalogRelease`, `window.WebStudioNativeWorlds`, hero engine profile membership and rendered Forest DOM in a real browser.
 - Verify live separately: live hostname, default Neon Studio, live approval attributes, one eligible registry theme, then visible Forest selection.
 - Keep status **runtime not verified** until browser evidence exists. This source-level mismatch should not be used to claim that production Forest is broken or repaired.
@@ -192,7 +192,7 @@ A further source comparison confirms that the preview registry implementation ex
 1. On the preview branch only, wire the preview page to the preview registry and define its explicit preview-only candidate/allowlist state before that registry executes.
 2. Set preview mode true only for the designated preview host/build, never by changing production HTML or shared code paths indiscriminately.
 3. Keep the live registry and live approval guard unchanged for production.
-4. Add a page-entrypoint integration test that parses the actual preview HTML and asserts: preview mode true; preview-only registry loaded before the hero profile consumer; exactly the intended candidate/allowlist present; live approval script cannot authorize preview; no production D1 pointer or live approval attributes are written.
+4. Add a page-entrypoint integration test that parses the actual preview HTML and asserts: preview mode true; preview-only registry loaded before the hero profile consumer; the intended explicit preview allowlist (the current test expects all 10 catalog-approved IDs) and the selected ID within that allowlist; live approval script cannot authorize preview; no production D1 pointer or live approval attributes are written.
 5. Add a separate production entrypoint assertion that the production HTML loads the live registry, retains Neon Studio as the default, and exposes only the approved single native theme.
 6. Test actual preview browser selection, switch-away/back, reload, clean session and renderer status before considering the correction accepted.
 
