@@ -1053,3 +1053,89 @@ body[data-theme="enchanted-forest"] main>.hero .forest-scene-v4 .forest-pollen{
     filter:none!important;
   }
 }
+
+
+/* FINAL SCOPED FIX — Enchanted Forest Quick Panel and About introduction.
+   The Quick Panel is portalled: .pv-hub-v2 (trigger wrapper) and
+   .pv-hub-panel-v2 (panel) are siblings, not parent and child. */
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-panel-v2{
+  --pv-hub-accent:#bdff85!important;
+  box-sizing:border-box!important;
+  background:linear-gradient(145deg,#174936 0%,#0b281f 100%)!important;
+  background-color:#0b281f!important;
+  background-image:linear-gradient(145deg,#174936 0%,#0b281f 100%)!important;
+  color:#f3f5df!important;
+  border:1px solid #bdff8580!important;
+  border-radius:20px!important;
+  box-shadow:0 20px 54px #0007,inset 0 1px #ffffff18!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-panel-v2 :is(
+  .pv-hub-heading,.pv-hub-context,.pv-hub-tabs,.pv-hub-body,
+  .pv-hub-connect-group,.pv-hub-tool,.pv-hub-connect-link,
+  .pv-hub-mini-chapter,.pv-hub-mini-cta,.pv-smart-recommendation
+){
+  background-color:#123b2b!important;
+  background-image:none!important;
+  color:#f3f5df!important;
+  border-color:#bdff8555!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-panel-v2 :is(
+  .pv-hub-titles strong,.pv-hub-titles small,.pv-hub-current,
+  .pv-hub-progress-label,.pv-hub-tool-copy strong,.pv-hub-tool-copy small,
+  .pv-hub-tab,.pv-hub-connect-link,.pv-hub-mini-cta
+){color:#f3f5df!important}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-panel-v2 :is(
+  .pv-hub-tab[aria-selected="true"],.pv-hub-tab[aria-pressed="true"],
+  .pv-hub-tab[aria-current="page"],.pv-hub-tab.active,
+  .pv-hub-tab.is-active,.pv-hub-tab[data-active="true"],
+  .pv-hub-mini-chapter[aria-pressed="true"]
+){
+  background:#bdff85!important;background-image:none!important;
+  color:#071c18!important;border-color:#bdff85!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-panel-v2 :is(
+  .pv-hub-tool,.pv-hub-connect-link,.pv-hub-mini-cta,
+  .pv-hub-close,.pv-hub-tab
+){border-color:#bdff8566!important}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-panel-v2 :is(
+  .pv-hub-tool:hover,.pv-hub-connect-link:hover,.pv-hub-mini-cta:hover,
+  .pv-hub-tab:hover,.pv-hub-close:hover
+){background:#bdff85!important;color:#071c18!important}
+
+/* The About / Professional Introduction split uses these two native nodes. */
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-grid{
+  gap:clamp(18px,3vw,36px)!important;
+  align-items:stretch!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-grid > .intro-stamp,
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-grid > .intro-copy{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  padding:clamp(20px,2.4vw,30px)!important;
+  background:linear-gradient(145deg,#174936 0%,#0b281f 100%)!important;
+  background-color:#0b281f!important;
+  background-image:linear-gradient(145deg,#174936 0%,#0b281f 100%)!important;
+  color:#f3f5df!important;
+  border:1px solid #bdff8566!important;
+  border-radius:18px!important;
+  box-shadow:0 16px 38px #0005,inset 0 1px #ffffff12!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-grid > .intro-stamp{
+  border-top:3px solid #bdff85!important;
+  color:#bdff85!important;
+  font-size:.78rem!important;
+  line-height:1.5!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-grid > .intro-copy{
+  margin:0!important;
+  font-size:clamp(1rem,1.55vw,1.3rem)!important;
+  line-height:1.55!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-copy strong{
+  color:#bdff85!important;
+}
+@media(max-width:760px){
+ body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-grid{
+  grid-template-columns:1fr!important;gap:12px!important;
+ }
+}
