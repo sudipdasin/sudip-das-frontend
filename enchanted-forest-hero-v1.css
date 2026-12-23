@@ -690,30 +690,7 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions
   max-width:100%!important;
   z-index:6!important;
 }
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell .gh-hero-trigger {
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  width:100%!important;
-  min-height:40px!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:9px!important;
-  padding:9px 15px!important;
-  color:#f3f5df!important;
-  background:linear-gradient(145deg,#174936,#0b281f)!important;
-  border:1px solid #bdff8566!important;
-  border-radius:999px!important;
-  box-shadow:0 5px 18px #020b0870!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell .gh-hero-trigger :is(strong,small,svg,span) {
-  color:inherit!important;
-}
-body.ws-parity[data-theme="enchanted-forest"] main#top>.hero>.hero-text>.actions>.gh-hero-shell .gh-hero-icon {
-  color:#bdff85!important;
-  background:#103629!important;
-  border:1px solid #bdff8566!important;
-}
+/* Forest keeps the exact shared live GitHub trigger treatment. */
 
 
 /* Removed the over-broad action/dossier overrides; retain native hero layout and controls. */
