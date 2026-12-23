@@ -291,12 +291,12 @@
   }
   items.forEach(([a,b],i)=>{
    const layouts=[
-    {left:'44%',top:'40%',tilt:'-12deg',stemAngle:'-20deg'},
-    {left:'70%',top:'40%',tilt:'10deg',stemAngle:'18deg'},
-    {left:'44%',top:'55%',tilt:'-9deg',stemAngle:'-16deg'},
-    {left:'70%',top:'55%',tilt:'9deg',stemAngle:'16deg'},
-    {left:'44%',top:'70%',tilt:'-7deg',stemAngle:'-13deg'},
-    {left:'70%',top:'70%',tilt:'7deg',stemAngle:'13deg'}
+    {left:'28%',top:'40%',tilt:'-12deg',stemAngle:'-20deg'},
+    {left:'50%',top:'40%',tilt:'10deg',stemAngle:'18deg'},
+    {left:'28%',top:'55%',tilt:'-9deg',stemAngle:'-16deg'},
+    {left:'50%',top:'55%',tilt:'9deg',stemAngle:'16deg'},
+    {left:'28%',top:'70%',tilt:'-7deg',stemAngle:'-13deg'},
+    {left:'50%',top:'70%',tilt:'7deg',stemAngle:'13deg'}
    ][i];
    const sprig=document.createElement('span');sprig.className='forest-hanging-sprig';
    sprig.dataset.leaf=String(i+1);sprig.setAttribute('aria-hidden','true');
