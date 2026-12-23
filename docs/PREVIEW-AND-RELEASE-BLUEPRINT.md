@@ -7,7 +7,7 @@
 
 The one and only user-facing website preview/review URL is:
 
-**https://sudip-das-frontend.pages.dev/**
+**https://sudip-das-preview.pages.dev/**
 
 Always share this exact URL, without tracking parameters. Do not send deployment-ID URLs (for example, `<deployment-id>.sudip-das-frontend.pages.dev`), branch aliases, or temporary build URLs as the review link. Those are diagnostic deployment endpoints, not the canonical review destination. Never append `utm_source=chatgpt.com`.
 
@@ -15,7 +15,7 @@ The owner has explicitly identified the root Pages URL above as the preview wher
 
 ## Important Cloudflare configuration reconciliation
 
-Cloudflare Pages API metadata inspected on 16 December 2026 reports:
+Cloudflare Pages API metadata inspected on 16 December 2026 reported the following historical state (superseded by the 2026-12-24 topology record below):
 - Pages project: `sudip-das-frontend`
 - project subdomain: `sudip-das-frontend.pages.dev`
 - production branch: `main`
@@ -49,3 +49,15 @@ This conflicts with the owner's description of the root Pages URL as the sole pr
 ## Change-control note
 
 Any change to the canonical review URL, Pages project, production branch, custom domain, Access policy, or promotion process must be reflected here and in the PR description in the same change. The canonical URL must be tested before sharing it.
+
+
+## Superseding topology verification — 2026-12-24
+
+The older project mapping and canonical URL text above is historical and must not be used for current release routing. Current Cloudflare Pages metadata confirms:
+- Owner preview: `sudip-das-preview.pages.dev`, project `sudip-das-preview`, source branch `staging/personal-preview`.
+- Production: `sudipdas.is-a.dev`, project `sudip-das-frontend`, source branch `main`.
+- Both projects have automatic preview deployments disabled. A PR branch push is not a preview deployment; the Pages API reports such events skipped with `preview_deployments_disabled`.
+- The preview project's deployment is labelled `production` within that distinct Pages project. Do not interpret that environment label as personal live production.
+- Verify exact project, branch, deployment ID and commit SHA before every review. Full current facts are in `docs/PREVIEW_AND_LIVE_THEME_RELEASE_BLUEPRINT.md`.
+
+This addendum supersedes any contradictory URL or project mapping above. Keep the historical note for audit history; do not delete it without preserving provenance.
