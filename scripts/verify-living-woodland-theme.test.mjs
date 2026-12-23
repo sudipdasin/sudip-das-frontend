@@ -49,15 +49,15 @@ test('section ecology targets real portfolio sections and the real experience/co
 });
 
 test('SVG scene, leaf navigation, section markers and interaction hooks are theme-gated',()=>{
-  assert.match(js1,/body\\.dataset\\.theme==='living-woodland'/);
-  assert.match(js1,/living-woodland-scene/);
-  assert.match(js1,/living-leaf-nav/);
-  assert.match(js2,/body\\.dataset\\.theme==='living-woodland'/);
-  assert.match(js2,/living-section-mark/);
-  assert.match(js2,/living-world-label/);
-  assert.match(js2,/const sceneArt=/);
+  assert.ok(js1.includes("body.dataset.theme==='living-woodland'"));
+  assert.ok(js1.includes('living-woodland-scene'));
+  assert.ok(js1.includes('living-leaf-nav'));
+  assert.ok(js2.includes("body.dataset.theme==='living-woodland'"));
+  assert.ok(js2.includes('living-section-mark'));
+  assert.ok(js2.includes('living-world-label'));
+  assert.ok(js2.includes('const sceneArt='));
   assert.equal((js2.match(/<svg class="living-section-art/g)||[]).length,5);
-  assert.match(css3,/\\.living-section-art/);
-  assert.match(css3,/\\.lw-art-root/);
-  assert.match(js2,/prefers-reduced-motion: reduce/);
+  assert.ok(css3.includes('.living-section-art'));
+  assert.ok(css3.includes('.lw-art-root'));
+  assert.ok(js2.includes('prefers-reduced-motion: reduce'));
 });
