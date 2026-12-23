@@ -148,3 +148,28 @@ In that exact source snapshot:
 - The bridge synchronizes its host from the native selector/body state and listens to selector and custom theme events.
 
 This is a pinned source chain, not a successful runtime test. The matching incident record contains the exact guards, sequence and the difference from an earlier HTML snapshot. No root cause is confirmed. A browser acceptance record must capture every stage before a Forest change is promoted.
+
+
+## 2026-12-24 follow-up — designated preview branch guard-path discrepancy
+
+**Pinned preview source:** `sudipdasin/sudip-das-frontend` branch `staging/personal-preview`, current branch head `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`. Cloudflare's `sudip-das-preview` project metadata reports the same commit as its latest successful deployment. The inspected `index.html` blob is `0ee4e34e835f39d689aab5e88a519e8bddd7bdbe`.
+
+### Deterministic source-level control-flow result
+
+1. Preview HTML sets `window.PORTFOLIO_PREVIEW_MODE=false` and `window.PORTFOLIO_VISITOR_FEATURES=true`. Its body starts with `ws-parity`, `data-theme="neon-studio"` and `data-approved-theme="neon-studio"`. The body has no `data-ws-preview-available-theme` attribute in the inspected markup.
+2. The preview loads `webstudio-live-theme-approval-v1.js`. That module exits unless `location.hostname === 'sudipdas.is-a.dev'`; the canonical preview hostname is `sudip-das-preview.pages.dev`. Therefore the live approval module does not add `wsLiveNativeApproved` or `wsCatalogRelease` on the preview host.
+3. The next `personal-native-worlds-v1.js` computes its candidate from `body.dataset.wsPreviewAvailableTheme` only when `PORTFOLIO_PREVIEW_MODE === true`; otherwise it requires `wsLiveNativeApproved === 'true'` and reads `wsCatalogRelease`. In this preview snapshot, the mode is false, the live approval module has exited, and the inspected body has no preview candidate. Thus `candidate` is null, `eligible.length !== 1`, and the registry returns before publishing `window.WebStudioNativeWorlds`.
+4. The hero display engine builds its native `PROFILES` entries from `window.WebStudioNativeWorlds?.themes` once at initialization. With no registry, the Forest native profile is absent from that profile table, even though the inline selector and allowlist contain `enchanted-forest`.
+5. Preview HTML does set `PORTFOLIO_VISITOR_FEATURES=true`, so the hero display engine itself is eligible to initialize. The Forest hero renderer is a separate module and can still react to the body/selector state; the missing registry specifically proves the native profile path is unavailable, not that every Forest visual must fail.
+6. Preview's `personal-enchanted-forest-live-v1.js` file begins with an unconditional `return` and a comment that it is superseded by `enchanted-forest-hero-v1.js`. Do not expect that legacy file to provide the preview firefly/fog behavior; inspect the active hero renderer instead.
+
+**Finding classification:** This is a confirmed source-level preview configuration/guard-path mismatch for the native-world registry and Forest native hero profile. It is not yet a confirmed root cause of the user's complete visual activation symptom, because no real browser runtime capture has established what the user sees or whether the separate hero renderer compensates. It must be addressed in a narrowly scoped preview-only fix proposal after documenting the desired preview candidate contract, and then tested on the canonical preview. Do not alter live approval or production release attributes to work around it.
+
+### Required verification and correction design
+
+- Decide and document the exact preview allowlist source for one staged theme. The existing registry contract expects `PORTFOLIO_PREVIEW_MODE=true` plus `body.dataset.wsPreviewAvailableTheme=<stable-id>`.
+- Verify that the preview build sets that mode and attribute before the registry executes, and that the live approval module remains inert on preview.
+- Assert in source tests that the preview candidate is exactly one allowed theme and that no live approval attributes or production pointer are written.
+- Capture `window.PORTFOLIO_PREVIEW_MODE`, `body.dataset.wsPreviewAvailableTheme`, `body.dataset.wsLiveNativeApproved`, `body.dataset.wsCatalogRelease`, `window.WebStudioNativeWorlds`, hero engine profile membership and rendered Forest DOM in a real browser.
+- Verify live separately: live hostname, default Neon Studio, live approval attributes, one eligible registry theme, then visible Forest selection.
+- Keep status **runtime not verified** until browser evidence exists. This source-level mismatch should not be used to claim that production Forest is broken or repaired.
