@@ -78,7 +78,8 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.doesNotMatch(forestJs,/p\.y-=p\.speed/);
  assert.doesNotMatch(forestJs,/p\.x\+=Math\.sin/);
  assert.match(forestCss,/ef-fog-low/);assert.match(forestCss,/ef-fog-mid/);assert.match(forestCss,/ef-fog-beam/);
- assert.match(forestCss,/\.hd-edition\{display:none!important\}/);
+ assert.match(forestCss,/\.hd-edition-index\{display:none!important\}/);
+ assert.doesNotMatch(forestCss,/\.hd-edition\{display:none!important\}/);
  assert.match(forestCss,/\.ws29-hero-dossier\{display:none!important\}/);
  assert.match(forestJs,/ENCHANTED FOREST · CINEMATIC WOODLAND/);
  assert.match(html,/personal-enchanted-forest-live-v1\.css\?v=1\.1\.0/);
