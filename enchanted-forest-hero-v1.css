@@ -980,3 +980,29 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf:bef
  transform:rotate(var(--stem-angle,0deg))!important;transform-origin:left center!important;
  background:linear-gradient(90deg,#c5df9188,#e3efbdcc)!important;z-index:1!important;
 }
+
+
+/* Main-hero bioluminescence correction: make the forest lights unmistakably emerald,
+   while preserving the moon as the only cool-white light source. */
+body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly-field{
+  position:absolute!important;inset:0!important;z-index:8!important;
+  pointer-events:none!important;overflow:hidden!important;mix-blend-mode:screen!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly-field .forest-firefly{
+  background:radial-gradient(circle at 36% 32%,#f0ffd0 0%,#caff75 20%,#70f58d 48%,#1bc56b 78%,#087a45 100%)!important;
+  border:1px solid #caff91!important;
+  box-shadow:0 0 4px 2px #dfff9a,0 0 12px 6px #9af35d,0 0 25px 12px #35e77bdb,0 0 48px 22px #12c96b99!important;
+  filter:brightness(1.45) saturate(1.55)!important;
+  opacity:.95;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-scene-v4 .forest-star{
+  fill:#a9ef83!important;opacity:.82!important;
+  filter:drop-shadow(0 0 3px #9df46c) drop-shadow(0 0 9px #31d879)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-scene-v4 .forest-pollen{
+  fill:#a9ff70!important;opacity:.9!important;
+  filter:drop-shadow(0 0 4px #a9ff70) drop-shadow(0 0 11px #31df76)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="enchanted-forest"] main>.hero .forest-firefly-field .forest-firefly{filter:none!important}
+}
