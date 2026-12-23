@@ -11,4 +11,6 @@ This public branch contains only approved static website assets, a non-secret Ci
 
 Deployment requires the Cloudflare Pages project to follow the **correct Git repository and `main` branch**, using the repository root as the output directory and no development build command. If it is instead connected to the private source repository, use `node scripts/build.mjs` with `dist/` output and authorized non-secret `TURNSTILE_SITE_KEY`/`PUBLIC_API_BASE` build variables; do not switch repository or DNS without reviewing the Cloudflare project configuration.
 
-`site-release.json` is a public, non-secret release fingerprint. This branch deliberately does not contain developer tests, Workers source, LifeSphere modules, or private CI credentials.
+`site-release.json` is a public, non-secret release fingerprint. This branch deliberately does not contain developer tests, Workers source, LifeSphere modules, or private CI credentials.- **Preview integration and live theme release blueprint:** [docs/PREVIEW_AND_LIVE_THEME_RELEASE_BLUEPRINT.md](docs/PREVIEW_AND_LIVE_THEME_RELEASE_BLUEPRINT.md)
+
+
