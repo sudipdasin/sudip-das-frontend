@@ -1911,3 +1911,26 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 2. Run the exact release test command against this exact branch head; establish source provenance before treating results as candidate verification.
 3. Deploy an isolated Cloudflare visual-check candidate only after the exact-branch test passes; preserve/restore Pages branch configuration and keep production untouched.
 4. Browser-check the same desktop viewport and a narrow/mobile viewport. Verify the header link text is visible, panel scrolls internally, all repository cards/footer are reachable, and no old lime-filled profile-link rectangle remains. Capture screenshots and computed styles for `overflow-y`, `max-height`, `scrollHeight`, and `clientHeight`.
+
+
+## Section 58 — Exact repair-branch provenance check and test-execution boundary (2026-12-24)
+
+### Read-only verification
+- Queried the GitHub branch ref for `work/forest-github-panel-overflow-20261224`; the ref resolves to exact HEAD `f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7`.
+- Compared that branch with base `05b0e56884517cfd4549daeef8fb7b1f64e61b15`: GitHub reports `ahead`, 4 commits ahead, 0 behind, and exactly three changed paths: `index.html`, `personal-theme-library.css`, and `scripts/verify-github-popup-unification.test.mjs`.
+- Re-fetched the regression test from the branch. Its blob SHA is `1b4f1408b15c961ab1661f6d0db1f2040b1815e6`, matching the previously recorded readback SHA. The test includes an assertion that the theme gallery stylesheet contains no legacy `#gh-hero-panel`, `.gh-profile-link`, or `.gh-browse` selectors.
+- A root `package.json` lookup returned 404; do not infer an npm test script from this repository. The earlier proposed `node --test scripts/verify-webstudio-live-release.test.mjs` command has not been run and may not be the focused test for this patch.
+
+### Test execution boundary / failed attempt
+- Attempted to obtain an exact-commit ZIP through the container download utility; it refused because the URL had not first been opened through the web interface. No archive was downloaded, no local checkout was created, and no Node test was executed.
+- GitHub Actions and CircleCI remain prohibited by the user's standing instruction. No CI workflow was triggered.
+- Therefore source provenance is now confirmed, but runtime execution of the new regression test remains **not run**. No test pass is claimed.
+
+### Deployment and visual status
+- No Cloudflare Pages deployment was triggered for this branch in this step. No Browser Rendering call or screenshot was produced. The previously recorded Browser Rendering cooldown remains a constraint.
+- The repair remains isolated on `work/forest-github-panel-overflow-20261224`; no PR merge, promotion, production change, or canonical preview change was made.
+
+### Next actions
+1. Find an approved non-CI way to materialize the exact commit or execute its focused Node test; preserve exact commit provenance and record the command/output.
+2. Only after the test passes, create an isolated visual-check deployment and restore/read back the Pages branch configuration.
+3. Perform desktop/mobile browser checks for header-link visibility, internal scrolling, complete repository/footer reachability, computed overflow/height metrics, and console errors. Do not infer visual success from CSS source assertions.
