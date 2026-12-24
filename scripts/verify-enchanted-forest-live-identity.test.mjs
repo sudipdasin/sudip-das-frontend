@@ -155,6 +155,7 @@ test('Forest particle motion is visibility-aware, layout-stable and cleaned up',
  assert.match(motion,/document\.removeEventListener\('visibilitychange',onVisibility\)/);
  assert.match(motion,/if\(!motionAllowed\)\{fields\.forEach\(group=>group\.field\.remove\(\)\);return\}/);
  assert.match(motion,/const amount=index===0\?\(cinematic\?34:eco\?10:22\):\(eco\?2:cinematic\?5:3\)/);
- assert.match(motion,/if\(now-lastPaint<32\)/);
+ assert.match(motion,/timer=setTimeout\(\(\)=>\{/,'animation work is throttled between visible frames');
+ assert.match(motion,/\},32\)/,'animation cadence is capped at roughly 30fps');
  assert.doesNotMatch(motion,/setInterval\(|setTimeout\([^,]+,\s*0\)/);
 });
