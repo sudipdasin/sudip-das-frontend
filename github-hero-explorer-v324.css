@@ -262,3 +262,18 @@ body.ws-parity[data-atmosphere-tier="off"] .gh-hero-shell *{
     forced-color-adjust:auto;border:1px solid CanvasText;background:Canvas;color:CanvasText;
   }
 }
+
+/* Enchanted Forest palette only — GitHub trigger and its in-panel surfaces. */
+body.ws-parity[data-theme="enchanted-forest"] .gh-hero-shell{
+ --gh-bg:#0b281f;--gh-surface:#133e32;--gh-ink:#f3f5df;--gh-muted:#c3d9c9;
+ --gh-edge:#bdff8566;--gh-accent:#bdff85;--gh-focus:#d9ffad;
+ --gh-gloss:#bdff8524;
+}
+body.ws-parity[data-theme="enchanted-forest"] .gh-hero-shell .gh-hero-trigger{
+ background:linear-gradient(135deg,#174936,#0b281f)!important;
+ color:#f3f5df!important;border-color:#bdff8577!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .gh-hero-shell .gh-hero-trigger:hover{
+ background:linear-gradient(135deg,#20583e,#123b2b)!important;
+ color:#f7f8e9!important;border-color:#bdff85!important;
+}
