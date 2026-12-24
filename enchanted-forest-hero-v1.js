@@ -206,6 +206,7 @@
     document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
     hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
     art.querySelectorAll('.forest-leaf,.forest-cinematic-fog,.forest-hanging-sprig').forEach(n=>n.remove());
+    delete body.dataset.forestHeroVisible;delete body.dataset.forestPageVisible;
     delete hero.dataset.forestMotion;
     return;
    }
@@ -322,6 +323,8 @@
    const main=document.querySelector('main');
    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const motionAllowed=!reducedMotion&&mode!=='off';
+   body.dataset.forestPageVisible=document.hidden?'false':'true';
+   body.dataset.forestHeroVisible='false';
    const fields=[];
    const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
    let frame=0,timer=0,last=performance.now(),intersectionObserver=null,resizeObserver=null;
@@ -365,11 +368,11 @@
     if(!motionAllowed){fields.forEach(group=>group.field.remove());return}
    if('IntersectionObserver'in window){
     intersectionObserver=new IntersectionObserver(entries=>{
-     for(const entry of entries){const group=fields.find(item=>item.section===entry.target);if(group)group.visible=entry.isIntersecting}
+     for(const entry of entries){const group=fields.find(item=>item.section===entry.target);if(group){group.visible=entry.isIntersecting;if(group.index===0)body.dataset.forestHeroVisible=entry.isIntersecting?'true':'false'}}
      if(fields.some(group=>group.visible))scheduleFrame();else stopFrame();
     },{rootMargin:'120px 0px',threshold:0.01});
     fields.forEach(group=>intersectionObserver.observe(group.section));
-   }else fields.forEach(group=>group.visible=true);
+   }else fields.forEach(group=>{group.visible=true;if(group.index===0)body.dataset.forestHeroVisible='true'});
    if('ResizeObserver'in window){
     resizeObserver=new ResizeObserver(entries=>{
      for(const entry of entries){const group=fields.find(item=>item.section===entry.target);if(group)resizeGroup(group,entry.contentRect.width,entry.contentRect.height)}
@@ -379,7 +382,7 @@
     const onResize=()=>fields.forEach(group=>{const rect=group.section.getBoundingClientRect();resizeGroup(group,rect.width,rect.height)});
     window.addEventListener('resize',onResize,{passive:true});hero.__forestResizeFallback=onResize;
    }
-   const onVisibility=()=>{if(document.hidden)stopFrame();else{last=performance.now();scheduleFrame()}};
+   const onVisibility=()=>{body.dataset.forestPageVisible=document.hidden?'false':'true';if(document.hidden)stopFrame();else{last=performance.now();scheduleFrame()}};
    document.addEventListener('visibilitychange',onVisibility);
    const flyFrame=now=>{
     frame=0;hero.__forestFrame=0;
@@ -417,6 +420,7 @@
     if(hero.__forestResizeFallback)window.removeEventListener('resize',hero.__forestResizeFallback);
     window.removeEventListener('orientationchange',onOrientation);
     hero.__forestCleanup=null;delete hero.__forestResizeFallback;
+    delete body.dataset.forestHeroVisible;delete body.dataset.forestPageVisible;
    };
    if(!resizeObserver)window.addEventListener('orientationchange',onOrientation,{passive:true});
    scheduleFrame();
