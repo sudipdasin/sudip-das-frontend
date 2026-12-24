@@ -814,3 +814,24 @@ The owner corrected the previous interpretation: the defect is **the popup panel
 
 ### Verification boundary
 The two source writes succeeded through the GitHub contents API. Exact candidate-head readback, focused syntax/regression tests, Cloudflare isolated preview deployment, and browser visual inspection have **not yet been completed**. Do not describe the popup as fixed until the exact deployed candidate is inspected at desktop and mobile widths and the owner confirms the crop is gone. No merge, production deployment, or canonical preview change was made.
+
+
+## 31. GitHub popup direction and live-site parity recheck — 24 December 2026
+
+### Owner feedback
+The owner reports that the popup is opening upward and does not match the popup on the live website. This is a popup-panel issue, not a trigger-button issue. The live website's rendered popup is the required visual and behavioural reference.
+
+### Source comparison
+- Re-fetched `github-hero-explorer-v324.js` and `github-hero-portal-v3312.css` from both `main` and `work/liveforest-recovery-20261224`.
+- Main JS blob: `38e911a5ab88bfbd3df3cf603c1b61a27f798060`; candidate JS blob: `d65976f20f19d01617201707225b2e6daf6a10ed`.
+- Main portal CSS blob: `d3f25588b21bac73cb7efab9f484bf951b96dda0`; candidate portal CSS blob: `c90771b0b2e81068677cb26d2923ec49285e9302`.
+- Both main and candidate source contain an automatic upward-placement branch (`gh-open-up`). The candidate's visualViewport-aware calculation still chooses upward placement whenever it considers the space below insufficient and space above greater. This explains how the candidate can visibly open upward; the prior correction did not preserve a fixed below-trigger direction.
+- Candidate CSS additionally changes portal stacking to z-index 2700 and adds border-box / horizontal-overflow rules. The Forest portal palette rules are present in both fetched CSS versions. Source comparison alone does not prove that either stylesheet is what the canonical live deployment currently serves.
+
+### Live-reference verification attempt
+- Tried opening `https://sudip-das-preview.pages.dev/` and `https://sudipdas.is-a.dev/` with the web viewer; both returned inaccessible/internal-error responses.
+- Queried the connected Cloudflare account and identified the account used for the Browser Rendering attempt. The Browser Rendering script endpoint returned HTTP 422 on the first malformed script request, then HTTP 429 rate-limit responses on subsequent attempts, with Cloudflare explicitly requesting a 20-second wait. No live-site DOM, screenshot, or popup interaction was obtained.
+- No code, branch, deployment, or production state was changed during this recheck.
+
+### Decision / next action
+Do not make another speculative CSS or positioning patch yet. The live popup's actual rendered position, geometry, markup, and skin must first be captured at the canonical live URL and compared with the candidate. The likely direction correction is to keep the popup below the trigger rather than allowing the candidate's upward branch, but apply it only after confirming the live reference behaviour and available viewport handling. Browser visual verification remains blocked by Cloudflare Browser Rendering rate limiting; do not claim parity or visual success. No merge or production deployment is authorized.
