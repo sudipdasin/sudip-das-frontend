@@ -325,9 +325,9 @@
    const motionAllowed=!reducedMotion&&mode!=='off';
    const fields=[];
    const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
-   let frame=0,last=performance.now(),intersectionObserver=null,resizeObserver=null;
-   const stopFrame=()=>{if(frame)cancelAnimationFrame(frame);frame=0;hero.__forestFrame=0};
-   const scheduleFrame=()=>{if(motionAllowed&&!frame&&!document.hidden&&fields.some(group=>group.visible)){frame=requestAnimationFrame(flyFrame);hero.__forestFrame=frame}};
+   let frame=0,timer=0,last=performance.now(),intersectionObserver=null,resizeObserver=null;
+   const stopFrame=()=>{if(frame)cancelAnimationFrame(frame);if(timer)clearTimeout(timer);frame=0;timer=0;hero.__forestFrame=0};
+   const scheduleFrame=()=>{if(motionAllowed&&!frame&&!timer&&!document.hidden&&fields.some(group=>group.visible)){timer=setTimeout(()=>{timer=0;if(!document.hidden&&fields.some(group=>group.visible)){frame=requestAnimationFrame(flyFrame);hero.__forestFrame=frame}},32)}};
    const resizeGroup=(group,width,height)=>{
     group.width=Math.max(1,width);group.height=Math.max(1,height);
     for(const p of group.particles){
@@ -363,6 +363,7 @@
     fields.push(group);resizeGroup(group,width,height);
    });
    hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
+    if(!motionAllowed){fields.forEach(group=>group.field.remove());return}
    if('IntersectionObserver'in window){
     intersectionObserver=new IntersectionObserver(entries=>{
      for(const entry of entries){const group=fields.find(item=>item.section===entry.target);if(group)group.visible=entry.isIntersecting}
