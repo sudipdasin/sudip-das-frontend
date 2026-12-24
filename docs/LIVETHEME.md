@@ -1660,3 +1660,41 @@ Next steps after Cloudflare Browser Rendering cooldown expires:
 
 
 **Master synchronization reference for Section 51:** pending master commit/blob readback.
+
+
+## 52. Owner correction: Forest GitHub popup is still not fixed — 24 December 2026, 08:55 IST
+
+### 52.1 Owner report and current status
+The owner explicitly reports: “LIVETHEME- github popup not fixed yet.” This is the authoritative current acceptance status and supersedes any implication that the popup defect was resolved by earlier candidate work or by the separate Forest performance optimization. **Status: UNRESOLVED.** Do not describe the GitHub popup as fixed, visually verified, or accepted.
+
+The defect concerns the GitHub popup panel, not merely the trigger button. The historical investigation in Sections 30–35 records the popup being cropped / opening upward / differing from the working Neon popup, and the owner subsequently isolated a vertical-scroll parity difference: Neon scrolls while Forest did not. Those historical fixes and tests must not be treated as proof that the current owner-observed popup is now correct.
+
+### 52.2 Read-only repository inspection performed for this update
+Repository: `sudipdasin/sudip-das-frontend`.
+- Read the current master LIVETHEME document from `docs/liveforest-blueprint`; pre-update blob SHA: `5ea92133a432ffaa7cd778f9cda5506622fbcaf5`.
+- Read the current isolated performance candidate's `index.html` and `enchanted-forest-hero-v1.js` from `work/forest-performance-optimization-20261224`. Their blob SHAs remain those documented in Section 50: `ca5d51173f95c4f41cad565ace4a5176c3e3257a` and `790820f19c5092fc953c4ebed27e680acbafe3f3` respectively.
+- Fetched `github-hero-portal-v3312.css` and `github-hero-explorer-v324.css` from both `staging/personal-preview` and `work/forest-performance-optimization-20261224`.
+- The portal stylesheet was byte-identical across those two refs: blob `d3f25588b21bac73cb7efab9f484bf951b96dda0`, 6,832 bytes.
+- The Explorer stylesheet was byte-identical across those two refs: blob `1fafe3deb9a52f25110ac524f19394fc9df0c243`, 13,250 bytes.
+- The portal stylesheet contains a fixed-position portaled panel, a `max-height:min(69dvh,520px)` constraint and `overflow:auto`, plus Forest-specific palette rules. The Explorer stylesheet contains the popup's base positioning/overflow rules, including an upward-placement modifier, and Forest-specific trigger/shell rules. These are source observations only; they do not establish the browser's computed styles or the exact cause of the current visible defect.
+
+### 52.3 What this comparison establishes — and does not establish
+The current performance candidate did not introduce a distinct GitHub popup CSS correction: both popup stylesheets are exactly the same blobs as the authoritative preview branch. Therefore the successful performance deployment cannot be represented as a popup fix. This comparison also does not establish that the popup CSS is correct; it only establishes source identity between these two refs. The current user report remains decisive evidence that acceptance has not been met.
+
+No fresh browser screenshot, computed-style capture, popup geometry, open-direction observation, scroll interaction trace, or mobile-width result was obtained in this update. Cloudflare Browser Rendering was previously rate-limited with a retry-after of 74,303 seconds (recorded in Section 51); do not retry before that cooldown has elapsed. Do not substitute static CSS inspection for rendered verification.
+
+### 52.4 Actions, non-actions, and next investigation
+Read-only actions: fetched LIVETHEME and candidate HTML/Forest JS; fetched both popup CSS files from source and candidate refs; compared exact blob SHAs and inspected relevant CSS declarations.
+
+No application file was changed. No branch, PR, merge, deployment, Pages setting, canonical preview, or production site was changed. No GitHub Actions or CircleCI workflow was run. No production release is authorized.
+
+Next actions:
+1. Once Browser Rendering cooldown expires, capture the authoritative source popup at `https://sudip-das-preview.pages.dev/` and the isolated candidate popup at `https://9e225e17.liveforest-visual-check.pages.dev/` under matching desktop and narrow/mobile viewports. Record actual trigger/panel rectangles, computed position/insets/max-height/overflow/transform/z-index, scrollHeight/clientHeight, open direction, clipping ancestors and console/runtime errors.
+2. Reproduce the same interaction in Neon Studio on the same preview as a working control, then compare Forest against Neon and the live-site reference. Preserve the Forest popup palette while matching the required live popup geometry, below-trigger direction, visible content and internal scrolling.
+3. Trace the exact JS placement branch and all CSS rules affecting the portaled panel; identify which ancestor, viewport calculation, theme override or transform causes the observed crop before editing.
+4. Make one minimal isolated candidate change only after the rendered evidence identifies the cause. Run focused syntax/static checks and re-fetch the exact changed blobs; do not use CI workflows.
+5. Deploy only to the isolated review project, inspect desktop and mobile rendering, and ask the owner to confirm. Do not merge or promote to production without explicit owner approval.
+
+**Acceptance remains blocked until the popup panel is visibly correct and the owner confirms it.**
+
+**Master synchronization reference for Section 52:** `sudipdasin/sudip-das-frontend`, branch `docs/liveforest-blueprint`, commit `76e5f194c627266d0a4341469104cf05698098e2`, blob `a87aeb82673eabbef57d3ee61c1e0a5b34190e40`.
