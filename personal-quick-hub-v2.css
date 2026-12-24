@@ -281,3 +281,98 @@ body.ws-parity > .pv-hub-v2 .pv-hub-mini-previews{margin-top:8px!important;}
 @media (prefers-reduced-motion:reduce){
  body.ws-parity > .pv-hub-v2 .pv-hub-tabs{scroll-behavior:auto!important;}
 }
+
+
+/* Enchanted Forest — recolor Quick Hub surfaces and controls only. */
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2{
+ --pv-hub-accent:#bdff85!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-panel-v2{
+ background:linear-gradient(145deg,#174936,#0b281f)!important;
+ color:#f3f5df!important;border-color:#bdff8577!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tabs{
+ background:#071c18!important;border-color:#bdff8544!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tab,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tool,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-links a,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-themes button,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-connect-link,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-chapter,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-cta{
+ background:#123b2b!important;color:#f3f5df!important;border-color:#bdff8555!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tab[aria-selected="true"],
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-tool:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-links a:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .ws-visitor-quick-themes button:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-connect-link:hover,
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-chapter[aria-pressed="true"],
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 .pv-hub-mini-cta:hover{
+ background:#bdff85!important;color:#071c18!important;border-color:#bdff85!important;
+}
+
+
+/* Forest correction: normalize every selected-state convention used by Quick Hub. */
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 :is(
+ .pv-hub-tab[aria-selected="true"],
+ .pv-hub-tab[aria-pressed="true"],
+ .pv-hub-tab[aria-current="page"],
+ .pv-hub-tab.active,.pv-hub-tab.is-active,
+ .pv-hub-tab[data-active="true"]
+){
+ background:#bdff85!important;
+ background-image:none!important;
+ color:#071c18!important;
+ border-color:#bdff85!important;
+ box-shadow:0 0 0 1px #bdff8540,inset 0 1px #ffffff55!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] > .pv-hub-v2 :is(
+ .pv-hub-tab,.pv-hub-tool,.pv-hub-connect-link,.pv-hub-mini-chapter,
+ .pv-hub-mini-cta,.ws-visitor-quick-links a,.ws-visitor-quick-themes button
+):focus-visible{
+ outline:2px solid #bdff85!important;outline-offset:2px;
+}
+
+
+/* Enchanted Forest — final portal-safe Quick Panel palette.
+   Do not require the hub root to be a direct child of body: the app may
+   reparent/wrap the panel when opening it. */
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2{
+  --pv-hub-accent:#bdff85!important;
+  color:#f3f5df!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2 .pv-hub-panel-v2,
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2 .ws-visitor-quick-panel{
+  background:linear-gradient(145deg,#174936,#0b281f)!important;
+  background-image:linear-gradient(145deg,#174936,#0b281f)!important;
+  color:#f3f5df!important;border:1px solid #bdff8577!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2 :is(
+  .pv-hub-tabs,.pv-hub-connect-group,.pv-hub-tool,.pv-hub-connect-link,
+  .pv-hub-mini-chapter,.pv-hub-mini-cta,.ws-visitor-quick-links a,
+  .ws-visitor-quick-themes button,.pv-smart-recommendation
+){
+  background-color:#123b2b!important;background-image:none!important;
+  color:#f3f5df!important;border-color:#bdff8555!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2 :is(
+  .pv-hub-tab[aria-selected="true"],.pv-hub-tab[aria-pressed="true"],
+  .pv-hub-tab[aria-current="page"],.pv-hub-tab.active,.pv-hub-tab.is-active,
+  .pv-hub-tab[data-active="true"],.pv-hub-mini-chapter[aria-pressed="true"]
+){
+  background:#bdff85!important;background-image:none!important;
+  color:#071c18!important;border-color:#bdff85!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2 :is(
+  .pv-hub-titles strong,.pv-hub-tool-copy strong,.pv-hub-current,
+  .pv-hub-tab,.pv-hub-tool,.pv-hub-connect-link,.pv-hub-mini-cta
+){color:inherit;}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2 :is(
+  .pv-hub-titles strong,.pv-hub-tool-copy strong,.pv-hub-current
+){color:#f3f5df!important;}
+body.ws-parity[data-theme="enchanted-forest"] .pv-hub-v2 :is(
+  .pv-hub-titles small,.pv-hub-description,.pv-hub-tool-copy small,
+  .pv-hub-privacy
+){color:#b4d5c4!important;}
