@@ -2033,3 +2033,31 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - Release suite: 145/145 passed on the exact candidate commit.
 - Owner visual acceptance: received 2026-12-24.
 - Remaining action: none for the accepted popup repair. Keep the branch isolated until the owner separately authorizes any merge or promotion.
+
+
+## Section 65 — Backup and selective Forest popup integration (2026-12-24 17:08–17:15 IST)
+
+### User instruction and backup
+- User explicitly instructed: “backup then merge”. This authorizes preparation and merge of the accepted Forest popup repair, while prior scope keeps production deployment separate.
+- Read-only comparison before integration found the original repair branch `work/forest-github-panel-overflow-20261224` at `61deabb4ea400c0f68c61a1e0dd8a14a523697e8` was 146 commits ahead and 43 commits behind current `main` (base SHA `b15910851245f1e3f16cd8257b75df91ac7cd0a9`). A wholesale merge would include unrelated history and was rejected.
+- Created backup branch `backup/main-before-forest-merge-20261224` at current main SHA `b15910851245f1e3f16cd8257b75df91ac7cd0a9`; compare verified it is identical to `main` (0 ahead / 0 behind).
+- Created backup branch `backup/forest-repair-source-20261224` at source SHA `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`; compare verified it is identical to the original repair branch (0 ahead / 0 behind).
+
+### Selective integration candidate
+- Created `work/forest-popup-integration-20261224` from current `main`, not from the divergent repair branch.
+- Applied only four scoped file changes, preserving unrelated current-main content:
+  1. `personal-theme-library.css`: removed the 14 conflicting legacy GitHub popup/theme-gallery CSS rules; retained the rest of current-main stylesheet.
+  2. `index.html`: changed only the `personal-theme-library.css` cache query from `v=1.2.1` to `v=1.2.2`.
+  3. Added `scripts/verify-github-popup-unification.test.mjs` from the accepted repair source.
+  4. `scripts/verify-native-ten-theme-world-panel-matrix.test.mjs`: moved popup ownership assertions to `github-hero-portal-v3312.css`, and rejects the legacy ID selector in the theme library.
+- GitHub compare against main confirms exactly 4 commits and exactly these 4 changed files; 71 additions / 18 deletions. Readback blob SHAs: CSS `13ff4728fd4f338e9eba572a6c6eae147dac15c7`; HTML `5c0373bdf418e0bb9ca27bf557e655a44ea9f687`; popup test `1b4f1408b15c961ab1661f6d0db1f2040b1815e6`; matrix test `405fc2a413f4ebc3c0912bd096cc4c9c4cdbee3b`.
+- Opened PR #202: https://github.com/sudipdasin/sudip-das-frontend/pull/202. PR head `614d03a44eff4fe6f89e5b40ce90a574e3db0279`; base SHA `b15910851245f1e3f16cd8257b75df91ac7cd0a9`; state open, not merged.
+
+### Preview/test state and release boundary
+- The isolated Cloudflare Pages project `liveforest-visual-check` remains production-branch `main` with `production_deployments_enabled=false`. Added `work/forest-popup-integration-20261224` to its custom preview branch allowlist, preserving both existing allowed branches. No production config was enabled.
+- A deployment event for the integration branch was recorded as skipped with `skip_reason=branch_config` before the allowlist update. No exact-head integration build/test result is available yet. The earlier 145/145 pass belongs to the original repair candidate commit `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`, not this integration candidate.
+- Per exact-candidate provenance policy, do not merge PR #202 until the integration branch's exact head is successfully tested. Current GitHub PR metadata reported `mergeable=false`; do not infer mergeability.
+- No production deployment, alias promotion, DNS change, canonical preview change, or main merge has occurred in this session.
+
+### Next action
+- Trigger and verify the isolated Cloudflare preview build for the exact PR head, confirm all 145 release tests pass, then re-fetch PR/base/head and merge only if the candidate still matches the tested SHA. Keep production deployment separate and disabled.
