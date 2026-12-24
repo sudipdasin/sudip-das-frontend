@@ -2124,3 +2124,24 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - Rollback assessment: Cloudflare's documented Pages rollback requires a previous successful production deployment as the target; preview deployments are not valid rollback targets. The deployments list for both projects currently exposes only the newly created production deployment and no prior production deployment target. No rollback was attempted because no verified previous production target is available; do not guess or use a preview deployment as rollback target.
 - The isolated `liveforest-visual-check` project remains `production_deployments_enabled=false`; the 139/139 exact integration test result remains valid. The unexpected deployment was caused by the two other Git-connected Pages projects' automatic production settings, not by a manual deploy action.
 - Immediate status: merge remains in main; production currently serves the merge commit on the `sudip-das-frontend` project custom domain. Do not claim production was kept separate. Next action requires reviewing the production state and selecting a verified rollback target or explicitly accepting the deployment. Consider disabling automatic production deployments only after explicit approval because that is a persistent project setting change.
+
+
+## Section 68 — Production auto-deployments disabled by owner approval (2026-12-24)
+
+### Explicit authorization
+- User explicitly approved disabling automatic production deployments on both website Cloudflare Pages projects: “yes, of course, update blueprints as well”.
+- Before mutation, fetched each project's current settings. Both used production branch `main` and had `production_deployments_enabled=true`.
+
+### Applied configuration
+- Cloudflare Pages project `sudip-das-frontend`: set `production_deployments_enabled=false`; verified returned config. Production branch remains `main`. Preview setting remains `all`; preview include/exclude arrays unchanged.
+- Cloudflare Pages project `sudip-das-frontend-live`: set `production_deployments_enabled=false`; verified returned config. Production branch remains `main`. Preview setting remains `none`; preview include/exclude arrays unchanged.
+- Only the production automatic-deployment toggle was changed. No build, deploy, rollback, domain, alias, DNS, branch, or content mutation was initiated.
+
+### Operational effect and safety
+- Future pushes/merges to `main` will no longer automatically trigger production deployments for these two Pages projects. This is not a permanent lock on manual releases: an explicitly authorized manual deployment remains possible.
+- Preview behavior was deliberately preserved: `sudip-das-frontend` continues to allow all preview branches; `sudip-das-frontend-live` continues to disable preview deployments.
+- This configuration change prevents recurrence of the automatic production deployment side effect observed after PR #202. The existing production deployment from merge commit `f36682916df8f7d9a5061c638ca9b9a81c898c66` remains in place; no rollback target was available in the checked deployment history and no rollback was attempted.
+
+### Verification
+- Both project configs were read after PATCH and returned `production_deployments_enabled=false`.
+- Re-read both project configs after the change to independently verify persisted state; see Section 68 update in the synchronized LIVETHEME blueprint copies.
