@@ -193,6 +193,33 @@
  }
  function sync(event){
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
+   const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
+   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
+   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
+   const signature=[active,mode,tier,matchMedia('(prefers-reduced-motion: reduce)').matches].join('|');
+   if(hero.dataset.forestSyncSignature===signature)return;
+   hero.dataset.forestSyncSignature=signature;
+   if(typeof hero.__forestCleanup==='function')hero.__forestCleanup();
+   if(hero.__forestFrame){cancelAnimationFrame(hero.__forestFrame);hero.__forestFrame=0}
+   if(!active){
+    document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
+    hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
+    art.querySelectorAll('.forest-leaf,.forest-cinematic-fog,.forest-hanging-sprig').forEach(n=>n.remove());
+    delete hero.dataset.forestMotion;
+    return;
+   }
+   // Keep the SVG scene and decorative labels mounted across atmosphere-only updates.
+   if(!hero.querySelector('.forest-scene-v4'))scene();
+   let fog=art.querySelector('.forest-cinematic-fog');
+   if(!fog){fog=document.createElement('div');fog.className='forest-cinematic-fog';fog.setAttribute('aria-hidden','true');
+    for(const layer of ['ground','mid','beam']){const span=document.createElement('span');span.className='forest-fog-'+layer;fog.append(span)}
+    art.prepend(fog);
+   }
+   hero.querySelectorAll('.forest-owl-overlay').forEach(n=>n.remove());
+   art.querySelectorAll('.forest-leaf,.forest-hanging-sprig').forEach(n=>n.remove());
+   document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
+   hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
+const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
   if(hero.__forestFrame){cancelAnimationFrame(hero.__forestFrame);hero.__forestFrame=0}
   if(!active){
    document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
@@ -313,52 +340,78 @@
   const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
   const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
-  // Layered forest fireflies: bright bioluminescent blooms, long dim phases,
-  // independent drift/orbit/dart behaviours, and sparse continuation through page sections.
-  const main=document.querySelector('main');
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const eco=tier==='eco';
-  const fields=[];
-  const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
-  targets.forEach((section,index)=>{
-   if(index>0){const pos=getComputedStyle(section).position;if(pos==='static')section.style.position='relative'}
-   const field=document.createElement('div');field.className='forest-firefly-field';field.setAttribute('aria-hidden','true');
-   Object.assign(field.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:index===0?'2':'1'});
-   section.append(field);
-   const amount=index===0?(cinematic?34:eco?10:22):(eco?2:index===0?0:cinematic?5:3);
-   const bounds=section.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
-   const particles=[];
-   for(let i=0;i<amount;i++){
-    const node=document.createElement('i');node.className='forest-firefly';node.setAttribute('aria-hidden','true');
-    const large=i%9===0,medium=i%3===0,size=large?8:medium?5:3;
-    Object.assign(node.style,{position:'absolute',left:'0',top:'0',width:size+'px',height:size+'px',borderRadius:'50%',pointerEvents:'none',
-     background:large?'#e5ffb0':'#baff70',opacity:'0',
-     filter:'blur('+ (large?'.2px':'0px') +')',
-     boxShadow:large?'0 0 5px 3px #dfff9a,0 0 16px 8px #a9f35b,0 0 34px 18px #79e34acc,0 0 66px 30px #58c96b80':
-      medium?'0 0 4px 2px #dfff9a,0 0 12px 6px #a9f35b,0 0 24px 12px #69dc79cc':'0 0 3px 1px #dfff9a,0 0 9px 4px #a9f35b,0 0 18px 8px #69dc7999',
-     willChange:'transform,opacity'});
-    field.append(node);
-    const seed=(index+1)*97+i*31,angle=(seed*2.399)%6.283;
-    particles.push({el:node,x:(.05+((seed*17)%89)/100)*w,y:(.08+((seed*29)%83)/100)*h,
-     phase:(seed%997)/997*6.283,kind:i%5,orbit:14+(seed%38),speed:(cinematic?1.1:.65)+(seed%9)*.16,
-     next:performance.now()+seed%4000,burst:0,baseX:(.05+((seed*17)%89)/100)*w,baseY:(.08+((seed*29)%83)/100)*h,
-     vx:Math.cos(angle)*8,vy:Math.sin(angle)*7,angle});
+  // Firefly fields cache their geometry and animate only while near the viewport.
+   const cinematic=mode==='cinematic',eco=tier==='eco';
+   const main=document.querySelector('main');
+   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const motionAllowed=!reducedMotion&&mode!=='off';
+   const fields=[];
+   const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
+   let frame=0,last=performance.now(),intersectionObserver=null,resizeObserver=null;
+   const stopFrame=()=>{if(frame)cancelAnimationFrame(frame);frame=0;hero.__forestFrame=0};
+   const scheduleFrame=()=>{if(motionAllowed&&!frame&&!document.hidden&&fields.some(group=>group.visible)){frame=requestAnimationFrame(flyFrame);hero.__forestFrame=frame}};
+   const resizeGroup=(group,width,height)=>{
+    group.width=Math.max(1,width);group.height=Math.max(1,height);
+    for(const p of group.particles){
+     p.x=Math.min(group.width-4,Math.max(4,p.x));p.y=Math.min(group.height-4,Math.max(4,p.y));
+     p.baseX=Math.min(group.width-12,Math.max(12,p.baseX));p.baseY=Math.min(group.height-12,Math.max(12,p.baseY));
+    }
+   };
+   targets.forEach((section,index)=>{
+    if(index>0&&getComputedStyle(section).position==='static')section.style.position='relative';
+    const field=document.createElement('div');field.className='forest-firefly-field';field.setAttribute('aria-hidden','true');
+    Object.assign(field.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:index===0?'2':'1'});
+    section.append(field);
+    const amount=index===0?(cinematic?34:eco?10:22):(eco?2:cinematic?5:3);
+    const bounds=section.getBoundingClientRect(),width=Math.max(1,bounds.width),height=Math.max(1,bounds.height);
+    const particles=[];
+    for(let i=0;i<amount;i++){
+     const node=document.createElement('i');node.className='forest-firefly';node.setAttribute('aria-hidden','true');
+     const large=i%9===0,medium=i%3===0,size=large?8:medium?5:3;
+     Object.assign(node.style,{position:'absolute',left:'0',top:'0',width:size+'px',height:size+'px',borderRadius:'50%',pointerEvents:'none',
+      background:large?'#e5ffb0':'#baff70',opacity:'0',
+      filter:'blur('+(large?'.2px':'0px')+')',
+      boxShadow:large?'0 0 5px 3px #dfff9a,0 0 16px 8px #a9f35b,0 0 34px 18px #79e34acc,0 0 66px 30px #58c96b80':
+       medium?'0 0 4px 2px #dfff9a,0 0 12px 6px #a9f35b,0 0 24px 12px #69dc79cc':'0 0 3px 1px #dfff9a,0 0 9px 4px #a9f35b,0 0 18px 8px #69dc7999',
+      willChange:'transform,opacity'});
+     field.append(node);
+     const seed=(index+1)*97+i*31,angle=(seed*2.399)%6.283;
+     particles.push({el:node,x:(.05+((seed*17)%89)/100)*width,y:(.08+((seed*29)%83)/100)*height,
+      phase:(seed%997)/997*6.283,kind:i%5,orbit:14+(seed%38),speed:(cinematic?1.1:.65)+(seed%9)*.16,
+      next:performance.now()+seed%4000,baseX:(.05+((seed*17)%89)/100)*width,baseY:(.08+((seed*29)%83)/100)*height,
+      vx:Math.cos(angle)*8,vy:Math.sin(angle)*7,angle});
+    }
+    const group={section,field,particles,index,width,height,visible:false};
+    fields.push(group);resizeGroup(group,width,height);
+   });
+   hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
+   if('IntersectionObserver'in window){
+    intersectionObserver=new IntersectionObserver(entries=>{
+     for(const entry of entries){const group=fields.find(item=>item.section===entry.target);if(group)group.visible=entry.isIntersecting}
+     if(fields.some(group=>group.visible))scheduleFrame();else stopFrame();
+    },{rootMargin:'120px 0px',threshold:0.01});
+    fields.forEach(group=>intersectionObserver.observe(group.section));
+   }else fields.forEach(group=>group.visible=true);
+   if('ResizeObserver'in window){
+    resizeObserver=new ResizeObserver(entries=>{
+     for(const entry of entries){const group=fields.find(item=>item.section===entry.target);if(group)resizeGroup(group,entry.contentRect.width,entry.contentRect.height)}
+    });
+    fields.forEach(group=>resizeObserver.observe(group.section));
+   }else{
+    const onResize=()=>fields.forEach(group=>{const rect=group.section.getBoundingClientRect();resizeGroup(group,rect.width,rect.height)});
+    window.addEventListener('resize',onResize,{passive:true});hero.__forestResizeFallback=onResize;
    }
-   fields.push({section,field,particles,index});
-  });
-  hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
-  if(mode!=='off'&&!reducedMotion){
-   let last=performance.now(),frame=0,lastPaint=0,stopped=false;
+   const onVisibility=()=>{if(document.hidden)stopFrame();else{last=performance.now();scheduleFrame()}};
+   document.addEventListener('visibilitychange',onVisibility);
    const flyFrame=now=>{
-    if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'){cancelAnimationFrame(frame);return}
-    if(document.hidden){frame=requestAnimationFrame(flyFrame);return}
-    if(now-lastPaint<32){frame=requestAnimationFrame(flyFrame);return}
-    const dt=Math.min(.045,(now-last)/1000);last=now;lastPaint=now;
+    frame=0;hero.__forestFrame=0;
+    if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'||document.hidden){stopFrame();return}
+    const dt=Math.min(.045,(now-last)/1000);last=now;
     for(const group of fields){
-     const bounds=group.section.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
+     if(!group.visible)continue;
+     const w=group.width,h=group.height;
      for(const p of group.particles){
       const age=now/1000*p.speed+p.phase;
-      // Every fifth light darts; others meander, orbit, or hover with gentle independent drift.
       if(p.kind===0){p.x=p.baseX+Math.sin(age*.42)*p.orbit*2.1;p.y=p.baseY+Math.cos(age*.31)*p.orbit*1.4}
       else if(p.kind===1){p.x=p.baseX+Math.cos(age*.55)*p.orbit;p.y=p.baseY+Math.sin(age*.55)*p.orbit*.75}
       else{
@@ -368,7 +421,6 @@
        if(p.y<8||p.y>h-8){p.vy*=-1;p.baseY=Math.max(12,Math.min(h-12,p.y))}
       }
       p.x=Math.max(4,Math.min(w-4,p.x));p.y=Math.max(4,Math.min(h-4,p.y));
-      // Long dark intervals punctuated by luminous, breathing bursts.
       const wave=(Math.sin(now/(p.kind===0?1550:p.kind===1?980:1250)+p.phase)+1)/2;
       const envelope=Math.pow(Math.max(0,wave),p.kind===2?1.25:2.7);
       const glint=(Math.sin(now/190+p.phase*2)+1)/2;
@@ -378,11 +430,21 @@
       p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) scale('+scale+')';
      }
     }
-    frame=requestAnimationFrame(flyFrame);hero.__forestFrame=frame;
+    scheduleFrame();
    };
-   frame=requestAnimationFrame(flyFrame);hero.__forestFrame=frame;
+   const onOrientation=()=>{fields.forEach(group=>{const rect=group.section.getBoundingClientRect();resizeGroup(group,rect.width,rect.height)})};
+   hero.__forestCleanup=()=>{
+    stopFrame();intersectionObserver?.disconnect();resizeObserver?.disconnect();
+    document.removeEventListener('visibilitychange',onVisibility);
+    if(hero.__forestResizeFallback)window.removeEventListener('resize',hero.__forestResizeFallback);
+    window.removeEventListener('orientationchange',onOrientation);
+    hero.__forestCleanup=null;delete hero.__forestResizeFallback;
+   };
+   if(!resizeObserver)window.addEventListener('orientationchange',onOrientation,{passive:true});
+   if(!motionAllowed)fields.forEach(group=>group.field.remove());
+   scheduleFrame();
   }
- }
+
 
   // Forest identity copy belongs to the separate signature dossier, not the top-left edition marker.
   const updateForestIdentity=()=>{
