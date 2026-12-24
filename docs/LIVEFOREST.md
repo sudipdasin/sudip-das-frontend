@@ -835,3 +835,18 @@ The owner reports that the popup is opening upward and does not match the popup 
 
 ### Decision / next action
 Do not make another speculative CSS or positioning patch yet. The live popup's actual rendered position, geometry, markup, and skin must first be captured at the canonical live URL and compared with the candidate. The likely direction correction is to keep the popup below the trigger rather than allowing the candidate's upward branch, but apply it only after confirming the live reference behaviour and available viewport handling. Browser visual verification remains blocked by Cloudflare Browser Rendering rate limiting; do not claim parity or visual success. No merge or production deployment is authorized.
+
+## 32. GitHub popup direction correction — 24 December 2026
+
+### Owner feedback and confirmed source cause
+The owner reports the popup opens upward and does not match the live website. Reinspection of both `main` and the candidate source confirmed an automatic upward-placement branch (`gh-open-up`) in the popup positioning function. The previous visualViewport correction retained that branch, so it did not satisfy the required below-trigger direction.
+
+### Candidate-only change
+- Updated only `github-hero-explorer-v324.js` on `work/liveforest-recovery-20261224`.
+- Removed the automatic upward-placement decision. The panel now remains below the GitHub trigger; when vertical space is limited, the panel's max-height is constrained and its contents scroll instead of flipping above the trigger.
+- Candidate commit: `d8f299a6ecd7320d3cda67b36d0813fee982cf51`.
+- JS blob: `77cbdccac420270ce7126629b4dfd393773871bc`.
+- Re-fetched the exact candidate file and verified the new below-trigger comment is present, the old `const up=` decision is absent, and the old `classList.toggle('gh-open-up',up)` call is absent.
+
+### Verification boundary
+This is a source-level direction correction only. The latest candidate deployment, automated tests against this exact commit, and rendered popup have not yet been verified. Cloudflare Browser Rendering was rate-limited during the preceding live-reference inspection. The popup's visual styling and exact parity with the live website remain unverified; do not claim full parity. No production branch, canonical preview, merge, or production deployment was changed.
