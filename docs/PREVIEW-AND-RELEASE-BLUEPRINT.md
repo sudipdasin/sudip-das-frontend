@@ -61,3 +61,13 @@ Any change to the canonical review URL, Pages project, production branch, custom
 - Source checks: changed JavaScript parses; changed CSS brace checks balance; the release regression test was updated to assert the above constraints. No GitHub Actions or CircleCI jobs were run.
 - Browser/visual QA: **BLOCKED / NOT VERIFIED**. Cloudflare Browser Rendering returned HTTP 429 rate limiting. No desktop/mobile screenshots or rendered-layout checks are claimed.
 - Production: unchanged. This branch is prepared for review; do not merge or deploy until browser QA is completed and the release is explicitly approved.
+
+
+## Browser QA update — 24 December 2026
+
+- Recovered live rendering inspection using Cloudflare Browser Run's Kitesurf backend (`browser=kitesurf`, cache bypass); standard backend had previously returned HTTP 429.
+- Captured actual preview and restored-live pages at desktop-width (720×480 screenshot viewport) and mobile (390×844). The preview renders the current Forest SVG woodland scene; restored live still renders the older portrait/Forest implementation.
+- On the preview, computed mobile document width was 390px at a 390px viewport (no horizontal overflow). The GitHub popup opened with `data-gh-theme=enchanted-forest`, fixed positioning, and mobile bounds x=12..373 within the viewport. Desktop popup bounds x=42..490 within a 1440px viewport.
+- Live baseline inspection confirmed the edition marker remains visible (`display:block`) and the older GitHub popup reports `data-gh-theme=neon-studio` after selecting Forest. The preview hides only `.hd-edition-index`; its `.hd-edition` wrapper remains visible. The release CSS now preserves that wrapper and hides the marker plus `.ws29-hero-dossier`.
+- A direct Kitesurf run with the complete branch asset payload timed out; Cloudflare Pages also reports `preview_deployments_disabled` for branch deployments. Therefore, the actual release-branch bundle has not yet received a deployed browser pass. Source-preview visual inspection and computed layout checks are verified; branch deployment visual QA remains pending.
+- Production is unchanged. Do not promote until the branch can be visually exercised as a deployable preview and the release gate passes.
