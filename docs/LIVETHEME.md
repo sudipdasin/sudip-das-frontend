@@ -1729,3 +1729,26 @@ Next actions:
 4. If browser inspection confirms the source repair but reveals another defect, diagnose the actual rendered rule/event owner before changing code. Do not merge or promote without explicit owner approval.
 
 **Current acceptance: source-level competing owners consolidated; Cloudflare build and rendered behavior not yet verified; owner acceptance pending.**
+
+
+## 54. Regression gate first run, exact failure and correction — 24 December 2026, 09:05 IST
+
+### 54.1 First Cloudflare build result
+Cloudflare Pages deployment `a9b39e88-06b0-4edd-8515-c2bd24cbb5a8` for branch `work/forest-github-popup-unification-20261224`, commit `1b478c0cf269cc8b9f8e3a4c789f1a9bfd2da72b`, reached queued=success, initialize=success, clone_repo=success, then build=failure. Deploy stage did not start. Build command was `node --test scripts/verify-webstudio-live-release.test.mjs`.
+
+Read the deployment history logs. The new popup regression test 1 failed only because its cache-version assertions expected `3.25.0` / `3.32.0`, while the final HTML intentionally used `3.25.1` / `3.32.1`. This was a test fixture mismatch, not an application syntax or runtime failure. Popup tests 2, 3 and 4 passed. The remaining 56 existing tests passed; overall 59 of 60 tests passed, with the single failure identified above. Exact test names/results were read from Cloudflare logs.
+
+### 54.2 Corrective test-only change
+Updated `scripts/verify-github-popup-unification.test.mjs` to expect the final cache versions `3.25.1` and `3.32.1`. No application JS, CSS or HTML was changed for this correction. New test-file blob SHA: `ca684c1d628483f2ce978d340b354dc3d6b52809`. Commit: `c1d24453ff04c4b1b7039ba1a557ea2e5a7dcb81`.
+
+Cloudflare automatically queued a second preview deployment:
+- Deployment ID: `07d45189-2ce1-4f3a-bcd5-ca9a1b017342`.
+- Unique URL: `https://07d45189.liveforest-visual-check.pages.dev`.
+- Trigger branch: `work/forest-github-popup-unification-20261224`.
+- Exact source commit: `c1d24453ff04c4b1b7039ba1a557ea2e5a7dcb81`.
+- At the last read, queued stage was active and initialize/clone/build/deploy remained idle. No second build result exists yet.
+
+### 54.3 Current status and exact next actions
+The first failed build is fully explained by the stale expected version strings and the test was corrected. Do not report the second build as passing until its terminal result and logs are read. Once deployment `07d45189-2ce1-4f3a-bcd5-ca9a1b017342` completes, record the exact count of passing/failing tests and deploy status. Then restore Cloudflare project's preview branch allowlist to only `work/liveforest-recovery-20261224` and verify readback; production deployments must remain disabled.
+
+The Browser Rendering cooldown from Section 51 has not elapsed. Do not attempt browser verification during that cooldown. No screenshots, rendered popup geometry, computed CSS, or owner acceptance exist yet. No merge, production deploy, canonical preview change or live update occurred.
