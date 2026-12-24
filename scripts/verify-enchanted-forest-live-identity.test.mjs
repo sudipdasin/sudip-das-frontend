@@ -143,6 +143,11 @@ test('Forest particle motion is visibility-aware, layout-stable and cleaned up',
  const frame=motion.slice(frameStart,frameEnd);
  assert.doesNotMatch(frame,/getBoundingClientRect|getComputedStyle/,'animation frames must not trigger layout measurements');
  assert.match(motion,/new IntersectionObserver/,'offscreen sections must be observed');
+ assert.match(motion,/body\.dataset\.forestHeroVisible/,'hero CSS effects follow hero visibility');
+ assert.match(motion,/body\.dataset\.forestPageVisible/,'CSS effects pause while the document is hidden');
+ assert.match(forestHeroCss,/data-forest-hero-visible="false"/);
+ assert.match(forestHeroCss,/data-forest-page-visible="false"/);
+ assert.match(forestHeroCss,/\.forest-firefly-field \.forest-firefly\{animation:none!important\}/);
  assert.match(motion,/entry\.isIntersecting/,'only intersecting sections may animate');
  assert.match(motion,/new ResizeObserver/,'geometry must update through resize notifications');
  assert.match(motion,/contentRect\.width/);
