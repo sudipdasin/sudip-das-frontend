@@ -275,19 +275,19 @@
     const targetLeft=Math.min(Math.max(r.left,minLeft),Math.max(minLeft,maxLeft));
     const visibleTop=viewportTop+gutter;
     const visibleBottom=viewportTop+viewportHeight-gutter;
-    const spaceBelow=Math.max(0,visibleBottom-r.bottom-10);
-    const spaceAbove=Math.max(0,r.top-visibleTop-10);
-    const naturalHeight=Math.min(panel.scrollHeight||350,520);
-    const up=spaceBelow<Math.min(naturalHeight,350)&&spaceAbove>spaceBelow;
-    const available=up?spaceAbove:spaceBelow;
-    panel.classList.toggle('gh-open-up',up);
+    // Match the live disclosure direction: the popup always opens below
+    // its trigger. When space is limited, constrain the panel and scroll its
+    // contents instead of flipping it above the GitHub control.
+    const panelTop=Math.max(visibleTop,Math.round(r.bottom+10));
+    const availableBelow=Math.max(0,visibleBottom-panelTop);
+    panel.classList.remove('gh-open-up');
     panel.style.setProperty('--gh-panel-shift-x','0px');
     panel.style.left=Math.round(targetLeft)+'px';
     panel.style.right='auto';
-    panel.style.top=up?'auto':Math.round(Math.min(visibleBottom-1,r.bottom+10))+'px';
-    panel.style.bottom=up?Math.round(Math.max(0,(window.innerHeight||viewportHeight)-(r.top-10)) )+'px':'auto';
+    panel.style.top=panelTop+'px';
+    panel.style.bottom='auto';
     panel.style.width=Math.floor(width)+'px';
-    panel.style.maxHeight=Math.max(80,Math.floor(available))+'px';
+    panel.style.maxHeight=Math.max(64,Math.floor(availableBelow))+'px';
   }
   function portalPanel(){
     syncPanelSkin();
