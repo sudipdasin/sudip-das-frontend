@@ -1,0 +1,984 @@
+# LIVEFOREST — Enchanted Forest Preview-to-Live Replacement Runbook
+
+**Recall keyword:** `LIVEFOREST`  
+**Project:** Sudip Das personal website (not WebStudio)  
+**Repository:** `sudipdasin/sudip-das-frontend`  
+**Document status:** Operational runbook; execution must revalidate every moving Git ref and deployment fact.  
+**Last repository inspection:** 24 December 2026 (UTC date; Git connector readback).
+
+---
+
+## 0. What the keyword means
+
+When the owner writes **LIVEFOREST** in any chat, interpret it as:
+
+> Replace the old Enchanted Forest implementation currently present on the live personal website with the exact newer Enchanted Forest implementation approved on the canonical preview. The live site must end up with only the newer Forest implementation, not two competing/legacy Forest implementations.
+
+This is a narrowly scoped personal-website release. It is not a request to redesign the site, merge staging wholesale, change the default theme, rebuild WebStudio, or deploy automatically.
+
+The target end state:
+
+- The newer Forest implementation on live matches the canonical preview's approved Forest experience in appearance, structure, behavior and responsive treatment.
+- Obsolete Forest-only code that is genuinely superseded is removed or deactivated safely.
+- Shared theme infrastructure remains intact.
+- **Neon Studio remains the default theme.**
+- Every other theme, portfolio section, navigation element, GitHub interaction, content item, Atmosphere feature, server route, data binding and existing site capability remains intact unless a specific dependency is proven to be Forest-only and its removal is necessary.
+- The live custom domain is changed only after explicit owner release approval.
+- A verified rollback point exists before any production change.
+
+If a newer owner instruction conflicts with this document, follow the newer instruction and update this runbook after the owner approves the changed scope.
+
+## 1. Fixed project identity and allowed targets
+
+| Role | Exact value |
+|---|---|
+| Production URL | https://sudipdas.is-a.dev/ |
+| Canonical preview URL | https://sudip-das-preview.pages.dev/ |
+| GitHub repository | https://github.com/sudipdasin/sudip-das-frontend |
+| Production branch | `main` |
+| Preview branch | `staging/personal-preview` |
+| Documentation branch for this runbook | `docs/liveforest-blueprint` |
+| Production Pages project | `sudip-das-frontend` |
+| Preview Pages project | `sudip-das-preview` |
+
+**Do not use substitute URLs.** In particular, never treat `https://sudip-das-frontend.pages.dev/` as the canonical preview. Do not substitute deployment-ID URLs, historical branch aliases, WebStudio previews, or another Pages project.
+
+The personal website and WebStudio are separate products/workspaces. Do not copy WebStudio editor UI, branding, gallery, customer demo, private workspace data, or diagnostic overlays into the personal website.
+
+## 2. Non-negotiable safety rules
+
+1. **No production changes without explicit approval.** Preparing a branch, reviewing code, testing, or opening a PR is not permission to merge or deploy.
+2. **No automatic release.** Do not merge to `main`, push a production release commit, change Cloudflare production settings, or trigger a live deployment unless the owner explicitly authorizes that release.
+3. **No wholesale branch merge.** The preview and production histories have diverged. Never merge all of `staging/personal-preview` into `main` for this task.
+4. **No broad file replacement.** Do not replace the entire `index.html`, `functions/index.js`, `functions/preview-themes.js`, or other shared/server files with preview versions. Make only reviewed, Forest-related edits at the smallest safe scope.
+5. Preserve Neon Studio as default; preserve all non-Forest themes and shared systems.
+6. Keep the existing two backup refs; do not casually create duplicate backups. However, a backup that is not an exact snapshot of the current production commit is not a valid pre-release rollback point. Stop and obtain owner authorization to refresh/create a current live backup if the existing backup is stale.
+7. Do not run GitHub Actions or CircleCI, including manual dispatch/re-run. The owner has permanently restricted these due to usage/credit limits unless separately approved.
+8. Do not use TinyFish. Do not request payment details, paid upgrades, paid services, or billing changes. Prefer existing free/authorized Cloudflare and GitHub capabilities.
+9. Do not expose credentials, secrets, private data, production-only bindings or server logic in client assets.
+10. Do not update unrelated project blueprints, personal website features, WebStudio, or other repositories as part of LIVEFOREST.
+
+## 3. Existing backup references and the mandatory backup gate
+
+> **Owner-approved execution override — 24 December 2026:** The owner explicitly instructed: “I've started from the backup ... ignore commits they fucking useless.” For this LIVEFOREST run, use the existing live backup commit `35e649671d453dfdb212699f9f923a1bfca37a84` as the implementation baseline even though it is older than current `main`. Do not pause implementation to reconcile or preserve intervening commits, and do not ask again for permission to use this backup. This override authorizes isolated preparation from that backup only; it does **not** authorize merging, changing `main`, or deploying production. Keep the existing backup refs unchanged. Record the age/divergence as a known limitation, not as a blocker to this specifically authorized branch-based recovery.
+
+
+The two existing references are:
+
+- `backup/pre-live-theme-copy-live-20261223` — intended production/live backup.
+- `backup/pre-live-theme-copy-preview-20261223` — intended preview backup.
+
+A previously recorded live-backup commit was `35e649671d453dfdb212699f9f923a1bfca37a84`.
+
+### Important repository readback on 24 December 2026
+
+A fresh Git compare against the then-current refs returned:
+
+- Current `main` base commit: `b15910851245f1e3f16cd8257b75df91ac7cd0a9`.
+- `backup/pre-live-theme-copy-live-20261223` compared with current `main`: zero commits ahead and 43 behind; its merge base is `35e649671d453dfdb212699f9f923a1bfca37a84`.
+- `backup/pre-live-theme-copy-preview-20261223` has the same divergence shape as `staging/personal-preview` in that comparison (118 ahead, 43 behind).
+
+**Conclusion:** the existing live backup ref is an older baseline, not an exact backup of the then-current `main` head. It must not be described as a current snapshot of production. The owner has explicitly waived this freshness requirement for the present isolated recovery work and directed that implementation proceed from this backup while ignoring intervening commits. This waiver does not make the old backup a valid current production rollback point. Before any production release, obtain a separately verified rollback point or fresh approval for the rollback strategy. Never overwrite either existing backup ref.
+
+At the start of each LIVEFOREST execution:
+
+1. Read the current heads of `main`, `staging/personal-preview`, and both backup refs. Do not rely on the SHAs in an old chat.
+2. Confirm the current live Pages project still deploys `main`, and the preview Pages project still deploys `staging/personal-preview`, using read-only configuration inspection.
+3. Compare the live backup ref with the exact current `main` head. Require equality or a documented verified backup artifact of that exact commit.
+4. Compare the preview backup ref with the exact current preview head. Record whether it is an exact snapshot.
+5. Record commit SHA, tree SHA if available, timestamp, and the relevant file/blob SHAs. Preserve both original backup refs unchanged.
+6. If the live backup is stale, STOP before editing or releasing production files. Request approval for a new, clearly named current backup branch. Do not silently create one.
+
+A Git branch reference alone proves a commit pointer, not that a restore has been tested. Label restore validation honestly. If restoration has not been exercised, state **restore test NOT RUN**.
+
+## 4. Establish exact source provenance before inspecting or changing code
+
+The previously inspected historical comparison used:
+
+- Historical live commit: `70055e58b47f445ee310fd6df202717e0b07744b`.
+- Historical preview commit: `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`.
+
+These are historical investigation anchors only. They are not guaranteed to be current branch heads. At execution, resolve current branch heads again and pin the exact source commits in the session log.
+
+Required procedure:
+
+1. Read the repository's current `README.md`, `docs/PREVIEW-AND-RELEASE-BLUEPRINT.md`, `docs/MANUAL_CI_MODE_2026-11-24.md`, and any repository agent entrypoint that now exists. If an expected file is absent, record that; do not invent its contents.
+2. Confirm exact current preview deployment provenance: the canonical preview URL must serve the approved preview branch commit. If deployment/source identity cannot be established, stop before copying code.
+3. Confirm exact current production source/deployment provenance for `main`.
+4. Compare the exact current source commits. The branches have previously diverged substantially (118 commits ahead and 23 behind in an earlier comparison; later readback showed 118 ahead and 43 behind). This is why a whole-branch merge is prohibited.
+5. For each proposed changed file, compare the Git blob SHA at the source commit and target commit. Record the exact source and destination SHA. For candidate acceptance, test a fresh checkout/archive of the exact candidate head and verify every changed file blob against that head. Never infer equivalence from a local working tree or a similarly named branch.
+6. Keep a provenance ledger: source URL, source branch, source commit, destination branch, destination base commit, candidate commit, changed paths, blob SHAs, and test results.
+
+## 5. Define the Forest-only dependency boundary
+
+Do not begin deletion by searching for the word “forest” and deleting every match. Some references are shared theme infrastructure, compatibility guards, registry entries, or test fixtures.
+
+Inspect at minimum:
+
+### Forest-specific implementation candidates
+
+- `personal-enchanted-forest-live-v1.js`
+- `personal-enchanted-forest-live-v1.css`
+- `enchanted-forest-hero-v1.js`
+- `enchanted-forest-hero-v1.css`
+- `atmosphere-audio-v328.js`
+- Any Forest-only SVG, image, font, audio, shader, animation, or other assets referenced by the active implementation.
+- Forest-only markup fragments, data attributes, class names, activation handlers and CSS keyframes.
+- Forest-specific automated tests and test fixtures.
+
+### Shared infrastructure that must be preserved unless proven otherwise
+
+- `personal-theme-library.js`
+- `webstudio-live-theme-approval-v1.js`
+- `webstudio-live-theme-consistency-v1.css`
+- `atmosphere-engine-v328.js`
+- `webstudio-parity.js`
+- Theme picker, theme registry, theme identity/approval rules, shared Atmosphere state and events, common hero markup, common layout, routing, D1 bindings, server functions, and shared accessibility/responsive behavior.
+
+The above file list is an inspection starting point, not an unconditional deletion/copy list. Follow actual imports, script tags, CSS links, DOM selectors, runtime calls and tests to discover the real dependency graph.
+
+### Existing source observation to re-check
+
+A previous fetch of `personal-enchanted-forest-live-v1.js` on the preview branch showed an immediate `return` after its IIFE begins, with a comment that it is superseded by `enchanted-forest-hero-v1.js` and retained for release compatibility. This is a strong warning not to assume that file is the active Forest runtime or delete it without checking all references, compatibility expectations and release tests.
+
+### Build the dependency matrix
+
+For each candidate asset/module, record:
+
+| Field | Required evidence |
+|---|---|
+| Path | Exact repository path |
+| Role | Markup, styling, runtime, asset, registry, shared infrastructure, test |
+| Loaded by | Exact HTML/script/import reference |
+| Used by | Selectors, exported APIs, events, data attributes |
+| Forest-only? | Yes / No / Unclear, with evidence |
+| Preview version | Commit + blob SHA |
+| Live version | Commit + blob SHA |
+| Action | Port / replace / remove / retain / investigate |
+| Regression coverage | Exact test or manual interaction |
+
+If a dependency is shared or unclear, retain it until its role is proven. No speculative deletion.
+
+## 6. Implementation procedure — narrow replacement, not branch promotion
+
+1. Start from a fresh worktree based on the exact current `main` commit after the backup gate passes.
+2. Create a dedicated short-lived implementation branch from that exact `main` commit. Do not base a production candidate on the entire preview branch.
+3. Keep the candidate's diff restricted to the verified Forest dependency boundary and narrowly required script/link/activation references.
+4. Port the exact approved Forest-specific source from the pinned preview commit. Do not manually recreate or “improve” the design while porting; parity is the goal.
+5. Replace the obsolete Forest-specific implementation only after proving what is active and what is superseded. Remove duplicate activation paths and duplicate CSS/runtime layers where evidence shows they are obsolete.
+6. Update shared `index.html` only at the exact Forest-related script/link/markup lines required. Preserve every unrelated line and script ordering dependency.
+7. If a shared registry or approval file requires a Forest entry change, edit only that entry. Preserve approval semantics and all other themes.
+8. Preserve the shared Atmosphere engine/state/events. Integrate the new Forest effects through the existing shared interface; do not create a second sound system or global effect loop.
+9. Preserve reduced-motion, save-data/low-resource behavior, visibility/pagehide cleanup, resize behavior, keyboard/touch behavior, and mobile layout safeguards.
+10. Preserve Neon Studio's default selection and existing theme fallback. Forest must remain selectable only through the established registry/approval route.
+11. Keep all data bindings, D1 resources, routes, production-only bindings and server functions unchanged unless a separately proven Forest requirement exists and is explicitly approved.
+12. Review the complete diff after every small batch. Reject unrelated formatting churn, generated files, accidental asset deletions and broad rewrites.
+13. Do not merge staging wholesale. Do not cherry-pick a broad historical PR without inspecting each file and commit.
+
+## 7. Static and source-level verification
+
+Run only checks that are actually available in the repository and do not invoke prohibited hosted CI.
+
+At minimum:
+
+- Syntax-check every changed JavaScript module using the repository's supported runtime/tooling.
+- Run the existing Forest identity/activation tests, including `scripts/verify-enchanted-forest-live-identity.test.mjs`.
+- Run relevant owner-host routing, preview theme showroom, staged direct-open and theme registry/approval tests if present.
+- Run the repository's documented local test/build commands only after inspecting package scripts and dependencies. Do not invent a test command.
+- Search all HTML, CSS and JavaScript references to every removed/renamed asset. Confirm there are no dangling script tags, imports, CSS URLs, selectors, runtime API calls or stale data attributes.
+- Check script ordering and DOM prerequisites. Verify the picker and hero DOM exist before Forest initialization.
+- Check observer/event logic for feedback loops, repeated DOM writes, duplicate listeners, unbounded animation frames, stale references and failure to clean up when leaving Forest.
+- Check that effects are scoped to `body[data-theme="enchanted-forest"]` and cannot affect Neon Studio or other themes.
+- Check missing assets, console errors, unhandled exceptions, failed network requests and CSP issues in a real browser when browser QA is available.
+- Check accessibility: keyboard navigation, focus visibility, semantic structure, aria-hidden decorative effects, text contrast, reduced motion and no motion-dependent content loss.
+- Check responsive layouts at desktop, tablet, 390px mobile and 320px mobile.
+
+A test not run is **NOT RUN**, never PASS. A passing source test is not browser verification.
+
+## 8. Functional acceptance matrix
+
+All checks must be recorded with evidence and exact candidate commit.
+
+| Area | Acceptance condition |
+|---|---|
+| Initial load | Site loads without fatal errors or missing assets |
+| Default theme | Neon Studio remains selected on fresh/default state |
+| Forest selection | Selecting Enchanted Forest activates the new implementation once |
+| Forest exit | Switching away removes Forest-only effects/listeners and restores the selected theme cleanly |
+| Re-entry | Re-selecting Forest works repeatedly without duplicate DOM, observers, listeners or animation loops |
+| Hero parity | Forest hero structure, image/scene, labels, typography, spacing and effects match the canonical preview |
+| Leaf decorations | Six leaf labels and hanging/branch decorations are positioned correctly and do not overlap or clip |
+| Theme identity | Correct Forest identity metadata; no obsolete top label/metadata remains where the approved preview removes it |
+| GitHub interaction | GitHub popup/portal is visible, correctly positioned and styled; no clipping or z-index regression |
+| Atmosphere | Existing shared controls/state work; no duplicate sound controls or sitewide Forest effects |
+| Responsive | Desktop/tablet/mobile layouts match preview and avoid overflow/cutoff |
+| Motion | Reduced-motion and save-data preferences are respected |
+| Other themes | All non-Forest themes render and behave as before |
+| Navigation/content | Navigation, portfolio, footer, links and content remain intact |
+| Persistence | Theme selection/approval behavior remains consistent with the existing architecture |
+| Server/data | No new production data access, D1 writes, binding changes or secret exposure |
+
+The six-theme list in the older manual CI document is not necessarily the current complete theme catalogue. Discover the current registry and test every currently registered theme, not just a historical list.
+
+## 9. Visual verification — required, not optional
+
+The owner previously required Cloudflare Browser Run with Kitesurf for visual inspection. Use that approved route if it is available and authorized. Do not silently substitute TinyFish or another paid/external browser service.
+
+Inspect the **exact canonical preview URL** and compare against the exact candidate/source version. Capture desktop, tablet, 390px mobile and 320px mobile. Confirm the browser is displaying the expected commit/version before judging visuals.
+
+Required comparisons:
+
+- Forest theme selected from the actual theme picker.
+- Fresh/default page with Neon Studio selected.
+- Forest hero and its artwork/labels.
+- Theme identity/heading labels.
+- GitHub popup/portal.
+- Leaf and branch ornaments.
+- Atmosphere controls/effects.
+- Lower sections, navigation, footer and page continuity.
+- Responsive widths, overflow, clipped decorations and scroll behavior.
+
+Record screenshot references, viewport dimensions, tested URL, source commit, browser/session details, findings and pass/fail. If Cloudflare Browser Run is blocked, rate-limited, or cannot inspect the canonical URL, mark visual QA **BLOCKED / NOT VERIFIED**. Do not claim parity based on source diffs or a successful Pages build.
+
+The owner may also provide screenshots or manual results. Record them as owner-provided evidence and distinguish them from independent browser inspection.
+
+## 10. Review and release gates
+
+### Gate A — ready for owner review
+
+All must be true:
+
+- Exact source and candidate commits pinned.
+- Current live rollback point verified.
+- Dependency matrix complete.
+- Diff contains only approved Forest replacement changes.
+- Static tests and source checks recorded.
+- Functional and visual QA completed, or any blocker explicitly reported.
+- Neon default and every other theme regression checks passed.
+- No unapproved data/server/Cloudflare changes.
+- A concise review summary lists changed files, blob SHAs, test evidence, known limitations and rollback procedure.
+
+If any critical acceptance item fails or is unverified, do not label the candidate release-ready.
+
+### Gate B — explicit owner approval
+
+Present the exact candidate commit, exact diff/PR, preview evidence, current live backup reference and rollback plan. Ask for approval to merge/deploy. Approval must clearly authorize production release; “looks good”, “continue”, or permission to prepare/test is not automatically production approval unless the owner explicitly says to release.
+
+### Gate C — production release
+
+Only after explicit approval:
+
+1. Re-read current `main` head and ensure it has not moved since candidate review. If it moved, rebase/reconcile and repeat required tests.
+2. Verify the exact approved candidate head and every changed file blob SHA. Do not release a different commit.
+3. Merge or apply only the reviewed narrow change. No unrelated commits.
+4. Confirm Cloudflare Pages production project still targets `main`; do not change project settings, custom domain, DNS, Access policy, secrets or bindings.
+5. Allow the already-configured Pages Git deployment path to build/deploy only after approval. Do not run GitHub Actions or CircleCI.
+6. Record production commit, Cloudflare deployment ID/status, timestamp and changed files.
+7. Inspect `https://sudipdas.is-a.dev/` after deployment. Confirm Forest activation, Neon default, other themes, content, console/network and responsive behavior.
+8. If the live result differs from the approved preview or any critical regression appears, stop further changes and follow rollback.
+
+A successful deployment status is not proof of visual or functional correctness.
+
+## 11. Rollback procedure
+
+Rollback is a controlled production operation and also requires owner authorization unless the owner has explicitly pre-authorized emergency rollback.
+
+1. Identify the exact last-known-good production commit/deployment and the verified pre-release backup.
+2. Confirm the rollback target is the exact intended state; never blindly reset to the old 2026-12-23 backup if it predates intervening production changes.
+3. Determine whether a forward revert commit is safer than moving a branch ref. Prefer a reviewable revert that preserves history unless there is a documented reason otherwise.
+4. Review the rollback diff and verify that it restores the approved last-known-good Forest/live state without removing unrelated production changes.
+5. Obtain owner authorization.
+6. Apply the rollback through the established `main` / Cloudflare Pages path. Do not change DNS or project configuration as a shortcut.
+7. Verify the live custom domain and all critical themes/features.
+8. Record rollback commit, deployment, reason, evidence and follow-up actions.
+
+A backup branch is not a substitute for an executable rollback plan. Never claim a restore has been tested unless it actually has.
+
+## 12. Tooling, privacy and resource policy
+
+- Cloudflare-first, existing free/authorized tools only.
+- No Vercel for this project workflow.
+- No GitHub Actions or CircleCI unless the owner explicitly re-authorizes them.
+- No TinyFish.
+- No paid browser, CI, hosting or API upgrade; no payment prompts or billing changes.
+- No production D1 writes, migrations, seeds, or data changes as part of the Forest visual replacement.
+- Never copy production-only bindings/secrets to preview.
+- Never expose credentials or private server logic in browser code.
+- Preserve the current manual QA model. A successful source commit or Pages build does not equal manual acceptance.
+
+## 13. Required session log for every LIVEFOREST run
+
+Before changing code, create/update a timestamped session record in the repository's existing project log convention (first inspect the repo to find the right location; do not invent a competing log system). Include:
+
+- Keyword: LIVEFOREST.
+- Date/time and operator.
+- User request and current explicit authorization boundary.
+- Exact production/preview URLs.
+- Current `main`, preview and backup branch SHAs.
+- Exact deployed commit identity for both URLs.
+- Backup integrity and restore-test status.
+- Relevant file inventory and dependency matrix.
+- Proposed file-level changes and rationale.
+- Exact source/destination blob SHAs.
+- Tests run, commands, outcomes and evidence.
+- Browser/visual QA status and screenshot references.
+- Diff/PR/candidate commit identity.
+- Owner approval status.
+- Deployment/rollback details if authorized.
+- Unresolved risks and next action.
+
+Append findings; do not silently rewrite historical session records. Keep the log concise but sufficient to reconstruct exactly what happened.
+
+## 14. Completion definition
+
+LIVEFOREST is complete only when:
+
+1. The live site uses the exact approved newer Forest implementation from the pinned preview source.
+2. The superseded Forest-only implementation has been safely removed/deactivated so only one coherent Forest implementation remains.
+3. Shared infrastructure, Neon Studio default, all other themes, site content and features remain intact.
+4. All required static, functional, responsive and visual checks pass with evidence.
+5. The exact production release commit and deployment are recorded.
+6. The live custom domain is inspected and verified.
+7. The owner has accepted the result.
+
+Until all seven are satisfied, report the exact state (for example: INVESTIGATION, IMPLEMENTATION, STATIC_TESTED, VISUAL_QA_BLOCKED, AWAITING_APPROVAL, DEPLOYED_NOT_VERIFIED) rather than saying “done”.
+
+---
+
+## 15. Fast recall instruction for future chats
+
+When the user types **LIVEFOREST**:
+
+1. Retrieve this file from `sudipdasin/sudip-das-frontend` (prefer the latest approved version on the relevant branch).
+2. Read the current README, preview/release blueprint, manual CI policy, current project log and any agent entrypoint.
+3. Revalidate current URLs, branch heads, deployment provenance and both backup refs. Never trust stale chat SHAs.
+4. Follow this runbook in order; do not ask the user to restate the project or scope.
+5. Do only the next action authorized by the user. Keyword recall is not deployment approval.
+6. If a new chat cannot access GitHub or this file, say so plainly and use the durable memory summary only as a fallback; do not pretend the repository runbook was read.
+7. After any approved procedural change, update this file and its session log so future chats inherit the latest truth.
+
+**One-line meaning:** `LIVEFOREST = exact preview Forest → narrow, verified replacement on personal-site live; preserve everything shared; Neon Studio stays default; backups and provenance first; no merge/deploy without explicit approval.`
+
+
+## 16. Live execution record — 24 December 2026
+
+**Current state:** `IMPLEMENTATION / STATIC_CHECKS_RECORDED / BROWSER_QA_PENDING`  
+**Production changes:** none. **Merge/deployment authorization:** not granted.
+
+- Owner instruction: proceed from the existing live backup and ignore intervening commits; this is the explicit, task-scoped override recorded in Section 3.
+- Working branch: `work/liveforest-recovery-20261224`.
+- Last branch-head readback: `ac1dc8a002a30120caef7baf778d224118399a03` (24 December 2026); branch parent shown by GitHub: `56ec872f4f8456addc0a818ae31a41260d616579`. Revalidate before further edits.
+- Intended starting backup: `backup/pre-live-theme-copy-live-20261223`, commit `35e649671d453dfdb212699f9f923a1bfca37a84`. The backup is older than the then-current `main`; the owner nevertheless authorized it as the working baseline. It is **not** represented as a current production rollback snapshot.
+- Previously staged Forest assets copied from the approved preview: `personal-enchanted-forest-live-v1.js`, `personal-enchanted-forest-live-v1.css`, `enchanted-forest-hero-v1.css`, `enchanted-forest-hero-v1.js`, and `atmosphere-audio-v328.js`.
+- `index.html` was selectively changed to reference the copied asset versions; the backup page structure and shared theme files were retained. Prior source checks reported Neon Studio default, 18 theme options, expected asset references, and removal of old Forest script references. These are recorded as source-level checks only, not browser acceptance.
+- Still required: re-inspect exact branch head and changed-file blobs; inspect script order and all referenced asset dependencies; complete syntax/static tests where tooling exists; browser interaction, console/network and responsive visual verification against the approved canonical preview.
+- Browser QA is not yet verified. Do not substitute TinyFish or paid services. If approved Cloudflare Browser Run/Kitesurf is unavailable, record the blocker explicitly.
+- No merge to `main`, no production deployment, and no changes to the canonical preview deployment have been made.
+- Next action: continue scoped dependency/source inspection on the working branch; append verified findings here as they occur. Re-read and update this runbook after each meaningful implementation, test, blocker, approval or release event.
+
+
+## 17. Session update — 24 December 2026 (dependency audit and scoped integration)
+
+**Working branch:** `work/liveforest-recovery-20261224`  
+**Verified head at this update:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**State:** `IMPLEMENTATION / SOURCE_PROVENANCE_VERIFIED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Findings
+
+- Confirmed `enchanted-forest-hero-v1.js` is the active Forest scene renderer. `personal-enchanted-forest-live-v1.js` contains an intentional early return stating that it is superseded by the hero renderer; retain it for compatibility because it remains referenced and is not an active duplicate runtime.
+- Confirmed the Forest hero's external image dependency is the existing `sudip-das-portrait.jpg`, already present in the baseline page. No additional external image/audio/font fetch was identified in the hero renderer.
+- Re-fetched and compared shared integration files against the canonical preview: `personal-theme-library.js`, `webstudio-live-theme-approval-v1.js`, `webstudio-live-theme-consistency-v1.css`, `webstudio-parity.js`, `atmosphere-engine-v328.js`, `personal-native-worlds-v1.js`, and `signature-panel-v332.js` all have identical candidate/preview blob SHAs. They were therefore retained unchanged.
+- The preview dependency audit exposed additional Forest-scoped presentation changes not included in the initial five-file copy: the GitHub disclosure trigger/portal palette and the Quick Hub palette. These are not general theme infrastructure changes; they are scoped Forest rules in the corresponding CSS/JS assets.
+
+### Scoped changes made
+
+1. Copied preview-exact `github-hero-explorer-v324.css` and `github-hero-explorer-v324.js` so the GitHub trigger recognizes Enchanted Forest and receives the approved Forest palette.
+2. Added `github-hero-portal-v3312.css` and linked it once from `index.html` at `v=3.31.3`. The full current preview version was re-fetched and applied after detecting that an earlier copy was shorter/stale; final blob now matches the preview.
+3. Copied preview-exact `personal-quick-hub-v2.css` and updated its HTML cache version from `2.5.0` to `2.6.0`.
+4. Updated `scripts/verify-enchanted-forest-live-identity.test.mjs` to the current preview version so it checks the hero renderer, hero CSS, GitHub portal, Quick Hub, and relevant asset references instead of relying only on the legacy inactive script.
+5. Removed the duplicate older `github-hero-portal-v3312.css?v=3.31.2` reference, leaving one `v=3.31.3` link. Existing hero asset version references remain aligned to preview.
+
+### Provenance and checks
+
+The following ten files were fetched from both the working branch and `staging/personal-preview`; every final blob SHA matched exactly:
+
+- `personal-enchanted-forest-live-v1.js`
+- `personal-enchanted-forest-live-v1.css`
+- `enchanted-forest-hero-v1.js`
+- `enchanted-forest-hero-v1.css`
+- `atmosphere-audio-v328.js`
+- `github-hero-explorer-v324.css`
+- `github-hero-explorer-v324.js`
+- `github-hero-portal-v3312.css`
+- `personal-quick-hub-v2.css`
+- `scripts/verify-enchanted-forest-live-identity.test.mjs`
+
+Source-level HTML checks passed: Neon Studio remains the selected default; hero CSS/JS references point to the intended versions; Quick Hub uses `2.6.0`; the GitHub portal stylesheet is linked exactly once at `3.31.3`. The branch head was re-read from GitHub and confirmed as `ad7877600cef9972eb378c702a2c2957f287d112`.
+
+**Not run / not verified:** Node test suite execution, JS syntax execution in a local runtime, browser interactions, console/network inspection, responsive screenshots, and visual comparison. Copying the updated test file is not a test pass. Cloudflare Browser Run/Kitesurf availability remains unresolved; TinyFish and paid alternatives remain prohibited.
+
+### Next action
+
+Continue auditing the exact candidate diff and asset references, then run the updated local tests against a fresh checkout/archive of the exact candidate head if an authorized runtime is available. Do not merge or deploy. Update this log again after each meaningful result or blocker.
+
+
+
+## 18. Session update — 24 December 2026 (candidate diff and regression-test execution gate)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate commit under review:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**Diff base:** `35e649671d453dfdb212699f9f923a1bfca37a84`  
+**State:** `IMPLEMENTATION / DIFF_SCOPED / TEST_EXECUTION_BLOCKED_BY_EXACT_CHECKOUT`  
+**Production:** unchanged; no merge or deployment.
+
+### Exact diff inspection
+
+GitHub compare confirms the candidate is 13 commits ahead and 0 behind the authorized backup baseline. The complete compare result contains exactly these 11 changed paths:
+
+- `atmosphere-audio-v328.js`
+- `enchanted-forest-hero-v1.css`
+- `enchanted-forest-hero-v1.js`
+- `github-hero-explorer-v324.css`
+- `github-hero-explorer-v324.js`
+- `github-hero-portal-v3312.css`
+- `index.html`
+- `personal-enchanted-forest-live-v1.css`
+- `personal-enchanted-forest-live-v1.js`
+- `personal-quick-hub-v2.css`
+- `scripts/verify-enchanted-forest-live-identity.test.mjs`
+
+No unrelated path appears in the compare result. This is a path-scope check; it does not replace line-by-line diff review or candidate testing.
+
+### Regression test review and correction
+
+Fetched the complete regression test from the exact candidate commit (blob `00e078d0a51005d7fae6f4d73da40bdbda2b9e55`) and inspected its assertions against the candidate HTML and supporting files.
+
+**Correction to the initial conversational assessment:** the test's checked asset-version references (including Forest legacy compatibility CSS/JS, hero CSS/JS, and hero display engine) are present in the candidate HTML. I have not established that the test is stale or incompatible. Do not treat that earlier suspicion as a confirmed defect.
+
+The test uses Node's built-in `node:test`, `node:assert/strict`, and `node:vm`; no third-party test framework is imported. `package.json` does not exist at the candidate ref (GitHub contents lookup returned 404), so no repository npm test script was identified. The direct native invocation to use from a verified checkout is:
+
+```sh
+node --test scripts/verify-enchanted-forest-live-identity.test.mjs
+```
+
+### Exact-checkout execution blocker
+
+The available local runtime has Node.js v22.16.0 and Git 2.47.3, but the container cannot resolve `github.com` (DNS/network failure). The GitHub connector can fetch individual text files and compare refs, but does not provide a usable complete checkout/archive into the local runtime. Therefore the test has **NOT RUN** against the exact candidate checkout. No syntax/test pass is claimed. Do not use a hand-reconstructed or partial workspace as a substitute for the exact candidate.
+
+### Next action
+
+Obtain an authorized fresh checkout/archive of exact commit `ad7877600cef9972eb378c702a2c2957f287d112`, verify the head SHA and every changed file's Git blob SHA against that ref, then run the native Node test and syntax checks. If exact source materialization remains unavailable, keep test execution marked BLOCKED/NOT RUN. Browser QA remains separately pending. Do not invoke GitHub Actions/CircleCI, TinyFish, paid services, merge, or deploy.
+
+
+## 19. Session update — 24 December 2026 (regression-test dependency closure)
+
+**Candidate:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**State:** `DEPENDENCY_CLOSURE_CHECKED / EXACT_CHECKOUT_TEST_BLOCKED`  
+**Production:** unchanged.
+
+### Test dependency audit
+
+Inspected the full candidate test source. It reads the candidate `index.html`, shared theme consistency CSS, both legacy Forest compatibility assets, Forest hero CSS/JS, hero display engine, GitHub portal CSS, theme approval JS, Atmosphere audio/engine, theme library, native-world registry, live-world and live-effects JS, parity JS, and the Firefly Glade SVG. The test uses only Node built-ins.
+
+Fetched each of the test's non-changed supporting files directly at candidate commit `ad7877600cef9972eb378c702a2c2957f287d112`; all 11 paths exist. Their observed blob SHAs:
+
+- `webstudio-live-theme-consistency-v1.css` — `3335fa99e0502325a269049130243ff1e8e36a1d`
+- `hero-display-engine-v327.js` — `4dce6d48fa3aef5dab0e56612d6e574c584d3c23`
+- `webstudio-live-theme-approval-v1.js` — `325e66d7a4c818c8cc30c20df1321c526a564c65`
+- `personal-theme-library.js` — `3a21465c6a3e561cb31065b26838dc53610a37ff`
+- `personal-native-worlds-v1.js` — `e0c4212df53e97d435153740ffb7144af2e1d202`
+- `personal-native-live-world-v1.js` — `c779ba19ffa971048d73807c679b24d87e2a2c64`
+- `personal-native-live-effects-v1.js` — `2f046938e59f36dbc60cd32dacdd6448d84a63ad`
+- `webstudio-parity.js` — `26ba5bcb2d71e27f11a726c479340839e2d3e44e`
+- `webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg` — `13a4c2852a70e5379d6e346116f02effce4ad8c1`
+- `atmosphere-engine-v328.js` — `36f6c15dc63e2810dcae4882794314f88ad36d49`
+- `github-hero-portal-v3312.css` — `d3f25588b21bac73cb7efab9f484bf951b96dda0`
+
+This confirms test-fixture path availability at the pinned ref, not runtime correctness. The test also verifies production-only native-world approval behavior, preserving Neon Studio default and that native renderers are injected dynamically by the approval script rather than referenced directly in HTML.
+
+### Execution attempt
+
+Retried `git ls-remote` from the local environment against the repository. It failed because the runtime cannot resolve `github.com`. Node.js v22.16.0 and Git 2.47.3 are installed. Exact candidate checkout and therefore exact-checkout test execution remain **BLOCKED / NOT RUN**. Do not manually reconstruct a partial checkout and present it as a full candidate test.
+
+### Next action
+
+Continue source-level verification of candidate script ordering, approval/registry boundary and Forest runtime behavior while exact-checkout execution and browser QA remain blocked. Reattempt exact checkout only when repository network access or an authorized archive handoff is available. No GitHub Actions/CircleCI, TinyFish, paid services, merge or deployment.
+
+
+## 20. Session update — 24 December 2026 (approval and renderer activation audit)
+
+**Candidate:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**Runbook base blob:** `76af10ba6442b1768ea622faf7a91a61b3136cad`  
+**State:** `APPROVAL_SOURCE_REVIEWED / EFFECTS_ACTIVATION_DEPENDENCY_OPEN`  
+**Production:** unchanged; no merge or deployment.
+
+### Approval script and HTML ordering
+
+Fetched the exact candidate `index.html` and approval script. The HTML declares the production environment and keeps the selected theme default at Neon Studio. The inline theme bootstrap applies `document.body.dataset.approvedTheme || 'neon-studio'`; the approval script is separately loaded before the native-world registry in the document's script sequence.
+
+The approval script is deliberately narrow: it requires the `ws-parity` body class, exact production hostname `sudipdas.is-a.dev`, non-preview mode, and `data-approved-theme="neon-studio"`. It also exits if any of six D1 release attributes are already present. Otherwise it sets the static Forest allowlist values (world `firefly-glade`, effect `glow`, shader `none`, motion `system`) and injects the existing first-party live-effects CSS, live-world JS, and live-effects JS once each. This is source-level evidence of the intended production-only fallback; it is not browser execution evidence.
+
+### Open activation dependency — not yet classified as a defect
+
+The candidate `personal-native-live-effects-v1.css` scopes the visible effects to selectors that include both `data-ws-live-native-approved="true"` and `data-ws-preview-active="true"`. The approval script sets the former but does not itself set the latter. This may be supplied by the shared native-world/theme registry when Forest is selected; that producer/consumer path must be traced before deciding whether the selector is correct. Do not remove the gate or change the script speculatively.
+
+The main inline theme bootstrap applies the approved default but does not itself set `data-ws-preview-active`. The remaining task is to trace all writes to that attribute in the candidate's shared theme/registry code and confirm its lifecycle when switching into and out of Forest.
+
+### Forest runtime review status
+
+The Forest hero source contains generated SVG woodland artwork, portrait and owl details, hanging label elements, and a firefly animation loop that stops when the hero is disconnected, the theme changes, or Forest motion is disabled. The inspected excerpt also installs observers/listeners for identity and atmosphere changes. This is static source inspection only; duplicate initialization, cleanup completeness, responsive behavior, and console/network behavior remain unverified in a browser.
+
+### Verification boundary and next action
+
+No candidate files were changed in this audit. No tests or browser checks were run. Continue by tracing the `data-ws-preview-active` producer and registry activation/cleanup path at the exact candidate commit, then inspect script ordering and Forest re-entry behavior. Keep the activation dependency open until proven. Exact-checkout Node test and browser QA remain pending. No GitHub Actions/CircleCI, TinyFish, paid services, merge, or deployment.
+
+
+## 21. Session update — 24 December 2026 (preview-active producer and Forest switch lifecycle traced)
+
+**Candidate:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**State:** `ACTIVATION_PRODUCER_IDENTIFIED / SOURCE_LIFECYCLE_CONSISTENT / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Attribute producer confirmed at exact candidate ref
+
+Fetched the complete candidate versions of `personal-native-live-effects-v1.js`, `personal-native-live-world-v1.js`, `personal-native-worlds-v1.js`, `personal-theme-library.js`, `personal-native-live-effects-v1.css`, and the relevant `index.html` section.
+
+The sole producer found in these inspected candidate files for `data-ws-preview-active` is `personal-native-live-effects-v1.js`. Its `sync()` first calls `stop()`, then computes `showing=active()` where `active()` requires both `body.dataset.theme===theme` and `picker.value===theme`. It writes `body.dataset.wsPreviewActive=String(showing)` on every initial sync and on every theme-picker change. This resolves the previously open producer question for the inspected candidate sources.
+
+### Switch-in / switch-out lifecycle
+
+- The inline `setTheme()` handler in `index.html` synchronously updates `body.dataset.theme` and the theme picker value.
+- Both native live renderers subscribe to the picker change and queue their `sync()` work in a microtask, so the effects renderer evaluates the already-updated theme state rather than the pre-change value.
+- On switching into the approved Forest theme, the live-world renderer resets any previous world layer, validates the fixed approved world ID, and loads the first-party Firefly Glade SVG. The effects renderer writes `data-ws-preview-active="true"`; the CSS gate can then apply the approved Forest presentation. The selected effect is `glow`; the selected shader is `none`, so no shader fetch/render is started.
+- On switching away, the live-world renderer removes its injected world layer and marks its status inactive. The effects renderer writes `data-ws-preview-active="false"`, cancels any animation frame, removes its canvas, and clears its shader backend marker. This disables the CSS gate for the non-Forest theme.
+- On re-entry, the same change listeners run again and rebuild the approved world/effect state. The world loader uses a serial token to ignore stale image callbacks after a subsequent switch.
+- On page hide, both renderers register cleanup handlers; the world renderer removes its layer and the effects renderer stops its canvas/animation resources.
+
+### Script ordering and scope
+
+The candidate HTML loads the approval script before the native-world registry, followed by parity and visitor theme-library scripts. The approval script injects the live-world and live-effects scripts only after its production-only checks. The candidate registry adds only the specifically approved theme to the existing selector and dispatches a change only if the selected approved theme differs. The visitor theme library consumes the registry's eligible theme list; it does not itself write `data-ws-preview-active`.
+
+### Assessment and remaining verification
+
+The `data-ws-preview-active` CSS selector gate is **not an identified source defect**: the matching producer exists, and the inspected event lifecycle sets and clears it when switching themes. This is a static source-level conclusion, not proof of browser behavior. Exact-checkout Node tests remain blocked by the local runtime's inability to resolve GitHub; no test pass is claimed. Browser QA is still required to verify initial Neon Studio state, Forest activation, switch-away cleanup, re-entry, reduced-motion behavior, responsive layout, console errors, and network requests.
+
+No candidate code was changed in this audit. Next: continue source audit of Forest hero initialization/cleanup and theme-switch interactions, then pursue exact-candidate test execution and browser QA through an authorized runtime. Do not merge or deploy without explicit approval. No GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 22. Session update — 24 December 2026 (Forest hanging-label duplicate lifecycle defect fixed in candidate)
+
+**Candidate before fix:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**Candidate fix commit:** `ae0427b86e6e5e30425eb8a3cd01d93b3a26047c`  
+**Changed file:** `enchanted-forest-hero-v1.js`  
+**Verified new blob:** `e10816eb1c0dcaf9690db966f0b21b56b1ad826e`  
+**State:** `SOURCE_DEFECT_CONFIRMED / CANDIDATE_PATCHED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Confirmed defect
+
+The hero synchronizer creates six `.forest-hanging-sprig` nodes (each containing a stem and leaf label) under `.hero-art`. Its inactive-theme cleanup removed ordinary forest leaves and cinematic fog but did not remove these hanging sprigs. Its active refresh cleanup likewise did not remove previously created sprigs before appending six more. The synchronizer can run from the picker change, the body attribute observer, and atmosphere events. Therefore repeated synchronization could leave stale labels after switching away and accumulate duplicate label columns on re-entry or atmosphere refresh.
+
+### Candidate-only correction
+
+Updated both cleanup paths in `enchanted-forest-hero-v1.js`:
+- Inactive cleanup now removes `.forest-hanging-sprig` together with forest leaves and cinematic fog.
+- Active refresh cleanup removes existing `.forest-hanging-sprig` nodes before recreating the six current labels.
+
+This makes the sprig creation idempotent across repeated synchronizer calls and removes the labels when Forest is inactive. The update was committed only to `work/liveforest-recovery-20261224`; the GitHub readback returned blob `e10816eb1c0dcaf9690db966f0b21b56b1ad826e` and confirmed both cleanup selectors are present.
+
+### Verification boundary / next action
+
+This is source-level verification of the patch and its saved blob, not browser verification. No exact-checkout regression test or browser run was executed in this step. Next, inspect the full Forest hero DOM and CSS lifecycle for any other elements that survive deactivation or duplicate on repeated sync; then run exact-candidate tests and browser QA when an authorized runtime is available. Preserve Neon Studio default and shared theme infrastructure. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 23. Session update — 24 December 2026 (Forest identity copy activation and restoration corrected)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate fix commit:** `ee59b616f3db64f8fdb40c50cb1221d2e0340c9f`  
+**Changed file:** `enchanted-forest-hero-v1.js`  
+**Verified blob:** `7bddfc3312f27854ae7bfbbe0a6b02b8b55f8b22`  
+**State:** `SOURCE_DEFECT_CONFIRMED / CANDIDATE_PATCHED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Confirmed identity-copy defect
+
+The Forest hero script's identity-copy routine ran unconditionally at script initialization, even though Neon Studio is the required default. It replaced matching signature-dossier text such as “Neon Studio” with Forest-specific copy before Forest was selected. Its observer only reran while Forest was active, so the original copy was not restored when the visitor switched back to Neon Studio. This crossed the theme boundary and could make the default theme display Forest branding.
+
+### Candidate-only correction
+
+The candidate now:
+- snapshots each dossier text node's original value in a `WeakMap`;
+- applies Forest wording only when both `body.dataset.theme` and the theme picker identify `enchanted-forest`;
+- restores the captured original text when Forest is inactive; and
+- runs the same guarded routine for observer changes in either direction, with equality checks to avoid unnecessary text mutations.
+
+The candidate file was committed and fetched back. Readback verified the original-text snapshot and unconditional observer callback are present in blob `7bddfc3312f27854ae7bfbbe0a6b02b8b55f8b22`.
+
+### Remaining source-audit items
+
+The same hero synchronizer also temporarily sets `position:relative` on sections when creating firefly overlays if their computed position is static. Its inactive cleanup removes overlay nodes but does not visibly restore that inline style. Inspect whether this persistent style is a meaningful layout side effect and, if so, restore the prior inline value on deactivation. Continue checking all hero-created nodes and observers for switch-away/re-entry cleanup.
+
+### Verification boundary
+
+This is static source review plus GitHub commit/readback verification. No exact-candidate Node test or browser test has run. No claim is made about actual rendered behavior, responsive layout, console/network state, or visual correctness. Keep Neon Studio default and all shared theme infrastructure intact. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 24. Session update — 24 December 2026 (temporary firefly section positioning now restored)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate fix commit:** `8bfa16c1a2b93d661b627ae58b42d88ff17d33c4`  
+**Changed file:** `enchanted-forest-hero-v1.js`  
+**Verified blob:** `f25108ab71254496e461e2b924cde7d1a8b0d0a0`  
+**State:** `SOURCE_SIDE_EFFECT_CONFIRMED / CANDIDATE_PATCHED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Confirmed side effect
+
+While creating firefly overlays for non-hero sections, the Forest synchronizer changed sections whose computed position was `static` to inline `position:relative`. The previous inactive cleanup removed firefly overlay nodes but did not restore the section's prior inline position value. That style could therefore persist after switching away from Forest.
+
+### Candidate-only correction
+
+Added a `WeakMap` to retain each affected section's prior inline `style.position` value. The synchronizer records the value only on the first static-to-relative transition. When Forest is deactivated, it removes each firefly field and restores the saved inline value, then clears that section's WeakMap entry. Active refreshes retain the original snapshot rather than overwriting it with the temporary `relative` value.
+
+The candidate file was committed and fetched back. Readback verified the WeakMap, original-value capture, and restoration statements in blob `f25108ab71254496e461e2b924cde7d1a8b0d0a0`.
+
+### Verification boundary / next action
+
+This remains source-level evidence; no browser test has verified actual layout restoration or stacking behavior. Continue the DOM lifecycle audit for all generated elements and observer/listener cleanup, then execute the exact-candidate regression test and browser QA through an authorized runtime. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 25. Session update — 24 December 2026 (isolated candidate preview provisioned; deployment queued)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate code head before preview trigger:** `8bfa16c1a2b93d661b627ae58b42d88ff17d33c4`  
+**Preview-trigger commit (same tree; no source-file changes):** `9b1cffe6a581cc4f053d467caed65055179f54df`  
+**New isolated Pages project:** `liveforest-visual-check`  
+**Deployment:** `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`  
+**Preview URL assigned by Cloudflare:** https://616b2a73.liveforest-visual-check.pages.dev  
+**State:** `ISOLATED_PREVIEW_PROJECT_CREATED / CANDIDATE_DEPLOYMENT_QUEUED / VISUAL_QA_NOT_YET_AVAILABLE`  
+**Production and existing canonical preview:** unchanged.
+
+### Safety/configuration inspection
+
+Read the Cloudflare Pages project inventory before deployment. The existing `sudip-das-preview` project identifies `staging/personal-preview` as its production branch and has preview deployments disabled. It was therefore deliberately not used for this candidate.
+
+Created a separate Pages project `liveforest-visual-check` connected to the same GitHub repository, with:
+- production branch set to `main`;
+- production deployments explicitly disabled;
+- preview deployments enabled;
+- no D1 database bindings;
+- no environment variables or secrets;
+- no custom domains or aliases configured;
+- static output directory `.` and the existing repository's Node regression-test build command.
+
+The project readback confirmed these settings. It is separate from the canonical preview project and the production Pages project.
+
+### Candidate deployment trigger
+
+Verified the candidate branch head and its tree. Created a same-tree commit solely to trigger Cloudflare's Git-connected preview deployment, then advanced the candidate branch with a non-force update guarded by the expected previous head. The resulting commit changes no source files; it is a preview-trigger commit only.
+
+Cloudflare returned deployment ID `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`, environment `preview`, branch `work/liveforest-recovery-20261224`, commit `9b1cffe6a581cc4f053d467caed65055179f54df`, and URL https://616b2a73.liveforest-visual-check.pages.dev.
+
+### Verification boundary
+
+At the latest deployment readback, Cloudflare reported the deployment in `queued / active`; initialize, clone, build and deploy stages had not yet started. The assigned URL is not yet a confirmed working page. Do not tell the owner it is ready until Cloudflare reports successful deployment and the URL is fetched successfully. The exact-candidate Node test is not yet confirmed as executed; browser visual QA remains pending. No merge, production deployment, or change to the existing canonical preview was made.
+
+### Next action
+
+Poll this exact deployment until it succeeds or fails. On success, fetch the assigned URL and inspect whether the Forest theme can actually be activated in this preview hostname; record any production-hostname/approval differences before asking the owner to inspect it. If the build fails or the theme is gated, diagnose without touching production or the existing canonical preview. Then update this runbook with the final deployment result and verify the saved blob SHA.
+
+
+## 26. Session update — 24 December 2026 (candidate Pages deployment completed)
+
+**Candidate code tree:** `ebc26234467a0fd33326f64533e40191b53ad2bb`  
+**Preview-trigger commit:** `9b1cffe6a581cc4f053d467caed65055179f54df`  
+**Cloudflare deployment:** `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`  
+**Preview URL:** https://616b2a73.liveforest-visual-check.pages.dev  
+**State:** `CLOUDFLARE_BUILD_SUCCESS / DEPLOY_SUCCESS / URL_FETCH_AND_BROWSER_QA_PENDING`  
+**Production:** unchanged. Existing canonical preview: unchanged.
+
+### Deployment result
+
+A fresh Cloudflare deployment readback reports all stages successful:
+- queued — success;
+- initialize — success;
+- clone_repo — success;
+- build — success;
+- deploy — success.
+
+The deployment is explicitly classified as `preview`, and its trigger metadata identifies branch `work/liveforest-recovery-20261224` and preview-trigger commit `9b1cffe6a581cc4f053d467caed65055179f54df`. The code tree is unchanged from candidate commit `8bfa16c1a2b93d661b627ae58b42d88ff17d33c4`; the trigger commit adds no source-file changes.
+
+### URL/browser verification boundary
+
+The URL is assigned by Cloudflare and the deployment reports success. An independent HTTP fetch could not be completed from the available local runtime because outbound DNS resolution failed; the web page opener also could not access this host. Therefore URL reachability, rendered content, Forest activation, production-hostname approval behavior, console/network state and visual parity remain **NOT VERIFIED**. A successful Pages build is not a browser QA pass.
+
+### Next action
+
+The owner can open the exact Cloudflare-assigned preview URL above. Verify that the page loads and that Forest can be selected; if Forest is unavailable on this non-production hostname, stop and investigate the activation gate rather than changing production approval logic speculatively. Capture desktop/mobile behavior and report any mismatch. No merge, production deployment, or change to the existing canonical preview was made.
+
+
+## 27. Session update — 24 December 2026 (reported TLS failure; preview trigger scope narrowed)
+
+**Affected deployment:** `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`  
+**Deployment hostname:** `616b2a73.liveforest-visual-check.pages.dev`  
+**Cloudflare-generated branch alias:** `work-liveforest-recovery-202.liveforest-visual-check.pages.dev`  
+**State:** `OWNER_REPORTED_TLS_HANDSHAKE_FAILURE / DEPLOYMENT_API_SUCCESS / EXTERNAL_TLS_DIAGNOSTIC_BLOCKED`  
+**Production and canonical preview:** unchanged.
+
+### Owner-reported failure
+
+The owner opened the assigned deployment URL and received Chrome:
+`ERR_SSL_VERSION_OR_CIPHER_MISMATCH` (“uses an unsupported protocol”). This is a real access failure; the preview must not be described as visually ready merely because Cloudflare's deployment API reports successful build/deploy stages.
+
+### Cloudflare-side checks
+
+Re-read the exact deployment and project:
+- Deployment `616b2a73...` remains environment `preview`, with build and deploy stages `success`.
+- Cloudflare lists a generated branch alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev`.
+- The project-level `pages.dev` domain is `liveforest-visual-check.pages.dev`.
+- The latest deployment API record also showed an automatic preview for the documentation branch, because the project was initially configured to preview all branches.
+
+### Scope correction
+
+Changed only the isolated `liveforest-visual-check` Pages project's source-control preview filter to `custom`, including only `work/liveforest-recovery-20261224`. Readback confirmed:
+- preview branch includes: `work/liveforest-recovery-20261224`;
+- preview branch excludes: empty;
+- production deployments remain disabled;
+- production branch remains `main`.
+
+This prevents future runbook/documentation commits on `docs/liveforest-blueprint` from creating additional preview deployments. It does not alter the existing deployment, canonical preview, or production project.
+
+### Verification limitation / next action
+
+The available local runtime cannot resolve external hostnames (DNS lookup fails), and the web opener cannot access this Pages host. Therefore the TLS certificate/edge handshake cannot be independently diagnosed from this session. Do not claim the branch alias fixes the TLS issue until the owner confirms it opens. Ask the owner to try the Cloudflare-generated branch alias above once; if it produces the same error, next investigate Pages domain/certificate provisioning and project hostname activation through Cloudflare, without changing production or asking the owner to bypass browser security.
+
+
+## 28. GitHub hero button regression — 24 December 2026
+
+### Owner feedback
+The owner reviewed the isolated visual preview and reported that the GitHub button alone does not match the live website and is cropped. This is a known regression previously addressed in the preview work. Required result: restore the GitHub trigger to the live-site styling while retaining the Enchanted Forest colours on the popup.
+
+### Investigation
+- Re-read the earlier GitHub popup/button work. The prior direction was to remove the Forest-specific trigger styling, while retaining Forest popup skin and viewport-safe portal behaviour.
+- Inspected the candidate branch's `github-hero-explorer-v324.css`. It still contained a trailing Enchanted Forest override block that restyled the trigger and shell variables, contrary to the earlier correction.
+- Inspected `github-hero-portal-v3312.css`: it independently defines the portaled popup's Enchanted Forest palette, so the trigger override is not needed to preserve the popup colours.
+- Earlier popup placement fix is recorded in commit `c6088113eb50de740dfb64f2f4ed6f26be60b758`; it uses visualViewport-aware placement and constrained internal scrolling. No popup positioning code was changed in this correction.
+
+### Candidate correction
+Removed only the trailing Forest-specific shell/trigger styling block from `github-hero-explorer-v324.css` on `work/liveforest-recovery-20261224`. The base GitHub trigger styling now applies as on the live site; Forest popup styling remains in the separate portal stylesheet. No production branch, canonical preview project, or deployment was changed by this source edit.
+
+Candidate source commit: `8a291a2e22ab986367b0682837144b08861c4c65`.
+Candidate CSS blob: `44443bf95882b4ce426befebb4f64517dc2ead28`.
+
+### Verification status
+Source edit is committed. Browser visual verification and regression tests are still pending; do not claim the button is visually fixed until the candidate preview is rebuilt and the owner confirms the result. Next: verify the exact candidate CSS blob, run focused static/regression checks without GitHub Actions/CircleCI, then deploy only the isolated candidate preview and visually inspect the button and popup.
+
+
+## 29. GitHub button correction deployed to isolated preview — 24 December 2026
+
+### Deployment
+- Cloudflare Pages project: `liveforest-visual-check` (isolated preview project only).
+- Deployment ID: `5dd10099-fd9e-466d-ba07-c18eee904a49`.
+- Candidate commit: `8a291a2e22ab986367b0682837144b08861c4c65`.
+- Deployment URL: `https://5dd10099.liveforest-visual-check.pages.dev`.
+- Branch alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev`.
+- Cloudflare reports queued, initialize, clone, build and deploy stages all successful. Build ran `node --test scripts/verify-webstudio-live-release.test.mjs`: 139 tests, 139 passed, 0 failed.
+
+### Source verification
+- Re-fetched `github-hero-explorer-v324.css` from the candidate branch. Blob SHA: `44443bf95882b4ce426befebb4f64517dc2ead28`.
+- Confirmed the Forest-specific trigger override block is absent and no Enchanted Forest data-theme trigger selector remains.
+- The separate Forest portal stylesheet was not changed by the correction; popup palette and positioning code remain intact.
+
+### Limits / next check
+Cloudflare build and deployment are verified, but no independent browser screenshot/DOM visual inspection was available in this step. The owner should review the updated isolated preview and confirm that the GitHub button is no longer cropped and matches the live button while the popup remains Forest-themed. No production branch, canonical preview project, merge, or production deployment was touched.
+
+
+## 30. GitHub popup clipping correction — 24 December 2026
+
+### Owner clarification
+The owner corrected the previous interpretation: the defect is **the popup panel opened by the GitHub control**, not the trigger button. The popup remains cropped in the isolated preview. The prior section 29 incorrectly framed the requested visual check around the button; this section supersedes that interpretation.
+
+### Source investigation
+- Re-read the candidate's `github-hero-explorer-v324.js` popup lifecycle and `github-hero-explorer-v324.css` panel layout.
+- The panel is moved directly under `body` and uses `position:fixed`; its original placement calculation used `window.innerHeight` and `document.documentElement.clientWidth`, which describe the layout viewport and can diverge from the actually visible viewport during mobile browser chrome changes or pinch zoom.
+- The portaled panel used z-index 2500 while the fixed topbar was explicitly raised to 2600 when the panel was open. An upward-positioned panel could therefore be painted underneath the topbar, appearing clipped.
+- These are concrete source-level clipping risks. Browser evidence is still required to determine whether either one is the owner's exact observed crop.
+
+### Candidate-only correction
+- Updated `github-hero-explorer-v324.js` to position and size the panel using `window.visualViewport` offsets and dimensions when available, with layout-viewport fallback. The panel is clamped to visible horizontal bounds and available vertical space, including upward placement.
+- Updated `github-hero-portal-v3312.css` to raise the portaled popup above the topbar and enforce border-box sizing with horizontal overflow clipped inside the panel.
+- Candidate commit after both source edits: `462768d0cf045515221d17c608099a1ff694d201`.
+- JS blob: `d65976f20f19d01617201707225b2e6daf6a10ed`.
+- Portal CSS blob: `c90771b0b2e81068677cb26d2923ec49285e9302`.
+
+### Verification boundary
+The two source writes succeeded through the GitHub contents API. Exact candidate-head readback, focused syntax/regression tests, Cloudflare isolated preview deployment, and browser visual inspection have **not yet been completed**. Do not describe the popup as fixed until the exact deployed candidate is inspected at desktop and mobile widths and the owner confirms the crop is gone. No merge, production deployment, or canonical preview change was made.
+
+
+## 31. GitHub popup direction and live-site parity recheck — 24 December 2026
+
+### Owner feedback
+The owner reports that the popup is opening upward and does not match the popup on the live website. This is a popup-panel issue, not a trigger-button issue. The live website's rendered popup is the required visual and behavioural reference.
+
+### Source comparison
+- Re-fetched `github-hero-explorer-v324.js` and `github-hero-portal-v3312.css` from both `main` and `work/liveforest-recovery-20261224`.
+- Main JS blob: `38e911a5ab88bfbd3df3cf603c1b61a27f798060`; candidate JS blob: `d65976f20f19d01617201707225b2e6daf6a10ed`.
+- Main portal CSS blob: `d3f25588b21bac73cb7efab9f484bf951b96dda0`; candidate portal CSS blob: `c90771b0b2e81068677cb26d2923ec49285e9302`.
+- Both main and candidate source contain an automatic upward-placement branch (`gh-open-up`). The candidate's visualViewport-aware calculation still chooses upward placement whenever it considers the space below insufficient and space above greater. This explains how the candidate can visibly open upward; the prior correction did not preserve a fixed below-trigger direction.
+- Candidate CSS additionally changes portal stacking to z-index 2700 and adds border-box / horizontal-overflow rules. The Forest portal palette rules are present in both fetched CSS versions. Source comparison alone does not prove that either stylesheet is what the canonical live deployment currently serves.
+
+### Live-reference verification attempt
+- Tried opening `https://sudip-das-preview.pages.dev/` and `https://sudipdas.is-a.dev/` with the web viewer; both returned inaccessible/internal-error responses.
+- Queried the connected Cloudflare account and identified the account used for the Browser Rendering attempt. The Browser Rendering script endpoint returned HTTP 422 on the first malformed script request, then HTTP 429 rate-limit responses on subsequent attempts, with Cloudflare explicitly requesting a 20-second wait. No live-site DOM, screenshot, or popup interaction was obtained.
+- No code, branch, deployment, or production state was changed during this recheck.
+
+### Decision / next action
+Do not make another speculative CSS or positioning patch yet. The live popup's actual rendered position, geometry, markup, and skin must first be captured at the canonical live URL and compared with the candidate. The likely direction correction is to keep the popup below the trigger rather than allowing the candidate's upward branch, but apply it only after confirming the live reference behaviour and available viewport handling. Browser visual verification remains blocked by Cloudflare Browser Rendering rate limiting; do not claim parity or visual success. No merge or production deployment is authorized.
+
+## 32. GitHub popup direction correction — 24 December 2026
+
+### Owner feedback and confirmed source cause
+The owner reports the popup opens upward and does not match the live website. Reinspection of both `main` and the candidate source confirmed an automatic upward-placement branch (`gh-open-up`) in the popup positioning function. The previous visualViewport correction retained that branch, so it did not satisfy the required below-trigger direction.
+
+### Candidate-only change
+- Updated only `github-hero-explorer-v324.js` on `work/liveforest-recovery-20261224`.
+- Removed the automatic upward-placement decision. The panel now remains below the GitHub trigger; when vertical space is limited, the panel's max-height is constrained and its contents scroll instead of flipping above the trigger.
+- Candidate commit: `d8f299a6ecd7320d3cda67b36d0813fee982cf51`.
+- JS blob: `77cbdccac420270ce7126629b4dfd393773871bc`.
+- Re-fetched the exact candidate file and verified the new below-trigger comment is present, the old `const up=` decision is absent, and the old `classList.toggle('gh-open-up',up)` call is absent.
+
+### Verification boundary
+This is a source-level direction correction only. The latest candidate deployment, automated tests against this exact commit, and rendered popup have not yet been verified. Cloudflare Browser Rendering was rate-limited during the preceding live-reference inspection. The popup's visual styling and exact parity with the live website remain unverified; do not claim full parity. No production branch, canonical preview, merge, or production deployment was changed.
+
+## 33. Neon-versus-Forest popup differential investigation — 24 December 2026
+
+### Owner's control observation
+The owner reports that the Neon Studio GitHub popup works on the same preview URL while the Enchanted Forest popup does not. This materially narrows the investigation: the shared popup component, same preview origin, and general browser viewport are not sufficient explanations. Treat Neon as the working control and isolate Forest-specific theme state, CSS, geometry, and cascade.
+
+### Read-only source comparison
+- Re-fetched `github-hero-explorer-v324.js` and `github-hero-portal-v3312.css` from `main` and `work/liveforest-recovery-20261224`.
+- Confirmed both themes use the same portaled `.gh-hero-panel` element and common base popup CSS.
+- Confirmed Neon has a single theme-token rule keyed by `data-gh-theme="neon-studio"`.
+- Forest has multiple successive blocks for `data-gh-theme="enchanted-forest"`: an earlier walnut/parchment token block, a later moss/green override, and a further body-`data-theme`-scoped override. This duplicate cascade is a concrete Forest-only complexity and should be audited against the actual computed style order before changing it.
+- JS resolves the panel theme by preferring `#theme-select.value` over `document.body.dataset.theme`, then writes the result to `panel.dataset.ghTheme`. It also observes body `data-theme` changes and theme-picker change events. The active theme state and actual DOM attributes therefore need runtime verification; source inspection alone cannot prove they stay synchronized on the preview.
+- Candidate branch contains the below-trigger-only placement correction from commit `d8f299a6ecd7320d3cda67b36d0813fee982cf51`; this remains source-level only pending a deployment and browser verification for that exact commit.
+
+### Browser inspection blocker
+- Attempted a minimal Cloudflare Browser Rendering request against the isolated preview. The first request exposed the runner's script-body requirement (no top-level `return`); the corrected request was then rate-limited with HTTP 429 and Cloudflare's 20-second retry instruction.
+- No rendered Neon/Forest comparison, screenshot, computed-style dump, or popup geometry was obtained. No code changes were made during this differential investigation.
+
+### Next action
+Capture the same preview at the same viewport in Neon and Enchanted Forest, open the popup in both, and compare: body `data-theme`, theme-picker value, panel `data-gh-theme`, class list, bounding rectangle, computed `position/top/bottom/width/max-height/overflow/z-index`, and resolved theme variables/styles. Inspect the exact Forest CSS rules winning the cascade. Only then make a minimal Forest-specific fix. Do not claim the popup is fixed or visually matched until this differential browser check passes. No merge or production deployment is authorized.
+
+
+## 34. Candidate deployment provenance and browser-runner retry — 24 December 2026
+
+### Candidate Pages deployment readback
+- Read-only listing of preview deployments for the isolated Pages project `liveforest-visual-check` returned deployment `71656529-45c7-4e80-98d4-1a8da4f833f0` with status `success`.
+- Deployment URL: `https://71656529.liveforest-visual-check.pages.dev`.
+- Deployment alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev`.
+- Cloudflare reports source branch `work/liveforest-recovery-20261224` and exact commit `d8f299a6ecd7320d3cda67b36d0813fee982cf51`. Build and deploy stages both succeeded.
+- The two newest listed deployment records for docs-branch pushes were skipped because the isolated Pages project's production-branch configuration is `main`; they are not candidate deployments. The successful candidate deployment above is the relevant artifact.
+
+### Browser inspection attempt
+- Attempted a Playwright Browser Rendering script against the successful candidate alias at a 1440×900 viewport, first requesting title and runtime theme/popup state. Cloudflare returned HTTP 422 `Script execution failed` without a useful script diagnostic.
+- A minimal follow-up script using the runner's documented `page.goto(...); console.log(await page.title())` pattern was then rate-limited with HTTP 429; Cloudflare explicitly requested a 20-second wait. No further retry was made.
+- No DOM state, popup geometry, computed styles, screenshot, or Neon-versus-Forest browser comparison was captured. The successful Pages build is not visual verification.
+
+### Current status and next action
+- Candidate commit `d8f299a6ecd7320d3cda67b36d0813fee982cf51` is deployed successfully to the isolated preview alias; the canonical preview URL and production remain untouched.
+- Browser QA remains BLOCKED / NOT VERIFIED due to the Browser Rendering runner failure and rate limit. Do not infer that the popup is fixed.
+- After the rate-limit window, retry a minimal supported browser script once and capture the same viewport in Neon and Enchanted Forest on the same candidate URL. Record the actual theme-picker value, body theme, panel theme, panel geometry and computed Forest/Neon styles before making any further code change.
+- No code change, merge, canonical-preview change, or production deployment was made in this step.
+
+
+## 35. Forest GitHub popup vertical-scroll parity correction — 24 December 2026
+
+### User-provided behavioural finding
+- User identified the main difference on the same preview: the Neon GitHub popup scrolls, while the Enchanted Forest popup does not.
+- This narrows the issue to popup overflow/scroll behaviour, not the trigger button or popup placement.
+
+### Candidate-only implementation
+- Read the current candidate CSS at branch `work/liveforest-recovery-20261224`; confirmed the shared portal base declares `overflow:auto`, while Forest has multiple later skin overrides.
+- Added a final Forest-only selector targeting `body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal`.
+- Explicitly sets `overflow-x:hidden!important`, `overflow-y:auto!important`, `overscroll-behavior-y:contain!important`, `-webkit-overflow-scrolling:touch`, and `touch-action:pan-y`. The existing JS inline `maxHeight` continues to constrain the available viewport height.
+- No JS, Neon styling, trigger styling, production files, or canonical preview configuration changed.
+- Commit: `b242bfca43bdf96f4c8891ece749cb7a4f47070a`.
+- CSS blob SHA read back from GitHub: `785efb6b83cd42ed9dcf129e4d7ba8f8e532f450`.
+
+### Deployment and verification status
+- Cloudflare Pages created preview deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` for exact commit `b242bfca43bdf96f4c8891ece749cb7a4f47070a`; at the time checked, its queued stage was active and build/deploy stages had not started.
+- Build command configured for this Pages project is `node --test scripts/verify-webstudio-live-release.test.mjs`; outcome is pending until deployment stages finish.
+- No browser screenshot or live scroll interaction has yet been verified. Do not report the issue as fixed until the new deployment succeeds and Forest scroll interaction is confirmed, while checking Neon remains unchanged.
+- Candidate preview remains isolated; no merge, production deploy, or canonical-preview change was made.
+
+### Next action
+- Poll the exact deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` until terminal status; record build/test result.
+- Then browser-check the candidate popup in Enchanted Forest: ensure panel content exceeds its max height, vertical scroll position changes on wheel/touch/keyboard, and footer/repository links remain reachable. Compare Neon on the same URL and viewport to ensure no regression.
+
+
+### Deployment progress readback — 24 December 2026
+- Follow-up poll of deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` confirms the queued stage completed successfully and initialization is active.
+- Clone, build (including the configured Node test command), and deploy have not yet started/completed. Final deployment result remains pending.
+
+
+## 36. PUBLIC DEVELOPMENT GitHub statistics fallback investigation — 24 December 2026
+
+### Owner-reported symptom
+The owner reported that the PUBLIC DEVELOPMENT GitHub panel displays an em dash (`—`) for Public repos, Stars (loaded), and Top language, while four portfolio project cards remain visible.
+
+### Read-only repository inspection
+- Repository: `sudipdasin/sudip-das-frontend`.
+- Inspected branch: `main`.
+- Inspected file: `github-hero-explorer-v324.js`.
+- File blob SHA observed during the investigation: `38e911a5ab88bfbd3df3cf603c1b61a27f798060`.
+- Also checked the presence/role of `project-explorer-unified-v1.js`; it was not identified as the dynamic stats panel source.
+- No file, branch, deployment, project setting, or production state was changed.
+
+### Source findings
+- The GitHub panel requests the owner's repository list from `/repos?type=owner&sort=pushed&per_page=100` and the profile endpoint separately.
+- The repository-list request is required for the normal stats path. The profile request is handled with `Promise.allSettled`, so profile failure alone need not prevent repository-derived statistics.
+- If the repository-list request fails, times out (6.5 seconds), or is rate-limited, the code calls `renderFallback()`.
+- `renderFallback()` explicitly sets all three displayed statistics to `—` and retains the local portfolio cards, with a status message explaining that GitHub is temporarily unavailable or rate-limited.
+- The successful response cache is in `sessionStorage` with a 10-minute TTL. A new browser session therefore has no prior session cache to display.
+- Stars are summed from eligible returned repositories' `stargazers_count`; Top language is derived from the most frequent non-empty `.language`; Public repos uses profile `public_repos` with an eligible-list fallback.
+- The repository filter excludes forks and archived repositories.
+
+### Evidence limits and diagnosis
+- The source explains the observed all-em-dash fallback state when the repository-list request fails. It does not establish which runtime condition occurred for the owner's browser at the time of the report.
+- A live GitHub API request/status/rate-limit response and browser console/network trace were not obtained in that investigation. Runtime cause therefore remains unverified.
+- The previously suggested resilience improvements (persist last successful stats with a stale label, make profile failure non-fatal, and distinguish unavailable metrics) were recommendations only, not implemented changes.
+
+### Audit correction
+- During the initial investigation, this runbook was not updated. The owner explicitly called out the omission and instructed that all actions be documented here, in the same detailed operational-audit style used for AOMC.
+- This entry is being added retrospectively from the available investigation record. It distinguishes read-only inspection from mutations and does not imply that any code or deployment was changed.
+
+### State and next action
+- Code changes: none.
+- Commits to `main` or implementation branches: none for this GitHub statistics investigation.
+- Production/canonical preview changes: none.
+- Tests and browser verification: NOT RUN / NOT VERIFIED for the reported runtime state.
+- Next action, if implementation is explicitly requested: prepare a narrowly scoped isolated candidate; first reproduce the failed request path and verify the exact candidate commit and changed-file blobs before testing. Do not touch production or the canonical preview without explicit release approval.
+
+
+## 37. Operational runbook renamed to LIVETHEME.md — 24 December 2026
+
+### Owner instruction
+The owner requested that the runbook be renamed from `docs/LIVEFOREST.md` to `docs/LIVETHEME.md` because it will govern applying other approved themes from preview to the live website, not only Enchanted Forest.
+
+### Scope and rationale
+- Broaden the runbook identity from a Forest-specific name to a theme-promotion operational record.
+- Preserve the existing chronological audit history and all safety gates, source-provenance requirements, verification standards, and release restrictions.
+- Update self-references from the old filename to the new filename in the copied document.
+- No application source, theme implementation, deployment configuration, production branch, or live website is changed by this documentation rename.
+
+### Rename procedure
+- Read the existing `docs/LIVEFOREST.md` from `docs/liveforest-blueprint`; source blob SHA: `6e1800655ab622787bc465675ef32b2be15577e2`.
+- Create `docs/LIVETHEME.md` with the complete existing runbook content, updated self-references, and this rename record.
+- Verify the new file by fetching it and checking its content and blob SHA before deleting the old path.
+- Delete `docs/LIVEFOREST.md` only after the new file is confirmed present and complete.
+- Fetch both paths after deletion to verify the new path exists and the old path is absent.
+
+### Audit status
+This entry is part of the rename record. Commit identifiers, blob SHAs, and final read-back outcomes are to be recorded in the follow-up audit entry after the operations complete. No production or preview application deployment is authorized or performed.
