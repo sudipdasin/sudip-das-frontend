@@ -716,3 +716,39 @@ The URL is assigned by Cloudflare and the deployment reports success. An indepen
 ### Next action
 
 The owner can open the exact Cloudflare-assigned preview URL above. Verify that the page loads and that Forest can be selected; if Forest is unavailable on this non-production hostname, stop and investigate the activation gate rather than changing production approval logic speculatively. Capture desktop/mobile behavior and report any mismatch. No merge, production deployment, or change to the existing canonical preview was made.
+
+
+## 27. Session update — 24 December 2026 (reported TLS failure; preview trigger scope narrowed)
+
+**Affected deployment:** `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`  
+**Deployment hostname:** `616b2a73.liveforest-visual-check.pages.dev`  
+**Cloudflare-generated branch alias:** `work-liveforest-recovery-202.liveforest-visual-check.pages.dev`  
+**State:** `OWNER_REPORTED_TLS_HANDSHAKE_FAILURE / DEPLOYMENT_API_SUCCESS / EXTERNAL_TLS_DIAGNOSTIC_BLOCKED`  
+**Production and canonical preview:** unchanged.
+
+### Owner-reported failure
+
+The owner opened the assigned deployment URL and received Chrome:
+`ERR_SSL_VERSION_OR_CIPHER_MISMATCH` (“uses an unsupported protocol”). This is a real access failure; the preview must not be described as visually ready merely because Cloudflare's deployment API reports successful build/deploy stages.
+
+### Cloudflare-side checks
+
+Re-read the exact deployment and project:
+- Deployment `616b2a73...` remains environment `preview`, with build and deploy stages `success`.
+- Cloudflare lists a generated branch alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev`.
+- The project-level `pages.dev` domain is `liveforest-visual-check.pages.dev`.
+- The latest deployment API record also showed an automatic preview for the documentation branch, because the project was initially configured to preview all branches.
+
+### Scope correction
+
+Changed only the isolated `liveforest-visual-check` Pages project's source-control preview filter to `custom`, including only `work/liveforest-recovery-20261224`. Readback confirmed:
+- preview branch includes: `work/liveforest-recovery-20261224`;
+- preview branch excludes: empty;
+- production deployments remain disabled;
+- production branch remains `main`.
+
+This prevents future runbook/documentation commits on `docs/liveforest-blueprint` from creating additional preview deployments. It does not alter the existing deployment, canonical preview, or production project.
+
+### Verification limitation / next action
+
+The available local runtime cannot resolve external hostnames (DNS lookup fails), and the web opener cannot access this Pages host. Therefore the TLS certificate/edge handshake cannot be independently diagnosed from this session. Do not claim the branch alias fixes the TLS issue until the owner confirms it opens. Ask the owner to try the Cloudflare-generated branch alias above once; if it produces the same error, next investigate Pages domain/certificate provisioning and project hostname activation through Cloudflare, without changing production or asking the owner to bypass browser security.
