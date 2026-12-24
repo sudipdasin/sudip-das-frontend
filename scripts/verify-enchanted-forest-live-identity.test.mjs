@@ -130,3 +130,31 @@ test('native Firefly Glade world and glow use the live-only first-party renderer
  for(const marker of ['id="projects"','id="experience"','id="private-details"','personal-quick-hub-v2.js','profile-live-content-v2.js','github-hero-explorer-v324.js','project-explorer-unified-v1.js'])assert.ok(html.includes(marker),'missing '+marker);
  assert.doesNotMatch(html,/<body class="ws-portable"/);assert.doesNotMatch(parity,/INTERACTIVE PORTFOLIO|Verified requests available/);
 });
+
+
+test('Forest particle motion is visibility-aware, layout-stable and cleaned up',()=>{
+ const start=forestHero.indexOf('  // Firefly fields cache their geometry and animate only while near the viewport.');
+ const end=forestHero.indexOf('  // Forest identity copy belongs',start);
+ assert.ok(start>=0&&end>start,'visibility-aware motion controller must exist');
+ const motion=forestHero.slice(start,end);
+ const frameStart=motion.indexOf('const flyFrame=now=>{');
+ const frameEnd=motion.indexOf('const onOrientation=',frameStart);
+ assert.ok(frameStart>=0&&frameEnd>frameStart,'animation frame callback must be isolated');
+ const frame=motion.slice(frameStart,frameEnd);
+ assert.doesNotMatch(frame,/getBoundingClientRect|getComputedStyle/,'animation frames must not trigger layout measurements');
+ assert.match(motion,/new IntersectionObserver/,'offscreen sections must be observed');
+ assert.match(motion,/entry\.isIntersecting/,'only intersecting sections may animate');
+ assert.match(motion,/new ResizeObserver/,'geometry must update through resize notifications');
+ assert.match(motion,/contentRect\.width/);
+ assert.match(motion,/contentRect\.height/);
+ assert.match(motion,/document\.addEventListener\('visibilitychange',onVisibility\)/);
+ assert.match(motion,/if\(document\.hidden\)stopFrame\(\)/);
+ assert.match(motion,/else\{last=performance\.now\(\);scheduleFrame\(\)\}/);
+ assert.match(motion,/fields\.some\(group=>group\.visible\)/,'no RAF should run when every section is outside the viewport');
+ assert.match(motion,/intersectionObserver\?\.disconnect\(\);resizeObserver\?\.disconnect\(\)/);
+ assert.match(motion,/document\.removeEventListener\('visibilitychange',onVisibility\)/);
+ assert.match(motion,/if\(!motionAllowed\)\{fields\.forEach\(group=>group\.field\.remove\(\)\);return\}/);
+ assert.match(motion,/const amount=index===0\?\(cinematic\?34:eco\?10:22\):\(eco\?2:cinematic\?5:3\)/);
+ assert.match(motion,/if\(now-lastPaint<32\)/);
+ assert.doesNotMatch(motion,/setInterval\(|setTimeout\([^,]+,\s*0\)/);
+});
