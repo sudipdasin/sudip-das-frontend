@@ -891,3 +891,28 @@ Capture the same preview at the same viewport in Neon and Enchanted Forest, open
 - Browser QA remains BLOCKED / NOT VERIFIED due to the Browser Rendering runner failure and rate limit. Do not infer that the popup is fixed.
 - After the rate-limit window, retry a minimal supported browser script once and capture the same viewport in Neon and Enchanted Forest on the same candidate URL. Record the actual theme-picker value, body theme, panel theme, panel geometry and computed Forest/Neon styles before making any further code change.
 - No code change, merge, canonical-preview change, or production deployment was made in this step.
+
+
+## 35. Forest GitHub popup vertical-scroll parity correction — 24 December 2026
+
+### User-provided behavioural finding
+- User identified the main difference on the same preview: the Neon GitHub popup scrolls, while the Enchanted Forest popup does not.
+- This narrows the issue to popup overflow/scroll behaviour, not the trigger button or popup placement.
+
+### Candidate-only implementation
+- Read the current candidate CSS at branch `work/liveforest-recovery-20261224`; confirmed the shared portal base declares `overflow:auto`, while Forest has multiple later skin overrides.
+- Added a final Forest-only selector targeting `body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal`.
+- Explicitly sets `overflow-x:hidden!important`, `overflow-y:auto!important`, `overscroll-behavior-y:contain!important`, `-webkit-overflow-scrolling:touch`, and `touch-action:pan-y`. The existing JS inline `maxHeight` continues to constrain the available viewport height.
+- No JS, Neon styling, trigger styling, production files, or canonical preview configuration changed.
+- Commit: `b242bfca43bdf96f4c8891ece749cb7a4f47070a`.
+- CSS blob SHA read back from GitHub: `785efb6b83cd42ed9dcf129e4d7ba8f8e532f450`.
+
+### Deployment and verification status
+- Cloudflare Pages created preview deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` for exact commit `b242bfca43bdf96f4c8891ece749cb7a4f47070a`; at the time checked, its queued stage was active and build/deploy stages had not started.
+- Build command configured for this Pages project is `node --test scripts/verify-webstudio-live-release.test.mjs`; outcome is pending until deployment stages finish.
+- No browser screenshot or live scroll interaction has yet been verified. Do not report the issue as fixed until the new deployment succeeds and Forest scroll interaction is confirmed, while checking Neon remains unchanged.
+- Candidate preview remains isolated; no merge, production deploy, or canonical-preview change was made.
+
+### Next action
+- Poll the exact deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` until terminal status; record build/test result.
+- Then browser-check the candidate popup in Enchanted Forest: ensure panel content exceeds its max height, vertical scroll position changes on wheel/touch/keyboard, and footer/repository links remain reachable. Compare Neon on the same URL and viewport to ensure no regression.
