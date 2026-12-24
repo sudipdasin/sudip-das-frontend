@@ -2162,3 +2162,35 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - Checked the available local runtime: Chromium exists, but the container cannot resolve the candidate Pages hostname (`curl: (6) Could not resolve host`), so it cannot provide a valid browser render. No paid/metered browser provider was substituted.
 - Result: desktop/mobile screenshots, layout, animations, scrolling, tab visibility, reduced-motion, and console checks remain **NOT VERIFIED**. The 142/142 automated tests remain the only completed candidate verification.
 - Candidate remains isolated and unmerged. Production and canonical preview were not changed. Next action: after the stated Cloudflare cooldown, rerun both viewport captures and inspect the rendered candidate; then re-fetch the exact branch head and changed-file blobs before any release decision.
+
+
+## Section 71 — Latest Forest visual-QA handoff and owner correction (2026-12-25)
+
+### Owner correction / operating boundary
+- The owner explicitly reiterated: do not update anything without asking first. This includes application code, documentation, branches, commits, deployments, and configuration. The owner then separately authorized this specific documentation-only action: update all synchronized `docs/LIVETHEME.md` copies.
+- The owner corrected the prior assistant for losing continuity and misreading Box screenshots. Treat owner-provided corrections as authoritative; do not infer screenshot intent from filenames or older annotated images.
+- The previous assistant had explicitly asked the owner to perform visual QA using the diagnostic deployment URL below. The owner therefore had a legitimate reason to open and capture that exact URL. Do not later characterize those screenshots as unrelated to the requested QA.
+
+### Exact candidate URL supplied for owner visual QA
+- Diagnostic Cloudflare Pages URL supplied by the assistant: `https://09bec7de.sudip-das-frontend.pages.dev`.
+- Deployment ID: `09bec7de-ba12-42fc-99f0-6b1cef7dad1e`.
+- Candidate branch/head: `work/forest-performance-optimization-20261224` / `45199438ec432c50abe2b4a18d17018c8fd14106`.
+- This was a diagnostic preview deployment on project `sudip-das-frontend`, not the canonical preview. The only canonical preview remains `https://sudip-das-preview.pages.dev/`.
+- The assistant's request that the owner inspect this diagnostic URL is part of the QA history and must be retained when interpreting the owner's subsequent screenshots.
+
+### Latest two Box screenshots — actual file retrieval and visual inspection
+- Retrieved the raw image files from Box folder `449090106552` using the exact file IDs:
+  - `Screenshot_2026-12-25_00-08-36.png`, Box file ID `2676760825300`, 1,441,803 bytes.
+  - `screenshot-2026-12-25-000804.png`, Box file ID `2676763726997`, 4,369,656 bytes.
+- The images were downloaded as raw PNGs and opened for pixel-level visual inspection in the current session. Do not substitute the older `Enchanged Forest - Fix.png` (Box ID `2667459331014`) or the 24 December screenshot when discussing this latest QA evidence.
+- Screenshot 1 visibly shows the browser address bar with `09bec7de.sudip-das-frontend.pages.dev`, the Forest hero and the GitHub card in the left hero panel. The GitHub popup is closed in this captured state. The screenshot does not establish popup clipping or correct popup behavior after activation.
+- Screenshot 2 is a long full-page capture of the same Forest page. The GitHub popup is also closed in the captured state. It does not establish popup clipping or correct popup behavior after activation.
+- Therefore the two latest images confirm the owner inspected the diagnostic candidate page and show its captured page state, but they do not by themselves prove or disprove the reported popup clipping after clicking the GitHub card. Do not claim the popup is clipped, fixed, or visually accepted based solely on these two closed-popup captures.
+- The screenshots are not a visual comparison against the canonical preview and do not replace responsive/interaction QA.
+
+### Current verified status / next action
+- No application source, branch, PR, merge, Cloudflare configuration, deployment, DNS, domain, or alias was changed as part of this screenshot review or this documentation update.
+- No popup interaction was performed by the assistant in these screenshots; no popup-open screenshot, DOM measurement, browser-console trace, or responsive interaction result is available from this evidence.
+- Next diagnostic step, only after owner authorization: obtain a screenshot with the GitHub card activated (popup open) on the exact diagnostic candidate, and establish viewport size and scroll position. Compare with the owner's intended live GitHub popup behavior before proposing any code correction.
+- Do not ask the owner to revisit a URL already supplied for this QA without first reviewing the evidence already provided. Do not use the diagnostic deployment URL as the canonical preview.
+- Owner's current instruction is no changes without asking; any proposed code or infrastructure mutation requires a separate explicit approval. This runbook synchronization is documentation-only and does not authorize application changes.
