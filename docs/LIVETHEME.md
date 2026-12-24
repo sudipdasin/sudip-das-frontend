@@ -1441,3 +1441,28 @@ Read-only GitHub fetches were made for index.html and the six files listed in Se
 
 ### 48.7 Next action and release boundary
 Use the owner's authorized Cloudflare Browser Rendering route, if available under the existing free allowance, to collect comparable performance traces for authoritative source and temporary candidate. Do not introduce a paid browser service or billing prompt. If no authorized browser profiling route is available, report the limitation and request the minimum owner-side performance evidence rather than inventing timings. Any performance optimization must first be prepared on an isolated candidate branch, use exact-source provenance, preserve the visual reference, and be retested at desktop and mobile sizes. Production remains unchanged and no promotion is authorized.
+
+
+## 49. Browser profiling attempt and Cloudflare rate-limit blocker (24 December 2026)
+
+### 49.1 Goal and selected measurement route
+To move beyond static inspection, the next planned step was a controlled browser comparison using the existing Cloudflare Browser Rendering integration, consistent with the owner's Cloudflare-first and free-tier-only constraint. The intended comparison was the authoritative source https://sudip-das-preview.pages.dev/ and temporary candidate https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/ at a fixed 1440×900 viewport. The proposed read-only browser script would collect navigation timings, script/stylesheet/resource counts, transferred bytes where available, failed requests, uncaught page errors, long-task entries and a short requestAnimationFrame sample after selecting Enchanted Forest. No site interactions that submit forms or mutate user data were included.
+
+### 49.2 Account discovery (read-only)
+Cloudflare account listing was called through the connected Cloudflare API using GET /accounts with per_page=50. It returned one available standard account. This was read-only account discovery. No account settings, subscriptions, billing configuration, API tokens or resource configuration were changed. The account identifier is intentionally not duplicated in this public-facing project runbook; it remains available in the private tool trace.
+
+### 49.3 Browser script request outcomes
+Two requests were attempted against the Cloudflare Browser Rendering script endpoint:
+1. First request used a raw top-level script body. Cloudflare returned HTTP 422 with SyntaxError: Unexpected token 'const'. This was a script-format/runner-contract error; no page measurement result was produced.
+2. After consulting Cloudflare's Browser Rendering script documentation, a second request used the documented async page callback form with the Playwright library. Cloudflare returned HTTP 429, error code 2001, message Rate limit exceeded, and explicitly requested a 20-second wait before any retry. No browser measurements were produced by this request.
+
+The 429 is an external service rate-limit blocker, not evidence of a website defect. Do not retry before the requested interval; do not enter a retry loop. Any later retry must remain within the existing free allowance and should be a single controlled attempt. If the rate limit persists, stop and report the blocker rather than switching to a paid browser provider or using TinyFish.
+
+### 49.4 What this means for diagnosis
+Static evidence remains valid: the authoritative Forest source and candidate both contain the continuous firefly RAF workload described in Section 48, and the shared Atmosphere engine is a second potential renderer. The browser performance hypothesis is still unmeasured. No LCP/FCP/TBT, long-task duration, real frame rate, transfer size, console-error count or request-failure count was captured. Do not describe the browser attempt as a completed performance test.
+
+### 49.5 Exact non-actions
+No source or candidate page was changed by these requests. No branch, commit, PR, deployment, Cloudflare Pages alias, production configuration or billing/subscription setting was modified. No CI workflow was run. No user form was submitted. The only successful Cloudflare API operation in this step was read-only account listing; the two browser script attempts returned errors without a usable browser result.
+
+### 49.6 Handoff
+The next productive step is either one rate-limit-safe retry after the prescribed cooldown, or a candidate-only optimization prepared from the verified Forest source with local/static tests and a later browser check when Browser Rendering is available. Prefer the latter only if the owner expects implementation to proceed despite missing live performance measurements. Any such optimization must first be isolated from the authoritative source and production, preserve the visual appearance, and document that browser performance improvement remains unverified until measured.
