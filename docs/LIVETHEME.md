@@ -1992,3 +1992,28 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 1. Re-read deployment `611c3641-5c50-46ef-af77-1a64d040c4ba` and logs until build completes; record exact test output and deployment result.
 2. If successful, inspect candidate URL and perform desktop/mobile visual checks. Browser Rendering is still under its previously observed long cooldown; do not retry it before cooldown or use TinyFish.
 3. Keep production and canonical preview untouched. Do not merge/promote without explicit approval.
+
+
+## Section 62 — 2026-12-24 — Release-suite failure isolated to stale theme-matrix selector; test aligned to portal owner
+
+### Exact candidate build result
+- Re-read Cloudflare preview deployment `611c3641-5c50-46ef-af77-1a64d040c4ba`, built from exact repair commit `f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7`.
+- Cloudflare ran `node --test scripts/verify-webstudio-live-release.test.mjs`. TAP summary: 145 tests, 144 passed, 1 failed; no skipped/cancelled/todo tests.
+- The sole failure was test 103, `ten native themes restyle the actual portfolio hero and all major content areas`, with exact assertion error `missing actual component style: #gh-hero-panel`. Build exited code 1; deployment did not enter deploy stage.
+- This is a stale test expectation: the screenshot-led repair removes legacy ID-based popup overrides from `personal-theme-library.css`; the popup is now a body portal and its geometry/theme skin is owned by `github-hero-portal-v3312.css`.
+
+### Source inspection and correction
+- Compared the pre-repair base CSS blob `ba002a1179c55ce67862e080c30804eadb7b5ace` with exact repair CSS blob `7477e4b3b042d3501901c27bf86b420154a06e59`. The old `#gh-hero-panel` rule included `position:relative` and `overflow:hidden`, and its generic profile/browse styling applied lime backgrounds; those rules were the conflicting legacy overrides identified in the screenshot investigation.
+- Read exact portal stylesheet blob `eecf29e2c9c7e1f66a3c4d25e9a4adc12d60655d`; it contains `.gh-hero-panel.gh-hero-panel-portal` as the portal geometry/theme target and the dedicated Forest portal skin.
+- Updated only `scripts/verify-native-ten-theme-world-panel-matrix.test.mjs` on the isolated repair branch. The matrix still checks all ten theme tokens and other site component selectors; GitHub popup ownership is now asserted against `github-hero-portal-v3312.css` via `.gh-hero-panel-portal` and `data-gh-theme`, and it explicitly rejects reintroduction of `#gh-hero-panel` in `personal-theme-library.css`.
+- New commit: `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`. Updated test blob `405fc2a413f4ebc3c0912bd096cc4c9c4cdbee3b`; fetched the branch file back and confirmed the readback blob SHA exactly matches the write result.
+
+### Next build
+- Cloudflare automatically created preview deployment `ca869b46-9602-4910-b2a0-47ef497eebaf` at `https://ca869b46.liveforest-visual-check.pages.dev`, triggered by exact commit `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`. At the latest list readback, build stage was active and deployment was not skipped.
+- No result from this second build is yet claimed. The previous build failure is retained as evidence; no tests were weakened or removed.
+- Preview allowlist remains limited to the existing recovery branch plus this exact repair branch; production branch remains `main` and production deployments remain disabled.
+
+### Next actions
+1. Read deployment `ca869b46-9602-4910-b2a0-47ef497eebaf` and logs for full test summary.
+2. If green, proceed to candidate visual verification; do not merge or promote.
+3. If another failure occurs, capture its exact assertion and repair only the underlying mismatch.
