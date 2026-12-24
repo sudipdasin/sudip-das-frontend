@@ -469,3 +469,38 @@ The available local runtime has Node.js v22.16.0 and Git 2.47.3, but the contain
 ### Next action
 
 Obtain an authorized fresh checkout/archive of exact commit `ad7877600cef9972eb378c702a2c2957f287d112`, verify the head SHA and every changed file's Git blob SHA against that ref, then run the native Node test and syntax checks. If exact source materialization remains unavailable, keep test execution marked BLOCKED/NOT RUN. Browser QA remains separately pending. Do not invoke GitHub Actions/CircleCI, TinyFish, paid services, merge, or deploy.
+
+
+## 19. Session update — 24 December 2026 (regression-test dependency closure)
+
+**Candidate:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**State:** `DEPENDENCY_CLOSURE_CHECKED / EXACT_CHECKOUT_TEST_BLOCKED`  
+**Production:** unchanged.
+
+### Test dependency audit
+
+Inspected the full candidate test source. It reads the candidate `index.html`, shared theme consistency CSS, both legacy Forest compatibility assets, Forest hero CSS/JS, hero display engine, GitHub portal CSS, theme approval JS, Atmosphere audio/engine, theme library, native-world registry, live-world and live-effects JS, parity JS, and the Firefly Glade SVG. The test uses only Node built-ins.
+
+Fetched each of the test's non-changed supporting files directly at candidate commit `ad7877600cef9972eb378c702a2c2957f287d112`; all 11 paths exist. Their observed blob SHAs:
+
+- `webstudio-live-theme-consistency-v1.css` — `3335fa99e0502325a269049130243ff1e8e36a1d`
+- `hero-display-engine-v327.js` — `4dce6d48fa3aef5dab0e56612d6e574c584d3c23`
+- `webstudio-live-theme-approval-v1.js` — `325e66d7a4c818c8cc30c20df1321c526a564c65`
+- `personal-theme-library.js` — `3a21465c6a3e561cb31065b26838dc53610a37ff`
+- `personal-native-worlds-v1.js` — `e0c4212df53e97d435153740ffb7144af2e1d202`
+- `personal-native-live-world-v1.js` — `c779ba19ffa971048d73807c679b24d87e2a2c64`
+- `personal-native-live-effects-v1.js` — `2f046938e59f36dbc60cd32dacdd6448d84a63ad`
+- `webstudio-parity.js` — `26ba5bcb2d71e27f11a726c479340839e2d3e44e`
+- `webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg` — `13a4c2852a70e5379d6e346116f02effce4ad8c1`
+- `atmosphere-engine-v328.js` — `36f6c15dc63e2810dcae4882794314f88ad36d49`
+- `github-hero-portal-v3312.css` — `d3f25588b21bac73cb7efab9f484bf951b96dda0`
+
+This confirms test-fixture path availability at the pinned ref, not runtime correctness. The test also verifies production-only native-world approval behavior, preserving Neon Studio default and that native renderers are injected dynamically by the approval script rather than referenced directly in HTML.
+
+### Execution attempt
+
+Retried `git ls-remote` from the local environment against the repository. It failed because the runtime cannot resolve `github.com`. Node.js v22.16.0 and Git 2.47.3 are installed. Exact candidate checkout and therefore exact-checkout test execution remain **BLOCKED / NOT RUN**. Do not manually reconstruct a partial checkout and present it as a full candidate test.
+
+### Next action
+
+Continue source-level verification of candidate script ordering, approval/registry boundary and Forest runtime behavior while exact-checkout execution and browser QA remain blocked. Reattempt exact checkout only when repository network access or an authorized archive handoff is available. No GitHub Actions/CircleCI, TinyFish, paid services, merge or deployment.
