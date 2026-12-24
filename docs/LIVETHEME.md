@@ -2182,3 +2182,12 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - The two website Pages projects have production auto-deploy disabled. This work used a preview deployment only; no production deployment, merge, DNS/domain/alias change, or canonical-preview change occurred.
 - Browser/visual QA is **NOT VERIFIED**. Cloudflare Browser Rendering remains under the previously recorded cooldown; no screenshots, rendered performance profile, desktop/mobile comparison, or interaction pass is claimed.
 - Candidate remains isolated and unmerged. Do not promote it until visual acceptance and separate owner release authorization. Next action: complete desktop/mobile visual QA on this exact candidate through the approved browser route when available, then revalidate the exact branch head before any PR/merge decision.
+
+
+## Section 70 — Visual-QA retry and current browser blocker (2026-12-25)
+
+- Resumed desktop/mobile visual QA for exact candidate `work/forest-performance-optimization-20261224` at `45199438ec432c50abe2b4a18d17018c8fd14106`, diagnostic Pages deployment `09bec7de-ba12-42fc-99f0-6b1cef7dad1e`.
+- Retried the approved Cloudflare Browser Rendering screenshot endpoint for desktop (1440×1000) and mobile (390×844). Cloudflare rejected the first screenshot request with HTTP 429, error code 2001, Ray ID `a6f1b006cc123ce9-BOM`, and explicit `Retry-After: 19664` seconds. The second viewport was not attempted. Per Cloudflare's instruction, no retry will be made before that cooldown expires.
+- Checked the available local runtime: Chromium exists, but the container cannot resolve the candidate Pages hostname (`curl: (6) Could not resolve host`), so it cannot provide a valid browser render. No paid/metered browser provider was substituted.
+- Result: desktop/mobile screenshots, layout, animations, scrolling, tab visibility, reduced-motion, and console checks remain **NOT VERIFIED**. The 142/142 automated tests remain the only completed candidate verification.
+- Candidate remains isolated and unmerged. Production and canonical preview were not changed. Next action: after the stated Cloudflare cooldown, rerun both viewport captures and inspect the rendered candidate; then re-fetch the exact branch head and changed-file blobs before any release decision.
