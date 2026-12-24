@@ -1996,3 +1996,40 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 1. Find an approved no-cost browser/screenshot path that does not use TinyFish or exceed the Cloudflare Browser Rendering cooldown; otherwise wait for the cooldown to expire.
 2. Perform desktop and mobile visual checks against the exact candidate URL and record screenshots/DOM measurements.
 3. Keep this branch unmerged until visual acceptance and explicit owner approval.
+
+
+## Section 64 — 2026-12-24 — Owner visual acceptance received; Forest GitHub popup repair accepted
+
+### Owner confirmation
+- The project owner inspected the repaired Enchanted Forest candidate and explicitly confirmed: “superb, its done, looks good, thanks”.
+- This is the first recorded visual acceptance for the GitHub hero popup repair. It supersedes Section 63's pending visual-acceptance status; no further screenshot gate is outstanding for this repair unless a later regression is reported.
+- Acceptance is based on the owner's direct visual inspection. No new automated screenshot, DOM measurement, mobile viewport capture, browser-console report, or independent interaction trace was generated in this final acceptance step; do not misattribute those checks to tooling.
+
+### Accepted repair and verified implementation history
+- Root cause: the body-portaled GitHub hero popup was still affected by legacy rules in `personal-theme-library.css`. The old `#gh-hero-panel` selector imposed conflicting positioning/overflow behavior (including clipping), and generic profile/browse link rules introduced the blank lime-green block. Legacy child stacking and pseudo-element theme effects also conflicted with the portal.
+- Popup ownership remains with `github-hero-explorer-v324.js` for creation/portal behavior and `github-hero-portal-v3312.css` for portal geometry and theme skin. `project-explorer-unified-v1.js` is a separate Project Explorer surface, not the owner of this GitHub popup.
+- Repair branch: `work/forest-github-panel-overflow-20261224`.
+- Final candidate source commit: `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`.
+- Source changes across the repair sequence:
+  1. Removed conflicting legacy popup rules from `personal-theme-library.css`.
+  2. Added a regression assertion to `scripts/verify-github-popup-unification.test.mjs`.
+  3. Bumped the `personal-theme-library.css` cache query in `index.html` from `v=1.2.1` to `v=1.2.2`.
+  4. Clarified the portal stylesheet ownership comment.
+  5. Updated `scripts/verify-native-ten-theme-world-panel-matrix.test.mjs` to validate the actual portal stylesheet contract (`.gh-hero-panel-portal`, `data-gh-theme=`) and reject reintroduction of the legacy `#gh-hero-panel` selector in `personal-theme-library.css`.
+- The initial candidate build at deployment `611c3641-5c50-46ef-af77-1a64d040c4ba` failed 1 of 145 tests because the old matrix still required the removed `#gh-hero-panel` selector. The failure was diagnosed as a stale test expectation, not a reason to restore the clipping rule. The test was corrected without removing the ten-theme matrix or weakening unrelated assertions.
+- The corrected exact candidate deployment is `ca869b46-9602-4910-b2a0-47ef497eebaf`, URL `https://ca869b46.liveforest-visual-check.pages.dev`, built from the final commit above.
+- Exact configured release command `node --test scripts/verify-webstudio-live-release.test.mjs` completed successfully on that deployment: 145 tests, 145 passed, 0 failed, 0 skipped, 0 cancelled, 0 todo. Cloudflare reported all five stages successful and `Success: Your site was deployed!`.
+- The isolated Cloudflare Pages verification project `liveforest-visual-check` has production deployments disabled and production branch `main`; its preview allowlist was extended only to include the repair branch while preserving the existing recovery branch. The personal-site production and canonical preview were not changed.
+
+### Provenance, constraints, and final status
+- Exact repair candidate provenance and changed-source checks were recorded in Sections 57–63. The 11 exact-source assertions recorded in Section 59 passed 11/11; do not confuse those assertions with the full 145-test Cloudflare release run.
+- Browser Rendering was not retried during its recorded cooldown. TinyFish was not used. No paid service, GitHub Actions, or CircleCI workflow was invoked for this work.
+- The repair branch remains unmerged; no production promotion, alias change, DNS change, or production deployment was performed. Owner visual acceptance confirms the candidate looks good, but does not itself constitute a separate instruction to merge or promote it.
+- Production and canonical preview remain untouched. Continue to treat `https://sudip-das-preview.pages.dev/` as the only canonical preview and `https://sudipdas.is-a.dev/` as production.
+
+### Handoff
+- Current accepted repair candidate: `work/forest-github-panel-overflow-20261224` at `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`.
+- Candidate deployment: `ca869b46-9602-4910-b2a0-47ef497eebaf` (`https://ca869b46.liveforest-visual-check.pages.dev`).
+- Release suite: 145/145 passed on the exact candidate commit.
+- Owner visual acceptance: received 2026-12-24.
+- Remaining action: none for the accepted popup repair. Keep the branch isolated until the owner separately authorizes any merge or promotion.
