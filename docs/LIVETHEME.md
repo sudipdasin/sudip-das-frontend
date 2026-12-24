@@ -1157,3 +1157,30 @@ The JavaScript source confirms the popup trigger is `#gh-hero-trigger`, the pane
 ### Action classification, safety and next action
 All Cloudflare and GitHub operations in this entry were read-only. No source files, branches, deployment settings, aliases, canonical preview, production site, or application state were changed. No new deployment was triggered.
 Next: after the stated rate-limit interval, make one quota-conscious browser comparison on this same exact candidate alias and viewport. For both themes, capture body theme, picker value, panel theme, panel rectangle, clientHeight/scrollHeight, computed overflow/position/max-height/z-index, and verify that wheel scrolling changes scrollTop in Forest while Neon remains functional. If Browser Run is still rate-limited, stop and leave the issue explicitly blocked; do not enter a repeated retry loop.
+
+
+## 44. Forest popup vertical-scroll browser verification — 24 December 2026
+
+### Retry outcome and exact test target
+After the HTTP 429 response recorded in section 43 and after Cloudflare's requested wait interval, one controlled retry succeeded using Cloudflare Browser Run with Playwright. Target was the same isolated candidate alias `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/`, at viewport 1440×900, on exact candidate deployment commit `b242bfca43bdf96f4c8891ece749cb7a4f47070a`. No deployment or source change was made for this verification.
+
+### Observed Neon Studio control
+- `body[data-theme]`, picker value and panel `data-gh-theme` all read `neon-studio`.
+- Panel class: `gh-hero-panel gh-hero-panel-portal`.
+- Geometry: x=96, y=504, width≈448.18, height≈378.24.
+- clientHeight=382, scrollHeight=731, computed overflow-y=`auto`, overflow-x=`auto`, position=`fixed`, max-height=`384px`, z-index=`2700`.
+- After wheel input, scrollTop moved from 0 to 349. Neon control therefore remained scrollable.
+
+### Observed Enchanted Forest candidate
+- `body[data-theme]`, picker value and panel `data-gh-theme` all read `enchanted-forest`.
+- Panel class: `gh-hero-panel gh-hero-panel-portal`.
+- Geometry: x=39, y=579, width≈448.18, height≈304.36.
+- clientHeight=307, scrollHeight=737, computed overflow-y=`auto`, overflow-x=`hidden`, position=`fixed`, max-height=`309px`, z-index=`2700`.
+- After wheel input, scrollTop moved from 0 to 430. Forest popup vertical scrolling is therefore **verified on this isolated candidate deployment**.
+
+### Verification conclusion and limits
+The same-browser, same-viewport comparison confirms that the Forest popup content exceeds its constrained height and responds to wheel scrolling, while the Neon Studio control also remains scrollable. The script returned no browser console messages. This verifies the specific vertical-scroll behaviour on the isolated candidate; it does not establish full visual parity, touch/keyboard scrolling, mobile/responsive behaviour, or correctness on the canonical preview URL. No screenshot was captured in this run.
+
+### Action classification and next action
+Browser inspection was read-only. No files, branches, deployment settings, aliases, canonical preview, production site, or Cloudflare configuration were changed. The isolated candidate remains at the exact deployment above.
+Next: record owner visual review separately if requested; before any promotion, confirm the approved source commit and changed-file blob set, run the relevant exact-candidate checks, and obtain explicit approval for canonical preview/production promotion. Do not merge or deploy to the canonical preview or production as a consequence of this candidate verification.
