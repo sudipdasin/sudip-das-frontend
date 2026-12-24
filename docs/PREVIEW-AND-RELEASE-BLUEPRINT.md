@@ -33,7 +33,7 @@ This conflicts with the owner's description of the root Pages URL as the sole pr
 4. Keep Cloudflare Access protection intact. Use only an already-authorized authentication path for automated inspection; never bypass Access or invent credentials.
 5. Record build/test evidence separately from browser/visual evidence. A passing Pages build or automated test suite is not a visual QA pass.
 6. Visual QA must cover the canonical URL at desktop, tablet, 390px mobile, and 320px mobile; all imported themes; hero and marquee; project/capability/video panels; navigation and quick hub; typography, contrast, responsive overflow, focus states, and reduced motion.
-7. If Browser Rendering is rate-limited or receives the Access login page, mark visual QA **BLOCKED / NOT VERIFIED**. Do not claim screenshots, computed-style checks, or visual inspection were completed.
+7. Use **Cloudflare Browser Run with its Kitesurf backend as the primary browser-rendering route** for visual QA. If Kitesurf is unavailable, times out, or returns an Access/login page, mark the affected checks **BLOCKED / NOT VERIFIED**. Do not silently fall back to a paid service or claim screenshots, computed-style checks, or visual inspection that were not completed.
 8. After owner approval only, promote the reviewed commit through the approved release path, verify the live custom domain and root Pages URL, and record the resulting commit/deployment IDs.
 
 ## Current review record — 16 December 2026
@@ -49,3 +49,74 @@ This conflicts with the owner's description of the root Pages URL as the sole pr
 ## Change-control note
 
 Any change to the canonical review URL, Pages project, production branch, custom domain, Access policy, or promotion process must be reflected here and in the PR description in the same change. The canonical URL must be tested before sharing it.
+
+
+## Enchanted Forest live-port preparation — 24 December 2026
+
+- Canonical source preview: `https://sudip-das-preview.pages.dev/`, Pages project `sudip-das-preview`, branch `staging/personal-preview`, source commit `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`.
+- Restored live baseline: `https://sudipdas.is-a.dev/`, deployment `9fc7cddb-d304-423c-ad95-3a7c2b2fda98`, source commit `35e649671d453dfdb212699f9f923a1bfca37a84`.
+- Release branch: `port/enchanted-forest-preview-to-live-20261224`, based on current `main` (`70055e58b47f445ee310fd6df202717e0b07744b`). The staging branch is divergent from current main; no staging-history merge was made. The release branch contains a selective nine-file diff only.
+- Ported the current preview Forest scene CSS/JS, Forest palette, GitHub popup portal skin/viewport anchoring, and opt-in cricket ambience. Kept the original GitHub trigger stylesheet unchanged; preserved Neon Studio as the default theme and made no D1, Functions, project-binding, domain, DNS, or Cloudflare project-configuration changes.
+- Applied explicit prior acceptance constraints: hide the entire top-left edition marker and the Creative Direction dossier in Forest; place the CRM & SQL hanging leaf directly below Linux; leave the preview's owl/scene code and CSS unchanged.
+- Source checks: changed JavaScript parses; changed CSS brace checks balance; the release regression test was updated to assert the above constraints. No GitHub Actions or CircleCI jobs were run.
+- Browser/visual QA: **BLOCKED / NOT VERIFIED**. Cloudflare Browser Rendering returned HTTP 429 rate limiting. No desktop/mobile screenshots or rendered-layout checks are claimed.
+- Production: unchanged. This branch is prepared for review; do not merge or deploy until browser QA is completed and the release is explicitly approved.
+
+
+## Browser QA update — 24 December 2026
+
+- Recovered live rendering inspection using Cloudflare Browser Run's Kitesurf backend (`browser=kitesurf`, cache bypass); standard backend had previously returned HTTP 429.
+- Captured actual preview and restored-live pages at desktop-width (720×480 screenshot viewport) and mobile (390×844). The preview renders the current Forest SVG woodland scene; restored live still renders the older portrait/Forest implementation.
+- On the preview, computed mobile document width was 390px at a 390px viewport (no horizontal overflow). The GitHub popup opened with `data-gh-theme=enchanted-forest`, fixed positioning, and mobile bounds x=12..373 within the viewport. Desktop popup bounds x=42..490 within a 1440px viewport.
+- Live baseline inspection confirmed the edition marker remains visible (`display:block`) and the older GitHub popup reports `data-gh-theme=neon-studio` after selecting Forest. The preview hides only `.hd-edition-index`; its `.hd-edition` wrapper remains visible. The release CSS now preserves that wrapper and hides the marker plus `.ws29-hero-dossier`.
+- A direct Kitesurf run with the complete branch asset payload timed out; Cloudflare Pages also reports `preview_deployments_disabled` for branch deployments. Therefore, the actual release-branch bundle has not yet received a deployed browser pass. Source-preview visual inspection and computed layout checks are verified; branch deployment visual QA remains pending.
+- Production is unchanged. Do not promote until the branch can be visually exercised as a deployable preview and the release gate passes.
+
+
+## Standard browser inspection — Cloudflare Browser Run / Kitesurf
+
+**Required default:** use Cloudflare Browser Run with the **Kitesurf backend** for browser-based inspection, screenshots, DOM evaluation, computed styles, viewport measurements, and interaction checks. Do not default to the standard Browser Rendering backend: it has returned HTTP 429 in prior runs while Kitesurf succeeded.
+
+### Execution profile
+
+- Invoke the connected Cloudflare Browser Run capability and explicitly select `browser: "kitesurf"`.
+- Set `cacheTTL: 0` when verifying newly changed preview or production content, so cached content does not masquerade as the current build.
+- Navigate with `waitUntil: "domcontentloaded"` and a bounded navigation timeout; use a short, explicit post-navigation wait only when the page needs client-side hydration.
+- Set the viewport explicitly for every check. Minimum responsive set: desktop, tablet, 390px mobile, and 320px mobile.
+- Capture screenshots and, where relevant, DOM state, computed styles, element bounding boxes, document scroll width, console/runtime errors, and interaction outcomes. Keep screenshots at a practical quality/size so results can be reviewed.
+- For popups, menus, overlays, and dialogs, open the actual control and verify visibility, theme/state attributes, viewport anchoring, clipping, and bounds at desktop and mobile sizes.
+- Record the exact URL, timestamp, viewport, browser backend, cache setting, result, and any failure for each inspection run.
+
+### Failure and fallback policy
+
+- If Kitesurf returns an error, timeout, or unusable result, retry once with a smaller/targeted inspection (for example, one viewport or one interaction at a time).
+- If the retry also fails, report **BLOCKED / NOT VERIFIED** for those checks. Do not claim a visual pass from source inspection, unit tests, a successful build, or screenshots of a different deployment.
+- The standard Browser Rendering backend may be tried only as a diagnostic fallback when Kitesurf itself is unavailable; if it is rate-limited (including HTTP 429), return to Kitesurf later rather than repeatedly hammering the standard route.
+- Do not use TinyFish. Do not introduce Browserless, Browserbase, paid browser services, paid upgrades, or payment prompts as fallbacks. Keep the workflow Cloudflare-first and free-tier/no-cost.
+- Preserve Cloudflare Access and all existing security controls. Use only an already-authorized inspection path; never bypass Access or invent credentials.
+
+### Evidence and release gate
+
+A browser QA record must distinguish:
+1. **Source-preview inspection** — confirms what the canonical source preview currently renders.
+2. **Candidate-branch inspection** — confirms the exact proposed release branch/build, not merely its source files or the upstream preview.
+3. **Production verification** — performed only after explicit owner approval and promotion.
+
+A successful source-preview inspection does not verify a candidate branch that has not been deployed. A candidate branch cannot pass the visual release gate until that exact candidate is served in Kitesurf and the required responsive/interaction checks are completed. Production remains unchanged until explicit approval.
+
+
+## Candidate preview deployment enabled — 24 December 2026
+
+- Cloudflare Pages project `sudip-das-frontend` previously had `preview_deployment_setting: none`, which caused branch pushes to be skipped. The existing source preview at `https://sudip-das-preview.pages.dev/` was unaffected.
+- Enabled preview deployments for the `sudip-das-frontend` Pages project (`preview_deployment_setting: all`) without changing the production branch, production deployment setting, custom domains, D1 bindings, or deployment configurations.
+- The previously skipped candidate deployment `b1227bbd-c989-4fef-ad7a-fabe95a1075f` is not retroactively restarted. A new branch commit is required to trigger a fresh candidate preview.
+- Production remains on `main` and is unchanged. Candidate preview must be built and inspected with Cloudflare Browser Run/Kitesurf before any promotion.
+
+
+## Candidate deployment and access check — 24 December 2026
+
+- New candidate preview deployment succeeded: `https://e4648739.sudip-das-frontend.pages.dev/`, deployment ID `e4648739-b2bd-4da8-a404-84cd0371025a`, commit `6cda4271b41b5b12fc8af8a7bd02432db76dec7b`. Cloudflare build and deploy stages both succeeded.
+- The first build exposed a stale cache-version assertion in the Forest regression test (it expected CSS v1.1.0 while the candidate index loads v1.2.0). Corrected that assertion and pushed a new commit; the next candidate build passed.
+- Kitesurf can reach the candidate host but receives the Cloudflare Access sign-in page. No authenticated Access session/token is available to this browser run. Candidate visual QA is therefore **BLOCKED / NOT VERIFIED**; no Access control was bypassed.
+- The existing canonical source preview `https://sudip-das-preview.pages.dev/` remains separate and unchanged. The generated candidate URL is diagnostic/review-only, not a replacement for the canonical source preview.
+- Production custom domain and `main` deployment remain unchanged. Do not merge or promote until candidate visual QA can run through an already-authorized Access path.

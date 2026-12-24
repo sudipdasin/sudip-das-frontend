@@ -248,7 +248,7 @@
   }
   // Portaled disclosure: viewport anchored, isolated from hero/ticker layers.
   // Theme selection drives the panel skin independently of its DOM parent.
-  const knownThemes=new Set(['orbit','editorial','terminal','aurora-peak','neon-studio','design-2']);
+  const knownThemes=new Set(['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','enchanted-forest']);
   const themePicker=document.getElementById('theme-select');
   const liveTheme=()=>{
     const selected=themePicker?.value;

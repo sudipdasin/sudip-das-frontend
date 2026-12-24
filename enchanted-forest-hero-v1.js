@@ -2,7 +2,7 @@
 (()=>{'use strict';
  const body=document.body,picker=document.getElementById('theme-select'),hero=document.querySelector('main>.hero'),art=document.querySelector('main>.hero .hero-art');
  if(!body||!picker||!hero||!art)return;
- const items=[['SYSTEMS','Built to connect'],['CRM & SQL','Structured data'],['AUTOMATION','Less repeat work'],['LINUX','Open-source tools'],['GLOBAL SUPPORT','People first'],['CREATIVE BUILDS','Ideas into tools']];
+ const items=[['SYSTEMS','Built to connect'],['LINUX','Open-source tools'],['AUTOMATION','Less repeat work'],['CRM & SQL','Structured data'],['GLOBAL SUPPORT','People first'],['CREATIVE BUILDS','Ideas into tools']];
  const ns='http://www.w3.org/2000/svg',el=(t,a={})=>{const n=document.createElementNS(ns,t);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
  const addPath=(p,d,c)=>p.append(el('path',{d,class:c}));
  function scene(){

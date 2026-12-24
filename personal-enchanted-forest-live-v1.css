@@ -498,3 +498,5 @@ body.ws-parity[data-theme="enchanted-forest"] .intro-grid .intro-copy :is(
 body.ws-parity[data-theme="enchanted-forest"] .intro-grid .intro-copy strong{
   color:#bdff85!important;
 }
+
+body.ws-parity[data-theme="enchanted-forest"] .ws29-hero-dossier{display:none!important}
