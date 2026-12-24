@@ -870,3 +870,24 @@ The owner reports that the Neon Studio GitHub popup works on the same preview UR
 
 ### Next action
 Capture the same preview at the same viewport in Neon and Enchanted Forest, open the popup in both, and compare: body `data-theme`, theme-picker value, panel `data-gh-theme`, class list, bounding rectangle, computed `position/top/bottom/width/max-height/overflow/z-index`, and resolved theme variables/styles. Inspect the exact Forest CSS rules winning the cascade. Only then make a minimal Forest-specific fix. Do not claim the popup is fixed or visually matched until this differential browser check passes. No merge or production deployment is authorized.
+
+
+## 34. Candidate deployment provenance and browser-runner retry — 24 December 2026
+
+### Candidate Pages deployment readback
+- Read-only listing of preview deployments for the isolated Pages project `liveforest-visual-check` returned deployment `71656529-45c7-4e80-98d4-1a8da4f833f0` with status `success`.
+- Deployment URL: `https://71656529.liveforest-visual-check.pages.dev`.
+- Deployment alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev`.
+- Cloudflare reports source branch `work/liveforest-recovery-20261224` and exact commit `d8f299a6ecd7320d3cda67b36d0813fee982cf51`. Build and deploy stages both succeeded.
+- The two newest listed deployment records for docs-branch pushes were skipped because the isolated Pages project's production-branch configuration is `main`; they are not candidate deployments. The successful candidate deployment above is the relevant artifact.
+
+### Browser inspection attempt
+- Attempted a Playwright Browser Rendering script against the successful candidate alias at a 1440×900 viewport, first requesting title and runtime theme/popup state. Cloudflare returned HTTP 422 `Script execution failed` without a useful script diagnostic.
+- A minimal follow-up script using the runner's documented `page.goto(...); console.log(await page.title())` pattern was then rate-limited with HTTP 429; Cloudflare explicitly requested a 20-second wait. No further retry was made.
+- No DOM state, popup geometry, computed styles, screenshot, or Neon-versus-Forest browser comparison was captured. The successful Pages build is not visual verification.
+
+### Current status and next action
+- Candidate commit `d8f299a6ecd7320d3cda67b36d0813fee982cf51` is deployed successfully to the isolated preview alias; the canonical preview URL and production remain untouched.
+- Browser QA remains BLOCKED / NOT VERIFIED due to the Browser Rendering runner failure and rate limit. Do not infer that the popup is fixed.
+- After the rate-limit window, retry a minimal supported browser script once and capture the same viewport in Neon and Enchanted Forest on the same candidate URL. Record the actual theme-picker value, body theme, panel theme, panel geometry and computed Forest/Neon styles before making any further code change.
+- No code change, merge, canonical-preview change, or production deployment was made in this step.
