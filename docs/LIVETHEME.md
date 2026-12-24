@@ -1972,3 +1972,27 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 1. Read deployment `ca869b46-9602-4910-b2a0-47ef497eebaf` and logs for full test summary.
 2. If green, proceed to candidate visual verification; do not merge or promote.
 3. If another failure occurs, capture its exact assertion and repair only the underlying mismatch.
+
+
+## Section 63 — 2026-12-24 — Exact repair candidate build and deploy succeeded; 145/145 release tests green
+
+### Exact deployment verification
+- Read Cloudflare deployment `ca869b46-9602-4910-b2a0-47ef497eebaf`, candidate URL `https://ca869b46.liveforest-visual-check.pages.dev`.
+- Deployment trigger is branch `work/forest-github-panel-overflow-20261224`, exact commit `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`.
+- All five stages succeeded: queued, initialize, clone_repo, build, deploy. Deployment result is successful; Cloudflare log ends `Success: Your site was deployed!`.
+- Exact configured command `node --test scripts/verify-webstudio-live-release.test.mjs` completed with TAP summary: `# tests 145`, `# pass 145`, `# fail 0`, `# skipped 0`, `# cancelled 0`, `# todo 0`. The full release test suite passed on the exact deployed commit.
+- Build log confirms the portal-theme matrix test now passes, followed by successful Worker compilation and asset publication.
+
+### Visual verification boundary
+- Attempted to open the exact candidate URL through the available web page reader; it returned inaccessible/internal error. This does not establish that the deployed site itself is unavailable.
+- Cloudflare Browser Rendering remains under the previously observed long cooldown. TinyFish remains excluded per owner instruction. No screenshot, DOM geometry, mobile viewport, console, or live interaction result is claimed.
+- Therefore the source/build/deployment gate is green, but visual acceptance of the popup is still pending. Required checks remain: no lime blank block, profile/browse links legible, all repo cards/footer reachable through internal scroll, correct popup position, and no clipping at desktop/mobile widths.
+
+### Safety and promotion
+- Candidate is an isolated preview deployment only. Production deployments for `liveforest-visual-check` remain disabled; production branch remains `main`.
+- Personal-site production and canonical preview have not been changed. No merge, alias promotion, DNS change, or production deployment was performed.
+
+### Next actions
+1. Find an approved no-cost browser/screenshot path that does not use TinyFish or exceed the Cloudflare Browser Rendering cooldown; otherwise wait for the cooldown to expire.
+2. Perform desktop and mobile visual checks against the exact candidate URL and record screenshots/DOM measurements.
+3. Keep this branch unmerged until visual acceptance and explicit owner approval.
