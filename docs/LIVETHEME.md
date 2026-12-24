@@ -2087,3 +2087,13 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - Forest popup source repair is merged to `main` via PR #202; merge commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`.
 - Exact integration candidate validation: 139/139 release tests passed on `614d03a44eff4fe6f89e5b40ce90a574e3db0279`.
 - Production deployment remains separate and is not authorized by the merge instruction.
+
+
+## Section 67 — Automatic production deployment incident and rollback assessment (2026-12-24 17:22 IST)
+
+- Post-merge Cloudflare audit found that Git-connected Pages projects had automatic production deployments enabled, so the GitHub merge to `main` triggered production builds despite no manual production promotion being issued.
+- The Pages project `sudip-das-frontend` has custom domain `sudipdas.is-a.dev`; it created successful production deployment `de4821da-4b83-41e7-977e-8d6429d9e3ac` from merge commit `f36682916df8f7d9a5061c638ca9b9a81c898c66` at 2026-12-24T11:59:32Z. Cloudflare reports its deployment stage success. This is an actual production deployment and must not be described as untouched.
+- The separate Pages project `sudip-das-frontend-live` also created successful production deployment `de9ea6f9-637d-4af2-946f-5bffe74beaf1` from the same merge commit, but its custom-domain list is empty. Its production branch is main and automatic production deployments are enabled.
+- Rollback assessment: Cloudflare's documented Pages rollback requires a previous successful production deployment as the target; preview deployments are not valid rollback targets. The deployments list for both projects currently exposes only the newly created production deployment and no prior production deployment target. No rollback was attempted because no verified previous production target is available; do not guess or use a preview deployment as rollback target.
+- The isolated `liveforest-visual-check` project remains `production_deployments_enabled=false`; the 139/139 exact integration test result remains valid. The unexpected deployment was caused by the two other Git-connected Pages projects' automatic production settings, not by a manual deploy action.
+- Immediate status: merge remains in main; production currently serves the merge commit on the `sudip-das-frontend` project custom domain. Do not claim production was kept separate. Next action requires reviewing the production state and selecting a verified rollback target or explicitly accepting the deployment. Consider disabling automatic production deployments only after explicit approval because that is a persistent project setting change.
