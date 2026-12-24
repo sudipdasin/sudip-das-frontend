@@ -2282,3 +2282,17 @@ The owner correctly pointed out that the desktop QA plan had overlooked the sepa
 
 ### Next desktop QA action
 Use the established Kitesurf-backed Cloudflare Browser Run route for the next fresh desktop inspection of the canonical preview `https://sudip-das-preview.pages.dev/`. Record the exact selected backend, URL, viewport, cache-bypass setting, browser actions, screenshot/DOM evidence, and outcome. Do not retry the standard rate-limited Browser Rendering endpoint during its cooldown. Keep any untested interactions or viewport states explicitly marked NOT VERIFIED.
+
+
+---
+
+## Section 74 — MasterCI blueprint synchronized with Kitesurf Browser Run correction (2026-12-25 IST)
+
+**Documentation-only cross-project synchronization.** The MasterCI repository `sudipdasin/CI-Master-Control` now has a documentation candidate on branch `docs/webstudio-kitesurf-browser-run-20261225`, draft PR [#197](https://github.com/sudipdasin/CI-Master-Control/pull/197), head `092725dd73851f2e279bbbc9522ecca7aec58f90`.
+
+- Updated `docs/MASTER_CI_CENTRALIZED_DEVELOPMENT_BLUEPRINT.md` with the WebStudio visual QA route correction: explicitly select Cloudflare Browser Run using the Kitesurf rendering backend and bypass cache; distinguish it from the standard Browser Rendering REST/API endpoint that previously returned HTTP 429/provider error 2001.
+- Updated `docs/CLOUDFLARE_BROWSER_RENDERING_WEBSTUDIO_20261208.md` to clarify that the historical native-inspector cooldown is route-specific, not a global block on the separate Kitesurf route. The existing owner-protected `masterci-browser-renderer` remains a distinct route with its existing Access, allowlist, cooldown and owner-acceptance safeguards.
+- Both MasterCI documents were fetched after their writes. Readback blob SHAs matched: central blueprint `455f75a4d32b77192c73e66d0d661580d7281d6e`; browser runbook `e16cd30206596b9f47b255ba9f988cf94ee19ee5`. PR #197 is draft/open and **not merged**.
+- No WebStudio application source, MasterCI runtime/Worker, Cloudflare bindings or Access policy, deployment, D1 state, credentials, CI workflow, or production state changed. No new browser capture was performed in this documentation batch.
+
+The Kitesurf route remains the preferred route for the current WebStudio desktop-preview QA. Record backend selection, cache bypass, exact target, viewport, timestamp and actual screenshot/DOM/computed-style/interaction evidence. Keep untested states marked NOT VERIFIED. The standard endpoint's cooldown must still be respected for that endpoint; do not treat this as permission to evade provider limits.
