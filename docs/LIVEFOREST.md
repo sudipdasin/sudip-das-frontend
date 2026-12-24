@@ -921,3 +921,42 @@ Capture the same preview at the same viewport in Neon and Enchanted Forest, open
 ### Deployment progress readback — 24 December 2026
 - Follow-up poll of deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` confirms the queued stage completed successfully and initialization is active.
 - Clone, build (including the configured Node test command), and deploy have not yet started/completed. Final deployment result remains pending.
+
+
+## 36. PUBLIC DEVELOPMENT GitHub statistics fallback investigation — 24 December 2026
+
+### Owner-reported symptom
+The owner reported that the PUBLIC DEVELOPMENT GitHub panel displays an em dash (`—`) for Public repos, Stars (loaded), and Top language, while four portfolio project cards remain visible.
+
+### Read-only repository inspection
+- Repository: `sudipdasin/sudip-das-frontend`.
+- Inspected branch: `main`.
+- Inspected file: `github-hero-explorer-v324.js`.
+- File blob SHA observed during the investigation: `38e911a5ab88bfbd3df3cf603c1b61a27f798060`.
+- Also checked the presence/role of `project-explorer-unified-v1.js`; it was not identified as the dynamic stats panel source.
+- No file, branch, deployment, project setting, or production state was changed.
+
+### Source findings
+- The GitHub panel requests the owner's repository list from `/repos?type=owner&sort=pushed&per_page=100` and the profile endpoint separately.
+- The repository-list request is required for the normal stats path. The profile request is handled with `Promise.allSettled`, so profile failure alone need not prevent repository-derived statistics.
+- If the repository-list request fails, times out (6.5 seconds), or is rate-limited, the code calls `renderFallback()`.
+- `renderFallback()` explicitly sets all three displayed statistics to `—` and retains the local portfolio cards, with a status message explaining that GitHub is temporarily unavailable or rate-limited.
+- The successful response cache is in `sessionStorage` with a 10-minute TTL. A new browser session therefore has no prior session cache to display.
+- Stars are summed from eligible returned repositories' `stargazers_count`; Top language is derived from the most frequent non-empty `.language`; Public repos uses profile `public_repos` with an eligible-list fallback.
+- The repository filter excludes forks and archived repositories.
+
+### Evidence limits and diagnosis
+- The source explains the observed all-em-dash fallback state when the repository-list request fails. It does not establish which runtime condition occurred for the owner's browser at the time of the report.
+- A live GitHub API request/status/rate-limit response and browser console/network trace were not obtained in that investigation. Runtime cause therefore remains unverified.
+- The previously suggested resilience improvements (persist last successful stats with a stale label, make profile failure non-fatal, and distinguish unavailable metrics) were recommendations only, not implemented changes.
+
+### Audit correction
+- During the initial investigation, this runbook was not updated. The owner explicitly called out the omission and instructed that all actions be documented here, in the same detailed operational-audit style used for AOMC.
+- This entry is being added retrospectively from the available investigation record. It distinguishes read-only inspection from mutations and does not imply that any code or deployment was changed.
+
+### State and next action
+- Code changes: none.
+- Commits to `main` or implementation branches: none for this GitHub statistics investigation.
+- Production/canonical preview changes: none.
+- Tests and browser verification: NOT RUN / NOT VERIFIED for the reported runtime state.
+- Next action, if implementation is explicitly requested: prepare a narrowly scoped isolated candidate; first reproduce the failed request path and verify the exact candidate commit and changed-file blobs before testing. Do not touch production or the canonical preview without explicit release approval.
