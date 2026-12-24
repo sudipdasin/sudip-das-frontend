@@ -1869,3 +1869,47 @@ The candidate now has a clean build/test result and is deployed to an isolated r
 Next: after Browser Rendering cooldown expires, inspect the unique candidate URL at desktop and mobile widths. Compare Forest with Neon on the same candidate, verify popup opens below the trigger, is fully above the topbar, scrolls internally, retains the moss Forest skin, and reports no runtime errors. Do not merge or promote to the authoritative preview or production without explicit owner approval.
 
 No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical preview change was performed.
+
+
+## Section 57 — Screenshot-led root-cause repair: legacy theme-gallery CSS overrides the portaled GitHub panel
+
+**Timestamp:** 2026-12-24 (India time; screenshot supplied from 15:20 local)
+
+### Evidence inspected
+- Read the latest user screenshot stored in Box as `Screenshot_2026-12-24_15-20-48.png`; it shows the GitHub public-development disclosure opened below its hero trigger, with the lower repository content apparently clipped and a blank lime rectangle in the panel header.
+- Confirmed from the screenshot URL that the rendered page was the isolated candidate `https://2c3e9b0e.liveforest-visual-check.pages.dev`, not production.
+- Inspected the exact deployed candidate source at commit `05b0e56884517cfd4549daeef8fb7b1f64e61b15`: `github-hero-explorer-v324.js`, `github-hero-explorer-v324.css`, `github-hero-portal-v3312.css`, `personal-theme-library.css`, `personal-enchanted-forest-live-v1.css`, `enchanted-forest-hero-v1.css`, `webstudio-parity.css`, and `personal-theme-library.js`.
+- Confirmed that `github-hero-explorer-v324.js` creates the screenshot's `.gh-hero-panel` and moves it directly under `document.body` while open. The separate `project-explorer-unified-v1.js` owns a different project catalogue and does not create this panel.
+
+### Root cause (confirmed from source cascade)
+- `personal-theme-library.css` retained an obsolete legacy theme-gallery block targeting `#gh-hero-panel` for the newer theme family. The block set `overflow:hidden` and old presentation/stacking properties; additional rules styled the old profile/browse links as lime-filled controls and added theme-specific pseudo-element effects.
+- The live panel retains the same `id="gh-hero-panel"` after being portaled to `body`. Therefore those ID selectors continued matching the portaled node. Their ID specificity outranked the portal stylesheet's class-based `overflow:auto` declaration, so the portal's intended internal scroll was defeated and content was clipped. This is the direct explanation for the screenshot's clipped repository content.
+- The legacy link rule applied a lime background to `.gh-profile-link` and `.gh-browse`, explaining the unexplained lime rectangle in the panel header. The portal stylesheet already owns the portal surface and link palette; the theme-gallery rules were a second competing owner.
+- This is a confirmed CSS cascade conflict, not an unverified theory about viewport calculations. The earlier repair missed this ID-specific override because it searched for portal-class selectors rather than every selector that still matches the portaled element.
+
+### Isolated source repair
+- Created branch `work/forest-github-panel-overflow-20261224` from the exact previous candidate commit `05b0e56884517cfd4549daeef8fb7b1f64e61b15`.
+- Removed the obsolete legacy GitHub panel styling block from `personal-theme-library.css`, including the ID-based geometry/overflow rule, child stacking rules, generic link button rule, and obsolete per-theme pseudo-element rules. Kept unrelated project/experience/contact theme rules intact.
+- Added an explicit ownership comment: GitHub disclosure presentation belongs to `github-hero-explorer-v324.css` and `github-hero-portal-v3312.css`; legacy ID-based popup rules must not be reintroduced into the theme gallery.
+- Added a regression assertion to `scripts/verify-github-popup-unification.test.mjs` that the theme gallery contains no legacy popup ID or profile/browse-link selectors.
+- Bumped the stylesheet URL in `index.html` from `personal-theme-library.css?v=1.2.1` to `v=1.2.2` to avoid stale browser cache.
+
+### Commits and current state
+- Branch: `work/forest-github-panel-overflow-20261224`.
+- CSS removal commit: `653ae866f760951f8610994020b93d2bcc5debe8`.
+- Regression-test commit: `f626e17fb132308ff43f98cd3f9c16a1c780a57d`.
+- Cache-bust commit: `efc3eb322b5430dc647398c34aa464e5eca8f50a`.
+- Follow-up comment-only CSS ownership clarification commit: `f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7`.
+- Latest expected CSS blob after clarification: `7477e4b3b042d3501901c27bf86b420154a06e59`; test blob: `1b4f1408b15c961ab1661f6d0db1f2040b1815e6`; HTML blob: `44beedad0f270b1024f62e4b9187cea1a2f66c50`. These were fetched back from the branch after the writes; a full final branch-head and blob audit remains pending.
+
+### Verification boundary
+- Source inspection confirmed the legacy selector conflict and the intended removal. GitHub readback confirmed the modified files exist on the isolated branch.
+- The regression test was added but has **not yet been executed**. No new Cloudflare build/deployment has been run for this branch, and no post-repair browser screenshot or computed-style inspection exists yet.
+- The prior candidate's 145 passing tests and deployment do not verify this new branch. Do not claim this fix is deployed, visually verified, or accepted.
+- No merge, promotion, production alias, canonical preview change, or production deployment was performed.
+
+### Next actions
+1. Fetch the branch head and all changed-file blob SHAs; verify the CSS contains no active legacy GitHub selectors (distinguish the ownership comment from CSS selectors).
+2. Run the exact release test command against this exact branch head; establish source provenance before treating results as candidate verification.
+3. Deploy an isolated Cloudflare visual-check candidate only after the exact-branch test passes; preserve/restore Pages branch configuration and keep production untouched.
+4. Browser-check the same desktop viewport and a narrow/mobile viewport. Verify the header link text is visible, panel scrolls internally, all repository cards/footer are reachable, and no old lime-filled profile-link rectangle remains. Capture screenshots and computed styles for `overflow-y`, `max-height`, `scrollHeight`, and `clientHeight`.
