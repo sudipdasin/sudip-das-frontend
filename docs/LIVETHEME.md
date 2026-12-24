@@ -1952,3 +1952,21 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 ### Deployment gate
 - No Pages deployment was triggered in this step. No preview URL or production site was changed. The repair remains isolated on work/forest-github-panel-overflow-20261224 at f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7.
 - Next: inspect the existing liveforest-visual-check Pages project configuration and available build/deployment route. If a no-cost isolated branch build can be started without changing production or canonical preview settings, create it; otherwise stop and record the blocker. After deployment, run desktop/mobile browser checks and record screenshots and computed overflow/height metrics.
+
+
+## Section 60 — Cloudflare isolated candidate discovery and build-queue status (2026-12-24)
+
+### Read-only Cloudflare inspection
+- Inspected the existing Cloudflare Pages project liveforest-visual-check. Current source configuration readback: production branch main; production deployments disabled; preview deployment setting custom; preview include list contains only work/liveforest-recovery-20261224; repo owner/repo are sudipdasin/sudip-das-frontend.
+- Existing build config is node --test scripts/verify-webstudio-live-release.test.mjs, output directory '.', root directory empty. This is a Cloudflare Pages preview build gate, not GitHub Actions/CircleCI.
+- The Pages deployments listing already contains a preview deployment for the exact repair branch and exact commit f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7: deployment ID abc77341-4bfa-41b5-ab4a-9cdc8128c764, URL https://abc77341.liveforest-visual-check.pages.dev.
+- Direct deployment readback shows trigger branch and commit match the repair branch, but all stages (queued, initialize, clone_repo, build, deploy) are idle and latest stage is queued/idle. Deployment logs currently contain only “Starting build...” (2026-12-24T10:59:01Z). No successful build or published deployment is established.
+- The configured full release test entrypoint exists on the exact repair commit (blob c947c991b4dde246a74a5c69f005161fa3d86d18) and imports verify-github-popup-unification.test.mjs plus the wider project release tests. This is the proper Cloudflare build gate, broader than the focused 11 source assertions run separately in Section 59.
+
+### Configuration safety
+- No Pages project settings were modified in this step. Preview include list remains the single recovery branch as read back; production branch and production-deployment setting remain unchanged.
+- No new deployment was created, no retry was triggered, no alias or production route was touched, and no canonical preview URL was changed.
+
+### Next actions
+1. Re-check deployment abc77341-4bfa-41b5-ab4a-9cdc8128c764 and its logs for progress/failure. If it remains queued/idle, diagnose the queue without changing production settings or creating repeated builds.
+2. If it completes, record exact build result and test output, then browser-check its candidate URL on desktop and mobile. If it fails, capture the exact failing stage/log and stop before speculative repairs.
