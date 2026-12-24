@@ -2078,3 +2078,13 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - Release suite: 145/145 passed on the exact candidate commit.
 - Owner visual acceptance: received 2026-12-24.
 - Remaining action: none for the accepted popup repair. Keep the branch isolated until the owner separately authorizes any merge or promotion.
+
+
+## Section 65 — Backup and selective Forest popup integration (2026-12-24 17:08–17:15 IST)
+
+- User instruction: “backup then merge”. Backups created and verified: `backup/main-before-forest-merge-20261224` equals main at `b15910851245f1e3f16cd8257b75df91ac7cd0a9`; `backup/forest-repair-source-20261224` equals accepted source branch at `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`.
+- Original repair branch was 146 commits ahead / 43 behind current main, so a wholesale merge would bring unrelated history. Created selective integration branch `work/forest-popup-integration-20261224` from main and applied only four scoped files: remove 14 conflicting legacy popup CSS rules while retaining current-main stylesheet; bump only the CSS cache query in index.html; add popup regression test; update the ten-theme matrix test to assert portal stylesheet ownership.
+- Exact compare: 4 commits, 4 files, 71 additions / 18 deletions. Open PR #202: https://github.com/sudipdasin/sudip-das-frontend/pull/202, head `614d03a44eff4fe6f89e5b40ce90a574e3db0279`, base `b15910851245f1e3f16cd8257b75df91ac7cd0a9`; state open, not merged.
+- Added integration branch to isolated `liveforest-visual-check` preview allowlist, preserving existing entries; production branch remains main and production deployments remain disabled. The first recorded integration deployment was skipped as `branch_config` before allowlist update; no exact-head integration test run is verified yet.
+- Earlier 145/145 test pass applies only to original repair candidate `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`, not the selective integration head. Do not merge PR #202 until exact integration-head tests pass and PR/base/head are revalidated. No production deployment, alias/DNS change, canonical preview change, or main merge occurred.
+- Next: trigger and verify the exact PR-head Cloudflare preview build, require 145/145 release tests, then merge only if tested SHA still matches PR head. Keep production deployment separate.
