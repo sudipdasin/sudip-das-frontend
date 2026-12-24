@@ -1598,3 +1598,65 @@ At time of this entry, Cloudflare deployment 9e225e17-76cb-4fa6-9839-b32f670fb24
 
 
 **Master synchronization reference for Section 50:** pending master commit/blob readback.
+
+
+## 51. Performance candidate deployment result, source baseline and browser-profiling quota stop (24 December 2026)
+
+### 51.1 Deployment result and provenance
+Cloudflare Pages deployment 9e225e17-76cb-4fa6-9839-b32f670fb240 completed successfully for project liveforest-visual-check. The final stage readback showed queued, initialize, clone_repo, build and deploy all success; skipped=false.
+
+Deployment URL: https://9e225e17.liveforest-visual-check.pages.dev
+Deployment source branch: work/forest-performance-optimization-20261224
+Deployment source commit: 8e919505b271a9b53b09e1c87241f1a4dace5ca6
+The successful build used the existing configured command node --test scripts/verify-webstudio-live-release.test.mjs. Cloudflare stage success confirms that the configured build command and deployment pipeline completed, but the detailed Node test output was not separately captured; do not invent a test count or claim additional tests passed beyond the reported build stage.
+
+The deployed candidate is an isolated preview only. It does not change the authoritative source or production. The unique deployment URL above is the test target; do not substitute the previous recovery candidate alias.
+
+### 51.2 Source baseline browser observation
+A short Cloudflare Browser Rendering Playwright script visited the authoritative source at https://sudip-das-preview.pages.dev/ with viewport 1440×900, waited for DOMContentLoaded, then waited 1 second before collecting resource and navigation data. It then selected Enchanted Forest and waited 1.6 seconds to inspect runtime DOM. The run returned:
+- title: Professional portfolio
+- initial body theme: neon-studio
+- 44 script elements
+- 72 stylesheet entries
+- 125 resource entries
+- aggregate transferSize reported by PerformanceResourceTiming: 772,036 bytes (not necessarily complete for cross-origin resources; do not treat as a fully authoritative wire-size total)
+- DOMContentLoaded: 1,110 ms
+- loadEventEnd: 1,468 ms
+- after selecting Forest: body theme enchanted-forest, forestMotion auto, six firefly fields and 20 particle elements
+- no failed network requests were reported by the script
+- one uncaught Cloudflare Turnstile error was recorded: Uncaught TurnstileError: [Cloudflare Turnstile] Error: 110200.
+
+These values are a single controlled-browser observation, not a statistically robust baseline. The Turnstile error may affect the page and must be investigated separately; it appeared on the source run and is not attributed to the Forest patch. The transfer total may omit cross-origin resource sizes due browser timing/security rules.
+
+### 51.3 Candidate browser attempt and quota blocker
+A combined source/candidate profiling attempt using waitUntil networkidle exceeded the Cloudflare Browser Rendering script's 120,000ms limit and returned HTTP 408; no valid results from that run are available. A lighter follow-up using DOMContentLoaded completed the source portion with the baseline above, but the same script's candidate portion stopped because the browser context was closed after the source segment. It returned no candidate navigation/resource/timing results. A separate candidate-only retry was then rejected by Cloudflare with HTTP 429, code 2001, and an explicit retry-after interval of 74,303 seconds.
+
+Do not retry Cloudflare Browser Rendering during this cooldown. Do not use TinyFish or introduce a paid browser provider. Do not claim candidate speedup, parity, absence of runtime errors, or measured frame-rate improvement. The final candidate JavaScript passed static V8 syntax compilation and static structural assertions, but browser execution on the candidate page has not been verified.
+
+### 51.4 Cloudflare project preview-filter restoration
+After the performance deployment was created, the temporary preview branch inclusion was reverted on the liveforest-visual-check project. A PATCH restored preview_branch_includes to the original single entry:
+- work/liveforest-recovery-20261224
+
+The response confirmed preview_branch_includes contains only work/liveforest-recovery-20261224 and production_deployments_enabled remains false. The project name remains liveforest-visual-check.
+
+A follow-up read of deployment bfed1c82-5ab5-4335-8462-12f4038c2a49 showed it was a skipped branch_config deployment associated with docs/livetheme-live-20261224; it is not a performance candidate and does not replace deployment 9e225e17. This is an automatic skip record from the restored branch filter, not a live promotion. The successful performance deployment 9e225e17 remains the candidate artifact and is not deleted by restoring the preview branch filter.
+
+### 51.5 Current implementation and verification status
+Candidate branch remains work/forest-performance-optimization-20261224. Final website file blobs recorded in Section 50 remain:
+- enchanted-forest-hero-v1.js: 790820f19c5092fc953c4ebed27e680acbafe3f3
+- index.html: ca5d51173f95c4f41cad565ace4a5176c3e3257a
+
+Static checks on the final JavaScript and HTML passed as recorded in Section 50. Cloudflare deployment completed successfully. The source baseline was collected, but candidate browser profiling was blocked. No visual screenshots or candidate-specific console/resource/performance results exist yet. The site issue must therefore remain marked unresolved pending candidate browser verification and owner review.
+
+### 51.6 Exact non-actions and next handoff
+No merge, pull request merge, source-branch modification, production deployment, production alias change, or live website update occurred. No GitHub Actions or CircleCI workflow was run. The only Cloudflare project setting changed was the temporary preview branch include, which was restored and confirmed. Production deployments remained disabled throughout.
+
+Next steps after Cloudflare Browser Rendering cooldown expires:
+1. Perform one candidate-only browser run at 1440×900 using the unique deployment URL; capture console errors, failed requests, DOMContentLoaded/load, resource count and transfer data, Forest DOM field count and long tasks.
+2. Compare with a fresh source-only run using identical conditions; include the Turnstile 110200 error in the investigation and do not misattribute it to Forest.
+3. Test scroll into and out of each section to confirm off-screen animation pauses and resumes; test reduced-motion and Atmosphere modes.
+4. If candidate behavior is sound, capture screenshots and owner visual review against the authoritative source.
+5. Do not merge or promote without explicit owner approval.
+
+
+**Master synchronization reference for Section 51:** pending master commit/blob readback.
