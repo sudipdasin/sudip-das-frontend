@@ -98,7 +98,7 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.match(githubPortal,/body\.ws-parity\[data-theme="enchanted-forest"\] > \.gh-hero-panel\.gh-hero-panel-portal/);
  assert.doesNotMatch(githubPortal,/data-gh-theme="enchanted-forest"/);
  assert.match(githubPortal,/--gh-surface:#133e32/);
- assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
+ assert.match(html,/github-hero-portal-v3312\.css\?v=3\.32\.1/);
 assert.match(forestJs,/data-atmosphere-mode/);
  assert.match(forestJs,/prefers-reduced-motion/);assert.match(forestJs,/navigator\.connection/);assert.match(forestJs,/MutationObserver/);
  assert.doesNotMatch(forestJs,/picker\.value\s*=\s*['"]enchanted-forest/);
@@ -109,7 +109,8 @@ assert.match(forestJs,/data-atmosphere-mode/);
 });
 test('theme palette is coherent across signature, journey, GitHub and Atmosphere modules',()=>{
  for(const token of ['--sig-panel:#0d2b21','--pj-bg:#0b281f','--gh-bg:#0b281f','--atmo-accent:#bdff85','--wsx-accent:#bdff85','#bdff85','#133e32'])assert.ok(consistency.includes(token),'missing '+token);
- for(const selector of ['.pj-launch','.gh-hero-shell','#ws-atmosphere-control','.ws-atmo-audio','.nav-actions'])assert.ok(consistency.includes(selector),'missing '+selector);\n assert.doesNotMatch(consistency,/\\.gh-hero-panel\\.gh-hero-panel-portal/);
+ for(const selector of ['.pj-launch','.gh-hero-shell','#ws-atmosphere-control','.ws-atmo-audio','.nav-actions'])assert.ok(consistency.includes(selector),'missing '+selector);
+ assert.doesNotMatch(consistency,/\.gh-hero-panel\.gh-hero-panel-portal/);
  assert.match(consistency,/@media\(max-width:1300px\)/);assert.match(consistency,/@media\(max-width:920px\)/);
  assert.match(consistency,/grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\) 36px/);
  assert.match(html,/class="nav-actions"/);assert.match(consistency,/\.ws-forest-controls\{display:none!important\}/);
