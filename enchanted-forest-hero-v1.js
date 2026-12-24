@@ -209,7 +209,6 @@
     delete hero.dataset.forestMotion;
     return;
    }
-   }
   // Keep the SVG scene (and its owl) mounted. Rebuilding it on every
   // atmosphere event caused visible disappearance/reappearance and apparent jumps.
   if(!hero.querySelector('.forest-scene-v4'))scene();
