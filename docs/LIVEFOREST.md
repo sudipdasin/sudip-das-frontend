@@ -773,3 +773,22 @@ Candidate CSS blob: `44443bf95882b4ce426befebb4f64517dc2ead28`.
 
 ### Verification status
 Source edit is committed. Browser visual verification and regression tests are still pending; do not claim the button is visually fixed until the candidate preview is rebuilt and the owner confirms the result. Next: verify the exact candidate CSS blob, run focused static/regression checks without GitHub Actions/CircleCI, then deploy only the isolated candidate preview and visually inspect the button and popup.
+
+
+## 29. GitHub button correction deployed to isolated preview — 24 December 2026
+
+### Deployment
+- Cloudflare Pages project: `liveforest-visual-check` (isolated preview project only).
+- Deployment ID: `5dd10099-fd9e-466d-ba07-c18eee904a49`.
+- Candidate commit: `8a291a2e22ab986367b0682837144b08861c4c65`.
+- Deployment URL: `https://5dd10099.liveforest-visual-check.pages.dev`.
+- Branch alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev`.
+- Cloudflare reports queued, initialize, clone, build and deploy stages all successful. Build ran `node --test scripts/verify-webstudio-live-release.test.mjs`: 139 tests, 139 passed, 0 failed.
+
+### Source verification
+- Re-fetched `github-hero-explorer-v324.css` from the candidate branch. Blob SHA: `44443bf95882b4ce426befebb4f64517dc2ead28`.
+- Confirmed the Forest-specific trigger override block is absent and no Enchanted Forest data-theme trigger selector remains.
+- The separate Forest portal stylesheet was not changed by the correction; popup palette and positioning code remain intact.
+
+### Limits / next check
+Cloudflare build and deployment are verified, but no independent browser screenshot/DOM visual inspection was available in this step. The owner should review the updated isolated preview and confirm that the GitHub button is no longer cropped and matches the live button while the popup remains Forest-themed. No production branch, canonical preview project, merge, or production deployment was touched.
