@@ -419,7 +419,6 @@
     hero.__forestCleanup=null;delete hero.__forestResizeFallback;
    };
    if(!resizeObserver)window.addEventListener('orientationchange',onOrientation,{passive:true});
-   if(!motionAllowed)fields.forEach(group=>group.field.remove());
    scheduleFrame();
   }
 
