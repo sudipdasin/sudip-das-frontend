@@ -375,3 +375,49 @@ When the user types **LIVEFOREST**:
 - Browser QA is not yet verified. Do not substitute TinyFish or paid services. If approved Cloudflare Browser Run/Kitesurf is unavailable, record the blocker explicitly.
 - No merge to `main`, no production deployment, and no changes to the canonical preview deployment have been made.
 - Next action: continue scoped dependency/source inspection on the working branch; append verified findings here as they occur. Re-read and update this runbook after each meaningful implementation, test, blocker, approval or release event.
+
+
+## 17. Session update — 24 December 2026 (dependency audit and scoped integration)
+
+**Working branch:** `work/liveforest-recovery-20261224`  
+**Verified head at this update:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**State:** `IMPLEMENTATION / SOURCE_PROVENANCE_VERIFIED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Findings
+
+- Confirmed `enchanted-forest-hero-v1.js` is the active Forest scene renderer. `personal-enchanted-forest-live-v1.js` contains an intentional early return stating that it is superseded by the hero renderer; retain it for compatibility because it remains referenced and is not an active duplicate runtime.
+- Confirmed the Forest hero's external image dependency is the existing `sudip-das-portrait.jpg`, already present in the baseline page. No additional external image/audio/font fetch was identified in the hero renderer.
+- Re-fetched and compared shared integration files against the canonical preview: `personal-theme-library.js`, `webstudio-live-theme-approval-v1.js`, `webstudio-live-theme-consistency-v1.css`, `webstudio-parity.js`, `atmosphere-engine-v328.js`, `personal-native-worlds-v1.js`, and `signature-panel-v332.js` all have identical candidate/preview blob SHAs. They were therefore retained unchanged.
+- The preview dependency audit exposed additional Forest-scoped presentation changes not included in the initial five-file copy: the GitHub disclosure trigger/portal palette and the Quick Hub palette. These are not general theme infrastructure changes; they are scoped Forest rules in the corresponding CSS/JS assets.
+
+### Scoped changes made
+
+1. Copied preview-exact `github-hero-explorer-v324.css` and `github-hero-explorer-v324.js` so the GitHub trigger recognizes Enchanted Forest and receives the approved Forest palette.
+2. Added `github-hero-portal-v3312.css` and linked it once from `index.html` at `v=3.31.3`. The full current preview version was re-fetched and applied after detecting that an earlier copy was shorter/stale; final blob now matches the preview.
+3. Copied preview-exact `personal-quick-hub-v2.css` and updated its HTML cache version from `2.5.0` to `2.6.0`.
+4. Updated `scripts/verify-enchanted-forest-live-identity.test.mjs` to the current preview version so it checks the hero renderer, hero CSS, GitHub portal, Quick Hub, and relevant asset references instead of relying only on the legacy inactive script.
+5. Removed the duplicate older `github-hero-portal-v3312.css?v=3.31.2` reference, leaving one `v=3.31.3` link. Existing hero asset version references remain aligned to preview.
+
+### Provenance and checks
+
+The following ten files were fetched from both the working branch and `staging/personal-preview`; every final blob SHA matched exactly:
+
+- `personal-enchanted-forest-live-v1.js`
+- `personal-enchanted-forest-live-v1.css`
+- `enchanted-forest-hero-v1.js`
+- `enchanted-forest-hero-v1.css`
+- `atmosphere-audio-v328.js`
+- `github-hero-explorer-v324.css`
+- `github-hero-explorer-v324.js`
+- `github-hero-portal-v3312.css`
+- `personal-quick-hub-v2.css`
+- `scripts/verify-enchanted-forest-live-identity.test.mjs`
+
+Source-level HTML checks passed: Neon Studio remains the selected default; hero CSS/JS references point to the intended versions; Quick Hub uses `2.6.0`; the GitHub portal stylesheet is linked exactly once at `3.31.3`. The branch head was re-read from GitHub and confirmed as `ad7877600cef9972eb378c702a2c2957f287d112`.
+
+**Not run / not verified:** Node test suite execution, JS syntax execution in a local runtime, browser interactions, console/network inspection, responsive screenshots, and visual comparison. Copying the updated test file is not a test pass. Cloudflare Browser Run/Kitesurf availability remains unresolved; TinyFish and paid alternatives remain prohibited.
+
+### Next action
+
+Continue auditing the exact candidate diff and asset references, then run the updated local tests against a fresh checkout/archive of the exact candidate head if an authorized runtime is available. Do not merge or deploy. Update this log again after each meaningful result or blocker.
