@@ -33,7 +33,7 @@ This conflicts with the owner's description of the root Pages URL as the sole pr
 4. Keep Cloudflare Access protection intact. Use only an already-authorized authentication path for automated inspection; never bypass Access or invent credentials.
 5. Record build/test evidence separately from browser/visual evidence. A passing Pages build or automated test suite is not a visual QA pass.
 6. Visual QA must cover the canonical URL at desktop, tablet, 390px mobile, and 320px mobile; all imported themes; hero and marquee; project/capability/video panels; navigation and quick hub; typography, contrast, responsive overflow, focus states, and reduced motion.
-7. If Browser Rendering is rate-limited or receives the Access login page, mark visual QA **BLOCKED / NOT VERIFIED**. Do not claim screenshots, computed-style checks, or visual inspection were completed.
+7. Use **Cloudflare Browser Run with its Kitesurf backend as the primary browser-rendering route** for visual QA. If Kitesurf is unavailable, times out, or returns an Access/login page, mark the affected checks **BLOCKED / NOT VERIFIED**. Do not silently fall back to a paid service or claim screenshots, computed-style checks, or visual inspection that were not completed.
 8. After owner approval only, promote the reviewed commit through the approved release path, verify the live custom domain and root Pages URL, and record the resulting commit/deployment IDs.
 
 ## Current review record — 16 December 2026
@@ -71,3 +71,35 @@ Any change to the canonical review URL, Pages project, production branch, custom
 - Live baseline inspection confirmed the edition marker remains visible (`display:block`) and the older GitHub popup reports `data-gh-theme=neon-studio` after selecting Forest. The preview hides only `.hd-edition-index`; its `.hd-edition` wrapper remains visible. The release CSS now preserves that wrapper and hides the marker plus `.ws29-hero-dossier`.
 - A direct Kitesurf run with the complete branch asset payload timed out; Cloudflare Pages also reports `preview_deployments_disabled` for branch deployments. Therefore, the actual release-branch bundle has not yet received a deployed browser pass. Source-preview visual inspection and computed layout checks are verified; branch deployment visual QA remains pending.
 - Production is unchanged. Do not promote until the branch can be visually exercised as a deployable preview and the release gate passes.
+
+
+## Standard browser inspection — Cloudflare Browser Run / Kitesurf
+
+**Required default:** use Cloudflare Browser Run with the **Kitesurf backend** for browser-based inspection, screenshots, DOM evaluation, computed styles, viewport measurements, and interaction checks. Do not default to the standard Browser Rendering backend: it has returned HTTP 429 in prior runs while Kitesurf succeeded.
+
+### Execution profile
+
+- Invoke the connected Cloudflare Browser Run capability and explicitly select `browser: "kitesurf"`.
+- Set `cacheTTL: 0` when verifying newly changed preview or production content, so cached content does not masquerade as the current build.
+- Navigate with `waitUntil: "domcontentloaded"` and a bounded navigation timeout; use a short, explicit post-navigation wait only when the page needs client-side hydration.
+- Set the viewport explicitly for every check. Minimum responsive set: desktop, tablet, 390px mobile, and 320px mobile.
+- Capture screenshots and, where relevant, DOM state, computed styles, element bounding boxes, document scroll width, console/runtime errors, and interaction outcomes. Keep screenshots at a practical quality/size so results can be reviewed.
+- For popups, menus, overlays, and dialogs, open the actual control and verify visibility, theme/state attributes, viewport anchoring, clipping, and bounds at desktop and mobile sizes.
+- Record the exact URL, timestamp, viewport, browser backend, cache setting, result, and any failure for each inspection run.
+
+### Failure and fallback policy
+
+- If Kitesurf returns an error, timeout, or unusable result, retry once with a smaller/targeted inspection (for example, one viewport or one interaction at a time).
+- If the retry also fails, report **BLOCKED / NOT VERIFIED** for those checks. Do not claim a visual pass from source inspection, unit tests, a successful build, or screenshots of a different deployment.
+- The standard Browser Rendering backend may be tried only as a diagnostic fallback when Kitesurf itself is unavailable; if it is rate-limited (including HTTP 429), return to Kitesurf later rather than repeatedly hammering the standard route.
+- Do not use TinyFish. Do not introduce Browserless, Browserbase, paid browser services, paid upgrades, or payment prompts as fallbacks. Keep the workflow Cloudflare-first and free-tier/no-cost.
+- Preserve Cloudflare Access and all existing security controls. Use only an already-authorized inspection path; never bypass Access or invent credentials.
+
+### Evidence and release gate
+
+A browser QA record must distinguish:
+1. **Source-preview inspection** — confirms what the canonical source preview currently renders.
+2. **Candidate-branch inspection** — confirms the exact proposed release branch/build, not merely its source files or the upstream preview.
+3. **Production verification** — performed only after explicit owner approval and promotion.
+
+A successful source-preview inspection does not verify a candidate branch that has not been deployed. A candidate branch cannot pass the visual release gate until that exact candidate is served in Kitesurf and the required responsive/interaction checks are completed. Production remains unchanged until explicit approval.
