@@ -2262,3 +2262,25 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - The user's standing boundary remains: do not change application/project state without asking. This user request explicitly authorized the documentation-only LIVETHEME update; it does not authorize popup code changes, deployment, merge, or production promotion.
 - Keep the Forest popup-open desktop visual evidence as **observed / screenshot-confirmed**. Keep mobile/tablet, full scroll, accessibility, runtime console/network, and canonical-preview parity as **NOT VERIFIED** until independently tested.
 - Next safe step, if separately authorized, is to test the same exact candidate's popup at desktop/tablet/mobile widths and through keyboard, dismissal, scroll and full-content states; then revalidate candidate provenance. No code correction should be proposed unless a reproducible defect is established.
+
+
+## 73. Browser inspection route correction — Cloudflare Browser Run via Kitesurf — 25 December 2026
+
+### Owner correction and route distinction
+The owner correctly pointed out that the desktop QA plan had overlooked the separately established **Cloudflare Browser Run using the Kitesurf rendering backend**. The prior response incorrectly treated the standard Cloudflare Browser Rendering HTTP 429 cooldown as blocking all browser inspection. These are distinct routes and must not be conflated.
+
+### Recovered prior verification / method
+- The Kitesurf-backed Cloudflare Browser Run route had previously been used for read-only browser inspection of the canonical preview and live site, including desktop and mobile captures, mobile horizontal-overflow inspection, and GitHub popup inspection.
+- The previously recorded procedure was to explicitly select the Kitesurf rendering backend for Browser Run and bypass cached results for fresh inspection.
+- Earlier successful checks are historical evidence only; they do not establish that a new capture was executed in this session.
+- The separate standard Cloudflare Browser Rendering endpoint returned HTTP 429 / error 2001 with a cooldown. That rate limit must not be treated as proof that the Kitesurf Browser Run route is unavailable.
+- TinyFish and paid browser alternatives remain disallowed by the owner's standing constraints.
+
+### Current action and verification boundary
+- Read-only GitHub inspection of all four synchronized LIVETHEME copies found prior references to Browser Run/Kitesurf, including older successful Browser Run verification entries and an older unresolved/rate-limited attempt. However, the most recent desktop QA handoff had not clearly recorded the Kitesurf route as the active alternative to the standard endpoint's cooldown.
+- This section corrects that handoff and makes the route distinction explicit.
+- No fresh browser session, screenshot, DOM inspection, or new live verification was executed as part of this documentation correction.
+- No application source, branch other than these documentation branches, pull request, deployment, Cloudflare setting, DNS record, canonical preview, or production state was changed.
+
+### Next desktop QA action
+Use the established Kitesurf-backed Cloudflare Browser Run route for the next fresh desktop inspection of the canonical preview `https://sudip-das-preview.pages.dev/`. Record the exact selected backend, URL, viewport, cache-bypass setting, browser actions, screenshot/DOM evidence, and outcome. Do not retry the standard rate-limited Browser Rendering endpoint during its cooldown. Keep any untested interactions or viewport states explicitly marked NOT VERIFIED.
