@@ -1923,3 +1923,27 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 ### Next actions
 1. Re-check deployment abc77341-4bfa-41b5-ab4a-9cdc8128c764 and its logs for progress/failure. If it remains queued/idle, diagnose the queue without changing production settings or creating repeated builds.
 2. If it completes, record exact build result and test output, then browser-check its candidate URL on desktop and mobile. If it fails, capture the exact failing stage/log and stop before speculative repairs.
+
+
+## Section 61 — 2026-12-24 — Isolated preview branch gate repaired; exact candidate retry entered build
+
+### Investigation and diagnosis
+- Read Cloudflare Pages deployment `abc77341-4bfa-41b5-ab4a-9cdc8128c764` and its history logs. It was not merely waiting: Cloudflare returned `is_skipped: true`, `skip_reason: "branch_config"`; all stages were idle and the only prior log was "Starting build...".
+- Read the full `liveforest-visual-check` Pages project configuration. Its preview setting was `custom`, with only `work/liveforest-recovery-20261224` in `preview_branch_includes`. Production branch was `main`; `production_deployments_enabled` was `false`.
+- Confirmed the exact repair branch `work/forest-github-panel-overflow-20261224` was omitted from the preview allowlist. The skipped deployment's trigger commit was the expected exact repair head `f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7`.
+
+### Configuration mutation and verification
+- Updated only the isolated `liveforest-visual-check` project's `source.config.preview_branch_includes`, appending `work/forest-github-panel-overflow-20261224` while preserving the existing recovery branch and all other source settings.
+- Read the project back after the update. Verified preview allowlist contains both branches; `preview_deployment_setting` remains `custom`; production branch remains `main`; production deployments remain disabled.
+- No changes were made to the personal-site production Pages project, canonical preview, aliases, DNS, or production branch.
+
+### Retry and exact source provenance
+- Called Cloudflare's documented retry operation on the previously skipped candidate. It created new preview deployment `611c3641-5c50-46ef-af77-1a64d040c4ba` at `https://611c3641.liveforest-visual-check.pages.dev`.
+- Read back the new deployment. It is not skipped. Its trigger branch and commit match `work/forest-github-panel-overflow-20261224` / `f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7`.
+- Stage readback: queued success, initialize success, clone_repo success, build active, deploy idle. Logs confirm clone of exact commit and checkout line `HEAD is now at f8b1a65`.
+- At this checkpoint the configured command `node --test scripts/verify-webstudio-live-release.test.mjs` has started but has not yet reported completion. No test pass/fail is claimed.
+
+### Next actions
+1. Re-read deployment `611c3641-5c50-46ef-af77-1a64d040c4ba` and logs until build completes; record exact test output and deployment result.
+2. If successful, inspect candidate URL and perform desktop/mobile visual checks. Browser Rendering is still under its previously observed long cooldown; do not retry it before cooldown or use TinyFish.
+3. Keep production and canonical preview untouched. Do not merge/promote without explicit approval.
