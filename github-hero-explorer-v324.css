@@ -78,9 +78,6 @@ body.ws-parity .gh-hero-panel{
   isolation:isolate;
 }
 body.ws-parity .gh-hero-panel[hidden]{display:none!important}
-body.ws-parity .gh-hero-shell.gh-open-up .gh-hero-panel{
-  top:auto;bottom:calc(100% + 10px);transform-origin:bottom left;
-}
 body.ws-parity .gh-hero-panel::before{
   content:"";position:absolute;inset:0 0 auto;height:3px;
   background:linear-gradient(90deg,transparent,var(--gh-accent),transparent);
