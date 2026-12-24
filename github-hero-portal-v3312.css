@@ -6,8 +6,10 @@
  */
 body.ws-parity > .gh-hero-panel.gh-hero-panel-portal {
   position:fixed!important;
-  z-index:2500!important;
+  z-index:2700!important;
   inset:auto;
+  box-sizing:border-box;
+  overflow-x:hidden;
   min-width:min(320px,calc(100vw - 24px));
   max-width:calc(100vw - 24px);
   max-height:min(69dvh,520px);
