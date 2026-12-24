@@ -1208,3 +1208,24 @@ Next: record owner visual review separately if requested; before any promotion, 
 
 
 **Master synchronization reference for Section 44:** Master commit: ed458a0bed30c4da6a1fdd011332fe62c1a2312e; master blob: 0ed852f7616fe2221a5f5367bf9b00517c80f78f.
+
+
+## 45. Owner correction: authoritative Forest source versus temporary visual-review candidate — 24 December 2026
+
+**Owner correction (authoritative workflow; supersedes any ambiguous wording in earlier handoffs):**
+- Authoritative Forest theme source / reference to be applied to the live website: `https://sudip-das-preview.pages.dev/`.
+- Last temporary preview/candidate URL for owner visual review and testing: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/`.
+- Live destination: `https://sudipdas.is-a.dev/`.
+
+These roles must not be reversed. The owner is not being asked to judge the temporary candidate as the authoritative design source. The temporary candidate is the implementation under review; compare it visually against the authoritative Forest source at the canonical preview URL. Owner visual review means checking whether the temporary candidate faithfully reproduces the authoritative Forest source and whether its changes behave correctly. The prior assistant response incorrectly described the canonical preview as the review target and the candidate as a source to compare in the wrong direction; that guidance is withdrawn.
+
+**Visual review scope:** compare the candidate with the authoritative source for overall Forest appearance, hero composition, typography, spacing, colors, decorative assets/branches/leaves/owl, navigation and interactive elements (including the GitHub popup), clipping/overlap, page scrolling, and responsive layout. The earlier automated wheel-scroll result only verifies popup vertical scrolling on the candidate at 1440x900; it does not establish visual parity or responsive/touch/keyboard correctness.
+
+**Promotion gate:** after owner review and exact-source/provenance checks, any application to the live destination still requires explicit owner approval. Do not modify or deploy production merely because the candidate passes review. Keep the canonical source, temporary candidate, and live destination distinct in all notes, reports, and future conversations.
+
+**Action classification:** read-only retrieval of all four existing LIVETHEME copies confirmed that previous sections 42–44 did not clearly encode this source-versus-candidate distinction, and that section 44's next-action wording could mislead. This section corrects the operating interpretation. Documentation-only change; no website source, deployment, alias, Cloudflare setting, or live site was changed.
+
+**Next action:** ask the owner to visually compare the temporary candidate URL against the authoritative Forest source URL, report any mismatches, then prepare a verified promotion candidate only after review and approval.
+
+
+**Master synchronization reference for Section 45:** Master commit: 4e4e11c5d39cc9f54e7742395fa4584e4d3b4fe1; master blob: 44c91cc40e29e5efb89b3ad368ad5b5595718071.
