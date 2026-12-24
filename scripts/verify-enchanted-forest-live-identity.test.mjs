@@ -95,7 +95,8 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
   assert.match(forestHeroCss,/width:min\(1715px,calc\(100% - 112px\)\)!important/);
   assert.match(forestHeroCss,/@media\(min-width:1100px\) and \(max-width:1520px\)/);
   assert.match(forestHeroCss,/width:calc\(100% - 64px\)!important/);
- assert.match(githubPortal,/body\\.ws-parity\\[data-theme="enchanted-forest"\\] > \\.gh-hero-panel\\.gh-hero-panel-portal/);\n assert.doesNotMatch(githubPortal,/data-gh-theme="enchanted-forest"/);
+ assert.match(githubPortal,/body\.ws-parity\[data-theme="enchanted-forest"\] > \.gh-hero-panel\.gh-hero-panel-portal/);
+ assert.doesNotMatch(githubPortal,/data-gh-theme="enchanted-forest"/);
  assert.match(githubPortal,/--gh-surface:#133e32/);
  assert.match(html,/github-hero-portal-v3312\.css\?v=3\.31\.3/);
 assert.match(forestJs,/data-atmosphere-mode/);
