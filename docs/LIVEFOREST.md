@@ -41,3 +41,12 @@
 - Production automatic deployments are disabled on both website Pages projects. No production deployment, merge, DNS/domain/alias change, or canonical-preview change occurred.
 - Browser/visual QA remains **NOT VERIFIED** because the approved Cloudflare Browser Rendering route is under its recorded cooldown. No screenshot or visual-performance claim is made.
 - Keep the branch isolated and unmerged. Next: run desktop/mobile visual QA on this exact candidate through the approved browser route when available; then re-fetch the branch head and file blobs before any PR/merge decision.
+
+
+## 2026-12-25 — Visual-QA retry blocked by Cloudflare rate limit
+- Re-opened this handoff and the synchronized LIVETHEME runbook before continuing.
+- Attempted desktop (1440×1000) and mobile (390×844) screenshot capture against exact diagnostic candidate deployment `09bec7de-ba12-42fc-99f0-6b1cef7dad1e`, branch head `45199438ec432c50abe2b4a18d17018c8fd14106`.
+- Cloudflare Browser Rendering returned HTTP 429 / code 2001 on the first request, Ray ID `a6f1b006cc123ce9-BOM`, with `Retry-After: 19664` seconds. Mobile capture was not attempted after the rate-limit response; no premature retry will be sent.
+- Local Chromium is installed, but the container has no DNS resolution for the Pages hostname; local browser capture is therefore unavailable. No paid/metered alternative was used.
+- Visual checks remain NOT VERIFIED; no screenshots or interaction checks were produced. Automated candidate suite remains 142/142 passed. Candidate remains isolated/unmerged; production and canonical preview unchanged.
+- Next: after the exact cooldown, capture desktop and mobile screenshots and inspect layout/motion/console, then revalidate candidate head and blobs before considering release.
