@@ -318,7 +318,7 @@
    caption.textContent=a;label.textContent=b;leaf.append(caption,label);
    sprig.append(stem,leaf);art.append(sprig);
   });
-  Firefly fields cache their geometry and animate only while near the viewport.
+  // Firefly fields cache their geometry and animate only while near the viewport.
    const eco=tier==='eco';
    const main=document.querySelector('main');
    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
