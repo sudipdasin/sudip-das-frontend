@@ -144,3 +144,16 @@ body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-por
 body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal :is(.gh-kicker,.gh-repo-meta,.gh-repo-arrow,.gh-profile-link,.gh-browse,.gh-hero-stats dd){
  color:#bdff85!important;
 }
+
+
+
+/* Forest-only scrolling parity: keep the portaled disclosure vertically scrollable.
+   The panel's available height is set inline by positionPanel(); explicitly preserve
+   vertical overflow after the Forest theme skin rules so its content can scroll. */
+body.ws-parity[data-theme="enchanted-forest"] > .gh-hero-panel.gh-hero-panel-portal {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
