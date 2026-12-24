@@ -752,3 +752,24 @@ This prevents future runbook/documentation commits on `docs/liveforest-blueprint
 ### Verification limitation / next action
 
 The available local runtime cannot resolve external hostnames (DNS lookup fails), and the web opener cannot access this Pages host. Therefore the TLS certificate/edge handshake cannot be independently diagnosed from this session. Do not claim the branch alias fixes the TLS issue until the owner confirms it opens. Ask the owner to try the Cloudflare-generated branch alias above once; if it produces the same error, next investigate Pages domain/certificate provisioning and project hostname activation through Cloudflare, without changing production or asking the owner to bypass browser security.
+
+
+## 28. GitHub hero button regression — 24 December 2026
+
+### Owner feedback
+The owner reviewed the isolated visual preview and reported that the GitHub button alone does not match the live website and is cropped. This is a known regression previously addressed in the preview work. Required result: restore the GitHub trigger to the live-site styling while retaining the Enchanted Forest colours on the popup.
+
+### Investigation
+- Re-read the earlier GitHub popup/button work. The prior direction was to remove the Forest-specific trigger styling, while retaining Forest popup skin and viewport-safe portal behaviour.
+- Inspected the candidate branch's `github-hero-explorer-v324.css`. It still contained a trailing Enchanted Forest override block that restyled the trigger and shell variables, contrary to the earlier correction.
+- Inspected `github-hero-portal-v3312.css`: it independently defines the portaled popup's Enchanted Forest palette, so the trigger override is not needed to preserve the popup colours.
+- Earlier popup placement fix is recorded in commit `c6088113eb50de740dfb64f2f4ed6f26be60b758`; it uses visualViewport-aware placement and constrained internal scrolling. No popup positioning code was changed in this correction.
+
+### Candidate correction
+Removed only the trailing Forest-specific shell/trigger styling block from `github-hero-explorer-v324.css` on `work/liveforest-recovery-20261224`. The base GitHub trigger styling now applies as on the live site; Forest popup styling remains in the separate portal stylesheet. No production branch, canonical preview project, or deployment was changed by this source edit.
+
+Candidate source commit: `8a291a2e22ab986367b0682837144b08861c4c65`.
+Candidate CSS blob: `44443bf95882b4ce426befebb4f64517dc2ead28`.
+
+### Verification status
+Source edit is committed. Browser visual verification and regression tests are still pending; do not claim the button is visually fixed until the candidate preview is rebuilt and the owner confirms the result. Next: verify the exact candidate CSS blob, run focused static/regression checks without GitHub Actions/CircleCI, then deploy only the isolated candidate preview and visually inspect the button and popup.
