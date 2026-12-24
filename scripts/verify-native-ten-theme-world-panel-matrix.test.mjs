@@ -131,10 +131,14 @@ test('preview-only world/shader layering cannot cover original interactive portf
 
 test('ten native themes restyle the actual portfolio hero and all major content areas',async()=>{
  const css=await read('personal-theme-library.css');
+ const portal=await read('github-hero-portal-v3312.css');
  for(const id of NATIVE_LAYOUT_IDS)assert.ok(css.includes(`data-theme="${id}"`),`missing theme style: ${id}`);
- for(const selector of ['#gh-hero-panel','#experience .work-grid','#projects .project-discovery',
+ for(const selector of ['#experience .work-grid','#projects .project-discovery',
   '#projects .ws30-project-pathways','#contact .pv-connect-primary-link','.ticker-in',
   '.cap','.project','.contact-card'])assert.ok(css.includes(selector),`missing actual component style: ${selector}`);
+ assert.ok(portal.includes('.gh-hero-panel-portal'),'GitHub popup theme styling must target the body-portal component stylesheet');
+ assert.ok(portal.includes('data-gh-theme='),'GitHub popup theme styling must use its active portal theme');
+ assert.doesNotMatch(css,/#gh-hero-panel/,'theme gallery must not reintroduce legacy ID-based popup overrides');
  assert.ok(css.includes('prefers-reduced-motion'),'theme motion must respect reduced-motion');
  assert.ok(css.includes('background:linear-gradient(145deg,var(--panel),var(--bg))!important;'),
   'project discovery surface must use the active theme palette');
