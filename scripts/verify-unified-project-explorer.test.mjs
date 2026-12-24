@@ -54,7 +54,9 @@ test('the unified Explorer is enabled on both LIVE and Preview without hostname 
   assert.match(js, /trigger\.hidden=false/);
   assert.match(html, /github-hero-explorer-v324\.css/);
   assert.match(html, /github-hero-portal-v3312\.css/);
-  assert.match(html, /github-hero-opaque-v3313\.css/);
+  assert.equal((html.match(/github-hero-explorer-v324\.css/g) || []).length, 1);
+  assert.equal((html.match(/github-hero-portal-v3312\.css/g) || []).length, 1);
+  assert.doesNotMatch(html, /github-hero-opaque-v3313\.css/);
   assert.match(css, /\.project-explorer-panel/);
   assert.match(css, /\.project-explorer-dot/);
 });
