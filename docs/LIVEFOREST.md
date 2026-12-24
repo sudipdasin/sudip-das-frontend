@@ -60,6 +60,9 @@ The personal website and WebStudio are separate products/workspaces. Do not copy
 
 ## 3. Existing backup references and the mandatory backup gate
 
+> **Owner-approved execution override — 24 December 2026:** The owner explicitly instructed: “I've started from the backup ... ignore commits they fucking useless.” For this LIVEFOREST run, use the existing live backup commit `35e649671d453dfdb212699f9f923a1bfca37a84` as the implementation baseline even though it is older than current `main`. Do not pause implementation to reconcile or preserve intervening commits, and do not ask again for permission to use this backup. This override authorizes isolated preparation from that backup only; it does **not** authorize merging, changing `main`, or deploying production. Keep the existing backup refs unchanged. Record the age/divergence as a known limitation, not as a blocker to this specifically authorized branch-based recovery.
+
+
 The two existing references are:
 
 - `backup/pre-live-theme-copy-live-20261223` — intended production/live backup.
@@ -75,7 +78,7 @@ A fresh Git compare against the then-current refs returned:
 - `backup/pre-live-theme-copy-live-20261223` compared with current `main`: zero commits ahead and 43 behind; its merge base is `35e649671d453dfdb212699f9f923a1bfca37a84`.
 - `backup/pre-live-theme-copy-preview-20261223` has the same divergence shape as `staging/personal-preview` in that comparison (118 ahead, 43 behind).
 
-**Conclusion:** the existing live backup ref is an older baseline, not an exact backup of the then-current `main` head. Do not claim it protects the current live state. Do not proceed to a production-changing step until a current live rollback point has been created and independently verified. Because the owner asked to reuse existing backups and avoid duplicates, ask before creating/refeshing a backup; explain why the existing live backup is stale. Never overwrite either existing backup ref.
+**Conclusion:** the existing live backup ref is an older baseline, not an exact backup of the then-current `main` head. It must not be described as a current snapshot of production. The owner has explicitly waived this freshness requirement for the present isolated recovery work and directed that implementation proceed from this backup while ignoring intervening commits. This waiver does not make the old backup a valid current production rollback point. Before any production release, obtain a separately verified rollback point or fresh approval for the rollback strategy. Never overwrite either existing backup ref.
 
 At the start of each LIVEFOREST execution:
 
@@ -355,3 +358,20 @@ When the user types **LIVEFOREST**:
 7. After any approved procedural change, update this file and its session log so future chats inherit the latest truth.
 
 **One-line meaning:** `LIVEFOREST = exact preview Forest → narrow, verified replacement on personal-site live; preserve everything shared; Neon Studio stays default; backups and provenance first; no merge/deploy without explicit approval.`
+
+
+## 16. Live execution record — 24 December 2026
+
+**Current state:** `IMPLEMENTATION / STATIC_CHECKS_RECORDED / BROWSER_QA_PENDING`  
+**Production changes:** none. **Merge/deployment authorization:** not granted.
+
+- Owner instruction: proceed from the existing live backup and ignore intervening commits; this is the explicit, task-scoped override recorded in Section 3.
+- Working branch: `work/liveforest-recovery-20261224`.
+- Last branch-head readback: `ac1dc8a002a30120caef7baf778d224118399a03` (24 December 2026); branch parent shown by GitHub: `56ec872f4f8456addc0a818ae31a41260d616579`. Revalidate before further edits.
+- Intended starting backup: `backup/pre-live-theme-copy-live-20261223`, commit `35e649671d453dfdb212699f9f923a1bfca37a84`. The backup is older than the then-current `main`; the owner nevertheless authorized it as the working baseline. It is **not** represented as a current production rollback snapshot.
+- Previously staged Forest assets copied from the approved preview: `personal-enchanted-forest-live-v1.js`, `personal-enchanted-forest-live-v1.css`, `enchanted-forest-hero-v1.css`, `enchanted-forest-hero-v1.js`, and `atmosphere-audio-v328.js`.
+- `index.html` was selectively changed to reference the copied asset versions; the backup page structure and shared theme files were retained. Prior source checks reported Neon Studio default, 18 theme options, expected asset references, and removal of old Forest script references. These are recorded as source-level checks only, not browser acceptance.
+- Still required: re-inspect exact branch head and changed-file blobs; inspect script order and all referenced asset dependencies; complete syntax/static tests where tooling exists; browser interaction, console/network and responsive visual verification against the approved canonical preview.
+- Browser QA is not yet verified. Do not substitute TinyFish or paid services. If approved Cloudflare Browser Run/Kitesurf is unavailable, record the blocker explicitly.
+- No merge to `main`, no production deployment, and no changes to the canonical preview deployment have been made.
+- Next action: continue scoped dependency/source inspection on the working branch; append verified findings here as they occur. Re-read and update this runbook after each meaningful implementation, test, blocker, approval or release event.
