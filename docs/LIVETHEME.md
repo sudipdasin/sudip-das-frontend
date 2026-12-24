@@ -1229,3 +1229,89 @@ These roles must not be reversed. The owner is not being asked to judge the temp
 
 
 **Master synchronization reference for Section 45:** Master commit: 4e4e11c5d39cc9f54e7742395fa4584e4d3b4fe1; master blob: 44c91cc40e29e5efb89b3ad368ad5b5595718071.
+
+
+## 46. Full action audit: owner corrected Forest source/candidate URL roles and required visual-review direction — 24 December 2026
+
+### 46.1 Trigger and owner correction
+The owner objected that the prior assistant had reversed the operational meaning of the two preview URLs and had not reliably used the LIVETHEME runbook. The owner explicitly restated the intended roles:
+
+1. **Authoritative Forest source/reference:** `https://sudip-das-preview.pages.dev/`. This is the correct source of the Forest theme that is intended to be applied to the owner's live website.
+2. **Last temporary preview for owner review and testing:** `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/`. This is the temporary isolated candidate that the owner opens to preview and test the proposed implementation.
+3. **Live destination:** `https://sudipdas.is-a.dev/`. This is the production website to which the approved Forest theme may ultimately be applied.
+
+These roles are not interchangeable. The authoritative source is not merely another candidate awaiting comparison. The temporary candidate is the implementation being reviewed; it must be checked against the authoritative Forest source. The live destination is the eventual promotion target and remains protected by an explicit owner-approval gate.
+
+### 46.2 Prior assistant error and correction
+The assistant's immediately preceding response incorrectly told the owner to treat the canonical preview as the page to review and the temporary candidate as the source to compare in a reversed/ambiguous direction. It also proposed generic review items without first correctly anchoring the task in the source-to-candidate-to-live workflow. The owner corrected this explicitly. The incorrect review direction is withdrawn and must not be repeated.
+
+The correct meaning of **owner visual review** in this workflow is:
+- Open the authoritative Forest source URL to establish the intended appearance and behaviour.
+- Open the temporary candidate URL to inspect the implementation under review.
+- Compare the candidate against the source, identifying any mismatch, regression, missing element, visual difference, or behavioural issue.
+- Report candidate defects for correction. Do not ask the owner to judge the authoritative source as though it were the temporary test deployment.
+- After the owner review, independently verify exact source provenance and candidate contents before preparing any live promotion.
+
+### 46.3 Visual comparison checklist
+The candidate comparison should cover the complete relevant Forest experience, not only the popup:
+- Overall page composition and visual fidelity to the authoritative Forest source.
+- Hero section layout, positioning, sizing, typography, text hierarchy, spacing and alignment.
+- Forest palette, backgrounds, gradients, contrast and theme-specific component styling.
+- Decorative assets and their placement, including branches, leaves, owl and other forest elements; identify clipping, unwanted overlap, detached/floating artwork or inconsistent animation.
+- Header/navigation, buttons, links, cards, panels, overlays and other interactive components.
+- GitHub trigger and popup: trigger appearance, popup theme, position, dimensions, clipping, stacking, content visibility and scrolling.
+- Whole-page vertical scrolling, section transitions, content truncation and horizontal overflow.
+- Responsive behaviour at narrower/mobile widths as well as desktop; note that desktop-only checks do not establish mobile correctness.
+- Keyboard focus/navigation and touch interaction where applicable; wheel scrolling alone does not verify these interaction modes.
+
+The owner should report only observed differences/issues; the assistant must not assume the candidate matches the source merely because a deployment succeeded or one automated behaviour passed.
+
+### 46.4 Evidence already available and its limits
+Earlier sections 43–44 document an isolated candidate deployment:
+- Cloudflare Pages project: `liveforest-visual-check`.
+- Deployment ID: `89b0d38c-e65e-40aa-a337-085fa8f9f50f`.
+- Candidate source branch: `work/liveforest-recovery-20261224`.
+- Candidate source commit: `b242bfca43bdf96f4c8891ece749cb7a4f47070a`.
+- Active temporary preview alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/`.
+- Exact candidate source blobs recorded in Section 43: `github-hero-explorer-v324.js` = `77cbdccac420270ce7126629b4dfd393773871bc`; `github-hero-portal-v3312.css` = `785efb6b83cd42ed9dcf129e4d7ba8f8e532f450`.
+
+Section 44 records a successful Browser Rendering Playwright check at 1440×900. In Enchanted Forest, the GitHub panel had vertical overflow and wheel input changed scrollTop from 0 to 430; in Neon Studio, wheel input changed scrollTop from 0 to 349. The browser script returned no console messages. This evidence verifies only the tested wheel-scroll behaviour on that isolated candidate at that viewport. It does **not** verify full visual fidelity against the authoritative source, mobile/responsive behaviour, touch scrolling, keyboard operation, or the live site. No screenshot was captured in that run. Do not inflate this narrow test into a general visual approval.
+
+### 46.5 Documentation inspection performed for this correction
+A read-only fetch of all four existing `docs/LIVETHEME.md` copies was performed before the correction. The returned pre-write blob SHAs were:
+- Master, `sudipdasin/sudip-das-frontend`, branch `docs/liveforest-blueprint`: `0ed852f7616fe2221a5f5367bf9b00517c80f78f` at the beginning of this follow-up audit sequence; this file was subsequently updated by Section 45 and re-fetched as `44c91cc40e29e5efb89b3ad368ad5b5595718071` before this Section 46 write.
+- WebStudio, `sudipdasin/webstudio-private`, branch `docs/webstudio-theme-portability-blueprint-20261224`: `6efc092d675417659be59b45492c149286bf7cb6` before Section 45; re-fetched after Section 45 as `d1b024e3af22f8bec5b2283ec4e5970fcc942426`.
+- Preview role, `sudipdasin/sudip-das-frontend`, branch `docs/livetheme-preview-20261224`: `0015cdacc1d523ba6eba8a155ee98584b8b2c552` before Section 45; re-fetched after Section 45 as `f6a569c4c4ff8641e0ddbf8dbabd72cf2d179956`.
+- Live role, `sudipdasin/sudip-das-frontend`, branch `docs/livetheme-live-20261224`: `82d5a117d28476774202520accf5d2b09df9842d` before Section 45; re-fetched after Section 45 as `339a51d023d91a7619a467b02b49e6071337a72e`.
+
+The inspection found that the concise Section 45 recorded the URL roles, but did not provide a sufficiently detailed action-by-action account of the owner correction, the assistant's reversed instruction, the exact intended review direction, the existing verification evidence and its limitations, or the complete visual comparison scope. Section 46 is added to preserve that operational detail rather than relying on a short summary.
+
+### 46.6 Section 45 write and read-back record
+Before this Section 46 follow-up, Section 45 was written to the master and three role copies. The exact write/read-back receipts were:
+- Master commit `4e4e11c5d39cc9f54e7742395fa4584e4d3b4fe1`; verified blob `44c91cc40e29e5efb89b3ad368ad5b5595718071`.
+- WebStudio commit `ba78433ead64812fd4525d626448a7985686f41a`; verified blob `d1b024e3af22f8bec5b2283ec4e5970fcc942426`.
+- Preview role commit `440eb4696045552d75a36f7dc0d72e60807a5f42`; verified blob `f6a569c4c4ff8641e0ddbf8dbabd72cf2d179956`.
+- Live role commit `2e34908ccd730d4341d6a150df8d91aa09085bfc`; verified blob `339a51d023d91a7619a467b02b49e6071337a72e`.
+
+For each of these four Section 45 writes, the file was fetched before update, updated using the returned current blob SHA, then fetched again. The read-back blob SHA matched the update result and the Section 45 heading was present. Section 45 is retained as the concise owner decision; Section 46 supplies the fuller chronological audit and operational interpretation.
+
+### 46.7 This Section 46 documentation update: action-by-action record
+This section is being written as a documentation-only change to all four dedicated LIVETHEME branches. The intended sequence is:
+1. Fetch each current file and record its exact pre-write blob SHA.
+2. Append this complete Section 46 entry without deleting or rewriting prior chronological sections.
+3. Update the master copy first using its fetched blob SHA.
+4. Fetch the master copy again and verify its returned blob SHA equals the update result and that Section 46 is present.
+5. Append the same Section 46 content to the WebStudio, preview and live role copies, with a synchronization reference to the verified master commit/blob.
+6. Fetch each role copy again and verify its returned blob SHA equals that write's update result and that Section 46 is present.
+7. Report only successful writes with matching read-back receipts. If any write or read-back fails, identify the exact affected branch and leave it explicitly incomplete; do not claim all copies are synchronized.
+
+### 46.8 Scope, safety and release status
+All operations described for this documentation correction are GitHub file reads/writes on the dedicated documentation branches. They do not change website application source, theme assets, deployment branches, Cloudflare Pages configuration, deployment aliases, build settings, preview deployment or production website. No deployment is requested or authorized by this documentation update. The live site remains unchanged.
+
+No approval to promote the Forest theme to production has been granted by this correction. Passing owner visual review is necessary evidence, not automatic release authorization. Before promotion, verify the exact approved source commit and all relevant changed-file blob SHAs, inspect the candidate build, run relevant checks against the exact candidate, record visual/functional evidence and obtain explicit owner approval to apply it to the live destination.
+
+### 46.9 Current handoff / next action
+The owner should now visually compare **temporary candidate** `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/` **against authoritative Forest source** `https://sudip-das-preview.pages.dev/`. The owner is reviewing whether the candidate faithfully reproduces the source and whether the candidate's interactions and layout are correct. Record any differences as candidate defects. Do not reverse these URL roles in future conversations. After the owner reports review findings, address them on a separate candidate/work branch, verify exact-source provenance and test the resulting candidate. Only proceed toward `https://sudipdas.is-a.dev/` after explicit production-promotion approval.
+
+
+**Master synchronization reference for Section 46:** Master commit: cb3535b517b49bbf1cb533b33377fe233e9cf0a9; master blob: 618bd33f578c33767fc300e4e84b149de12d7a23.
