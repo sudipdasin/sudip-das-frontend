@@ -1149,3 +1149,32 @@ This copy shares the complete cross-project audit with the master. Mirror common
 
 
 **Master synchronization reference for Section 1:** Master commit: deb5fdb95e99d0239ebf6ae0dac83ea1904d20ad; master blob: 587543ac6037bff6ede699dc2063062f3926f0e3.
+
+
+## 43. Forest popup candidate deployment and browser verification attempt — 24 December 2026
+
+### Deployment readback (read-only)
+Cloudflare Pages deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` for project `liveforest-visual-check` was fetched by its exact deployment ID. Cloudflare reports:
+- Status: deployment stage `success`; queued, initialize, clone_repo, build and deploy stages all succeeded.
+- Candidate URL: `https://89b0d38c.liveforest-visual-check.pages.dev`; active alias: `https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev`.
+- Source branch: `work/liveforest-recovery-20261224`.
+- Exact source commit: `b242bfca43bdf96f4c8891ece749cb7a4f47070a`.
+- Configured build command: `node --test scripts/verify-webstudio-live-release.test.mjs`; Cloudflare's successful build stage confirms this configured command completed without a reported build failure. The test output itself was not separately captured in this readback.
+
+### Exact candidate source provenance
+GitHub read-only fetch at branch `work/liveforest-recovery-20261224` returned:
+- `github-hero-explorer-v324.js` blob `77cbdccac420270ce7126629b4dfd393773871bc`.
+- `github-hero-portal-v3312.css` blob `785efb6b83cd42ed9dcf129e4d7ba8f8e532f450`.
+The JavaScript source confirms the popup trigger is `#gh-hero-trigger`, the panel is `#gh-hero-panel`, and the theme picker is `#theme-select`. The CSS contains the Forest-specific portal overflow correction. These are source observations, not proof of rendered behaviour.
+
+### Browser inspection
+- A first read-only Browser Run Playwright script loaded the isolated candidate alias at a 1440×900 viewport. It returned page title `Professional portfolio`, body theme `neon-studio`, picker value `neon-studio`, the available theme options including `neon-studio` and `enchanted-forest`, and exactly one trigger and one panel.
+- A second script attempted to switch between Neon Studio and Enchanted Forest, open the popup in each, capture the computed positioning/overflow/geometry, and test whether wheel input changes `scrollTop`. Cloudflare Browser Run returned HTTP 429 with error code 2001 and explicitly requested a 20-second wait.
+- No interactive scroll result, computed-style comparison, screenshot, or Neon regression result was returned. The Forest scroll fix remains **NOT VERIFIED**. Do not claim it is fixed from deployment success or the initial page-load probe.
+
+### Action classification, safety and next action
+All Cloudflare and GitHub operations in this entry were read-only. No source files, branches, deployment settings, aliases, canonical preview, production site, or application state were changed. No new deployment was triggered.
+Next: after the stated rate-limit interval, make one quota-conscious browser comparison on this same exact candidate alias and viewport. For both themes, capture body theme, picker value, panel theme, panel rectangle, clientHeight/scrollHeight, computed overflow/position/max-height/z-index, and verify that wheel scrolling changes scrollTop in Forest while Neon remains functional. If Browser Run is still rate-limited, stop and leave the issue explicitly blocked; do not enter a repeated retry loop.
+
+
+**Master synchronization reference for Section 43:** Master commit: 327ba2355112a7d31d27192d17012480bccc76ad; master blob: aa978a542cae99f69eadc682db67dd2907ec1b97.
