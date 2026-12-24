@@ -1,0 +1,357 @@
+# LIVEFOREST — Enchanted Forest Preview-to-Live Replacement Runbook
+
+**Recall keyword:** `LIVEFOREST`  
+**Project:** Sudip Das personal website (not WebStudio)  
+**Repository:** `sudipdasin/sudip-das-frontend`  
+**Document status:** Operational runbook; execution must revalidate every moving Git ref and deployment fact.  
+**Last repository inspection:** 24 December 2026 (UTC date; Git connector readback).
+
+---
+
+## 0. What the keyword means
+
+When the owner writes **LIVEFOREST** in any chat, interpret it as:
+
+> Replace the old Enchanted Forest implementation currently present on the live personal website with the exact newer Enchanted Forest implementation approved on the canonical preview. The live site must end up with only the newer Forest implementation, not two competing/legacy Forest implementations.
+
+This is a narrowly scoped personal-website release. It is not a request to redesign the site, merge staging wholesale, change the default theme, rebuild WebStudio, or deploy automatically.
+
+The target end state:
+
+- The newer Forest implementation on live matches the canonical preview's approved Forest experience in appearance, structure, behavior and responsive treatment.
+- Obsolete Forest-only code that is genuinely superseded is removed or deactivated safely.
+- Shared theme infrastructure remains intact.
+- **Neon Studio remains the default theme.**
+- Every other theme, portfolio section, navigation element, GitHub interaction, content item, Atmosphere feature, server route, data binding and existing site capability remains intact unless a specific dependency is proven to be Forest-only and its removal is necessary.
+- The live custom domain is changed only after explicit owner release approval.
+- A verified rollback point exists before any production change.
+
+If a newer owner instruction conflicts with this document, follow the newer instruction and update this runbook after the owner approves the changed scope.
+
+## 1. Fixed project identity and allowed targets
+
+| Role | Exact value |
+|---|---|
+| Production URL | https://sudipdas.is-a.dev/ |
+| Canonical preview URL | https://sudip-das-preview.pages.dev/ |
+| GitHub repository | https://github.com/sudipdasin/sudip-das-frontend |
+| Production branch | `main` |
+| Preview branch | `staging/personal-preview` |
+| Documentation branch for this runbook | `docs/liveforest-blueprint` |
+| Production Pages project | `sudip-das-frontend` |
+| Preview Pages project | `sudip-das-preview` |
+
+**Do not use substitute URLs.** In particular, never treat `https://sudip-das-frontend.pages.dev/` as the canonical preview. Do not substitute deployment-ID URLs, historical branch aliases, WebStudio previews, or another Pages project.
+
+The personal website and WebStudio are separate products/workspaces. Do not copy WebStudio editor UI, branding, gallery, customer demo, private workspace data, or diagnostic overlays into the personal website.
+
+## 2. Non-negotiable safety rules
+
+1. **No production changes without explicit approval.** Preparing a branch, reviewing code, testing, or opening a PR is not permission to merge or deploy.
+2. **No automatic release.** Do not merge to `main`, push a production release commit, change Cloudflare production settings, or trigger a live deployment unless the owner explicitly authorizes that release.
+3. **No wholesale branch merge.** The preview and production histories have diverged. Never merge all of `staging/personal-preview` into `main` for this task.
+4. **No broad file replacement.** Do not replace the entire `index.html`, `functions/index.js`, `functions/preview-themes.js`, or other shared/server files with preview versions. Make only reviewed, Forest-related edits at the smallest safe scope.
+5. Preserve Neon Studio as default; preserve all non-Forest themes and shared systems.
+6. Keep the existing two backup refs; do not casually create duplicate backups. However, a backup that is not an exact snapshot of the current production commit is not a valid pre-release rollback point. Stop and obtain owner authorization to refresh/create a current live backup if the existing backup is stale.
+7. Do not run GitHub Actions or CircleCI, including manual dispatch/re-run. The owner has permanently restricted these due to usage/credit limits unless separately approved.
+8. Do not use TinyFish. Do not request payment details, paid upgrades, paid services, or billing changes. Prefer existing free/authorized Cloudflare and GitHub capabilities.
+9. Do not expose credentials, secrets, private data, production-only bindings or server logic in client assets.
+10. Do not update unrelated project blueprints, personal website features, WebStudio, or other repositories as part of LIVEFOREST.
+
+## 3. Existing backup references and the mandatory backup gate
+
+The two existing references are:
+
+- `backup/pre-live-theme-copy-live-20261223` — intended production/live backup.
+- `backup/pre-live-theme-copy-preview-20261223` — intended preview backup.
+
+A previously recorded live-backup commit was `35e649671d453dfdb212699f9f923a1bfca37a84`.
+
+### Important repository readback on 24 December 2026
+
+A fresh Git compare against the then-current refs returned:
+
+- Current `main` base commit: `b15910851245f1e3f16cd8257b75df91ac7cd0a9`.
+- `backup/pre-live-theme-copy-live-20261223` compared with current `main`: zero commits ahead and 43 behind; its merge base is `35e649671d453dfdb212699f9f923a1bfca37a84`.
+- `backup/pre-live-theme-copy-preview-20261223` has the same divergence shape as `staging/personal-preview` in that comparison (118 ahead, 43 behind).
+
+**Conclusion:** the existing live backup ref is an older baseline, not an exact backup of the then-current `main` head. Do not claim it protects the current live state. Do not proceed to a production-changing step until a current live rollback point has been created and independently verified. Because the owner asked to reuse existing backups and avoid duplicates, ask before creating/refeshing a backup; explain why the existing live backup is stale. Never overwrite either existing backup ref.
+
+At the start of each LIVEFOREST execution:
+
+1. Read the current heads of `main`, `staging/personal-preview`, and both backup refs. Do not rely on the SHAs in an old chat.
+2. Confirm the current live Pages project still deploys `main`, and the preview Pages project still deploys `staging/personal-preview`, using read-only configuration inspection.
+3. Compare the live backup ref with the exact current `main` head. Require equality or a documented verified backup artifact of that exact commit.
+4. Compare the preview backup ref with the exact current preview head. Record whether it is an exact snapshot.
+5. Record commit SHA, tree SHA if available, timestamp, and the relevant file/blob SHAs. Preserve both original backup refs unchanged.
+6. If the live backup is stale, STOP before editing or releasing production files. Request approval for a new, clearly named current backup branch. Do not silently create one.
+
+A Git branch reference alone proves a commit pointer, not that a restore has been tested. Label restore validation honestly. If restoration has not been exercised, state **restore test NOT RUN**.
+
+## 4. Establish exact source provenance before inspecting or changing code
+
+The previously inspected historical comparison used:
+
+- Historical live commit: `70055e58b47f445ee310fd6df202717e0b07744b`.
+- Historical preview commit: `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`.
+
+These are historical investigation anchors only. They are not guaranteed to be current branch heads. At execution, resolve current branch heads again and pin the exact source commits in the session log.
+
+Required procedure:
+
+1. Read the repository's current `README.md`, `docs/PREVIEW-AND-RELEASE-BLUEPRINT.md`, `docs/MANUAL_CI_MODE_2026-11-24.md`, and any repository agent entrypoint that now exists. If an expected file is absent, record that; do not invent its contents.
+2. Confirm exact current preview deployment provenance: the canonical preview URL must serve the approved preview branch commit. If deployment/source identity cannot be established, stop before copying code.
+3. Confirm exact current production source/deployment provenance for `main`.
+4. Compare the exact current source commits. The branches have previously diverged substantially (118 commits ahead and 23 behind in an earlier comparison; later readback showed 118 ahead and 43 behind). This is why a whole-branch merge is prohibited.
+5. For each proposed changed file, compare the Git blob SHA at the source commit and target commit. Record the exact source and destination SHA. For candidate acceptance, test a fresh checkout/archive of the exact candidate head and verify every changed file blob against that head. Never infer equivalence from a local working tree or a similarly named branch.
+6. Keep a provenance ledger: source URL, source branch, source commit, destination branch, destination base commit, candidate commit, changed paths, blob SHAs, and test results.
+
+## 5. Define the Forest-only dependency boundary
+
+Do not begin deletion by searching for the word “forest” and deleting every match. Some references are shared theme infrastructure, compatibility guards, registry entries, or test fixtures.
+
+Inspect at minimum:
+
+### Forest-specific implementation candidates
+
+- `personal-enchanted-forest-live-v1.js`
+- `personal-enchanted-forest-live-v1.css`
+- `enchanted-forest-hero-v1.js`
+- `enchanted-forest-hero-v1.css`
+- `atmosphere-audio-v328.js`
+- Any Forest-only SVG, image, font, audio, shader, animation, or other assets referenced by the active implementation.
+- Forest-only markup fragments, data attributes, class names, activation handlers and CSS keyframes.
+- Forest-specific automated tests and test fixtures.
+
+### Shared infrastructure that must be preserved unless proven otherwise
+
+- `personal-theme-library.js`
+- `webstudio-live-theme-approval-v1.js`
+- `webstudio-live-theme-consistency-v1.css`
+- `atmosphere-engine-v328.js`
+- `webstudio-parity.js`
+- Theme picker, theme registry, theme identity/approval rules, shared Atmosphere state and events, common hero markup, common layout, routing, D1 bindings, server functions, and shared accessibility/responsive behavior.
+
+The above file list is an inspection starting point, not an unconditional deletion/copy list. Follow actual imports, script tags, CSS links, DOM selectors, runtime calls and tests to discover the real dependency graph.
+
+### Existing source observation to re-check
+
+A previous fetch of `personal-enchanted-forest-live-v1.js` on the preview branch showed an immediate `return` after its IIFE begins, with a comment that it is superseded by `enchanted-forest-hero-v1.js` and retained for release compatibility. This is a strong warning not to assume that file is the active Forest runtime or delete it without checking all references, compatibility expectations and release tests.
+
+### Build the dependency matrix
+
+For each candidate asset/module, record:
+
+| Field | Required evidence |
+|---|---|
+| Path | Exact repository path |
+| Role | Markup, styling, runtime, asset, registry, shared infrastructure, test |
+| Loaded by | Exact HTML/script/import reference |
+| Used by | Selectors, exported APIs, events, data attributes |
+| Forest-only? | Yes / No / Unclear, with evidence |
+| Preview version | Commit + blob SHA |
+| Live version | Commit + blob SHA |
+| Action | Port / replace / remove / retain / investigate |
+| Regression coverage | Exact test or manual interaction |
+
+If a dependency is shared or unclear, retain it until its role is proven. No speculative deletion.
+
+## 6. Implementation procedure — narrow replacement, not branch promotion
+
+1. Start from a fresh worktree based on the exact current `main` commit after the backup gate passes.
+2. Create a dedicated short-lived implementation branch from that exact `main` commit. Do not base a production candidate on the entire preview branch.
+3. Keep the candidate's diff restricted to the verified Forest dependency boundary and narrowly required script/link/activation references.
+4. Port the exact approved Forest-specific source from the pinned preview commit. Do not manually recreate or “improve” the design while porting; parity is the goal.
+5. Replace the obsolete Forest-specific implementation only after proving what is active and what is superseded. Remove duplicate activation paths and duplicate CSS/runtime layers where evidence shows they are obsolete.
+6. Update shared `index.html` only at the exact Forest-related script/link/markup lines required. Preserve every unrelated line and script ordering dependency.
+7. If a shared registry or approval file requires a Forest entry change, edit only that entry. Preserve approval semantics and all other themes.
+8. Preserve the shared Atmosphere engine/state/events. Integrate the new Forest effects through the existing shared interface; do not create a second sound system or global effect loop.
+9. Preserve reduced-motion, save-data/low-resource behavior, visibility/pagehide cleanup, resize behavior, keyboard/touch behavior, and mobile layout safeguards.
+10. Preserve Neon Studio's default selection and existing theme fallback. Forest must remain selectable only through the established registry/approval route.
+11. Keep all data bindings, D1 resources, routes, production-only bindings and server functions unchanged unless a separately proven Forest requirement exists and is explicitly approved.
+12. Review the complete diff after every small batch. Reject unrelated formatting churn, generated files, accidental asset deletions and broad rewrites.
+13. Do not merge staging wholesale. Do not cherry-pick a broad historical PR without inspecting each file and commit.
+
+## 7. Static and source-level verification
+
+Run only checks that are actually available in the repository and do not invoke prohibited hosted CI.
+
+At minimum:
+
+- Syntax-check every changed JavaScript module using the repository's supported runtime/tooling.
+- Run the existing Forest identity/activation tests, including `scripts/verify-enchanted-forest-live-identity.test.mjs`.
+- Run relevant owner-host routing, preview theme showroom, staged direct-open and theme registry/approval tests if present.
+- Run the repository's documented local test/build commands only after inspecting package scripts and dependencies. Do not invent a test command.
+- Search all HTML, CSS and JavaScript references to every removed/renamed asset. Confirm there are no dangling script tags, imports, CSS URLs, selectors, runtime API calls or stale data attributes.
+- Check script ordering and DOM prerequisites. Verify the picker and hero DOM exist before Forest initialization.
+- Check observer/event logic for feedback loops, repeated DOM writes, duplicate listeners, unbounded animation frames, stale references and failure to clean up when leaving Forest.
+- Check that effects are scoped to `body[data-theme="enchanted-forest"]` and cannot affect Neon Studio or other themes.
+- Check missing assets, console errors, unhandled exceptions, failed network requests and CSP issues in a real browser when browser QA is available.
+- Check accessibility: keyboard navigation, focus visibility, semantic structure, aria-hidden decorative effects, text contrast, reduced motion and no motion-dependent content loss.
+- Check responsive layouts at desktop, tablet, 390px mobile and 320px mobile.
+
+A test not run is **NOT RUN**, never PASS. A passing source test is not browser verification.
+
+## 8. Functional acceptance matrix
+
+All checks must be recorded with evidence and exact candidate commit.
+
+| Area | Acceptance condition |
+|---|---|
+| Initial load | Site loads without fatal errors or missing assets |
+| Default theme | Neon Studio remains selected on fresh/default state |
+| Forest selection | Selecting Enchanted Forest activates the new implementation once |
+| Forest exit | Switching away removes Forest-only effects/listeners and restores the selected theme cleanly |
+| Re-entry | Re-selecting Forest works repeatedly without duplicate DOM, observers, listeners or animation loops |
+| Hero parity | Forest hero structure, image/scene, labels, typography, spacing and effects match the canonical preview |
+| Leaf decorations | Six leaf labels and hanging/branch decorations are positioned correctly and do not overlap or clip |
+| Theme identity | Correct Forest identity metadata; no obsolete top label/metadata remains where the approved preview removes it |
+| GitHub interaction | GitHub popup/portal is visible, correctly positioned and styled; no clipping or z-index regression |
+| Atmosphere | Existing shared controls/state work; no duplicate sound controls or sitewide Forest effects |
+| Responsive | Desktop/tablet/mobile layouts match preview and avoid overflow/cutoff |
+| Motion | Reduced-motion and save-data preferences are respected |
+| Other themes | All non-Forest themes render and behave as before |
+| Navigation/content | Navigation, portfolio, footer, links and content remain intact |
+| Persistence | Theme selection/approval behavior remains consistent with the existing architecture |
+| Server/data | No new production data access, D1 writes, binding changes or secret exposure |
+
+The six-theme list in the older manual CI document is not necessarily the current complete theme catalogue. Discover the current registry and test every currently registered theme, not just a historical list.
+
+## 9. Visual verification — required, not optional
+
+The owner previously required Cloudflare Browser Run with Kitesurf for visual inspection. Use that approved route if it is available and authorized. Do not silently substitute TinyFish or another paid/external browser service.
+
+Inspect the **exact canonical preview URL** and compare against the exact candidate/source version. Capture desktop, tablet, 390px mobile and 320px mobile. Confirm the browser is displaying the expected commit/version before judging visuals.
+
+Required comparisons:
+
+- Forest theme selected from the actual theme picker.
+- Fresh/default page with Neon Studio selected.
+- Forest hero and its artwork/labels.
+- Theme identity/heading labels.
+- GitHub popup/portal.
+- Leaf and branch ornaments.
+- Atmosphere controls/effects.
+- Lower sections, navigation, footer and page continuity.
+- Responsive widths, overflow, clipped decorations and scroll behavior.
+
+Record screenshot references, viewport dimensions, tested URL, source commit, browser/session details, findings and pass/fail. If Cloudflare Browser Run is blocked, rate-limited, or cannot inspect the canonical URL, mark visual QA **BLOCKED / NOT VERIFIED**. Do not claim parity based on source diffs or a successful Pages build.
+
+The owner may also provide screenshots or manual results. Record them as owner-provided evidence and distinguish them from independent browser inspection.
+
+## 10. Review and release gates
+
+### Gate A — ready for owner review
+
+All must be true:
+
+- Exact source and candidate commits pinned.
+- Current live rollback point verified.
+- Dependency matrix complete.
+- Diff contains only approved Forest replacement changes.
+- Static tests and source checks recorded.
+- Functional and visual QA completed, or any blocker explicitly reported.
+- Neon default and every other theme regression checks passed.
+- No unapproved data/server/Cloudflare changes.
+- A concise review summary lists changed files, blob SHAs, test evidence, known limitations and rollback procedure.
+
+If any critical acceptance item fails or is unverified, do not label the candidate release-ready.
+
+### Gate B — explicit owner approval
+
+Present the exact candidate commit, exact diff/PR, preview evidence, current live backup reference and rollback plan. Ask for approval to merge/deploy. Approval must clearly authorize production release; “looks good”, “continue”, or permission to prepare/test is not automatically production approval unless the owner explicitly says to release.
+
+### Gate C — production release
+
+Only after explicit approval:
+
+1. Re-read current `main` head and ensure it has not moved since candidate review. If it moved, rebase/reconcile and repeat required tests.
+2. Verify the exact approved candidate head and every changed file blob SHA. Do not release a different commit.
+3. Merge or apply only the reviewed narrow change. No unrelated commits.
+4. Confirm Cloudflare Pages production project still targets `main`; do not change project settings, custom domain, DNS, Access policy, secrets or bindings.
+5. Allow the already-configured Pages Git deployment path to build/deploy only after approval. Do not run GitHub Actions or CircleCI.
+6. Record production commit, Cloudflare deployment ID/status, timestamp and changed files.
+7. Inspect `https://sudipdas.is-a.dev/` after deployment. Confirm Forest activation, Neon default, other themes, content, console/network and responsive behavior.
+8. If the live result differs from the approved preview or any critical regression appears, stop further changes and follow rollback.
+
+A successful deployment status is not proof of visual or functional correctness.
+
+## 11. Rollback procedure
+
+Rollback is a controlled production operation and also requires owner authorization unless the owner has explicitly pre-authorized emergency rollback.
+
+1. Identify the exact last-known-good production commit/deployment and the verified pre-release backup.
+2. Confirm the rollback target is the exact intended state; never blindly reset to the old 2026-12-23 backup if it predates intervening production changes.
+3. Determine whether a forward revert commit is safer than moving a branch ref. Prefer a reviewable revert that preserves history unless there is a documented reason otherwise.
+4. Review the rollback diff and verify that it restores the approved last-known-good Forest/live state without removing unrelated production changes.
+5. Obtain owner authorization.
+6. Apply the rollback through the established `main` / Cloudflare Pages path. Do not change DNS or project configuration as a shortcut.
+7. Verify the live custom domain and all critical themes/features.
+8. Record rollback commit, deployment, reason, evidence and follow-up actions.
+
+A backup branch is not a substitute for an executable rollback plan. Never claim a restore has been tested unless it actually has.
+
+## 12. Tooling, privacy and resource policy
+
+- Cloudflare-first, existing free/authorized tools only.
+- No Vercel for this project workflow.
+- No GitHub Actions or CircleCI unless the owner explicitly re-authorizes them.
+- No TinyFish.
+- No paid browser, CI, hosting or API upgrade; no payment prompts or billing changes.
+- No production D1 writes, migrations, seeds, or data changes as part of the Forest visual replacement.
+- Never copy production-only bindings/secrets to preview.
+- Never expose credentials or private server logic in browser code.
+- Preserve the current manual QA model. A successful source commit or Pages build does not equal manual acceptance.
+
+## 13. Required session log for every LIVEFOREST run
+
+Before changing code, create/update a timestamped session record in the repository's existing project log convention (first inspect the repo to find the right location; do not invent a competing log system). Include:
+
+- Keyword: LIVEFOREST.
+- Date/time and operator.
+- User request and current explicit authorization boundary.
+- Exact production/preview URLs.
+- Current `main`, preview and backup branch SHAs.
+- Exact deployed commit identity for both URLs.
+- Backup integrity and restore-test status.
+- Relevant file inventory and dependency matrix.
+- Proposed file-level changes and rationale.
+- Exact source/destination blob SHAs.
+- Tests run, commands, outcomes and evidence.
+- Browser/visual QA status and screenshot references.
+- Diff/PR/candidate commit identity.
+- Owner approval status.
+- Deployment/rollback details if authorized.
+- Unresolved risks and next action.
+
+Append findings; do not silently rewrite historical session records. Keep the log concise but sufficient to reconstruct exactly what happened.
+
+## 14. Completion definition
+
+LIVEFOREST is complete only when:
+
+1. The live site uses the exact approved newer Forest implementation from the pinned preview source.
+2. The superseded Forest-only implementation has been safely removed/deactivated so only one coherent Forest implementation remains.
+3. Shared infrastructure, Neon Studio default, all other themes, site content and features remain intact.
+4. All required static, functional, responsive and visual checks pass with evidence.
+5. The exact production release commit and deployment are recorded.
+6. The live custom domain is inspected and verified.
+7. The owner has accepted the result.
+
+Until all seven are satisfied, report the exact state (for example: INVESTIGATION, IMPLEMENTATION, STATIC_TESTED, VISUAL_QA_BLOCKED, AWAITING_APPROVAL, DEPLOYED_NOT_VERIFIED) rather than saying “done”.
+
+---
+
+## 15. Fast recall instruction for future chats
+
+When the user types **LIVEFOREST**:
+
+1. Retrieve this file from `sudipdasin/sudip-das-frontend` (prefer the latest approved version on the relevant branch).
+2. Read the current README, preview/release blueprint, manual CI policy, current project log and any agent entrypoint.
+3. Revalidate current URLs, branch heads, deployment provenance and both backup refs. Never trust stale chat SHAs.
+4. Follow this runbook in order; do not ask the user to restate the project or scope.
+5. Do only the next action authorized by the user. Keyword recall is not deployment approval.
+6. If a new chat cannot access GitHub or this file, say so plainly and use the durable memory summary only as a fallback; do not pretend the repository runbook was read.
+7. After any approved procedural change, update this file and its session log so future chats inherit the latest truth.
+
+**One-line meaning:** `LIVEFOREST = exact preview Forest → narrow, verified replacement on personal-site live; preserve everything shared; Neon Studio stays default; backups and provenance first; no merge/deploy without explicit approval.`
