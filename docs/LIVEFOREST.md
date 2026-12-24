@@ -532,3 +532,35 @@ The Forest hero source contains generated SVG woodland artwork, portrait and owl
 ### Verification boundary and next action
 
 No candidate files were changed in this audit. No tests or browser checks were run. Continue by tracing the `data-ws-preview-active` producer and registry activation/cleanup path at the exact candidate commit, then inspect script ordering and Forest re-entry behavior. Keep the activation dependency open until proven. Exact-checkout Node test and browser QA remain pending. No GitHub Actions/CircleCI, TinyFish, paid services, merge, or deployment.
+
+
+## 21. Session update — 24 December 2026 (preview-active producer and Forest switch lifecycle traced)
+
+**Candidate:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**State:** `ACTIVATION_PRODUCER_IDENTIFIED / SOURCE_LIFECYCLE_CONSISTENT / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Attribute producer confirmed at exact candidate ref
+
+Fetched the complete candidate versions of `personal-native-live-effects-v1.js`, `personal-native-live-world-v1.js`, `personal-native-worlds-v1.js`, `personal-theme-library.js`, `personal-native-live-effects-v1.css`, and the relevant `index.html` section.
+
+The sole producer found in these inspected candidate files for `data-ws-preview-active` is `personal-native-live-effects-v1.js`. Its `sync()` first calls `stop()`, then computes `showing=active()` where `active()` requires both `body.dataset.theme===theme` and `picker.value===theme`. It writes `body.dataset.wsPreviewActive=String(showing)` on every initial sync and on every theme-picker change. This resolves the previously open producer question for the inspected candidate sources.
+
+### Switch-in / switch-out lifecycle
+
+- The inline `setTheme()` handler in `index.html` synchronously updates `body.dataset.theme` and the theme picker value.
+- Both native live renderers subscribe to the picker change and queue their `sync()` work in a microtask, so the effects renderer evaluates the already-updated theme state rather than the pre-change value.
+- On switching into the approved Forest theme, the live-world renderer resets any previous world layer, validates the fixed approved world ID, and loads the first-party Firefly Glade SVG. The effects renderer writes `data-ws-preview-active="true"`; the CSS gate can then apply the approved Forest presentation. The selected effect is `glow`; the selected shader is `none`, so no shader fetch/render is started.
+- On switching away, the live-world renderer removes its injected world layer and marks its status inactive. The effects renderer writes `data-ws-preview-active="false"`, cancels any animation frame, removes its canvas, and clears its shader backend marker. This disables the CSS gate for the non-Forest theme.
+- On re-entry, the same change listeners run again and rebuild the approved world/effect state. The world loader uses a serial token to ignore stale image callbacks after a subsequent switch.
+- On page hide, both renderers register cleanup handlers; the world renderer removes its layer and the effects renderer stops its canvas/animation resources.
+
+### Script ordering and scope
+
+The candidate HTML loads the approval script before the native-world registry, followed by parity and visitor theme-library scripts. The approval script injects the live-world and live-effects scripts only after its production-only checks. The candidate registry adds only the specifically approved theme to the existing selector and dispatches a change only if the selected approved theme differs. The visitor theme library consumes the registry's eligible theme list; it does not itself write `data-ws-preview-active`.
+
+### Assessment and remaining verification
+
+The `data-ws-preview-active` CSS selector gate is **not an identified source defect**: the matching producer exists, and the inspected event lifecycle sets and clears it when switching themes. This is a static source-level conclusion, not proof of browser behavior. Exact-checkout Node tests remain blocked by the local runtime's inability to resolve GitHub; no test pass is claimed. Browser QA is still required to verify initial Neon Studio state, Forest activation, switch-away cleanup, re-entry, reduced-motion behavior, responsive layout, console errors, and network requests.
+
+No candidate code was changed in this audit. Next: continue source audit of Forest hero initialization/cleanup and theme-switch interactions, then pursue exact-candidate test execution and browser QA through an authorized runtime. Do not merge or deploy without explicit approval. No GitHub Actions/CircleCI, TinyFish, or paid services.
