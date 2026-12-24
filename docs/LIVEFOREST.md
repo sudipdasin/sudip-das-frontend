@@ -916,3 +916,8 @@ Capture the same preview at the same viewport in Neon and Enchanted Forest, open
 ### Next action
 - Poll the exact deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` until terminal status; record build/test result.
 - Then browser-check the candidate popup in Enchanted Forest: ensure panel content exceeds its max height, vertical scroll position changes on wheel/touch/keyboard, and footer/repository links remain reachable. Compare Neon on the same URL and viewport to ensure no regression.
+
+
+### Deployment progress readback — 24 December 2026
+- Follow-up poll of deployment `89b0d38c-e65e-40aa-a337-085fa8f9f50f` confirms the queued stage completed successfully and initialization is active.
+- Clone, build (including the configured Node test command), and deploy have not yet started/completed. Final deployment result remains pending.
