@@ -111,3 +111,12 @@ A successful source-preview inspection does not verify a candidate branch that h
 - Enabled preview deployments for the `sudip-das-frontend` Pages project (`preview_deployment_setting: all`) without changing the production branch, production deployment setting, custom domains, D1 bindings, or deployment configurations.
 - The previously skipped candidate deployment `b1227bbd-c989-4fef-ad7a-fabe95a1075f` is not retroactively restarted. A new branch commit is required to trigger a fresh candidate preview.
 - Production remains on `main` and is unchanged. Candidate preview must be built and inspected with Cloudflare Browser Run/Kitesurf before any promotion.
+
+
+## Candidate deployment and access check — 24 December 2026
+
+- New candidate preview deployment succeeded: `https://e4648739.sudip-das-frontend.pages.dev/`, deployment ID `e4648739-b2bd-4da8-a404-84cd0371025a`, commit `6cda4271b41b5b12fc8af8a7bd02432db76dec7b`. Cloudflare build and deploy stages both succeeded.
+- The first build exposed a stale cache-version assertion in the Forest regression test (it expected CSS v1.1.0 while the candidate index loads v1.2.0). Corrected that assertion and pushed a new commit; the next candidate build passed.
+- Kitesurf can reach the candidate host but receives the Cloudflare Access sign-in page. No authenticated Access session/token is available to this browser run. Candidate visual QA is therefore **BLOCKED / NOT VERIFIED**; no Access control was bypassed.
+- The existing canonical source preview `https://sudip-das-preview.pages.dev/` remains separate and unchanged. The generated candidate URL is diagnostic/review-only, not a replacement for the canonical source preview.
+- Production custom domain and `main` deployment remain unchanged. Do not merge or promote until candidate visual QA can run through an already-authorized Access path.
