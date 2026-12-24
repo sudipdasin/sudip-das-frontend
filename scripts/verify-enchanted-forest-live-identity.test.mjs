@@ -82,7 +82,7 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.doesNotMatch(forestCss,/\.hd-edition\{display:none!important\}/);
  assert.match(forestCss,/\.ws29-hero-dossier\{display:none!important\}/);
  assert.match(forestJs,/ENCHANTED FOREST · CINEMATIC WOODLAND/);
- assert.match(html,/personal-enchanted-forest-live-v1\.css\?v=1\.1\.0/);
+ assert.match(html,/personal-enchanted-forest-live-v1\.css\?v=1\.2\.0/);
  assert.match(html,/personal-enchanted-forest-live-v1\.js\?v=2\.1\.0/);
  assert.match(html,/hero-display-engine-v327\.js\?v=3\.62\.1/);
  assert.match(forestHero,/forest-scene-v4/);
@@ -94,7 +94,7 @@ test('forest visuals follow shared Atmosphere without independent sound/effect c
  assert.match(forestHeroCss,/\.forest-leaf/);
  assert.match(forestHeroCss,/cute-owl-hollow/);
  assert.match(forestHeroCss,/ef-owl-blink/);
- assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.23\.0/);
+ assert.match(html,/enchanted-forest-hero-v1\.css\?v=5\.23\.2&forestfix=3/);
   assert.match(forestHeroCss,/@media\(min-width:1521px\)/);
   assert.match(forestHeroCss,/width:min\(1715px,calc\(100% - 112px\)\)!important/);
   assert.match(forestHeroCss,/@media\(min-width:1100px\) and \(max-width:1520px\)/);
