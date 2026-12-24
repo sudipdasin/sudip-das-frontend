@@ -2313,3 +2313,19 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 ### Scope and next action
 - No application source, branch/PR state, deployment, Cloudflare configuration, DNS, domain, production state, or MasterCI runtime was changed.
 - Next action: restore/expose the already-connected Cloudflare Browser Run capability that supports explicit `browser: "kitesurf"`, then run the canonical preview at a desktop viewport with `cacheTTL: 0`; record actual screenshot and DOM/computed-style evidence. Do not mark the Kitesurf route unavailable based only on this session's tool catalogue.
+
+
+---
+
+## Section 76 — Kitesurf capability surface recheck: no callable browser execution action exposed (2026-12-25 IST)
+
+### Read-only tool-catalogue inspection
+- Continued the requested next step by enumerating the complete currently exposed tool names and filtering descriptions for browser, Kitesurf, rendering and screenshot capability.
+- No tool name in the current catalogue exposes a browser session, Browser Run, Kitesurf execution, browser navigation, or browser screenshot action. The Cloudflare connector exposes only its documented API/docs/search/execute, identity, usage-alert, feedback and D1 tools; none is a Browser Run execution interface.
+- A Vercel sandbox screenshot/control tool appears in descriptive search results, but it is outside the approved provider route and was not invoked. No alternative browser provider was used.
+- This is a current-session capability-surface finding only. It does not establish that the user's Cloudflare Browser Run/Kitesurf integration is disconnected, unavailable generally, or failed at runtime. No Kitesurf request was sent.
+- No page was opened; no screenshot, DOM, computed style, bounding box, console, network or interaction evidence was collected. Canonical preview desktop QA remains BLOCKED / NOT VERIFIED.
+
+### Scope and next action
+- No GitHub application source, project branch/PR, Pages deployment, Cloudflare configuration, DNS, production state, MasterCI runtime, credentials or account settings were changed.
+- Next action remains to make the existing Cloudflare Browser Run/Kitesurf execution capability available in this session (or expose its supported invocation through the connected integration), then inspect `https://sudip-das-preview.pages.dev/` with `browser: "kitesurf"`, `cacheTTL: 0`, and an explicit desktop viewport. Do not substitute another provider or infer route failure from tool discovery alone.
