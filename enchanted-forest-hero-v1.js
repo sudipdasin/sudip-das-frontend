@@ -196,6 +196,7 @@
    const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
    const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
    const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
+   const cinematic=mode==='cinematic';
    const signature=[active,mode,tier,matchMedia('(prefers-reduced-motion: reduce)').matches].join('|');
    if(hero.dataset.forestSyncSignature===signature)return;
    hero.dataset.forestSyncSignature=signature;
@@ -208,26 +209,7 @@
     delete hero.dataset.forestMotion;
     return;
    }
-   // Keep the SVG scene and decorative labels mounted across atmosphere-only updates.
-   if(!hero.querySelector('.forest-scene-v4'))scene();
-   let fog=art.querySelector('.forest-cinematic-fog');
-   if(!fog){fog=document.createElement('div');fog.className='forest-cinematic-fog';fog.setAttribute('aria-hidden','true');
-    for(const layer of ['ground','mid','beam']){const span=document.createElement('span');span.className='forest-fog-'+layer;fog.append(span)}
-    art.prepend(fog);
    }
-   hero.querySelectorAll('.forest-owl-overlay').forEach(n=>n.remove());
-   art.querySelectorAll('.forest-leaf,.forest-hanging-sprig').forEach(n=>n.remove());
-   document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
-   hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
-const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
-  if(hero.__forestFrame){cancelAnimationFrame(hero.__forestFrame);hero.__forestFrame=0}
-  if(!active){
-   document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
-   hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
-   art.querySelectorAll('.forest-leaf,.forest-cinematic-fog').forEach(n=>n.remove());
-   delete hero.dataset.forestMotion;
-   return;
-  }
   // Keep the SVG scene (and its owl) mounted. Rebuilding it on every
   // atmosphere event caused visible disappearance/reappearance and apparent jumps.
   if(!hero.querySelector('.forest-scene-v4'))scene();
@@ -336,12 +318,8 @@ const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-
    caption.textContent=a;label.textContent=b;leaf.append(caption,label);
    sprig.append(stem,leaf);art.append(sprig);
   });
-  const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
-  const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
-  const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
-  const cinematic=mode==='cinematic';
-  // Firefly fields cache their geometry and animate only while near the viewport.
-   const cinematic=mode==='cinematic',eco=tier==='eco';
+  Firefly fields cache their geometry and animate only while near the viewport.
+   const eco=tier==='eco';
    const main=document.querySelector('main');
    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const motionAllowed=!reducedMotion&&mode!=='off';
@@ -445,6 +423,8 @@ const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-
    scheduleFrame();
   }
 
+
+ 
 
   // Forest identity copy belongs to the separate signature dossier, not the top-left edition marker.
   const updateForestIdentity=()=>{
