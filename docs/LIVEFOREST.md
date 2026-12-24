@@ -564,3 +564,29 @@ The candidate HTML loads the approval script before the native-world registry, f
 The `data-ws-preview-active` CSS selector gate is **not an identified source defect**: the matching producer exists, and the inspected event lifecycle sets and clears it when switching themes. This is a static source-level conclusion, not proof of browser behavior. Exact-checkout Node tests remain blocked by the local runtime's inability to resolve GitHub; no test pass is claimed. Browser QA is still required to verify initial Neon Studio state, Forest activation, switch-away cleanup, re-entry, reduced-motion behavior, responsive layout, console errors, and network requests.
 
 No candidate code was changed in this audit. Next: continue source audit of Forest hero initialization/cleanup and theme-switch interactions, then pursue exact-candidate test execution and browser QA through an authorized runtime. Do not merge or deploy without explicit approval. No GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 22. Session update — 24 December 2026 (Forest hanging-label duplicate lifecycle defect fixed in candidate)
+
+**Candidate before fix:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**Candidate fix commit:** `ae0427b86e6e5e30425eb8a3cd01d93b3a26047c`  
+**Changed file:** `enchanted-forest-hero-v1.js`  
+**Verified new blob:** `e10816eb1c0dcaf9690db966f0b21b56b1ad826e`  
+**State:** `SOURCE_DEFECT_CONFIRMED / CANDIDATE_PATCHED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Confirmed defect
+
+The hero synchronizer creates six `.forest-hanging-sprig` nodes (each containing a stem and leaf label) under `.hero-art`. Its inactive-theme cleanup removed ordinary forest leaves and cinematic fog but did not remove these hanging sprigs. Its active refresh cleanup likewise did not remove previously created sprigs before appending six more. The synchronizer can run from the picker change, the body attribute observer, and atmosphere events. Therefore repeated synchronization could leave stale labels after switching away and accumulate duplicate label columns on re-entry or atmosphere refresh.
+
+### Candidate-only correction
+
+Updated both cleanup paths in `enchanted-forest-hero-v1.js`:
+- Inactive cleanup now removes `.forest-hanging-sprig` together with forest leaves and cinematic fog.
+- Active refresh cleanup removes existing `.forest-hanging-sprig` nodes before recreating the six current labels.
+
+This makes the sprig creation idempotent across repeated synchronizer calls and removes the labels when Forest is inactive. The update was committed only to `work/liveforest-recovery-20261224`; the GitHub readback returned blob `e10816eb1c0dcaf9690db966f0b21b56b1ad826e` and confirmed both cleanup selectors are present.
+
+### Verification boundary / next action
+
+This is source-level verification of the patch and its saved blob, not browser verification. No exact-checkout regression test or browser run was executed in this step. Next, inspect the full Forest hero DOM and CSS lifecycle for any other elements that survive deactivation or duplicate on repeated sync; then run exact-candidate tests and browser QA when an authorized runtime is available. Preserve Neon Studio default and shared theme infrastructure. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
