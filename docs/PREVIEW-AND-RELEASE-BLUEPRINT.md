@@ -103,3 +103,11 @@ A browser QA record must distinguish:
 3. **Production verification** — performed only after explicit owner approval and promotion.
 
 A successful source-preview inspection does not verify a candidate branch that has not been deployed. A candidate branch cannot pass the visual release gate until that exact candidate is served in Kitesurf and the required responsive/interaction checks are completed. Production remains unchanged until explicit approval.
+
+
+## Candidate preview deployment enabled — 24 December 2026
+
+- Cloudflare Pages project `sudip-das-frontend` previously had `preview_deployment_setting: none`, which caused branch pushes to be skipped. The existing source preview at `https://sudip-das-preview.pages.dev/` was unaffected.
+- Enabled preview deployments for the `sudip-das-frontend` Pages project (`preview_deployment_setting: all`) without changing the production branch, production deployment setting, custom domains, D1 bindings, or deployment configurations.
+- The previously skipped candidate deployment `b1227bbd-c989-4fef-ad7a-fabe95a1075f` is not retroactively restarted. A new branch commit is required to trigger a fresh candidate preview.
+- Production remains on `main` and is unchanged. Candidate preview must be built and inspected with Cloudflare Browser Run/Kitesurf before any promotion.
