@@ -504,3 +504,31 @@ Retried `git ls-remote` from the local environment against the repository. It fa
 ### Next action
 
 Continue source-level verification of candidate script ordering, approval/registry boundary and Forest runtime behavior while exact-checkout execution and browser QA remain blocked. Reattempt exact checkout only when repository network access or an authorized archive handoff is available. No GitHub Actions/CircleCI, TinyFish, paid services, merge or deployment.
+
+
+## 20. Session update — 24 December 2026 (approval and renderer activation audit)
+
+**Candidate:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**Runbook base blob:** `76af10ba6442b1768ea622faf7a91a61b3136cad`  
+**State:** `APPROVAL_SOURCE_REVIEWED / EFFECTS_ACTIVATION_DEPENDENCY_OPEN`  
+**Production:** unchanged; no merge or deployment.
+
+### Approval script and HTML ordering
+
+Fetched the exact candidate `index.html` and approval script. The HTML declares the production environment and keeps the selected theme default at Neon Studio. The inline theme bootstrap applies `document.body.dataset.approvedTheme || 'neon-studio'`; the approval script is separately loaded before the native-world registry in the document's script sequence.
+
+The approval script is deliberately narrow: it requires the `ws-parity` body class, exact production hostname `sudipdas.is-a.dev`, non-preview mode, and `data-approved-theme="neon-studio"`. It also exits if any of six D1 release attributes are already present. Otherwise it sets the static Forest allowlist values (world `firefly-glade`, effect `glow`, shader `none`, motion `system`) and injects the existing first-party live-effects CSS, live-world JS, and live-effects JS once each. This is source-level evidence of the intended production-only fallback; it is not browser execution evidence.
+
+### Open activation dependency — not yet classified as a defect
+
+The candidate `personal-native-live-effects-v1.css` scopes the visible effects to selectors that include both `data-ws-live-native-approved="true"` and `data-ws-preview-active="true"`. The approval script sets the former but does not itself set the latter. This may be supplied by the shared native-world/theme registry when Forest is selected; that producer/consumer path must be traced before deciding whether the selector is correct. Do not remove the gate or change the script speculatively.
+
+The main inline theme bootstrap applies the approved default but does not itself set `data-ws-preview-active`. The remaining task is to trace all writes to that attribute in the candidate's shared theme/registry code and confirm its lifecycle when switching into and out of Forest.
+
+### Forest runtime review status
+
+The Forest hero source contains generated SVG woodland artwork, portrait and owl details, hanging label elements, and a firefly animation loop that stops when the hero is disconnected, the theme changes, or Forest motion is disabled. The inspected excerpt also installs observers/listeners for identity and atmosphere changes. This is static source inspection only; duplicate initialization, cleanup completeness, responsive behavior, and console/network behavior remain unverified in a browser.
+
+### Verification boundary and next action
+
+No candidate files were changed in this audit. No tests or browser checks were run. Continue by tracing the `data-ws-preview-active` producer and registry activation/cleanup path at the exact candidate commit, then inspect script ordering and Forest re-entry behavior. Keep the activation dependency open until proven. Exact-checkout Node test and browser QA remain pending. No GitHub Actions/CircleCI, TinyFish, paid services, merge, or deployment.
