@@ -850,3 +850,23 @@ The owner reports the popup opens upward and does not match the live website. Re
 
 ### Verification boundary
 This is a source-level direction correction only. The latest candidate deployment, automated tests against this exact commit, and rendered popup have not yet been verified. Cloudflare Browser Rendering was rate-limited during the preceding live-reference inspection. The popup's visual styling and exact parity with the live website remain unverified; do not claim full parity. No production branch, canonical preview, merge, or production deployment was changed.
+
+## 33. Neon-versus-Forest popup differential investigation — 24 December 2026
+
+### Owner's control observation
+The owner reports that the Neon Studio GitHub popup works on the same preview URL while the Enchanted Forest popup does not. This materially narrows the investigation: the shared popup component, same preview origin, and general browser viewport are not sufficient explanations. Treat Neon as the working control and isolate Forest-specific theme state, CSS, geometry, and cascade.
+
+### Read-only source comparison
+- Re-fetched `github-hero-explorer-v324.js` and `github-hero-portal-v3312.css` from `main` and `work/liveforest-recovery-20261224`.
+- Confirmed both themes use the same portaled `.gh-hero-panel` element and common base popup CSS.
+- Confirmed Neon has a single theme-token rule keyed by `data-gh-theme="neon-studio"`.
+- Forest has multiple successive blocks for `data-gh-theme="enchanted-forest"`: an earlier walnut/parchment token block, a later moss/green override, and a further body-`data-theme`-scoped override. This duplicate cascade is a concrete Forest-only complexity and should be audited against the actual computed style order before changing it.
+- JS resolves the panel theme by preferring `#theme-select.value` over `document.body.dataset.theme`, then writes the result to `panel.dataset.ghTheme`. It also observes body `data-theme` changes and theme-picker change events. The active theme state and actual DOM attributes therefore need runtime verification; source inspection alone cannot prove they stay synchronized on the preview.
+- Candidate branch contains the below-trigger-only placement correction from commit `d8f299a6ecd7320d3cda67b36d0813fee982cf51`; this remains source-level only pending a deployment and browser verification for that exact commit.
+
+### Browser inspection blocker
+- Attempted a minimal Cloudflare Browser Rendering request against the isolated preview. The first request exposed the runner's script-body requirement (no top-level `return`); the corrected request was then rate-limited with HTTP 429 and Cloudflare's 20-second retry instruction.
+- No rendered Neon/Forest comparison, screenshot, computed-style dump, or popup geometry was obtained. No code changes were made during this differential investigation.
+
+### Next action
+Capture the same preview at the same viewport in Neon and Enchanted Forest, open the popup in both, and compare: body `data-theme`, theme-picker value, panel `data-gh-theme`, class list, bounding rectangle, computed `position/top/bottom/width/max-height/overflow/z-index`, and resolved theme variables/styles. Inspect the exact Forest CSS rules winning the cascade. Only then make a minimal Forest-specific fix. Do not claim the popup is fixed or visually matched until this differential browser check passes. No merge or production deployment is authorized.
