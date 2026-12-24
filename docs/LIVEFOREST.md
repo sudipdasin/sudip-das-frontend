@@ -622,3 +622,27 @@ The same hero synchronizer also temporarily sets `position:relative` on sections
 ### Verification boundary
 
 This is static source review plus GitHub commit/readback verification. No exact-candidate Node test or browser test has run. No claim is made about actual rendered behavior, responsive layout, console/network state, or visual correctness. Keep Neon Studio default and all shared theme infrastructure intact. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 24. Session update — 24 December 2026 (temporary firefly section positioning now restored)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate fix commit:** `8bfa16c1a2b93d661b627ae58b42d88ff17d33c4`  
+**Changed file:** `enchanted-forest-hero-v1.js`  
+**Verified blob:** `f25108ab71254496e461e2b924cde7d1a8b0d0a0`  
+**State:** `SOURCE_SIDE_EFFECT_CONFIRMED / CANDIDATE_PATCHED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Confirmed side effect
+
+While creating firefly overlays for non-hero sections, the Forest synchronizer changed sections whose computed position was `static` to inline `position:relative`. The previous inactive cleanup removed firefly overlay nodes but did not restore the section's prior inline position value. That style could therefore persist after switching away from Forest.
+
+### Candidate-only correction
+
+Added a `WeakMap` to retain each affected section's prior inline `style.position` value. The synchronizer records the value only on the first static-to-relative transition. When Forest is deactivated, it removes each firefly field and restores the saved inline value, then clears that section's WeakMap entry. Active refreshes retain the original snapshot rather than overwriting it with the temporary `relative` value.
+
+The candidate file was committed and fetched back. Readback verified the WeakMap, original-value capture, and restoration statements in blob `f25108ab71254496e461e2b924cde7d1a8b0d0a0`.
+
+### Verification boundary / next action
+
+This remains source-level evidence; no browser test has verified actual layout restoration or stacking behavior. Continue the DOM lifecycle audit for all generated elements and observer/listener cleanup, then execute the exact-candidate regression test and browser QA through an authorized runtime. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
