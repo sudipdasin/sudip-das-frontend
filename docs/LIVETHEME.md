@@ -2298,3 +2298,20 @@ Use the established Kitesurf-backed Cloudflare Browser Run route for the next fr
 - No WebStudio application source, MasterCI runtime/Worker, Cloudflare bindings or Access policy, deployment, D1 state, credentials, CI workflow, or production state changed. No new browser capture was performed in this documentation batch.
 
 The Kitesurf route remains the preferred route for the current WebStudio desktop-preview QA. Record backend selection, cache bypass, exact target, viewport, timestamp and actual screenshot/DOM/computed-style/interaction evidence. Keep untested states marked NOT VERIFIED. The standard endpoint's cooldown must still be respected for that endpoint; do not treat this as permission to evade provider limits.
+
+
+---
+
+## Section 75 — Desktop QA continuation: Kitesurf invocation unavailable in current tool surface (2026-12-25 IST)
+
+### Read-only recovery and capability discovery
+- Resumed the next desktop-preview QA step using the established route recorded in Section 73 and the WebStudio preview/release blueprint at commit `539311ca329304fa230a160225b9e0229c01c057`.
+- Re-read the exact execution profile: Cloudflare Browser Run, explicitly `browser: "kitesurf"`, `cacheTTL: 0`, `waitUntil: "domcontentloaded"`, bounded navigation timeout, explicit viewport, and screenshot/DOM/computed-style evidence.
+- Reconfirmed the canonical preview target is `https://sudip-das-preview.pages.dev/`; production/live is `https://sudipdas.is-a.dev/`. The next QA target remains canonical preview, desktop first.
+- Inspected the currently available connected tool catalogue for Browser Run/Kitesurf/browser-rendering/screenshot capabilities. The only screenshot tool surfaced was a Vercel sandbox desktop tool, which is not an approved substitute. Cloudflare connection currently exposes Cloudflare API/docs tools, but no callable Browser Run/Kitesurf execution action in this session.
+- No Kitesurf browser session was launched. No screenshot, DOM inspection, computed-style measurement, interaction test, or fresh page load was performed. Desktop QA remains **BLOCKED / NOT VERIFIED — execution capability not exposed in this session**, not a Kitesurf route failure.
+- Did not use standard Browser Rendering, TinyFish, Vercel, or a paid/metered alternative. Did not bypass Access or change authentication.
+
+### Scope and next action
+- No application source, branch/PR state, deployment, Cloudflare configuration, DNS, domain, production state, or MasterCI runtime was changed.
+- Next action: restore/expose the already-connected Cloudflare Browser Run capability that supports explicit `browser: "kitesurf"`, then run the canonical preview at a desktop viewport with `cacheTTL: 0`; record actual screenshot and DOM/computed-style evidence. Do not mark the Kitesurf route unavailable based only on this session's tool catalogue.
