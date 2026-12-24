@@ -687,3 +687,32 @@ At the latest deployment readback, Cloudflare reported the deployment in `queued
 ### Next action
 
 Poll this exact deployment until it succeeds or fails. On success, fetch the assigned URL and inspect whether the Forest theme can actually be activated in this preview hostname; record any production-hostname/approval differences before asking the owner to inspect it. If the build fails or the theme is gated, diagnose without touching production or the existing canonical preview. Then update this runbook with the final deployment result and verify the saved blob SHA.
+
+
+## 26. Session update — 24 December 2026 (candidate Pages deployment completed)
+
+**Candidate code tree:** `ebc26234467a0fd33326f64533e40191b53ad2bb`  
+**Preview-trigger commit:** `9b1cffe6a581cc4f053d467caed65055179f54df`  
+**Cloudflare deployment:** `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`  
+**Preview URL:** https://616b2a73.liveforest-visual-check.pages.dev  
+**State:** `CLOUDFLARE_BUILD_SUCCESS / DEPLOY_SUCCESS / URL_FETCH_AND_BROWSER_QA_PENDING`  
+**Production:** unchanged. Existing canonical preview: unchanged.
+
+### Deployment result
+
+A fresh Cloudflare deployment readback reports all stages successful:
+- queued — success;
+- initialize — success;
+- clone_repo — success;
+- build — success;
+- deploy — success.
+
+The deployment is explicitly classified as `preview`, and its trigger metadata identifies branch `work/liveforest-recovery-20261224` and preview-trigger commit `9b1cffe6a581cc4f053d467caed65055179f54df`. The code tree is unchanged from candidate commit `8bfa16c1a2b93d661b627ae58b42d88ff17d33c4`; the trigger commit adds no source-file changes.
+
+### URL/browser verification boundary
+
+The URL is assigned by Cloudflare and the deployment reports success. An independent HTTP fetch could not be completed from the available local runtime because outbound DNS resolution failed; the web page opener also could not access this host. Therefore URL reachability, rendered content, Forest activation, production-hostname approval behavior, console/network state and visual parity remain **NOT VERIFIED**. A successful Pages build is not a browser QA pass.
+
+### Next action
+
+The owner can open the exact Cloudflare-assigned preview URL above. Verify that the page loads and that Forest can be selected; if Forest is unavailable on this non-production hostname, stop and investigate the activation gate rather than changing production approval logic speculatively. Capture desktop/mobile behavior and report any mismatch. No merge, production deployment, or change to the existing canonical preview was made.
