@@ -2194,3 +2194,42 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - Next diagnostic step, only after owner authorization: obtain a screenshot with the GitHub card activated (popup open) on the exact diagnostic candidate, and establish viewport size and scroll position. Compare with the owner's intended live GitHub popup behavior before proposing any code correction.
 - Do not ask the owner to revisit a URL already supplied for this QA without first reviewing the evidence already provided. Do not use the diagnostic deployment URL as the canonical preview.
 - Owner's current instruction is no changes without asking; any proposed code or infrastructure mutation requires a separate explicit approval. This runbook synchronization is documentation-only and does not authorize application changes.
+
+
+## Section 72 — Owner-supplied popup-open screenshots: Neon and Enchanted Forest (2026-12-25)
+
+### Box source and exact evidence
+- User asked to inspect the two newest screenshots in the existing Box `SCREENSHOTS` folder (folder ID `449090106552`) and update this runbook with the full findings.
+- Confirmed the authenticated Box actor is the owner's account. Listed the folder and selected the two newest entries by their Box creation timestamps, not by guessing from old screenshot names:
+  - `Screenshot_2026-12-25_01-11-41.png`, Box file ID `2676842015007`, 1,200,664 bytes; Box created `2026-12-24T19:42:57Z` (2026-12-25 01:12:57 IST).
+  - `Screenshot_2026-12-25_01-12-06.png`, Box file ID `2676844617118`, 1,465,882 bytes; Box created `2026-12-24T19:42:59Z` (2026-12-25 01:12:59 IST).
+- Downloaded both exact Box file IDs through the Box-to-ChatGPT binary transfer route and opened the actual PNGs for visual inspection. Both images are 1920×1039 pixels. The browser address bar in both visibly identifies the diagnostic candidate host `09bec7de.sudip-das-frontend.pages.dev`; this is not the canonical preview.
+- The two images are distinct theme states on the same diagnostic deployment and both show the GitHub popup OPEN. This directly supersedes Section 71's then-current observation that the previously inspected two screenshots had the popup closed. Section 71 remains a truthful record of the earlier evidence at that time; use this Section 72 for the newer popup-open evidence.
+
+### Screenshot 1 — Neon Studio, popup open
+- Browser address: `https://09bec7de.sudip-das-frontend.pages.dev/?utm_source=chatgpt.com#top`.
+- The theme selector/header shows the Neon Studio visual system (dark navy, cyan/blue accents); Enchanted Forest is not the selected theme in this capture.
+- The GitHub card in the left-hand hero/signature panel is activated. Its popup is visibly open beneath/overlapping the card, aligned to the left side of the hero content.
+- The popup uses the Neon palette (dark navy/blue panel, cyan outlines and accents, light text). It contains the Public Development heading, repository summary, stats (15 public repositories, 1 star, Python top language), a Refresh control and a featured/recent repository list beginning with `daywrap`.
+- The popup has its own visible vertical scrollbar. Its panel continues below the screenshot's lower viewport boundary; the visible portion is therefore not a complete inspection of all popup content. This is evidence of an open, internally scrollable popup at this desktop capture, not proof of every lower item or scroll state.
+
+### Screenshot 2 — Enchanted Forest, popup open
+- Browser address: `https://09bec7de.sudip-das-frontend.pages.dev/?utm_source=chatgpt.com#top`.
+- The header explicitly shows `Enchanted Forest` as the selected theme. The page displays the Forest scene: deep green woodland palette, foliage/branches, fireflies, moonlit background, owl motif, profile portrait and Forest-styled hero controls.
+- The GitHub card in the left-hand hero panel is activated. Its popup is visibly open beneath/overlapping the card, aligned to the left side of the hero content.
+- The popup uses the Forest palette (deep green panel, muted green borders, lime/leaf-green accents and pale text), rather than retaining the Neon blue/cyan styling. It shows the same Public Development/repository-summary structure, stats, Refresh control and repository list beginning with `daywrap`.
+- The popup has its own visible vertical scrollbar and extends beyond the bottom of the captured viewport. The captured state therefore demonstrates the Forest-themed popup is open and styled consistently with the selected Forest theme, while the full lower popup content and scroll behavior remain only partially visible.
+- The popup appears to occupy a similar left-side anchor/overlay position relative to the GitHub card as in the Neon screenshot. These still images do not provide DOM geometry, exact popup coordinates, focus behavior, keyboard operation, dismissal behavior, or proof that no content is obscured at other viewport sizes.
+
+### Evidence-based comparison and conclusion
+- **Confirmed by the two screenshots:** both theme states render the GitHub popup open on the same diagnostic deployment; Neon uses its blue/cyan treatment, while Enchanted Forest switches the popup to green/leaf styling. The popup structure and visible repository information remain consistent across the two themes.
+- **Confirmed for this captured desktop viewport only:** the popup is anchored in the left hero area and presents an internal vertical scrollbar. Both captures are 1920×1039 PNGs.
+- **Not established by these screenshots:** responsive behavior at tablet/mobile widths; popup behavior at different scroll positions; whether the popup is clipped by an ancestor or only continues below the viewport; complete contents after scrolling; exact positioning relative to the trigger via DOM measurements; keyboard/focus/escape/outside-click behavior; console/network health; comparison with the canonical preview; or owner acceptance of the complete candidate.
+- Do not describe the popup as broken or fixed solely from these images. They provide positive visual evidence that the Forest popup-open state is rendered and Forest-colored in this candidate. They do not replace interaction, responsive, accessibility, console, or canonical-preview QA.
+- Both screenshots show the diagnostic URL `https://09bec7de.sudip-das-frontend.pages.dev`, deployment `09bec7de-ba12-42fc-99f0-6b1cef7dad1e`, associated in the prior runbook entries with branch `work/forest-performance-optimization-20261224` at `45199438ec432c50abe2b4a18d17018c8fd14106`. Preserve the distinction: this diagnostic deployment is not `https://sudip-das-preview.pages.dev/`.
+
+### Current status and next actions
+- This action consisted of Box listing, raw screenshot retrieval, image inspection, and documentation synchronization only. No application source, branch, pull request, merge, deployment, Cloudflare setting, domain, DNS record, alias, or production state was changed.
+- The user's standing boundary remains: do not change application/project state without asking. This user request explicitly authorized the documentation-only LIVETHEME update; it does not authorize popup code changes, deployment, merge, or production promotion.
+- Keep the Forest popup-open desktop visual evidence as **observed / screenshot-confirmed**. Keep mobile/tablet, full scroll, accessibility, runtime console/network, and canonical-preview parity as **NOT VERIFIED** until independently tested.
+- Next safe step, if separately authorized, is to test the same exact candidate's popup at desktop/tablet/mobile widths and through keyboard, dismissal, scroll and full-content states; then revalidate candidate provenance. No code correction should be proposed unless a reproducible defect is established.
