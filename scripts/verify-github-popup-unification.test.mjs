@@ -13,8 +13,8 @@ test('GitHub profile popup has one script owner and one ordered CSS pair',async(
  const styles=[...html.matchAll(/<link[^>]+href="([^"]*github-hero-(?:explorer-v324|portal-v3312|opaque-v3313)\.css[^"]*)"/g)];
  assert.equal(scripts.length,1,'exactly one GitHub profile popup initializer must be loaded');
  assert.equal(styles.length,2,'only the base Explorer and portal stylesheets may be loaded');
- assert.match(html,/github-hero-explorer-v324\.css\?v=3\.25\.0/);
- assert.match(html,/github-hero-portal-v3312\.css\?v=3\.32\.0/);
+ assert.match(html,/github-hero-explorer-v324\.css\?v=3\.25\.1/);
+ assert.match(html,/github-hero-portal-v3312\.css\?v=3\.32\.1/);
  assert.doesNotMatch(html,/github-hero-opaque-v3313\.css/,'retired opaque override must not be loaded');
  assert.ok(html.indexOf('github-hero-explorer-v324.css')<html.indexOf('github-hero-portal-v3312.css'),
   'portal mechanics must load after base Explorer styles');
