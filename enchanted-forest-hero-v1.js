@@ -5,6 +5,7 @@
  const items=[['SYSTEMS','Built to connect'],['CRM & SQL','Structured data'],['AUTOMATION','Less repeat work'],['LINUX','Open-source tools'],['GLOBAL SUPPORT','People first'],['CREATIVE BUILDS','Ideas into tools']];
  const ns='http://www.w3.org/2000/svg',el=(t,a={})=>{const n=document.createElementNS(ns,t);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
  const addPath=(p,d,c)=>p.append(el('path',{d,class:c}));
+ const forestSectionPositions=new WeakMap();
  function scene(){
   const s=el('svg',{class:'forest-scene forest-scene-v4',viewBox:'0 0 1440 700',preserveAspectRatio:'none','aria-hidden':'true'});
   const defs=el('defs');
@@ -195,7 +196,13 @@
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
   if(hero.__forestFrame){cancelAnimationFrame(hero.__forestFrame);hero.__forestFrame=0}
   if(!active){
-   document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
+   document.querySelectorAll('.forest-firefly-field').forEach(n=>{
+    const section=n.parentElement;n.remove();
+    if(section&&forestSectionPositions.has(section)){
+     section.style.position=forestSectionPositions.get(section);
+     forestSectionPositions.delete(section);
+    }
+   });
    hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
    art.querySelectorAll('.forest-leaf,.forest-hanging-sprig,.forest-cinematic-fog').forEach(n=>n.remove());
    delete hero.dataset.forestMotion;
@@ -321,7 +328,10 @@
   const fields=[];
   const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
   targets.forEach((section,index)=>{
-   if(index>0){const pos=getComputedStyle(section).position;if(pos==='static')section.style.position='relative'}
+   if(index>0){const pos=getComputedStyle(section).position;if(pos==='static'){
+    if(!forestSectionPositions.has(section))forestSectionPositions.set(section,section.style.position);
+    section.style.position='relative';
+   }}
    const field=document.createElement('div');field.className='forest-firefly-field';field.setAttribute('aria-hidden','true');
    Object.assign(field.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:index===0?'2':'1'});
    section.append(field);
