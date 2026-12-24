@@ -251,30 +251,43 @@
   const knownThemes=new Set(['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','enchanted-forest']);
   const themePicker=document.getElementById('theme-select');
   const liveTheme=()=>{
-    const selected=themePicker?.value;
     const applied=document.body?.dataset.theme;
-    return knownThemes.has(selected)?selected:knownThemes.has(applied)?applied:'neon-studio';
+    const selected=themePicker?.value;
+    return knownThemes.has(applied)?applied:knownThemes.has(selected)?selected:'neon-studio';
   };
   const syncPanelSkin=()=>{panel.dataset.ghTheme=liveTheme()};
   function positionPanel(){
     if(!open)return;
     syncPanelSkin();
     const r=trigger.getBoundingClientRect();
-    const viewportWidth=Math.max(320,document.documentElement.clientWidth||window.innerWidth);
-    const viewportHeight=window.innerHeight||document.documentElement.clientHeight||720;
-    const width=Math.min(455,viewportWidth-24);
-    const targetLeft=Math.min(Math.max(r.left,12),Math.max(12,viewportWidth-width-12));
-    const availableBottom=Math.max(0,viewportHeight-r.bottom-16);
-    const availableTop=Math.max(0,r.top-16);
-    const up=availableBottom<Math.min(350,panel.scrollHeight||350)&&availableTop>availableBottom;
-    const available=up?availableTop:availableBottom;
-    panel.classList.toggle('gh-open-up',up);
+    // Use the actually visible viewport (including pinch-zoom and mobile browser
+    // chrome offsets), not only the layout viewport. This prevents the portaled
+    // fixed panel from extending beyond the user's visible screen.
+    const vv=window.visualViewport;
+    const viewportLeft=vv?vv.offsetLeft:0;
+    const viewportTop=vv?vv.offsetTop:0;
+    const viewportWidth=Math.max(1,vv?vv.width:(document.documentElement.clientWidth||window.innerWidth));
+    const viewportHeight=Math.max(1,vv?vv.height:(document.documentElement.clientHeight||window.innerHeight||720));
+    const gutter=Math.min(12,viewportWidth/2);
+    const width=Math.max(1,Math.min(455,viewportWidth-gutter*2));
+    const minLeft=viewportLeft+gutter;
+    const maxLeft=viewportLeft+viewportWidth-gutter-width;
+    const targetLeft=Math.min(Math.max(r.left,minLeft),Math.max(minLeft,maxLeft));
+    const visibleTop=viewportTop+gutter;
+    const visibleBottom=viewportTop+viewportHeight-gutter;
+    // Match the live disclosure direction: the popup always opens below
+    // its trigger. When space is limited, constrain the panel and scroll its
+    // contents instead of flipping it above the GitHub control.
+    const panelTop=Math.max(visibleTop,Math.round(r.bottom+10));
+    const availableBelow=Math.max(0,visibleBottom-panelTop);
+    panel.classList.remove('gh-open-up');
     panel.style.setProperty('--gh-panel-shift-x','0px');
-    panel.style.left=targetLeft+'px';
-    panel.style.top=up?'auto':Math.max(8,r.bottom+10)+'px';
-    panel.style.bottom=up?Math.max(8,viewportHeight-r.top+10)+'px':'auto';
-    panel.style.width=width+'px';
-    panel.style.maxHeight=Math.max(100,Math.floor(available-14))+'px';
+    panel.style.left=Math.round(targetLeft)+'px';
+    panel.style.right='auto';
+    panel.style.top=panelTop+'px';
+    panel.style.bottom='auto';
+    panel.style.width=Math.floor(width)+'px';
+    panel.style.maxHeight=Math.max(64,Math.floor(availableBelow))+'px';
   }
   function portalPanel(){
     syncPanelSkin();
@@ -359,6 +372,8 @@
   themePicker?.addEventListener('change',()=>{if(open)syncPanelSkin()});
   window.addEventListener('scroll',()=>conceal(true),{passive:true});
   window.addEventListener('resize',positionPanel,{passive:true});
+  window.visualViewport?.addEventListener('resize',positionPanel,{passive:true});
+  window.visualViewport?.addEventListener('scroll',positionPanel,{passive:true});
   refresh.addEventListener('click',()=>{loaded=null;updatedAt=0;void load(true)});
   window.__wsGithubHero324=Object.freeze({
     getStatus:()=>Object.freeze({open,pinned,loaded:!!loaded,repoCount:loaded?.repos?.length||0,portaled:panel.classList.contains('gh-hero-panel-portal'),theme:panel.dataset.ghTheme||null}),
