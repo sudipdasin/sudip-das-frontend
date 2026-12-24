@@ -1416,3 +1416,64 @@ The leading performance suspect from static inspection is the active Forest fire
 
 
 **Master synchronization reference for Section 47:** pending master commit/blob readback.
+
+
+## 48. Authoritative-source comparison: Forest animation workload is shared by source and candidate (24 December 2026)
+
+### 48.1 Purpose and exact comparison
+Following Section 47, read-only GitHub fetches were performed against the authoritative preview branch staging/personal-preview and the temporary candidate branch work/liveforest-recovery-20261224 in sudipdasin/sudip-das-frontend. The purpose was to determine whether the high-cost Forest animation was candidate-only or already present in the owner-designated source. The two refs were fetched separately; findings below are source-specific and must not be generalized to production without separate verification.
+
+### 48.2 Exact source/candidate blob identities
+Authoritative preview branch staging/personal-preview:
+- index.html: 0ee4e34e835f39d689aab5e88a519e8bddd7bdbe (106,590 bytes)
+- enchanted-forest-hero-v1.js: be90f5deac9209c4404b1d2d5ae7abcb46bc81c3 (30,314 bytes)
+- personal-enchanted-forest-live-v1.js: 70d6ffec40a3252222f27b8ed8d0032e2cfd29f9 (6,116 bytes)
+- atmosphere-engine-v328.js: 36f6c15dc63e2810dcae4882794314f88ad36d49 (24,677 bytes)
+- github-hero-portal-v3312.css: d3f25588b21bac73cb7efab9f484bf951b96dda0 (6,832 bytes)
+- github-hero-explorer-v324.js: 38e911a5ab88bfbd3df3cf603c1b61a27f798060 (17,862 bytes)
+
+Temporary candidate branch work/liveforest-recovery-20261224:
+- index.html: c4324b57555931b6c2855846dbdb616b68aafed8 (106,591 bytes)
+- enchanted-forest-hero-v1.js: f25108ab71254496e461e2b924cde7d1a8b0d0a0 (31,048 bytes)
+- personal-enchanted-forest-live-v1.js: 70d6ffec40a3252222f27b8ed8d0032e2cfd29f9 (6,116 bytes)
+- atmosphere-engine-v328.js: 36f6c15dc63e2810dcae4882794314f88ad36d49 (24,677 bytes)
+- github-hero-portal-v3312.css: 785efb6b83cd42ed9dcf129e4d7ba8f8e532f450 (8,259 bytes)
+- github-hero-explorer-v324.js: 77cbdccac420270ce7126629b4dfd393773871bc (19,240 bytes)
+
+Thus the candidate is not byte-identical to the authoritative preview for index.html, Forest hero JS, popup CSS and GitHub Explorer JS. The legacy Forest JS and shared Atmosphere engine are byte-identical across these two refs. The exact candidate/source files must continue to be tracked separately.
+
+### 48.3 Resource declaration count and load-stack comparison
+Both branch versions of index.html declare 70 stylesheet links and 44 script tags (114 combined declarations). Both include the same broad multi-version shared theme/plugin/Atmosphere stack and the same Forest/Atmosphere/GitHub families. The candidate and source differ in some source contents and line positions, but the declaration counts and inspected loading architecture are equal. The candidate's larger Forest hero JS and popup CSS are not evidence of a different overall script count.
+
+The page includes the older Forest runtime script and the newer Forest hero script in both branches. The older file is byte-identical and exits immediately after entering its IIFE with a superseded-runtime comment. The active Forest hero runtime script tag is versioned 5.21.0 in the inspected index.html even though the Forest stylesheet link is versioned 5.23.0; record this asset-version skew as a cache/provenance/maintenance concern. Do not infer that the query string accurately describes the underlying file's semantic version.
+
+### 48.4 Confirmed shared Forest animation hotspot
+A focused read of lines 325–400 in the authoritative source Forest hero JS (blob be90f5deac9209c4404b1d2d5ae7abcb46bc81c3) shows the same animation structure found in the candidate:
+- creates decorative firefly DOM nodes for the hero and other page sections;
+- uses 22 or 34 first-section particles depending on mode, plus particles in other sections (or 10 in eco mode);
+- applies multi-layer glowing box-shadow values and will-change transform/opacity to every particle;
+- runs a requestAnimationFrame loop whenever Forest motion is enabled and reduced-motion is not requested;
+- throttles updates to a minimum interval of 32ms, so the loop can run at approximately 31 frames per second;
+- reads each section's getBoundingClientRect() during each rendered animation frame;
+- computes particle movement and writes opacity and transform styles for every particle on each rendered frame.
+
+This proves the same potentially expensive animation design exists in the authoritative preview and candidate. It is the strongest static-code performance suspect found so far and should be profiled first. It still does not provide an actual measured CPU/frame-time result; the user's device, browser, selected Atmosphere mode and viewport are not known from the code fetch.
+
+### 48.5 Refined diagnosis
+The issue cannot be explained solely as a candidate-only patch conflict: the main Forest animation workload is already present in the authoritative source. The candidate has additional differences in Forest hero JS and GitHub popup CSS that may explain candidate/source visual mismatches, but the broad loading architecture is similar. The duplicated Forest popup CSS remains a confirmed candidate stylesheet maintainability defect, not a proven sitewide performance cause.
+
+Priority order for measured investigation:
+1. Profile the Forest RAF animation in source and candidate; record long tasks, frame intervals, CPU and paint/compositing behavior.
+2. Profile the shared Atmosphere renderer simultaneously and separately to determine additive load.
+3. Compare actual request waterfalls, transfer bytes and cache behavior for the 70 CSS/44 script declarations. The declaration count alone does not equal network requests because caching, preload behavior and resource reuse affect actual transfers.
+4. Compare source and candidate computed styles for the GitHub popup, then consolidate only the candidate's repeated Forest overrides if the reference confirms the intended palette.
+5. Check version query-string mismatch (Forest JS 5.21.0 vs Forest CSS 5.23.0) and confirm the deployed asset bodies; avoid assuming URL cache-busting strings match file version comments.
+
+### 48.6 Exact operations and non-actions
+Read-only GitHub fetches were made for index.html and the six files listed in Section 48.2. The source Forest hero runtime was read around lines 325–400 to verify the animation loop. No code, branch, commit, pull request, deployment, alias, Cloudflare setting, canonical preview or production asset was modified. No browser performance measurements or screenshots were collected in this comparison. No CI workflow was invoked.
+
+### 48.7 Next action and release boundary
+Use the owner's authorized Cloudflare Browser Rendering route, if available under the existing free allowance, to collect comparable performance traces for authoritative source and temporary candidate. Do not introduce a paid browser service or billing prompt. If no authorized browser profiling route is available, report the limitation and request the minimum owner-side performance evidence rather than inventing timings. Any performance optimization must first be prepared on an isolated candidate branch, use exact-source provenance, preserve the visual reference, and be retested at desktop and mobile sizes. Production remains unchanged and no promotion is authorized.
+
+
+**Master synchronization reference for Section 48:** pending master commit/blob readback.
