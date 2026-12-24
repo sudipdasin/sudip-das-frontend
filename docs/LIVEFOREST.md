@@ -421,3 +421,51 @@ Source-level HTML checks passed: Neon Studio remains the selected default; hero 
 ### Next action
 
 Continue auditing the exact candidate diff and asset references, then run the updated local tests against a fresh checkout/archive of the exact candidate head if an authorized runtime is available. Do not merge or deploy. Update this log again after each meaningful result or blocker.
+
+
+
+## 18. Session update — 24 December 2026 (candidate diff and regression-test execution gate)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate commit under review:** `ad7877600cef9972eb378c702a2c2957f287d112`  
+**Diff base:** `35e649671d453dfdb212699f9f923a1bfca37a84`  
+**State:** `IMPLEMENTATION / DIFF_SCOPED / TEST_EXECUTION_BLOCKED_BY_EXACT_CHECKOUT`  
+**Production:** unchanged; no merge or deployment.
+
+### Exact diff inspection
+
+GitHub compare confirms the candidate is 13 commits ahead and 0 behind the authorized backup baseline. The complete compare result contains exactly these 11 changed paths:
+
+- `atmosphere-audio-v328.js`
+- `enchanted-forest-hero-v1.css`
+- `enchanted-forest-hero-v1.js`
+- `github-hero-explorer-v324.css`
+- `github-hero-explorer-v324.js`
+- `github-hero-portal-v3312.css`
+- `index.html`
+- `personal-enchanted-forest-live-v1.css`
+- `personal-enchanted-forest-live-v1.js`
+- `personal-quick-hub-v2.css`
+- `scripts/verify-enchanted-forest-live-identity.test.mjs`
+
+No unrelated path appears in the compare result. This is a path-scope check; it does not replace line-by-line diff review or candidate testing.
+
+### Regression test review and correction
+
+Fetched the complete regression test from the exact candidate commit (blob `00e078d0a51005d7fae6f4d73da40bdbda2b9e55`) and inspected its assertions against the candidate HTML and supporting files.
+
+**Correction to the initial conversational assessment:** the test's checked asset-version references (including Forest legacy compatibility CSS/JS, hero CSS/JS, and hero display engine) are present in the candidate HTML. I have not established that the test is stale or incompatible. Do not treat that earlier suspicion as a confirmed defect.
+
+The test uses Node's built-in `node:test`, `node:assert/strict`, and `node:vm`; no third-party test framework is imported. `package.json` does not exist at the candidate ref (GitHub contents lookup returned 404), so no repository npm test script was identified. The direct native invocation to use from a verified checkout is:
+
+```sh
+node --test scripts/verify-enchanted-forest-live-identity.test.mjs
+```
+
+### Exact-checkout execution blocker
+
+The available local runtime has Node.js v22.16.0 and Git 2.47.3, but the container cannot resolve `github.com` (DNS/network failure). The GitHub connector can fetch individual text files and compare refs, but does not provide a usable complete checkout/archive into the local runtime. Therefore the test has **NOT RUN** against the exact candidate checkout. No syntax/test pass is claimed. Do not use a hand-reconstructed or partial workspace as a substitute for the exact candidate.
+
+### Next action
+
+Obtain an authorized fresh checkout/archive of exact commit `ad7877600cef9972eb378c702a2c2957f287d112`, verify the head SHA and every changed file's Git blob SHA against that ref, then run the native Node test and syntax checks. If exact source materialization remains unavailable, keep test execution marked BLOCKED/NOT RUN. Browser QA remains separately pending. Do not invoke GitHub Actions/CircleCI, TinyFish, paid services, merge, or deploy.
