@@ -1114,3 +1114,20 @@ The last readback before this entry confirmed:
 - Live blob a034895bcacaa2532dc775173de388217498d47d.
 
 All four returned the generalized LIVETHEME title, section 40, and the expected role addendum. This section is the final audit receipt for the synchronization sequence; the role copies are updated to include it in the following synchronization write. No deployment branch or application code is touched.
+
+
+## Section 1 — Documentation purpose clarified: internal cross-chat working memory (2026-12-24)
+
+**Owner clarification:** LIVETHEME.md is primarily an internal operational memory and handoff for ChatGPT to retrieve across conversations and related project work. It is not intended to be published or served by the preview or production websites. The repository copies exist to preserve durable, inspectable project context: theme architecture, source/export representation, WebStudio-to-preview provenance, preview-to-live integration, shared dependencies, compatibility risks, approval gates, exact-source verification, release/rollback procedures, and chronological investigation history.
+
+**Required handling from this decision**
+- Maintain the master runbook and the WebStudio, preview, and live role copies as repository documentation on their dedicated documentation branches.
+- Keep cross-project decisions and the relevant role-specific evidence synchronized across all copies; fetch before editing and verify each write by reading the file back and recording its blob SHA.
+- Do not add LIVETHEME.md to a website build output, static asset directory, public route, or deployed artifact merely to make it visible at a website URL.
+- Do not merge documentation branches into `staging/personal-preview` or `main`, and do not change Cloudflare Pages build settings, deployment configuration, application code, or domains as part of routine LIVETHEME maintenance.
+- Treat `https://sudip-das-preview.pages.dev/` as the actual preview deployment and `https://sudipdas.is-a.dev/` as production; these are application environments, not the location where the internal runbook must live.
+- The prior separation into documentation-only branches was intentional and remains the correct arrangement. The earlier question about publishing the runbook through the websites is closed: no such publication is wanted or required.
+
+**Action classification and outcome (2026-12-24):** Read-only inspection fetched the four current files and confirmed their existing documentation branches and blob SHAs before modification. This section records an owner clarification and changes documentation only. No deployment branch, website content, Cloudflare setting, build configuration, application source, or deployment was changed or triggered.
+
+**Next action:** Continue the cross-theme portability and promotion audit from the current verified repository evidence. Do not spend further work publishing the runbook to the websites.
