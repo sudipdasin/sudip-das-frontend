@@ -590,3 +590,35 @@ This makes the sprig creation idempotent across repeated synchronizer calls and 
 ### Verification boundary / next action
 
 This is source-level verification of the patch and its saved blob, not browser verification. No exact-checkout regression test or browser run was executed in this step. Next, inspect the full Forest hero DOM and CSS lifecycle for any other elements that survive deactivation or duplicate on repeated sync; then run exact-candidate tests and browser QA when an authorized runtime is available. Preserve Neon Studio default and shared theme infrastructure. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 23. Session update — 24 December 2026 (Forest identity copy activation and restoration corrected)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate fix commit:** `ee59b616f3db64f8fdb40c50cb1221d2e0340c9f`  
+**Changed file:** `enchanted-forest-hero-v1.js`  
+**Verified blob:** `7bddfc3312f27854ae7bfbbe0a6b02b8b55f8b22`  
+**State:** `SOURCE_DEFECT_CONFIRMED / CANDIDATE_PATCHED / BROWSER_QA_PENDING`  
+**Production:** unchanged; no merge or deployment.
+
+### Confirmed identity-copy defect
+
+The Forest hero script's identity-copy routine ran unconditionally at script initialization, even though Neon Studio is the required default. It replaced matching signature-dossier text such as “Neon Studio” with Forest-specific copy before Forest was selected. Its observer only reran while Forest was active, so the original copy was not restored when the visitor switched back to Neon Studio. This crossed the theme boundary and could make the default theme display Forest branding.
+
+### Candidate-only correction
+
+The candidate now:
+- snapshots each dossier text node's original value in a `WeakMap`;
+- applies Forest wording only when both `body.dataset.theme` and the theme picker identify `enchanted-forest`;
+- restores the captured original text when Forest is inactive; and
+- runs the same guarded routine for observer changes in either direction, with equality checks to avoid unnecessary text mutations.
+
+The candidate file was committed and fetched back. Readback verified the original-text snapshot and unconditional observer callback are present in blob `7bddfc3312f27854ae7bfbbe0a6b02b8b55f8b22`.
+
+### Remaining source-audit items
+
+The same hero synchronizer also temporarily sets `position:relative` on sections when creating firefly overlays if their computed position is static. Its inactive cleanup removes overlay nodes but does not visibly restore that inline style. Inspect whether this persistent style is a meaningful layout side effect and, if so, restore the prior inline value on deactivation. Continue checking all hero-created nodes and observers for switch-away/re-entry cleanup.
+
+### Verification boundary
+
+This is static source review plus GitHub commit/readback verification. No exact-candidate Node test or browser test has run. No claim is made about actual rendered behavior, responsive layout, console/network state, or visual correctness. Keep Neon Studio default and all shared theme infrastructure intact. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
