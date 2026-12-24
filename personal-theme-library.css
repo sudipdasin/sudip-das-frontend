@@ -406,9 +406,9 @@ body.ws-parity[data-theme="velvet-singularity"] .hero-art:after{
  [data-theme="velvet-singularity"]) :is(.ticker-in,.hero-art:after){animation:none!important}
 }
 
-/* GitHub Explorer presentation is owned by github-hero-explorer-v324.css and
-   github-hero-portal-v3312.css. Do not style #gh-hero-panel here: it is portaled
-   to body while open, so legacy overflow/position rules would clip its content. */
+/* GitHub Explorer presentation is owned by its base and portal stylesheets.
+   Keep legacy ID-based popup rules out of this theme gallery: the disclosure is
+   portaled to body while open, so old overflow/position rules would clip it. */
 
 body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],[data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],[data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],[data-theme="velvet-singularity"]) :is(#experience .work-aside,#experience .foundation-summary,#experience .foundation-pillar-list li,#projects .project-discovery,#projects .ws29-project-summary,#projects .ws30-project-pathways,#projects .ws30-facet-chips,#project-shortlist,#contact .pv-connect-primary-link,#contact .pv-connect-presence,#contact .pv-connect-secondary-link){color:var(--ink);background:color-mix(in srgb,var(--panel) 74%,var(--bg));border-color:var(--line);border-radius:14px}
 body.ws-parity:is([data-theme="cosmic-aurora"],[data-theme="noir-atelier"],[data-theme="prism-tide"],[data-theme="kinetic-pop"],[data-theme="emerald-sanctuary"],[data-theme="holo-future"],[data-theme="aether-canvas"],[data-theme="enchanted-forest"],[data-theme="chrono-bloom"],[data-theme="velvet-singularity"]) #experience .work-grid{display:grid;gap:clamp(18px,3vw,36px);align-items:start}
