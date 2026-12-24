@@ -37,6 +37,7 @@ test('GitHub profile popup uses one below-trigger positioning path and active bo
 test('portal geometry, stacking, scroll and Forest skin have one authoritative rule set',async()=>{
  const css=await read('github-hero-portal-v3312.css');
  const consistency=await read('webstudio-live-theme-consistency-v1.css');
+ const themeLibrary=await read('personal-theme-library.css');
  assert.match(css,/z-index:2700!important/);
  assert.match(css,/box-sizing:border-box/);
  assert.match(css,/overflow:auto/);
@@ -50,6 +51,8 @@ test('portal geometry, stacking, scroll and Forest skin have one authoritative r
  assert.doesNotMatch(css,/gh-open-up/,'legacy upward-placement selector must be retired');
  assert.doesNotMatch(consistency,/\.gh-hero-panel\.gh-hero-panel-portal/,
   'theme-wide consistency sheet must not override popup presentation');
+ assert.doesNotMatch(themeLibrary,/#gh-hero-panel|\.gh-profile-link|\.gh-browse/,
+  'legacy theme-gallery rules must not override the portaled popup geometry, overflow, or link presentation');
 });
 
 test('full Project Explorer remains a separate action, not a second popup initializer',async()=>{
