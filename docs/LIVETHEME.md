@@ -1073,6 +1073,31 @@ The general operating model and no-deployment documentation-branch strategy are 
 
 ### Verification limits and next action
 The initial WebStudio write succeeded and the file was re-fetched with the expected blob SHA and role addendum. The WebStudio branch's original blueprint and the new LIVETHEME file coexist on that documentation branch. A parent/base comparison for the WebStudio file commit has not yet been recorded separately. No application/browser verification is relevant to this documentation-only synchronization. Next, append this same audit result to all four copies and read them back again, recording the final SHAs.
+
+
+## 40. Cross-copy synchronization receipt and final deployment-branch isolation check — 24 December 2026
+
+### Second-round synchronization and verified state
+The master at section 39 was copied to all three role branches, retaining each repository-specific addendum. The update operations returned:
+- WebStudio branch docs/webstudio-theme-portability-blueprint-20261224: commit 62ca3422319f27466cc21f8e22296e2c35e87d9e; blob a438ba724ca5feea3fbb53faf61fbdd19592cef2.
+- Preview docs branch docs/livetheme-preview-20261224: commit 7a278e242a8c94360dd3648a1d7998cf212fc5a8; blob 5ff776c648b32dcdb36785dbe30280f56eb5dcc8.
+- Live docs branch docs/livetheme-live-20261224: commit d36fac22c7e572401c2d1c1fccdee14f6f86a205; blob 4321ea4daaa7a4de06e05e2426a9411ce7817e21.
+
+The subsequent readback confirmed all four copies contain the generalized LIVETHEME title, the new section 39, and the appropriate role marker. Readback blob SHAs were:
+- Master docs/liveforest-blueprint: 84faea9518df5b35d30efc69a61d8ba3e25642a8.
+- WebStudio docs branch: a438ba724ca5feea3fbb53faf61fbdd19592cef2.
+- Preview docs branch: 5ff776c648b32dcdb36785dbe30280f56eb5dcc8.
+- Live docs branch: 4321ea4daaa7a4de06e05e2426a9411ce7817e21.
+
+### Exact branch isolation proof
+GitHub compare results confirm:
+- docs/livetheme-preview-20261224 is 2 commits ahead and 0 behind staging/personal-preview; the only changed path is docs/LIVETHEME.md. The exact base/merge-base is b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67.
+- docs/livetheme-live-20261224 is 2 commits ahead and 0 behind main; the only changed path is docs/LIVETHEME.md. The exact base/merge-base is b15910851245f1e3f16cd8257b75df91ac7cd0a9.
+
+The two commits per docs branch are the initial file creation and the subsequent master-audit synchronization. Neither deployment branch received a commit. The files remain on separate documentation-only refs and are not merged.
+
+### Final status
+All four documentation copies are present and were read back successfully at the SHAs above. The three copies have complementary role addenda and preserve the full shared historical runbook. No application/theme source, deployment branch, Cloudflare setting, PR, merge, live website or canonical preview was changed. No GitHub Actions, CircleCI or TinyFish was used. This receipt records documentation synchronization only; it is not theme approval or release authorization.
 ## Personal-site preview role addendum — 24 December 2026
 
 **Repository:** sudipdasin/sudip-das-frontend  
