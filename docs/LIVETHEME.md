@@ -1828,3 +1828,42 @@ The latest GitHub push triggered Cloudflare deployment:
 Do not infer build success from the first four popup tests passing in the preceding run; the full suite still failed on the stale existing test described above. Poll deployment `cb1a1b2d-29f6-47ea-8059-717115f2f73a` to terminal state, then read all test outcomes. If successful, restore the isolated Pages preview allowlist to only `work/liveforest-recovery-20261224` and read it back, leaving production deployments disabled. If it fails, inspect the exact failing assertion and make only a targeted correction.
 
 Browser Rendering remains under the cooldown recorded in Section 51. No rendered popup screenshot, computed-style comparison, scroll test, mobile test or owner acceptance has been obtained. No merge, canonical preview change, production deployment or live-site update occurred.
+
+
+## 56. Unified GitHub popup candidate build/deploy success and preview config restoration — 24 December 2026, 09:14 IST
+
+### 56.1 Final Pages build gate and deployment
+Cloudflare deployment `2c3e9b0e-defd-4a53-b035-729197583695` completed successfully for exact source branch `work/forest-github-popup-unification-20261224` and commit `05b0e56884517cfd4549daeef8fb7b1f64e61b15`.
+- Unique candidate URL: `https://2c3e9b0e.liveforest-visual-check.pages.dev`.
+- Queue, initialize, clone_repo, build and deploy stages all report success.
+- The configured build command `node --test scripts/verify-webstudio-live-release.test.mjs` completed with **145 passing tests and 0 failures**. Cloudflare deployment logs explicitly report `# pass 145` and `# fail 0`.
+- The four new popup-specific tests passed, the existing Forest theme identity/palette tests passed after their expectations were updated to the consolidated contract, and the independent Project Explorer test passed after it was updated to require only the two remaining popup stylesheets.
+- Wrangler reported `Compiled Worker successfully`; asset output validation proceeded and deployment stage succeeded.
+
+### 56.2 Final candidate provenance
+Final candidate branch head: `05b0e56884517cfd4549daeef8fb7b1f64e61b15`.
+Relevant final blobs on this branch:
+- `index.html`: `078589bb9ae4d7773d13f0a0a92082b8d6908dff`.
+- `github-hero-explorer-v324.js`: `8c175957dbc3ee905c306aeb403e479f57fe26f3`.
+- `github-hero-explorer-v324.css`: `03cdc235bea9d47a4c268272934de1c5bd4ac4a3`.
+- `github-hero-portal-v3312.css`: `eecf29e2c9c7e1f66a3c4d25e9a4adc12d60655d`.
+- `webstudio-live-theme-consistency-v1.css`: `24cc83b89bd9977943a6a87a595ca89567bf0a35`.
+- `scripts/verify-github-popup-unification.test.mjs`: `ca684c1d628483f2ce978d340b354dc3d6b52809`.
+- `scripts/verify-enchanted-forest-live-identity.test.mjs`: `dec9dc2ae5266675d4629bde73356d0fb203f08c`.
+- `scripts/verify-unified-project-explorer.test.mjs`: `d978889269dca886dfd1b6e847c65b72db5d2cb8`.
+- `scripts/verify-webstudio-live-release.test.mjs`: `c947c991b4dde246a74a5c69f005161fa3d86d18`.
+
+### 56.3 Cloudflare project configuration restored and read back
+After deployment success, restored `liveforest-visual-check` preview configuration to its original single include `work/liveforest-recovery-20261224`. Readback confirmed:
+- `preview_branch_includes=["work/liveforest-recovery-20261224"]`.
+- `preview_deployment_setting="custom"`.
+- `production_branch="main"`.
+- `production_deployments_enabled=false`.
+- Latest deployment remains the successful candidate `2c3e9b0e-defd-4a53-b035-729197583695`; no alias promotion or canonical deployment change occurred.
+
+### 56.4 Acceptance boundary and next action
+The candidate now has a clean build/test result and is deployed to an isolated review URL. This proves the exact candidate source passed the configured regression suite; it does **not** prove the popup is visually fixed in a browser. Cloudflare Browser Rendering remains unavailable until the cooldown recorded in Section 51 expires. No candidate screenshot, computed style, actual popup bounds, scroll interaction, desktop/mobile visual comparison or owner approval has been obtained. Keep the issue marked **source repair + build verified; rendered QA and owner acceptance pending**.
+
+Next: after Browser Rendering cooldown expires, inspect the unique candidate URL at desktop and mobile widths. Compare Forest with Neon on the same candidate, verify popup opens below the trigger, is fully above the topbar, scrolls internally, retains the moss Forest skin, and reports no runtime errors. Do not merge or promote to the authoritative preview or production without explicit owner approval.
+
+No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical preview change was performed.
