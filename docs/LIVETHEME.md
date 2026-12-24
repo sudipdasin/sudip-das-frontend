@@ -1315,3 +1315,104 @@ The owner should now visually compare **temporary candidate** `https://work-live
 
 
 **Master synchronization reference for Section 46:** Master commit: cb3535b517b49bbf1cb533b33377fe233e9cf0a9; master blob: 618bd33f578c33767fc300e4e84b149de12d7a23.
+
+
+## 47. Owner report: Forest issue remains unresolved; performance and script-conflict investigation (24 December 2026)
+
+### 47.1 Trigger, scope and owner report
+The owner reported that the previously discussed Forest issue is still not resolved and that the site is very slow. The owner proposed script conflicts or bugs as a likely cause. Treat this as a new performance/interaction incident, not as confirmation that the previous GitHub popup scroll test solved the Forest defect. The earlier test only established vertical wheel scrolling for the isolated candidate at a 1440×900 viewport. It did not establish theme parity, whole-page responsiveness, load performance, mobile behavior, or runtime stability.
+
+The owner-authoritative URL roles remain unchanged:
+- Authoritative Forest source/reference: https://sudip-das-preview.pages.dev/
+- Temporary candidate under investigation: https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/
+- Production destination: https://sudipdas.is-a.dev/
+
+The task at this stage is read-only diagnosis of the candidate source and its runtime architecture. No production authorization was given. Do not modify main, staging/personal-preview, production Pages configuration, canonical preview, or the live website. Do not claim a measured page-load regression without browser performance measurements.
+
+### 47.2 Repository and exact candidate provenance used
+Read-only GitHub connector operations were performed against repository sudipdasin/sudip-das-frontend, branch work/liveforest-recovery-20261224. The branch is the candidate source branch previously associated with the temporary Cloudflare Pages deployment. The current file reads returned these exact blob SHAs:
+- index.html — c4324b57555931b6c2855846dbdb616b68aafed8
+- github-hero-explorer-v324.js — 77cbdccac420270ce7126629b4dfd393773871bc
+- github-hero-portal-v3312.css — 785efb6b83cd42ed9dcf129e4d7ba8f8e532f450
+- personal-enchanted-forest-live-v1.js — 70d6ffec40a3252222f27b8ed8d0032e2cfd29f9
+- enchanted-forest-hero-v1.js — f25108ab71254496e461e2b924cde7d1a8b0d0a0
+- atmosphere-engine-v328.js — 36f6c15dc63e2810dcae4882794314f88ad36d49
+- atmosphere-matrix-v356.js — a5c0cc2bb96e69df415631934ace6532e6edc132
+- webstudio-parity.js — 26ba5bcb2d71e27f11a726c479340839e2d3e44e
+- personal-theme-library.js — 3a21465c6a3e561cb31065b26838dc53610a37ff
+
+The candidate deployment ID previously recorded in Section 43 remains 89b0d38c-e65e-40aa-a337-085fa8f9f50f, with alias https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/. This section's code evidence is from the exact branch ref above; do not silently transfer these findings to the authoritative source branch or production without fetching and comparing those exact refs and file blobs.
+
+### 47.3 Confirmed structural findings from index.html
+A complete read of index.html at the candidate branch returned blob SHA c4324b57555931b6c2855846dbdb616b68aafed8. The document contains a large stylesheet stack: dozens of linked stylesheets covering WebStudio visual/parity systems, theme normalization and identity, multiple theme-specific refinements, Atmosphere, plugin modules, profile content, GitHub Explorer and Forest hero styling. In the inspected section alone the stylesheets include:
+webstudio-visual-port.css; webstudio-portfolio-gallery.css; webstudio-visitor-hub.css; webstudio-parity.css; webstudio-reference-geometry.css; webstudio-theme-fidelity-v1.css; webstudio-aurora-reference-v2.css; personal-theme-library.css; webstudio-footer.css; personal-editorial-contrast.css; personal-foundation-v1.css; personal-layout-flow-v1.css; personal-editorial-finish-v1.css; personal-smart-navigation-v1.css; portfolio-showcase-v2.css; portfolio-intro-hover-v3.css; portfolio-intro-inline-v4.css; portfolio-video-tile-v4-1.css; personal-quick-hub-v2.css; personal-connect-suite-v1.css; personal-connect-compact-v2.css; neon-studio-reference-lock-v1.css; personal-aurora-webstudio-parity-v1.css; personal-neon-portrait-refinement-v1.css; personal-neon-nameplate-fit-v1.css; personal-neon-header-reference-v1.css; personal-neon-mobile-hardening-v1.css; personal-footer-breadcrumbs-v1.css; personal-theme-normalization-v1.css; personal-theme-identity-v316.css; personal-review-experience-v317.css; aurora-peak-alpine-v318.css; terminal-footer-ci-polish-v319.css; aurora-peak-review-polish-v320.css; webstudio-six-theme-system-v321.css; atmosphere-system-v322.css; atmosphere-sitewide-v323.css; hero-display-layout-v327.css; webstudio-engine-mesh-v328.css; atmosphere-audio-v328.css; human-ci-theme-repairs-v3281.css; editorial-hero-actions-v3282.css; webstudio-five-engine-v329.css; webstudio-experience-v330.css; plugin engine/module styles; signature-panel-v332.css; smart-landing-v333.css; professional-journey-v338.css; hero-orbit-geometry-v340.css; aurora-hybrid-v348.css; hero-profile-v353.css; atmosphere-matrix-v356.css; bento-studio-v359.css; neon recovery and clarity styles v363/v365/v370/v371/v372; personal-native-worlds-v1.css; personal-enchanted-forest-live-v1.css; profile-live-content-v2.css; github-hero-explorer-v324.css; github-hero-portal-v3312.css; github-hero-opaque-v3313.css; project-explorer-unified-v1.css; homepage-composition-v1.css; webstudio-live-theme-consistency-v1.css; enchanted-forest-hero-v1.css.
+
+The page also loads many deferred scripts for portfolio discovery, theme approval, native worlds, parity, theme library, footer, smart navigation, Aurora, quick hub, compact connect, translation, breadcrumbs, Atmosphere shaders/matrix/engine/audio, hero display/shape/mesh, WebStudio five-engine/experience, plugin engine and modules, smart landing, professional journey, hero renderer/orbit geometry, cosmic reconstruction, personal bridge, signature panel, Bento Studio, profile live content, GitHub Explorer, unified project explorer (module), the older Forest live runtime, and the newer Forest hero runtime. Many are separate HTTP resources and execute on page initialization. The raw count and source sizes have not yet been converted into transfer-size or execution-time measurements.
+
+The HTML loads Cloudflare Turnstile asynchronously and defer, plus Google Fonts via an external stylesheet. A small inline script initializes an IntersectionObserver for reveal elements and the request form's smart preview. These may contribute network or main-thread work, but no timing evidence has yet attributed the owner's perceived slowness to them.
+
+### 47.4 Forest runtime findings
+The candidate index.html loads both:
+- personal-enchanted-forest-live-v1.js?v=2.1.0
+- enchanted-forest-hero-v1.js?v=5.21.0
+
+The older runtime blob 70d6ffec40a3252222f27b8ed8d0032e2cfd29f9 begins with an unconditional return inside its IIFE and a comment that it is superseded by enchanted-forest-hero-v1.js and retained for release compatibility. Therefore, the mere presence of both script tags is not proof that both Forest runtimes execute their feature logic. It is nevertheless unnecessary delivery/maintenance overhead and a source of operator confusion; any removal must be validated against compatibility and release tests, not guessed.
+
+The active newer Forest hero runtime blob f25108ab71254496e461e2b924cde7d1a8b0d0a0 creates firefly fields across multiple page sections. Its animation loop:
+- schedules requestAnimationFrame continuously while Forest is active and motion is not off;
+- throttles painting to at most roughly one update per 32ms (about 31 updates per second);
+- reads getBoundingClientRect() for every particle field's section inside the animation loop;
+- iterates over each particle and writes opacity and transform styles on every rendered frame;
+- creates particles with large multi-layer box-shadows and will-change transform/opacity;
+- selects a larger first-section particle count in cinematic mode and smaller counts in eco mode;
+- runs a MutationObserver over the hero subtree for identity text and another observer on body theme/atmosphere attributes; it also listens for theme changes, Atmosphere events and pageshow.
+
+This is a concrete main-thread/layout/paint workload and a credible performance contributor, especially on low-powered devices or when multiple animated engines are active. It is not yet a measured proof of the owner's specific slowdown. The runtime does stop its frame loop when the page is not in Forest, the hero disconnects, or Forest motion is switched off. The code should be profiled before deciding whether to reduce particle count, avoid repeated geometry reads, gate animation by viewport visibility, or consolidate effects.
+
+### 47.5 Shared Atmosphere runtime findings
+The candidate Atmosphere engine blob 36f6c15dc63e2810dcae4882794314f88ad36d49 supports WebGL2 and Canvas 2D renderers, has a requestAnimationFrame loop, listens to pointer movement, resize and scroll, and contains a performance safety downgrade path based on sampled frame intervals. Its eligibility function gates animation on visibility, renderer state and document visibility. It is therefore another potential source of GPU/CPU and main-thread work, but its presence alone does not prove that it is simultaneously expensive under the Forest theme. Inspect the active theme/effective renderer state and runtime counters during profiling before modifying shared Atmosphere infrastructure.
+
+The Atmosphere matrix file is small (3,736 bytes, 30 lines) and primarily synchronizes mode/policy. The parity file has a document-level ready guard (body.dataset.wsParityReady) that reduces duplicate initialization risk. The theme library has early-return guards for missing controls and already-mounted UI. These guards are useful but do not establish that every independent module is single-initialized.
+
+### 47.6 GitHub Explorer runtime and popup CSS findings
+The GitHub Explorer JS blob 77cbdccac420270ce7126629b4dfd393773871bc contains a global one-time guard (window.__wsGithubHero324). It only requests GitHub public profile/repository data when the popup is first revealed, uses a 10-minute sessionStorage cache, and sets a 6.5-second timeout. This makes it an unlikely explanation for slow initial page load unless the popup is automatically opened or another independent script performs similar work. It also installs global pointerdown, scroll, resize and theme observers; those handlers are worth checking for duplicate registration and interaction cost, but the global guard prevents repeated initialization of this exact file in the same page context.
+
+The GitHub popup stylesheet blob 785efb6b83cd42ed9dcf129e4d7ba8f8e532f450 contains multiple successive Forest selector blocks. They first define a walnut/parchment palette, then redefine the same data-gh-theme selector with deep-moss values and important declarations, then add a body[data-theme="enchanted-forest"] override with another set of important declarations, followed by another Forest scrolling override. The later declarations supersede earlier declarations for overlapping properties. This is confirmed cascade duplication and a maintainability/conflict risk; it may contribute to the unresolved popup appearance, but CSS duplication alone is not proof of whole-page slowness. Consolidate only after checking the authoritative Forest reference and actual computed styles.
+
+### 47.7 Evidence limits and diagnosis status
+Confirmed:
+1. Candidate HTML delivers a large multi-version CSS and JavaScript stack.
+2. Candidate HTML includes two Forest runtime script tags, while the older runtime immediately returns and the newer runtime performs active particle animation.
+3. The active Forest animation uses a continuous RAF loop, per-frame section geometry reads, per-particle style writes and multiple glow shadows.
+4. The shared Atmosphere engine has its own renderer/RAF lifecycle and global input/scroll/resize listeners.
+5. GitHub popup CSS has repeated overlapping Forest theme rules with conflicting earlier/later palette declarations.
+6. GitHub Explorer's network fetch is lazy on popup reveal, not an unconditional initial-load fetch in the inspected code.
+7. Some shared modules have one-time initialization guards.
+
+Not yet established:
+- Actual LCP/FCP/DOMContentLoaded/load timing, total transfer bytes, request waterfall, long tasks, scripting/layout/paint time, dropped frames, memory/CPU use, or mobile performance.
+- Whether Forest particle RAF and Atmosphere RAF are both active at the same time for the owner-observed slow session.
+- Whether the authoritative source has the same or different script/style stack.
+- Whether the temporary candidate deployment currently serves these exact branch blobs; the previously recorded deployment success is not a full asset-by-asset deployment attestation.
+- Whether runtime exceptions, duplicate module imports, 404 assets, cache misses, font/Turnstile delays or API errors are present in a live browser session.
+
+Do not label a hypothesis as a confirmed root cause. Do not claim a speed improvement without before/after measurements from comparable runs.
+
+### 47.8 Next investigation sequence
+1. Fetch the authoritative source branch/ref for index.html and every implicated runtime/style file. Compare file/blob SHAs against the candidate; establish whether the issue exists in the source, candidate, or both.
+2. Inspect the exact Cloudflare candidate deployment and verify that its asset responses match the pinned candidate branch blobs. Do not infer this from branch names alone.
+3. Run repeatable browser measurements against authoritative source and candidate at the same viewport/device/network profile: navigation timings, LCP, FCP, TBT/long tasks, request count/transfer size, console errors, failed requests, CPU/RAF behavior and screenshots. Use a cold-cache and warm-cache run and record the exact conditions.
+4. Specifically measure the Forest particle loop and Atmosphere renderer separately and together; test reduced-motion, hidden tab, eco mode, non-Forest theme and narrow/mobile viewport. Confirm that loops stop when their effects are inactive or out of view.
+5. Trace duplicate initialization by counting instances/listeners/observers and inspect the actual script dependency/order. Do not remove scripts solely because names or versions look similar.
+6. Consolidate the repeated Forest popup CSS rules into one authoritative block only after computed-style parity is established. Keep the fix isolated on a candidate branch.
+7. If the profiling evidence confirms the particle loop is a material bottleneck, prepare a minimal performance patch: avoid layout reads in the per-frame loop by caching dimensions and updating them on resize/section changes; use IntersectionObserver or equivalent visibility gating; respect reduced-motion and power-saving policy; reduce glow/particle workload on low-power devices; and guarantee one animation owner per hero.
+8. Retest the exact candidate commit and all changed-file blob SHAs, compare against the authoritative source, obtain owner visual review, and keep production untouched until explicit approval.
+
+### 47.9 Operations performed and exact limits
+All actions in this investigation were read-only GitHub file fetches against branch work/liveforest-recovery-20261224, plus source-text inspection in the tool execution environment. No file was edited, no commit/branch/PR was created, no deployment or alias was changed, no Cloudflare settings were changed, no production asset was modified, and no CI workflow was run. Browser performance profiling was not run in this investigation. The next code change, if approved by the evidence, must be on a dedicated candidate/work branch and must be followed by a fresh exact-commit checkout/provenance check and measured before/after browser tests.
+
+### 47.10 Current handoff
+The leading performance suspect from static inspection is the active Forest firefly animation workload, potentially compounded by the shared Atmosphere renderer. The leading confirmed visual-maintenance defect is the duplicated/contradictory Forest popup CSS cascade. The broad stylesheet/script stack warrants measured request and execution analysis. These are priorities for profiling, not yet proven root causes. Production remains unchanged and unapproved for promotion.
+
+
+**Master synchronization reference for Section 47:** pending master commit/blob readback.
