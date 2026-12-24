@@ -646,3 +646,44 @@ The candidate file was committed and fetched back. Readback verified the WeakMap
 ### Verification boundary / next action
 
 This remains source-level evidence; no browser test has verified actual layout restoration or stacking behavior. Continue the DOM lifecycle audit for all generated elements and observer/listener cleanup, then execute the exact-candidate regression test and browser QA through an authorized runtime. No merge, deployment, GitHub Actions/CircleCI, TinyFish, or paid services.
+
+
+## 25. Session update — 24 December 2026 (isolated candidate preview provisioned; deployment queued)
+
+**Candidate branch:** `work/liveforest-recovery-20261224`  
+**Candidate code head before preview trigger:** `8bfa16c1a2b93d661b627ae58b42d88ff17d33c4`  
+**Preview-trigger commit (same tree; no source-file changes):** `9b1cffe6a581cc4f053d467caed65055179f54df`  
+**New isolated Pages project:** `liveforest-visual-check`  
+**Deployment:** `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`  
+**Preview URL assigned by Cloudflare:** https://616b2a73.liveforest-visual-check.pages.dev  
+**State:** `ISOLATED_PREVIEW_PROJECT_CREATED / CANDIDATE_DEPLOYMENT_QUEUED / VISUAL_QA_NOT_YET_AVAILABLE`  
+**Production and existing canonical preview:** unchanged.
+
+### Safety/configuration inspection
+
+Read the Cloudflare Pages project inventory before deployment. The existing `sudip-das-preview` project identifies `staging/personal-preview` as its production branch and has preview deployments disabled. It was therefore deliberately not used for this candidate.
+
+Created a separate Pages project `liveforest-visual-check` connected to the same GitHub repository, with:
+- production branch set to `main`;
+- production deployments explicitly disabled;
+- preview deployments enabled;
+- no D1 database bindings;
+- no environment variables or secrets;
+- no custom domains or aliases configured;
+- static output directory `.` and the existing repository's Node regression-test build command.
+
+The project readback confirmed these settings. It is separate from the canonical preview project and the production Pages project.
+
+### Candidate deployment trigger
+
+Verified the candidate branch head and its tree. Created a same-tree commit solely to trigger Cloudflare's Git-connected preview deployment, then advanced the candidate branch with a non-force update guarded by the expected previous head. The resulting commit changes no source files; it is a preview-trigger commit only.
+
+Cloudflare returned deployment ID `616b2a73-a4c4-4ae6-9d97-bf5aa146ffcd`, environment `preview`, branch `work/liveforest-recovery-20261224`, commit `9b1cffe6a581cc4f053d467caed65055179f54df`, and URL https://616b2a73.liveforest-visual-check.pages.dev.
+
+### Verification boundary
+
+At the latest deployment readback, Cloudflare reported the deployment in `queued / active`; initialize, clone, build and deploy stages had not yet started. The assigned URL is not yet a confirmed working page. Do not tell the owner it is ready until Cloudflare reports successful deployment and the URL is fetched successfully. The exact-candidate Node test is not yet confirmed as executed; browser visual QA remains pending. No merge, production deployment, or change to the existing canonical preview was made.
+
+### Next action
+
+Poll this exact deployment until it succeeds or fails. On success, fetch the assigned URL and inspect whether the Forest theme can actually be activated in this preview hostname; record any production-hostname/approval differences before asking the owner to inspect it. If the build fails or the theme is gated, diagnose without touching production or the existing canonical preview. Then update this runbook with the final deployment result and verify the saved blob SHA.
