@@ -792,3 +792,25 @@ Source edit is committed. Browser visual verification and regression tests are s
 
 ### Limits / next check
 Cloudflare build and deployment are verified, but no independent browser screenshot/DOM visual inspection was available in this step. The owner should review the updated isolated preview and confirm that the GitHub button is no longer cropped and matches the live button while the popup remains Forest-themed. No production branch, canonical preview project, merge, or production deployment was touched.
+
+
+## 30. GitHub popup clipping correction — 24 December 2026
+
+### Owner clarification
+The owner corrected the previous interpretation: the defect is **the popup panel opened by the GitHub control**, not the trigger button. The popup remains cropped in the isolated preview. The prior section 29 incorrectly framed the requested visual check around the button; this section supersedes that interpretation.
+
+### Source investigation
+- Re-read the candidate's `github-hero-explorer-v324.js` popup lifecycle and `github-hero-explorer-v324.css` panel layout.
+- The panel is moved directly under `body` and uses `position:fixed`; its original placement calculation used `window.innerHeight` and `document.documentElement.clientWidth`, which describe the layout viewport and can diverge from the actually visible viewport during mobile browser chrome changes or pinch zoom.
+- The portaled panel used z-index 2500 while the fixed topbar was explicitly raised to 2600 when the panel was open. An upward-positioned panel could therefore be painted underneath the topbar, appearing clipped.
+- These are concrete source-level clipping risks. Browser evidence is still required to determine whether either one is the owner's exact observed crop.
+
+### Candidate-only correction
+- Updated `github-hero-explorer-v324.js` to position and size the panel using `window.visualViewport` offsets and dimensions when available, with layout-viewport fallback. The panel is clamped to visible horizontal bounds and available vertical space, including upward placement.
+- Updated `github-hero-portal-v3312.css` to raise the portaled popup above the topbar and enforce border-box sizing with horizontal overflow clipped inside the panel.
+- Candidate commit after both source edits: `462768d0cf045515221d17c608099a1ff694d201`.
+- JS blob: `d65976f20f19d01617201707225b2e6daf6a10ed`.
+- Portal CSS blob: `c90771b0b2e81068677cb26d2923ec49285e9302`.
+
+### Verification boundary
+The two source writes succeeded through the GitHub contents API. Exact candidate-head readback, focused syntax/regression tests, Cloudflare isolated preview deployment, and browser visual inspection have **not yet been completed**. Do not describe the popup as fixed until the exact deployed candidate is inspected at desktop and mobile widths and the owner confirms the crop is gone. No merge, production deployment, or canonical preview change was made.
