@@ -1,6 +1,6 @@
-# LIVEFOREST — Enchanted Forest Preview-to-Live Replacement Runbook
+# LIVETHEME — Cross-Theme Preview-to-Live Promotion Runbook
 
-**Recall keyword:** `LIVEFOREST`  
+**Recall keyword:** `LIVETHEME` (the historical LIVEFOREST entries remain a specific case study)  
 **Project:** Sudip Das personal website (not WebStudio)  
 **Repository:** `sudipdasin/sudip-das-frontend`  
 **Document status:** Operational runbook; execution must revalidate every moving Git ref and deployment fact.  
@@ -10,11 +10,16 @@
 
 ## 0. What the keyword means
 
-When the owner writes **LIVEFOREST** in any chat, interpret it as:
+When the owner writes **LIVETHEME** in any chat, interpret it as a request to resume this cross-project operational workflow: identify a selected theme in WebStudio or the personal-site preview, establish exact source and asset provenance, package/adapt it for the personal-site host, integrate and verify it on the canonical preview, obtain explicit owner approval for that exact theme/version, and only then promote the narrowly scoped approved change to the live personal website.
 
-> Replace the old Enchanted Forest implementation currently present on the live personal website with the exact newer Enchanted Forest implementation approved on the canonical preview. The live site must end up with only the newer Forest implementation, not two competing/legacy Forest implementations.
+The workflow has three distinct records with complementary responsibilities:
+- **WebStudio copy:** theme/editor architecture, stable theme IDs and versions, source files, assets, configuration, export/portable package contract, dependencies, licensing/ownership and personal-host adapter requirements.
+- **Preview-site copy:** preview implementation, source branch and commit, package/adapter provenance, preview deployment identity, approved preview state, browser evidence, test outcomes and regressions.
+- **Live-site copy:** production architecture and constraints, exact promotion diff/provenance, release authorization, deployment identity, rollback point and post-release verification.
 
-This is a narrowly scoped personal-website release. It is not a request to redesign the site, merge staging wholesale, change the default theme, rebuild WebStudio, or deploy automatically.
+The three copies must retain enough common context to reconstruct the end-to-end workflow. Their role-specific records must not be treated as interchangeable. The existing Enchanted Forest work below remains a historical case study and detailed incident record; it is not the definition or limit of LIVETHEME.
+
+LIVETHEME documentation synchronization is not theme application or release authorization. Updating this runbook must not modify application code, merge a theme, alter deployment configuration, or trigger an application release.
 
 The target end state:
 
@@ -982,3 +987,65 @@ The owner requested that the runbook be renamed from `docs/LIVEFOREST.md` to `do
 
 ### Audit status
 This entry is part of the rename record. Commit identifiers, blob SHAs, and final read-back outcomes are to be recorded in the follow-up audit entry after the operations complete. No production or preview application deployment is authorized or performed.
+
+
+## 38. LIVETHEME cross-project operating model and safe documentation synchronization — 24 December 2026
+
+### Owner clarification: purpose of this runbook
+The owner clarified that LIVETHEME.md is persistent cross-chat project memory and a continuously maintained operational audit trail, so future approved theme promotions from WebStudio or the personal-site preview to the live website can be performed with minimal re-investigation and without avoidable errors. It is a reusable cross-theme playbook, not an Enchanted-Forest-only runbook.
+
+### Complementary responsibilities of the three copies
+1. **WebStudio repository copy** (sudipdasin/webstudio-private): record WebStudio theme/editor architecture, stable theme IDs, versions, source commit, design tokens, theme files and asset hashes, export/portable package contract, licensing/ownership, editor-only features, runtime dependencies and personal-site adapter requirements. Distinguish editor/demo rendering, standalone export, preview catalogue and personal-site compatibility.
+2. **Personal-site preview copy** (sudipdasin/sudip-das-frontend): record the canonical preview hostname https://sudip-das-preview.pages.dev/, preview branch staging/personal-preview, exact source commit and Pages deployment, theme package/adapter integration, selected/approved preview state, browser evidence, test outcomes and regressions. Preview is the mandatory integration and acceptance gate; there is no direct WebStudio-to-production route.
+3. **Personal-site live copy** (sudipdasin/sudip-das-frontend): record production hostname https://sudipdas.is-a.dev/, production branch main, production architecture and shared dependencies, exact approved promotion diff and source/destination blob provenance, explicit owner release approval, deployment ID, rollback point and post-deployment verification.
+
+Each copy must include the common workflow, safety gates, source-provenance requirements and identifiers for the other two copies, plus its own role-specific details. Designed, exported, integrated, preview-verified, owner-approved and published-live are distinct states.
+
+### Source-derived WebStudio portability baseline
+The WebStudio documentation branch docs/webstudio-theme-portability-blueprint-20261224 contains docs/WEBSTUDIO_THEME_PORTABILITY_BLUEPRINT.md (blob SHA observed: 6bd1c7ce87367dfe70e89ddee089193a6075a2d0). It establishes:
+- WebStudio private source is authoritative; public demo/export output is a deployment artifact, not the design source.
+- Two origins are supported: WebStudio-originated themes and personal-preview-originated themes. Both must pass through personal-site preview before production.
+- A transferable theme requires a versioned manifest, stable theme ID, semantic version, exact source commit, license/ownership, design tokens, fonts/assets and hashes, component/slot contract, interactions, runtime dependencies, accessibility/performance/mobile expectations, limitations and test evidence.
+- A portable package is not the personal-site host adapter. The adapter must map to the actual host DOM/runtime and must not copy WebStudio editor chrome, fictional customer-demo content, private workspace data or unrelated controls.
+- WebStudio catalogue, standalone export entitlements, personal preview catalogue and production publication state are separate concepts.
+- No direct WebStudio-to-production publishing. Preview acceptance and explicit owner approval are mandatory.
+
+These are source-derived governance requirements, not evidence that every theme has already been packaged or tested.
+
+### Safe documentation synchronization decision
+Read-only checks established that the canonical master file exists on docs/liveforest-blueprint with blob SHA 20ee623d28f98210c4d6726cf2bd2f57c821be34. It was absent on WebStudio's documentation branch, the personal preview deployment branch and production main.
+
+Cloudflare Pages configuration had previously been inspected and showed that preview project sudip-das-preview uses staging/personal-preview as its production branch, and production project sudip-das-frontend uses main. Neither project had a configured path-ignore rule. Therefore, documentation commits directly to either deployment branch could trigger a Pages deployment. Do not use those deployment branches merely to synchronize documentation.
+
+**Chosen synchronization pattern:** keep the authoritative master on docs/liveforest-blueprint; create separate documentation-only branches based on the exact current preview and production branch heads; keep the WebStudio copy on docs/webstudio-theme-portability-blueprint-20261224. Do not merge these documentation branches into deployment branches. Do not configure build-ignore rules or alter Cloudflare settings as part of documentation synchronization.
+
+### Exact targets and branch identity observed
+- WebStudio repository: sudipdasin/webstudio-private; documentation branch: docs/webstudio-theme-portability-blueprint-20261224.
+- Personal website repository: sudipdasin/sudip-das-frontend; master documentation branch: docs/liveforest-blueprint.
+- Preview deployment branch remains staging/personal-preview; canonical preview URL remains https://sudip-das-preview.pages.dev/.
+- Production branch remains main; live URL remains https://sudipdas.is-a.dev/.
+- Production main head read during this session: b15910851245f1e3f16cd8257b75df91ac7cd0a9.
+- The preview branch head was not successfully read by the generic GitHub branch endpoint during this session; do not invent it. If a documentation branch is created from the named branch, record its exact base from the branch-creation result.
+
+### Synchronization protocol for future updates
+1. Read the master and all target branch heads before each synchronization; never assume old SHAs.
+2. Update the master first, preserving the full chronological history. Record the change as a new timestamped section.
+3. Copy the complete master content to the three role-specific documentation branches, then append a role-specific addendum and the master commit/blob SHA.
+4. Do not write to main or staging/personal-preview for documentation synchronization. Do not merge documentation branches into deployment branches.
+5. Read back every written file and verify content, branch, commit SHA and blob SHA. If any write or readback fails, mark that copy unsynchronized; do not claim success.
+6. Keep each copy synchronized after meaningful theme investigation, implementation, test, verification, approval, deployment, failure or rollback events. Record exact actions, refs, SHAs, files, test outcomes, blockers and whether an action was read-only or mutating.
+7. The master is the cross-project continuity record. Role-specific addenda must not contradict it; if a finding differs by repository, state the scope and evidence.
+8. Documentation-only synchronization does not authorize theme code changes, PR merges, deployment changes or production releases.
+
+### Actions taken in this session (audit)
+- Read-only: fetched the complete docs/LIVETHEME.md from docs/liveforest-blueprint; observed blob SHA 20ee623d28f98210c4d6726cf2bd2f57c821be34.
+- Read-only: checked for docs/LIVETHEME.md on WebStudio documentation branch docs/webstudio-theme-portability-blueprint-20261224, personal preview branch staging/personal-preview and production branch main; each lookup returned NOT_FOUND.
+- Read-only: listed documentation branches in both repositories and confirmed the WebStudio blueprint branch and personal master documentation branch exist.
+- Read-only: fetched docs/WEBSTUDIO_THEME_PORTABILITY_BLUEPRINT.md from the WebStudio documentation branch; observed blob SHA 6bd1c7ce87367dfe70e89ddee089193a6075a2d0.
+- Read-only: fetched the personal production branch record; observed main head b15910851245f1e3f16cd8257b75df91ac7cd0a9.
+- No application source files, theme assets, deployment branches, Cloudflare configuration, PRs or live/preview websites were changed during the inspection phase.
+- The exact preview branch SHA was not recovered by the generic branch endpoint; do not invent it.
+- Documentation writes and post-write verification are recorded in the follow-up audit entry after they complete.
+
+### Current state and next action
+The general operating model and no-deployment documentation-branch strategy are defined. Complete the master write, then create and read back the WebStudio, preview and live documentation copies on documentation-only branches. Keep production and canonical preview deployment branches untouched.
