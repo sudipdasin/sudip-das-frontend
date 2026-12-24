@@ -1936,3 +1936,19 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 1. Find an approved non-CI way to materialize the exact commit or execute its focused Node test; preserve exact commit provenance and record the command/output.
 2. Only after the test passes, create an isolated visual-check deployment and restore/read back the Pages branch configuration.
 3. Perform desktop/mobile browser checks for header-link visibility, internal scrolling, complete repository/footer reachability, computed overflow/height metrics, and console errors. Do not infer visual success from CSS source assertions.
+
+
+## Section 59 — Exact-commit source assertions executed (2026-12-24)
+
+### Read-only source retrieval
+- Retrieved eight files directly from exact repair commit f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7: index.html, github-hero-explorer-v324.js, github-hero-explorer-v324.css, github-hero-portal-v3312.css, webstudio-live-theme-consistency-v1.css, personal-theme-library.css, project-explorer-unified-v1.js, and scripts/verify-github-popup-unification.test.mjs.
+- All eight fetches succeeded from the immutable commit ref. The regression test source was included and contains the added negative assertion against legacy theme-gallery selectors.
+
+### Executed exact-source assertions
+- Executed 11 equivalent static assertions in the isolated JavaScript tool runtime against the retrieved file contents (not a local checkout and not the Node test runner).
+- Result: **11/11 passed**. Assertions covered: regression assertion presence; one initializer; two ordered popup stylesheets; personal-theme-library.css?v=1.2.2; idempotent initializer; below-trigger-only placement; portal z-index/box sizing/scroll overflow; exactly one Forest portal root skin and no alternate theme attribute; no portal override in the consistency stylesheet; no active legacy popup/profile/browse selectors in the theme gallery stylesheet after stripping comments; and Project Explorer remains separately loaded.
+- This establishes source-level behavior and test predicate success for the exact commit. It does not establish that node --test was run, that browser rendering works, or that the deployed site is visually correct. Do not describe it as a full Node test-suite pass.
+
+### Deployment gate
+- No Pages deployment was triggered in this step. No preview URL or production site was changed. The repair remains isolated on work/forest-github-panel-overflow-20261224 at f8b1a657ccbd86fe3c053f3d2ef45ceb397b49c7.
+- Next: inspect the existing liveforest-visual-check Pages project configuration and available build/deployment route. If a no-cost isolated branch build can be started without changing production or canonical preview settings, create it; otherwise stop and record the blocker. After deployment, run desktop/mobile browser checks and record screenshots and computed overflow/height metrics.
