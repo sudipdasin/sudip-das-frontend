@@ -1139,3 +1139,16 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-copy strong
   grid-template-columns:1fr!important;gap:12px!important;
  }
 }
+
+
+/* Keep decorative CSS motion idle when the Forest hero is offscreen or the tab is hidden. */
+body.ws-parity[data-theme="enchanted-forest"][data-forest-hero-visible="false"] .forest-scene-v4 *,
+body.ws-parity[data-theme="enchanted-forest"][data-forest-page-visible="false"] .forest-scene-v4 *,
+body.ws-parity[data-theme="enchanted-forest"][data-forest-page-visible="false"] .forest-cinematic-fog *{
+ animation-play-state:paused!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .forest-firefly-field .forest-firefly{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 *,
+ body.ws-parity[data-theme="enchanted-forest"] .forest-cinematic-fog *{animation:none!important}
+}
