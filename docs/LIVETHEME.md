@@ -2125,7 +2125,7 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 ### Scope and source provenance
 - Resumed the previously planned isolated Forest performance task: reduce unnecessary particle animation, eliminate repeated layout reads in animation frames, and pause effects when outside the visible area while preserving the scene's appearance.
 - Canonical source preview remains `https://sudip-das-preview.pages.dev/`; its source branch is `staging/personal-preview` at `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`.
-- Existing isolated branch: `work/forest-performance-optimization-20261224`; final candidate head: `45199438ec432c50abe2b4a18d17018c8fd14106`. It is 10 commits ahead of the pinned preview source and 0 behind; no unrelated base history was introduced.
+- Existing isolated branch: `work/forest-performance-optimization-20261224`; final candidate head: `45199438ec432c50abe2b4a18d17018c8fd14106`. It is 15 commits ahead of the pinned preview source and 0 behind; no unrelated base history was introduced.
 - Exact candidate files and final blob SHAs:
   - `enchanted-forest-hero-v1.js`: `27c139792e8e21f7ee988b7262caa67d5c2bd05a`
   - `enchanted-forest-hero-v1.css`: `3d84ec461d0334d12816c352b202df69257d4794`
