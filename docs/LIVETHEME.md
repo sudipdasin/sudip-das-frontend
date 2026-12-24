@@ -1752,3 +1752,34 @@ Cloudflare automatically queued a second preview deployment:
 The first failed build is fully explained by the stale expected version strings and the test was corrected. Do not report the second build as passing until its terminal result and logs are read. Once deployment `07d45189-2ce1-4f3a-bcd5-ca9a1b017342` completes, record the exact count of passing/failing tests and deploy status. Then restore Cloudflare project's preview branch allowlist to only `work/liveforest-recovery-20261224` and verify readback; production deployments must remain disabled.
 
 The Browser Rendering cooldown from Section 51 has not elapsed. Do not attempt browser verification during that cooldown. No screenshots, rendered popup geometry, computed CSS, or owner acceptance exist yet. No merge, production deploy, canonical preview change or live update occurred.
+
+
+## 55. Existing Forest regression contract reconciled with the unified popup owner — 24 December 2026, 09:10 IST
+
+### 55.1 Second Cloudflare build result
+Deployment `07d45189-2ce1-4f3a-bcd5-ca9a1b017342` for source commit `c1d24453ff04c4b1b7039ba1a557ea2e5a7dcb81` passed queue, initialize and clone, then failed during the configured Node build. Read the complete relevant log excerpt from the deployment history. The four newly added popup tests all passed (tests 1–4). An existing test in `scripts/verify-enchanted-forest-live-identity.test.mjs`, subtest 124, failed because it still required the retired Forest selector `data-gh-theme="enchanted-forest"`, the previous walnut token `--gh-surface:#493a2a`, the old portal stylesheet cache version `3.31.3`, and duplicate popup styling inside `webstudio-live-theme-consistency-v1.css`.
+
+This is an obsolete regression expectation exposed by the intended consolidation, not a new runtime failure. The new design deliberately uses the actual body theme as the single authoritative Forest panel selector, the moss surface `#133e32`, portal CSS version `3.32.1`, and no Forest popup-panel overrides in the general consistency sheet.
+
+### 55.2 Existing test correction
+Updated `scripts/verify-enchanted-forest-live-identity.test.mjs` to assert the new contract:
+- the portal has one body-theme-scoped Forest root selector;
+- the portal no longer uses a Forest `data-gh-theme` selector;
+- the Forest surface is `#133e32`;
+- the HTML loads portal CSS version `3.32.1`;
+- the general consistency sheet retains Forest shell tokens but does not style the portaled popup panel.
+
+New test-file blob: `dec9dc2ae5266675d4629bde73356d0fb203f08c`. Commit: `1978052dde3d79f6a814c5155ff1d28c3cdc8670`. A fresh readback confirmed the inserted test statements are separate valid lines and no accidental literal newline escape remains.
+
+### 55.3 Third preview deployment pending
+The latest GitHub push triggered Cloudflare deployment:
+- ID `cb1a1b2d-29f6-47ea-8059-717115f2f73a`.
+- URL `https://cb1a1b2d.liveforest-visual-check.pages.dev`.
+- Branch `work/forest-github-popup-unification-20261224`.
+- Exact commit `1978052dde3d79f6a814c5155ff1d28c3cdc8670`.
+- Last read: queued stage active; initialize, clone, build and deploy still idle. The build logs had not yet started, so no third build/test result is available.
+
+### 55.4 Exact current state and next steps
+Do not infer build success from the first four popup tests passing in the preceding run; the full suite still failed on the stale existing test described above. Poll deployment `cb1a1b2d-29f6-47ea-8059-717115f2f73a` to terminal state, then read all test outcomes. If successful, restore the isolated Pages preview allowlist to only `work/liveforest-recovery-20261224` and read it back, leaving production deployments disabled. If it fails, inspect the exact failing assertion and make only a targeted correction.
+
+Browser Rendering remains under the cooldown recorded in Section 51. No rendered popup screenshot, computed-style comparison, scroll test, mobile test or owner acceptance has been obtained. No merge, canonical preview change, production deployment or live-site update occurred.
