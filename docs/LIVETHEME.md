@@ -1696,3 +1696,81 @@ Next actions:
 **Acceptance remains blocked until the popup panel is visibly correct and the owner confirms it.**
 
 **Master synchronization reference for Section 52:** `sudipdasin/sudip-das-frontend`, branch `docs/liveforest-blueprint`, commit `76e5f194c627266d0a4341469104cf05698098e2`, blob `a87aeb82673eabbef57d3ee61c1e0a5b34190e40`.
+
+
+## 53. Deep GitHub popup conflict audit and unified candidate repair — 24 December 2026, 09:02 IST
+
+### 53.1 Scope and authoritative acceptance
+Owner clarified that the defect must be investigated as an interaction among multiple JavaScript, CSS and HTML overrides, not treated as a single positioning declaration. The objective is to identify every active owner of the hero GitHub disclosure, reconcile competing source files and event/state logic, and verify a single implementation. Status remains **candidate repair implemented; deployment/browser acceptance pending**. No production promotion is authorized.
+
+### 53.2 Read-only source audit and exact findings
+Inspected the isolated performance branch `work/forest-performance-optimization-20261224`, based on `staging/personal-preview`, and compared relevant popup assets with `work/liveforest-recovery-20261224`.
+
+**HTML load inventory on the performance branch** (index blob before repair `ca5d51173f95c4f41cad565ace4a5176c3e3257a`):
+- Three popup-specific stylesheets were loaded in order: `github-hero-explorer-v324.css`, `github-hero-portal-v3312.css`, and `github-hero-opaque-v3313.css`.
+- A fourth stylesheet, `webstudio-live-theme-consistency-v1.css`, also declared Forest-specific `.gh-hero-panel.gh-hero-panel-portal` rules after those popup stylesheets.
+- The popup initializer `github-hero-explorer-v324.js` was loaded once. `project-explorer-unified-v1.js` is a separate Project Explorer action and separate UI; it is not a second initializer for the hero GitHub profile disclosure. Static HTML contains the fallback GitHub profile anchor and the independent Project Explorer trigger; the profile popup trigger/panel are created by the initializer.
+- Forest theme runtime files include `personal-enchanted-forest-live-v1.js` and `enchanted-forest-hero-v1.js`. The latter dynamically injects Forest leaf/glow styles and creates hero/section atmosphere nodes; inspected source did not show it creating or repositioning the GitHub panel. The general theme scripts mutate `body[data-theme]`, which is relevant to popup theme synchronization.
+
+**Confirmed branch-provenance defect:**
+- The performance branch's popup JS was blob `38e911a5ab88bfbd3df3cf603c1b61a27f798060`, still containing the automatic upward-placement branch (`const up`) and `gh-open-up` toggling.
+- The previously corrected recovery branch already contained a below-trigger-only, visualViewport-aware implementation at JS blob `77cbdccac420270ce7126629b4dfd393773871bc`.
+- The performance branch was forked from `staging/personal-preview`, not from the recovery branch, so the earlier below-trigger correction never entered the performance candidate. This is why the earlier candidate could continue to exhibit the old behavior despite the prior recovery work.
+
+**Confirmed positioning/stacking conflict:**
+- Old portal CSS blob `d3f25588b21bac73cb7efab9f484bf951b96dda0` placed the portal at z-index 2500.
+- The same CSS raised `header.topbar` to z-index 2600 while the panel was portaled. When the panel overlapped the header, the header could paint over it, contributing to apparent clipping.
+- The old JS used layout viewport dimensions (`innerHeight` / documentElement client width) rather than visualViewport bounds, and could choose upward placement. That behavior was incompatible with the required live-reference direction.
+
+**Confirmed competing Forest skin declarations:**
+- The old portal CSS contained sequential Forest panel declarations: a walnut/parchment palette, then a moss/green replacement, then a separate body-`data-theme` override. These repeated selectors made final appearance depend on source order and specificity.
+- `webstudio-live-theme-consistency-v1.css` independently declared a Forest portal palette and child surface rules, loaded later in the HTML. This was a separate popup presentation owner.
+- The late opaque stylesheet added generic important declarations for portal opacity, animation, backdrop, filter and surface. This created a third place to reason about the same portal surface, even though the portal stylesheet already owned its geometry and theme tokens.
+- Popup theme selection in JS preferred `#theme-select.value` over `document.body.dataset.theme`. The inline page theme setter writes both, but event ordering and theme observers mean the picker can temporarily lag the applied body theme. The body theme is the actual page state and must take precedence.
+
+### 53.3 Isolated candidate repair performed
+Created branch `work/forest-github-popup-unification-20261224` from exact base branch `work/forest-performance-optimization-20261224`. Final source head at this entry: `1b478c0cf269cc8b9f8e3a4c789f1a9bfd2da72b`.
+
+Changes on the isolated branch:
+1. `github-hero-explorer-v324.js` — adopted the already-reviewed recovery-branch below-trigger/visualViewport positioning path; body `data-theme` now takes precedence over the picker; visualViewport resize and scroll re-run placement. Automatic upward-placement decision removed. New blob `8c175957dbc3ee905c306aeb403e479f57fe26f3` (18,737 bytes).
+2. `github-hero-portal-v3312.css` — portal z-index raised to 2700 (above the open-state topbar at 2600); added border-box sizing, horizontal overflow clipping, and explicit opaque/stable presentation properties. Replaced the repeated Forest palette blocks with one authoritative body-theme-scoped Forest panel block, including its text, controls and metadata colors. Removed the upward-placement selector. New blob `eecf29e2c9c7e1f66a3c4d25e9a4adc12d60655d` (5,605 bytes).
+3. `github-hero-explorer-v324.css` — removed the now-dead shell upward-placement selector. New blob `03cdc235bea9d47a4c268272934de1c5bd4ac4a3` (13,125 bytes).
+4. `webstudio-live-theme-consistency-v1.css` — removed its three duplicate Forest popup-panel rules; retained unrelated Forest shell, Project Explorer, atmosphere and page-wide theme rules. New blob `24cc83b89bd9977943a6a87a595ca89567bf0a35` (7,114 bytes).
+5. `index.html` — removed the redundant `github-hero-opaque-v3313.css` link, updated the two remaining popup stylesheet cache versions and the single popup JS cache version. The redundant opaque CSS file was deleted from this isolated branch. Final index blob `078589bb9ae4d7773d13f0a0a92082b8d6908dff` (106,519 bytes).
+6. Added `scripts/verify-github-popup-unification.test.mjs` with four Node regression tests covering single script owner/two stylesheet order, below-trigger and body-theme precedence, portal stacking/scroll/one Forest skin, and separation of Project Explorer. New test blob `ec98e37e8ae98ac864551176530af5c6be7076d6` (3,750 bytes).
+7. Imported the new test into the existing Cloudflare Pages Node test gate `scripts/verify-webstudio-live-release.test.mjs`. New blob `c947c991b4dde246a74a5c69f005161fa3d86d18` (17,955 bytes).
+
+The popup asset cache versions in the final HTML are Explorer CSS `3.25.1`, portal CSS `3.32.1`, and Explorer JS `3.25.1`. The four-test suite was added to the configured Pages build command, not GitHub Actions or CircleCI.
+
+### 53.4 Exact readback and static checks
+Fetched all seven changed files from the new branch after writes. Readback blob SHAs matched the write responses listed above. Static source assertions from those fetched readbacks confirmed:
+- exactly one hero popup initializer reference in HTML;
+- exactly one portal stylesheet reference and one Explorer stylesheet reference;
+- no opaque stylesheet reference remains;
+- no automatic `const up` placement branch remains in the JS;
+- below-trigger positioning comment and top/bottom assignments exist;
+- applied body theme is checked before picker value;
+- visualViewport resize and scroll listeners exist;
+- portal CSS has z-index 2700, border-box, overflow auto, overflow-x hidden, opacity 1 and animation none;
+- exactly one Forest portal root rule remains in the portal CSS;
+- no Forest portal panel rules remain in the general theme consistency stylesheet;
+- no upward-placement CSS selector remains;
+- the new regression file contains four tests.
+
+These are source-level checks only. The Node test suite's execution result was not yet available at the time of this entry.
+
+### 53.5 Cloudflare isolated preview configuration and deployment state
+Read current Cloudflare Pages project `liveforest-visual-check` before mutation. Its source was GitHub repo `sudipdasin/sudip-das-frontend`, production branch `main`, custom preview include initially only `work/liveforest-recovery-20261224`, and `production_deployments_enabled=false`. Build command is `node --test scripts/verify-webstudio-live-release.test.mjs`, destination `.`, root `/`.
+
+The first push on the new branch was skipped with reason `branch_config` because the branch was not in the preview allowlist. Temporarily patched only the isolated Pages project's preview include to contain both `work/liveforest-recovery-20261224` and `work/forest-github-popup-unification-20261224`; preserved production branch `main`, custom preview mode, path includes `[*]`, and production deployments disabled. A subsequent cache-version commit at `1b478c0cf269cc8b9f8e3a4c789f1a9bfd2da72b` triggered preview deployment `a9b39e88-06b0-4edd-8515-c2bd24cbb5a8`, URL `https://a9b39e88.liveforest-visual-check.pages.dev`. At the last read, its queued stage was active and initialize/clone/build/deploy were still idle. No build result or visual QA result exists yet.
+
+### 53.6 Non-actions, approval boundary and exact next steps
+No source branch, canonical preview URL, production alias, production branch, production deployment, merge or PR merge was changed. Production deployments remain disabled. No GitHub Actions, CircleCI or TinyFish was used. The only Cloudflare mutation so far is the temporary preview-branch allowlist extension on the isolated review project.
+
+Next actions:
+1. Poll deployment `a9b39e88-06b0-4edd-8515-c2bd24cbb5a8` to terminal state; capture exact build stage/test output and deploy stage status.
+2. After deployment completes, restore the Pages preview allowlist to its original single entry `work/liveforest-recovery-20261224` and read it back; production deployments must remain disabled.
+3. Browser inspection is currently blocked by the previously recorded Browser Rendering cooldown (Section 51). Do not retry before cooldown expires. When allowed, inspect the unique deployment URL at desktop and mobile widths, compare Forest and Neon on the same candidate, and capture DOM state, panel bounds, computed z-index/overflow/max-height/background, scroll reachability, console errors and screenshots.
+4. If browser inspection confirms the source repair but reveals another defect, diagnose the actual rendered rule/event owner before changing code. Do not merge or promote without explicit owner approval.
+
+**Current acceptance: source-level competing owners consolidated; Cloudflare build and rendered behavior not yet verified; owner acceptance pending.**
