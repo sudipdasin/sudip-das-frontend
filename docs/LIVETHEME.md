@@ -2090,3 +2090,29 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 - Added integration branch to isolated `liveforest-visual-check` preview allowlist, preserving existing entries; production branch remains main and production deployments remain disabled. The first recorded integration deployment was skipped as `branch_config` before allowlist update; no exact-head integration test run is verified yet.
 - Earlier 145/145 test pass applies only to original repair candidate `61deabb4ea400c0f68c61a1e0dd8a14a523697e8`, not the selective integration head. Do not merge PR #202 until exact integration-head tests pass and PR/base/head are revalidated. No production deployment, alias/DNS change, canonical preview change, or main merge occurred.
 - Next: trigger and verify the exact PR-head Cloudflare preview build, require 145/145 release tests, then merge only if tested SHA still matches PR head. Keep production deployment separate.
+
+
+## Section 66 — Exact integration validation and merge completed (2026-12-24 17:20 IST)
+
+### Exact-head validation
+- Cloudflare isolated Pages preview retry deployment: `818197c1-1657-4002-bde4-e5941f7ee0a3`, URL `https://818197c1.liveforest-visual-check.pages.dev`.
+- Exact tested source branch: `work/forest-popup-integration-20261224`; exact commit: `614d03a44eff4fe6f89e5b40ce90a574e3db0279`.
+- All five Cloudflare stages succeeded: queued, initialize, clone_repo, build, deploy.
+- Exact configured command `node --test scripts/verify-webstudio-live-release.test.mjs`: 139 tests, 139 passed, 0 failed. Cloudflare log confirms `Success: Assets published!` and `Success: Your site was deployed!`.
+- This 139/139 result is for the selective integration candidate and supersedes the earlier 145/145 source-branch result for merge readiness; retain the distinction because the current-main baseline's suite contains 139 tests.
+
+### Merge and post-merge verification
+- Re-fetched current main and PR head before merge. Main remained `b15910851245f1e3f16cd8257b75df91ac7cd0a9`; PR head remained the exact tested `614d03a44eff4fe6f89e5b40ce90a574e3db0279`. Compare confirmed the PR was four commits ahead of main and not behind.
+- Merged PR #202 using a merge commit with expected head SHA pinned to the exact tested candidate. GitHub returned `merged=true`, merge commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`.
+- Post-merge compare confirms `main` contains exactly one additional merge commit beyond the tested integration branch (0 files changed in that comparison); no unrelated divergent repair-branch history was merged.
+- Backup refs remain: `backup/main-before-forest-merge-20261224` and `backup/forest-repair-source-20261224`.
+
+### Production separation
+- No production deployment or canonical preview deployment was triggered by this session.
+- Isolated verification project still reports production branch `main` and `production_deployments_enabled=false`. The integration branch remains in its custom preview allowlist alongside the pre-existing recovery and repair branches; no existing allowlist entry was removed.
+- No DNS, alias, domain, production deployment, or canonical preview target changes were made.
+
+### Handoff
+- Forest popup source repair is merged to `main` via PR #202; merge commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`.
+- Exact integration candidate validation: 139/139 release tests passed on `614d03a44eff4fe6f89e5b40ce90a574e3db0279`.
+- Production deployment remains separate and is not authorized by the merge instruction.
