@@ -2118,3 +2118,38 @@ No GitHub Actions, CircleCI, TinyFish, merge, production deployment or canonical
 ### Verification
 - Both project configs were read after PATCH and returned `production_deployments_enabled=false`.
 - Re-read both project configs after the change to independently verify persisted state; see Section 68 update in the synchronized LIVETHEME blueprint copies.
+
+
+## Section 69 — Forest motion-performance candidate (2026-12-24 17:47 IST)
+
+### Scope and source provenance
+- Resumed the previously planned isolated Forest performance task: reduce unnecessary particle animation, eliminate repeated layout reads in animation frames, and pause effects when outside the visible area while preserving the scene's appearance.
+- Canonical source preview remains `https://sudip-das-preview.pages.dev/`; its source branch is `staging/personal-preview` at `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`.
+- Existing isolated branch: `work/forest-performance-optimization-20261224`; final candidate head: `45199438ec432c50abe2b4a18d17018c8fd14106`. It is 10 commits ahead of the pinned preview source and 0 behind; no unrelated base history was introduced.
+- Exact candidate files and final blob SHAs:
+  - `enchanted-forest-hero-v1.js`: `27c139792e8e21f7ee988b7262caa67d5c2bd05a`
+  - `enchanted-forest-hero-v1.css`: `3d84ec461d0334d12816c352b202df69257d4794`
+  - `index.html`: `10dd65325b9bbeff3d94be19880f84c1215ad822`
+  - `scripts/verify-enchanted-forest-live-identity.test.mjs`: `44027043363e80d3cb5ea6d8fe2b12bea1fbb267`
+
+### Implementation
+- Reworked the Forest particle controller to cache section dimensions, update them through `ResizeObserver`, and avoid `getBoundingClientRect` / `getComputedStyle` calls in the animation-frame callback.
+- Added `IntersectionObserver` visibility gating: particle groups update only for intersecting sections; the frame scheduler stops when no observed section is near the viewport.
+- Added tab-visibility suspension and cleanup for animation frames, timers, observers and listeners. Retained reduced-motion and eco-tier particle limits, with a capped ~30fps scheduler.
+- Added body visibility state for the Forest hero and document. Forest scene CSS animations pause when the hero is outside the viewport or the document is hidden; reduced-motion disables scene/fog animation, and JS-driven fireflies no longer receive the conflicting CSS drift animation.
+- Bumped the Forest hero stylesheet cache key from `5.23.0` to `5.23.1`; JS cache key is `5.24.1`.
+- Added regression assertions covering visibility gating, resize-based geometry, no layout reads inside the frame callback, reduced-motion handling, cleanup, CSS animation suspension and the scheduler cadence.
+
+### Exact candidate build/test
+- Cloudflare Pages project: `sudip-das-frontend`; deployment environment: `preview` (not production).
+- Final deployment: `09bec7de-ba12-42fc-99f0-6b1cef7dad1e`, URL `https://09bec7de.sudip-das-frontend.pages.dev`, exact branch/head `work/forest-performance-optimization-20261224` / `45199438ec432c50abe2b4a18d17018c8fd14106`.
+- All five Cloudflare stages succeeded: queued, initialize, clone_repo, build, deploy.
+- Exact configured command `node --test scripts/verify-webstudio-live-release.test.mjs`: 142 tests, 142 passed, 0 failed. The new Forest motion test passed as test 124.
+- Two earlier candidate builds failed only because test assertions were stale: first expected the old frame-throttle expression instead of the new 32ms scheduler; second expected stylesheet cache key `5.23.0` after the deliberate bump to `5.23.1`. Both assertions were corrected; the final exact candidate passed.
+- Re-fetched final branch head and all four changed-file blobs; the readback SHAs above match the tested candidate.
+
+### Safety and outstanding verification
+- The canonical preview Pages project `sudip-das-preview` has preview deployments disabled, so its branch push was skipped. The exact candidate was built only as a preview deployment on `sudip-das-frontend`; its generated deployment URL is diagnostic and does not replace the canonical preview URL.
+- The two website Pages projects have production auto-deploy disabled. This work used a preview deployment only; no production deployment, merge, DNS/domain/alias change, or canonical-preview change occurred.
+- Browser/visual QA is **NOT VERIFIED**. Cloudflare Browser Rendering remains under the previously recorded cooldown; no screenshots, rendered performance profile, desktop/mobile comparison, or interaction pass is claimed.
+- Candidate remains isolated and unmerged. Do not promote it until visual acceptance and separate owner release authorization. Next action: complete desktop/mobile visual QA on this exact candidate through the approved browser route when available, then revalidate the exact branch head before any PR/merge decision.
