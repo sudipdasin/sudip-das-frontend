@@ -1503,3 +1503,96 @@ The next productive step is either one rate-limit-safe retry after the prescribe
 
 
 **Master synchronization reference for Section 49:** pending master commit/blob readback.
+
+
+## 50. Isolated Forest animation optimization branch and preview deployment (24 December 2026)
+
+### 50.1 Trigger and scope
+The owner said "next" after the investigation recommended an isolated candidate optimization: reduce unnecessary particle animation, avoid repeated layout measurements, pause effects outside the visible area, preserve the Forest appearance, and leave the live site untouched. Work therefore proceeded as a candidate-only change based on the authoritative preview source branch staging/personal-preview. It did not patch the temporary recovery candidate branch and did not touch production.
+
+Authoritative source: https://sudip-das-preview.pages.dev/
+Existing temporary recovery candidate: https://work-liveforest-recovery-202.liveforest-visual-check.pages.dev/
+Production destination: https://sudipdas.is-a.dev/
+
+New isolated performance branch: work/forest-performance-optimization-20261224 in sudipdasin/sudip-das-frontend. The branch was created from base_ref staging/personal-preview, not from main or the recovery candidate. The source Forest runtime blob before changes was be90f5deac9209c4404b1d2d5ae7abcb46bc81c3; source index.html blob was 0ee4e34e835f39d689aab5e88a519e8bddd7bdbe.
+
+### 50.2 Exact implementation
+Only two website files were changed on the isolated performance branch:
+1. enchanted-forest-hero-v1.js
+2. index.html (Forest runtime cache-busting URL only)
+
+The Forest runtime implementation now:
+- Adds a sync signature based on theme-active state, atmosphere mode, effective tier and reduced-motion preference. Repeated atmosphere events with no effective configuration change return early rather than destroying and rebuilding all the firefly fields and hanging decorations.
+- Calls a dedicated cleanup function before reinitializing the runtime on a real configuration change. Cleanup cancels both pending animation frames and the cadence timer, disconnects IntersectionObserver/ResizeObserver, removes the document visibility listener, and removes fallback resize/orientation listeners.
+- Caches each section's width and height at setup and refreshes dimensions through ResizeObserver. The main particle frame loop uses the cached group.width/group.height values and no longer calls getBoundingClientRect for every field on every frame.
+- Uses IntersectionObserver with a 120px root margin to animate only section fields near the viewport. When no field is visible, the RAF/timer work is stopped. Without IntersectionObserver, the fallback marks all fields visible.
+- Uses ResizeObserver to update cached geometry. If ResizeObserver is unavailable, a resize listener updates geometry outside the animation frame; orientation change is also handled.
+- Pauses the animation on document visibility changes and resumes with a fresh delta baseline when the page becomes visible.
+- Caps the animation cadence to approximately 30 updates per second using a 32ms timeout followed by one RAF paint, rather than scheduling a full RAF callback every display frame and skipping alternate paints.
+- Avoids creating active observers/listeners when reduced motion is requested or the atmosphere mode is off; it removes the generated firefly fields and returns.
+- Preserves the original particle counts (cinematic/eco/balanced) and the original glow styles in this first pass to minimize visual changes. This patch is focused on work scheduling and layout reads, not an aesthetic redesign.
+
+The HTML cache query for enchanted-forest-hero-v1.js was advanced from v5.21.0 to v5.24.1 so the preview does not reuse a stale cached runtime after deployment. No stylesheet or unrelated theme script was changed.
+
+### 50.3 Implementation and correction history
+The work was performed as a sequence of small, committed file updates on the isolated branch. An initial code assembly attempt was rejected before write because the expected source anchors did not match. A subsequent intermediate commit introduced duplicate declaration content; it was detected by static declaration-count checks and rebuilt from the exact authoritative source file rather than retained. A later browser script-injection syntax check found a missing comment delimiter and an extra closing brace in the first assembled patch. Those defects were corrected in subsequent commits. The final code was then checked with the V8 parser using new Function(source) without executing the source.
+
+This correction history is retained intentionally: earlier intermediate blobs must not be used as the candidate. The final file blob is recorded below and must be re-fetched by exact branch/ref before further changes.
+
+### 50.4 Exact final branch provenance
+The final relevant blob SHAs after the cache-trigger commit:
+- enchanted-forest-hero-v1.js: 790820f19c5092fc953c4ebed27e680acbafe3f3 (33,014 bytes)
+- index.html: ca5d51173f95c4f41cad565ace4a5176c3e3257a (106,590 bytes)
+
+The last branch commit that triggered the preview deployment is 8e919505b271a9b53b09e1c87241f1a4dace5ca6, message "chore: trigger isolated Forest performance preview". Earlier meaningful commits on the branch include:
+- 01287ba0677c1cbff9d438ef81be03e5ea19a49e — first animation optimization implementation (superseded)
+- 43472ca40fd5ff0d5c60e2c18670ef170be83c93 — duplicate declarations corrected (superseded)
+- 84c8415f8d0599034aa903a299e0e7c9d94a7a78 — cadence cap and idle observer handling (superseded by later syntax correction)
+- 8975aedf81a2bced396196cab45827b378ee1faa — comment syntax correction (superseded)
+- ff56fcd0a08dc2e3d901b603e92a0d0c367a292e — sync block nesting correction (superseded)
+- 86ccd2069988378d8adf7e349110b6f64d183ba1 — redundant motion branch cleanup (superseded by cache-trigger commit)
+- 8e919505b271a9b53b09e1c87241f1a4dace5ca6 — cache URL trigger commit; this is the branch head associated with the active preview build at time of this entry.
+
+The final blobs were fetched again from the exact branch after the cache-trigger commit and matched the SHAs above. Static verification on the final JavaScript blob passed:
+- JavaScript syntax compilation via new Function(source).
+- Exactly one active-theme declaration, one atmosphere/mode/tier/cinematic/eco declaration, and one RAF loop.
+- No getBoundingClientRect call inside the flyFrame animation-loop source region.
+- Cached dimensions are read by the animation loop.
+- IntersectionObserver and ResizeObserver are present.
+- The 32ms cadence timer is present and cleared during cleanup.
+- Sync signature guard is present.
+- Original particle counts remain unchanged.
+- HTML contains v5.24.1 and no longer contains the old v5.21.0 query.
+
+A browser addScriptTag attempt against an earlier intermediate blob surfaced syntax errors; after the corrections, a later Cloudflare browser request was rate-limited. Therefore the final blob has parser validation through the connected V8 execution environment but has not yet been runtime-tested in a real rendered Forest page. Do not report visual or performance improvement until the deployed candidate has been tested.
+
+### 50.5 Cloudflare preview project routing and deployment
+The Cloudflare Pages project liveforest-visual-check was inspected read-only before deployment. Its Git source was sudipdasin/sudip-das-frontend, production branch main, with production_deployments_enabled=false, preview_deployment_setting=custom, and preview_branch_includes initially containing only work/liveforest-recovery-20261224. The new performance branch was therefore excluded from automatic preview deployment.
+
+To permit a preview-only build, the project source config was patched to append work/forest-performance-optimization-20261224 to preview_branch_includes while preserving the existing recovery branch and the other observed source settings. No production deployment setting was enabled or changed. The config update returned the latest project snapshot showing both preview branches and production deployments still disabled.
+
+The settings update did not retroactively deploy the already-pushed commit; the deployment created at that point remained skipped with skip_reason branch_config. A subsequent index.html cache-query commit (v5.24.1) on the included branch triggered a new preview deployment:
+- Deployment ID: 9e225e17-76cb-4fa6-9839-b32f670fb240
+- Deployment URL: https://9e225e17.liveforest-visual-check.pages.dev
+- Trigger branch: work/forest-performance-optimization-20261224
+- Trigger commit: 8e919505b271a9b53b09e1c87241f1a4dace5ca6
+- Initial observed status: queued/active, not yet complete at time of this entry.
+The prior skipped deployment ID was 63f8604c-88e0-42bb-a362-1bfc25e86f56; it is not the performance candidate.
+
+The preview-branch include setting is a temporary project-level mutation made only to allow this isolated preview branch to deploy. After deployment and browser verification, restore preview_branch_includes to its original single entry work/liveforest-recovery-20261224 unless the owner separately approves keeping the performance branch enabled. Verify the restored config by GET readback.
+
+### 50.6 Safety boundary and current blockers
+No live production URL, main branch, staging/personal-preview branch, authoritative source, recovery candidate branch, or production Pages settings were changed. No GitHub Actions or CircleCI workflow was invoked. No paid provider was added. No TinyFish request was made. The only website code changes are the two candidate-branch files above. The Cloudflare change is limited to preview branch inclusion on the isolated visual-check project, with production deployments remaining disabled.
+
+At time of this entry, Cloudflare deployment 9e225e17-76cb-4fa6-9839-b32f670fb240 was still queued/initializing. No browser performance trace, visual screenshot, long-task measurement, real frame-rate measurement, mobile check, or before/after comparison has been collected. The prior Browser Rendering rate-limit responses remain a blocker for immediate performance profiling; respect Cloudflare's requested 20-second cooldown and do not retry in a loop.
+
+### 50.7 Next actions
+1. Poll deployment 9e225e17-76cb-4fa6-9839-b32f670fb240 until build/deploy completes; record each stage and exact result.
+2. If build fails, inspect deployment logs and repair only the isolated branch.
+3. If build succeeds, open the unique deployment URL and verify the Forest theme, decorations, popup, page navigation and responsive layout. Compare with authoritative source at the same viewport.
+4. Run one controlled Cloudflare Browser Rendering profile when the rate limit allows. Measure source and candidate with the same viewport and conditions; include console/page errors, failed requests, resource counts/bytes, navigation timings, long tasks, and an animation frame sample. Compare Forest animation with Atmosphere mode and reduced motion.
+5. Restore the Cloudflare preview branch include list to its original single branch after candidate verification, then GET-read it back.
+6. Append a subsequent detailed LIVETHEME section for deployment/test outcome, including exact timestamps, status and evidence. Do not merge the branch or promote to production without explicit owner approval.
+
+
+**Master synchronization reference for Section 50:** pending master commit/blob readback.
