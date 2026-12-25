@@ -2383,3 +2383,15 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 - No screenshot, page navigation, DOM capture, or visual QA occurred. Canonical preview visual QA remains BLOCKED / NOT VERIFIED in this session.
 - Next action: if the user authorizes implementation, prepare a separate minimal MasterCI candidate with tests; otherwise first expose the existing Kitesurf Browser Run invocation capability in ChatGPT to resume direct preview QA. Do not substitute TinyFish, Vercel, or standard Browser Rendering.
 
+## Section 80 — MasterCI PR #196 test-coverage audit for Kitesurf routing (2026-12-25 IST)
+
+- Action type: read-only GitHub inspection; no repository code or configuration was changed.
+- Reused the existing PR #196 candidate state from Section 79 rather than repeating the broader provider/API audit.
+- Queried the exact changed-file list for `sudipdasin/CI-Master-Control` PR #196. It includes `services/visual-inspection-center/index.test.mjs`, `api.mjs`, and `provider-router.mjs`.
+- Retrieved the patch for the exact test file `services/visual-inspection-center/index.test.mjs` from PR #196.
+- Confirmed existing tests cover: owner Access protection for UI/status/capture APIs; provider inventory; explicit project-and-action scoped fallback policy; transport/5xx fallback; no fallback on HTTP 429; no fallback on 403; advanced CDP fallback only after primary transport failure; and owner-protected chat render artifact metadata.
+- Exact test assertions observed: HTTP 429 returns the primary `cloudflare-browser-run` result and does not increment fallback calls; HTTP 403 likewise does not invoke fallback; transport failure and HTTP 503 may invoke the explicitly configured `playwright-runner` fallback.
+- Gap: the inspected test patch contains no assertion that selects or forwards `browser: "kitesurf"`, no test for `cacheTTL: 0`, and no assertion that unsupported Kitesurf options are rejected. This supports the Section 79 conclusion that PR #196 is not yet proven Kitesurf-compatible.
+- No test command was run; this was patch inspection only. No deployed Worker, binding, Access policy, token, credential, account setting, branch, PR, deployment, DNS, or production state was changed.
+- Current decision: do not change PR #196 or begin implementation without explicit authorization. If later authorized, add focused tests at the API/provider boundary for explicit Kitesurf selection, fresh-content/no-cache behavior where supported by the Worker binding contract, and preservation of the existing 429 hard hold.
+- Next action: continue with a read-only check of the Cloudflare Workers Browser Run binding's documented Quick Action option contract before proposing any implementation. Do not infer that REST query parameters are accepted by the Worker binding.
