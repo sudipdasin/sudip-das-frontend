@@ -2618,3 +2618,43 @@ All writes were sequential GitHub contents updates to the existing preview branc
 - Current source baseline carried forward: PR #191 remains open and unmerged; Forest preview source branch `redesign/enchanted-forest-woodland-20261219` is at `f92e564b2eef5f26b7f0b08f12d6e2274cf7112b`. The prior preview deployment was successful, but the earlier visual spot-check was limited to 640×450 and did not certify all leaf bounds, desktop popup alignment, Creative Direction absence, owl stability, or fresh-session Neon default.
 - This entry records the plan only. No Live source files were changed, no Live/production deployment or promotion was performed, no PR was merged, and no approval to promote was inferred.
 - Next action: begin the source-by-source Preview-vs-Live diff and record the exact file inventory and provenance before making any Live-candidate edits.
+
+
+## Section 92 — Read-only Preview Forest vs Live source inventory (2026-12-26 IST)
+
+### Exact comparison refs
+- Live source repository: `sudipdasin/sudip-das-frontend`, default branch `main`.
+- Live comparison snapshot returned by GitHub compare: `f36682916df8f7d9a5061c638ca9b9a81c898c66` (current `main` base commit at time of comparison).
+- Preview source: same repository, branch `redesign/enchanted-forest-woodland-20261219`, head `f92e564b2eef5f26b7f0b08f12d6e2274cf7112b`; user-designated canonical preview remains `https://sudip-das-preview.pages.dev/`.
+- PR #188 (original Live Forest introduction) is merged: base `main` at `76a1b0efb70cf84f1f12ff7a3959d58d53190d12`, head `3c635dc5f795d4958ba5ee357a8f625483e8b5c0`, merge commit `c9690dd896c552f405fcdb01152194930df1051a`. It changed eight files: `atmosphere-audio-v328.js`, `atmosphere-engine-v328.js`, `index.html`, `personal-enchanted-forest-live-v1.js`, `personal-theme-library.js`, `scripts/verify-enchanted-forest-live-identity.test.mjs`, `webstudio-live-theme-approval-v1.js`, and `webstudio-live-theme-consistency-v1.css`.
+- PR #191 remains open/unmerged, base snapshot `35e649671d453dfdb212699f9f923a1bfca37a84`, preview head above. The branch has 339 commits ahead and 48 behind current `main`; GitHub reports histories as diverged. This is not a safe whole-branch merge/replace operation.
+
+### Read-only file-by-file blob comparison
+The following are exact current `main` blob SHA → Preview head blob SHA. All listed blobs differ:
+- `atmosphere-audio-v328.js`: `0220b880ea4646adb3460f105e05843bf2d67636` → `5956e8d7e162033e61c99909bcb78ee08b91e511`.
+- `atmosphere-engine-v328.js`: `36f6c15dc63e2810dcae4882794314f88ad36d49` → `af206034a6a208801142a9ae82d8dcc905254f1a`.
+- `atmosphere-shaders-v325.js`: `3c277c13a2dd7b806ad641b46aec8e27bc15ad55` → `f8e4d34c4b760b1f1937590837c25a2e3c62ddfa`.
+- `enchanted-forest-hero-v1.css`: `e97676a4a268ac83a1d040d8776fba63b31034b4` → `c2f55a35841a5a3c4d524b790ee52d615f77a092`.
+- `enchanted-forest-hero-v1.js`: `c350f0c848b14992cfdc82cf02a9a983cf0a1466` → `7c8d09193db53dcb6fe3ca9b5dc7fbb81a442c62`.
+- `enchanted-forest-interaction-fixes-v1.css`: absent on `main` → `55ddf042023206583ad22e2aed99ef14a5dab9f6` on Preview.
+- `enchanted-forest-responsive-polish-v1.css`: absent on `main` → `32adbb176f0ba8fb59a26114aaf782118816258f` on Preview.
+- `github-hero-explorer-v324.css`: `02b87a3416f32e4027b18faed6d59015225a6141` → `44443bf95882b4ce426befebb4f64517dc2ead28`.
+- `github-hero-explorer-v324.js`: `38e911a5ab88bfbd3df3cf603c1b61a27f798060` → `155720d04a3518b10f88b327d43afa175aeca0ef`.
+- `github-hero-opaque-v3313.css`: `175430c2119d3c963823ec4db73b812732c60f80` → `11043a024a9122378ddcf0ee2d9ffb6e6d7ee951`.
+- `github-hero-portal-v3312.css`: `d3f25588b21bac73cb7efab9f484bf951b96dda0` → `2a20fd0850e3bb65a8de90e420fd740c884eeba4`.
+- `index.html`: `5c0373bdf418e0bb9ca27bf557e655a44ea9f687` → `3f8781519b7ba31a424f6a750d242e65d243f06e`.
+- `personal-enchanted-forest-live-v1.css`: `78e8faff4d7a4e34d2c5bdc0a089cd4ba1ffc154` → `3ee15e692afedb20b7a1f8ce4bcdf3a7426f4fcf`.
+- `personal-enchanted-forest-live-v1.js`: `70d6ffec40a3252222f27b8ed8d0032e2cfd29f9` → `f0f71274439b4f82212b9966b5a7f62dce40b649`.
+- `scripts/verify-enchanted-forest-live-identity.test.mjs`: `f53f606da6249e1db83a40509cd70faabe83281f` → `6675c8ade2fbbf428ad8dcf56b99a35d34f1728f`.
+- `webstudio-parity.js`: `26ba5bcb2d71e27f11a726c479340839e2d3e44e` → `25787bfba5aed09481a3be675a8279a98549c17e`.
+
+### Dependency and default-theme observations from both index.html snapshots
+- Both Live and Preview HTML set `data-theme="neon-studio"` and `data-approved-theme="neon-studio"`; both select Neon Studio in the theme picker. Preserve this invariant.
+- Live `index.html` currently references the Live-version assets, including `personal-enchanted-forest-live-v1.css?v=1.2.0`, `enchanted-forest-hero-v1.css?v=5.23.2&forestfix=3`, `github-hero-explorer-v324.js?v=3.24.1`, `personal-enchanted-forest-live-v1.js?v=2.1.0`, and `enchanted-forest-hero-v1.js?v=5.21.0`.
+- Preview `index.html` references different/older version labels, including `personal-enchanted-forest-live-v1.css?v=1.0.0`, `enchanted-forest-hero-v1.css?v=5.19.0`, `github-hero-explorer-v324.js?v=3.27.0`, `personal-enchanted-forest-live-v1.js?v=1.4.0`, and `enchanted-forest-hero-v1.js?v=5.13.0`; it additionally links `enchanted-forest-responsive-polish-v1.css?v=1.0.3`. The separate `enchanted-forest-interaction-fixes-v1.css` file exists on Preview but was not found among the Preview index stylesheet references inspected.
+- The two index files therefore must not be copied wholesale: Live has newer/different cache-version references and 48 commits of subsequent mainline history. Any integration must selectively preserve current Live markup, script order, shared infrastructure and current asset versions while porting only the required Forest behavior.
+
+### Status, limitations, and next action
+- This was a read-only GitHub metadata/blob/index inspection. No repository file, branch, PR, deployment, Worker, D1 record, or production setting was changed.
+- Blob inequality establishes that files differ, not that Preview is always newer or that its entire contents should replace Live. The next required analysis is focused semantic diffing of the Forest hero CSS/JS, Forest live CSS/JS, GitHub popup CSS/JS, and any required responsive-polish rules against the current Live implementations. Shared Atmosphere files and `webstudio-parity.js` must be treated as shared integration surfaces, not blindly replaced.
+- No Live candidate has been created and no deployment/promotion has occurred. Preserve the explicit approval gate for any production promotion.
