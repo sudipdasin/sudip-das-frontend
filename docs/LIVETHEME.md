@@ -2336,3 +2336,23 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 - No application source, repository branch/PR, deployment, Cloudflare Worker/binding, account configuration, DNS, production state, MasterCI runtime, credentials, plugin installation, or permissions were changed.
 - Next action: expose a callable Cloudflare Browser Run/Kitesurf integration in this ChatGPT session, or provide an explicitly approved alternative execution route. Once available, use Kitesurf against the canonical preview with the previously documented viewport/inspection profile. Do not substitute TinyFish, Vercel, or standard Browser Rendering.
 
+
+
+## Section 79 — MasterCI Visual Inspection Centre Kitesurf compatibility audit (2026-12-25 IST)
+
+### Read-only repository inspection
+- Queried open pull requests in `sudipdasin/CI-Master-Control`. PR #197 remains draft/open, head `092725dd73851f2e279bbbc9522ecca7aec58f90`, base `main`; its changed files are documentation only (`docs/CLOUDFLARE_BROWSER_RENDERING_WEBSTUDIO_20261208.md` and `docs/MASTER_CI_CENTRALIZED_DEVELOPMENT_BLUEPRINT.md`).
+- PR #196 remains a separate implementation candidate at head `75f1dd33b08f63e1cd202881ea2bafd2b15ef373`. Its changed files include the Visual Inspection Centre implementation and tests. This audit inspected only the PR branch, not the deployed Worker.
+- Read `services/visual-inspection-center/provider-router.mjs` (blob `aba5be3c27a43ea509ebb6c06ddc9467a38e27d1`): the primary provider is native Cloudflare Browser Run via `env.BROWSER.quickAction(action,args)`; fallback adapters are optional service bindings. The router does not itself set a `browser` backend selector.
+- Read `services/visual-inspection-center/api.mjs` (blob `a1423806b8916b47757a96b8107f3cdc3a296291`): request schema allowlists `project,url,html,action,viewport,engine,selector,waitForSelector,waitMs,durationMs,fps,fullPage`; `engine` is normalized only to `lab` or `standard`. Quick Action args include URL/HTML, viewport, DOM-content-loaded navigation, wait timeout, action timeout and action-specific options. There is no accepted `browser` or `cacheTTL` request field and no explicit `browser: "kitesurf"` selection in this route.
+- Read `services/visual-inspection-center/browser-run.mjs` (blob `0b25b828728692def5f393eb1657f892f95f0f50`): current advanced inspection reports standard/lab engine labels; the inspected code does not explicitly select Kitesurf.
+- Read `docs/CHAT_BROWSER_RENDERING_INTEGRATION.md` (blob `83e4d5005cd112a8b387fb9ef99c661b90c16670`): it documents the owner-protected Access boundary and explicitly says direct ChatGPT-to-Worker invocation is unsupported without a callable connector or authenticated browser session. It also says 429 is a hard hold and must not be routed around.
+- PR #196 source is a candidate, not proof of deployed Worker behavior. No live Worker API call or deployed binding inspection was made in this step.
+
+### Finding / recommended next gate
+- MasterCI already has a native Browser Run `BROWSER` binding integration in its PR #196 candidate, but the currently inspected request contract does **not** expose an explicit Kitesurf selector or `cacheTTL: 0`. Therefore the existing Visual Inspection Centre cannot yet be declared Kitesurf-ready based on this source.
+- A future implementation, if explicitly authorized, should add an owner-protected, narrowly allowlisted backend selection for Kitesurf and no-cache behavior, pass the exact supported Browser Run options to `quickAction`, preserve existing public-URL validation, Access, throttling and quota/429 hard-hold behavior, and add tests proving Kitesurf selection plus refusal to retry/bypass quota. Do not infer the underlying Worker binding supports every REST Quick Action query parameter without checking the current Cloudflare runtime contract.
+- PR #197 is docs-only and PR #196 is not modified. No branch, PR, source file, test, Worker, binding, Access policy, deployment, credential, DNS, production state, or account setting was changed.
+- No screenshot, page navigation, DOM capture, or visual QA occurred. Canonical preview visual QA remains BLOCKED / NOT VERIFIED in this session.
+- Next action: if the user authorizes implementation, prepare a separate minimal MasterCI candidate with tests; otherwise first expose the existing Kitesurf Browser Run invocation capability in ChatGPT to resume direct preview QA. Do not substitute TinyFish, Vercel, or standard Browser Rendering.
+
