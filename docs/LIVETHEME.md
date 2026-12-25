@@ -2547,3 +2547,17 @@ All writes were sequential GitHub contents updates to the existing preview branc
 - PR #191 remains open and unmerged. Production site, production default, and Cloudflare Worker were not changed. No merge, production promotion, or manual deployment was performed.
 - Neon Studio remains the approved default in the inspected `index.html` source (`data-theme="neon-studio"`, `data-approved-theme="neon-studio"`, and Neon Studio option selected). This file was not changed in this work.
 - Next action: inspect the updated PR #191 branch preview with a usable visual browser capture at desktop and mobile widths. Verify the GitHub popup is anchored to its trigger and fully visible; labels visually attach to branches and stay within the artwork; Creative Direction strip is absent only in Enchanted Forest; owl remains unchanged; Neon Studio still loads as default. Make only evidence-backed follow-up adjustments, update all LIVETHEME copies, and keep production promotion separately gated by explicit approval.
+
+
+## Section 89 — Cloudflare Pages preview deployment confirmation for Forest fixes (2026-12-25 IST)
+
+- Read-only Cloudflare Pages deployment listing for project `sudip-das-frontend`, environment `preview`, returned the new deployment for branch `redesign/enchanted-forest-woodland-20261219`:
+  - Deployment ID: `2a0a9141-fd7d-4fde-b0f2-106e266786db`.
+  - Trigger commit: `f92e564b2eef5f26b7f0b08f12d6e2274cf7112b` (the final code commit containing the three scoped changes).
+  - Stage status: `success`.
+  - Deployment URL: `https://2a0a9141.sudip-das-frontend.pages.dev`.
+  - Environment: `preview`; this is not a production deployment.
+- The same deployment listing showed intermediate preview deployments for the earlier two code commits, both successful: `862a4694ad4da75f9a6e1d1f7b1193c6096f5665` at `https://b8d85b6b.sudip-das-frontend.pages.dev`, and `13f2c4efc176bd6c0a5acb371ccce9971ecbacd2` at `https://f2254477.sudip-das-frontend.pages.dev`.
+- This confirms Cloudflare built and deployed the latest branch commit to a preview environment. It does not yet establish visual correctness, and it does not mean the canonical preview alias `https://sudip-das-preview.pages.dev/` was replaced or that production was touched.
+- Post-change Kitesurf screenshot attempt against the canonical preview did not yield an inspectable image in this connector session (one attempt rejected unsupported `viewport.deviceScaleFactor`; retry without it returned no usable image/body). Do not claim visual acceptance from the deployment status alone.
+- Next action: visually inspect the successful preview deployment URL and the canonical preview alias at desktop/mobile sizes; exercise the GitHub popup in Forest; confirm branchlet connectors and label bounds; confirm Creative Direction removal in Forest only; confirm owl stability and Neon Studio default. Any remaining visual adjustments must stay on the preview branch and be recorded here before production approval.
