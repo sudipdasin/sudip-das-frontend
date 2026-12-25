@@ -2535,3 +2535,42 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 - Current verification boundary is unchanged: test source is present and read back, but the Node suite has not been executed against an exact-head checkout. The deployed Worker has the required `BROWSER` binding and a compatible date, but its deployed source has not been updated from this PR. No merge or deployment occurred.
 - Documentation maintenance: appended this Section 87 to all four LIVETHEME copies, committed each branch, and fetched each file back to verify the saved ending and new blob SHA. Exact commit/blob SHAs are recorded in the current handoff response.
 - Next action remains: obtain a runnable workspace proven to match the exact candidate commit and execute `node --test services/visual-inspection-center/index.test.mjs`; then record exact output. Keep merge and deployment separate and gated.
+
+
+## Section 88 — Enchanted Forest popup, hanging labels, and Creative Direction cleanup (2026-12-25 IST)
+
+### Scope and source
+- User instruction: “get on with theme.” Continued the scoped Enchanted Forest work only. Canonical preview/source of truth remains `https://sudip-das-preview.pages.dev/`, as explicitly established by the user in the prior handoff.
+- Existing preview PR: `https://github.com/sudipdasin/sudip-das-frontend/pull/191`, “Rebuild Enchanted Forest hero with compact first-screen layout”; PR remains open and preview-only. Its branch is `redesign/enchanted-forest-woodland-20261219`.
+- The Cloudflare PR comment on PR #191 identifies branch preview `https://redesign-enchanted-forest-wo.sudip-das-frontend.pages.dev` and commit `196f8fd` at the time of that deployment comment. No new deployment result was retrieved after the edits below.
+- Preserve Neon Studio as the default; preserve shared theme registry, approval flow, common rendering/atmosphere systems, and all unrelated themes. Owl/tree scene source was not edited.
+
+### Code mutations — PR #191 preview branch
+All writes were sequential GitHub contents updates to the existing preview branch. Each updated file was fetched again immediately after its write to verify saved content/blob SHA.
+1. `github-hero-portal-v3312.css`
+   - Removed the final Forest-only popup override that forced the GitHub Explorer to the horizontal viewport center with hard-coded top/width/height values.
+   - This removes the conflicting centering rule so the existing portal JavaScript can position the popup from the actual GitHub trigger rectangle, preserving viewport-aware width/height and open-up/open-down calculations.
+   - Commit: `862a4694ad4da75f9a6e1d1f7b1193c6096f5665`.
+   - Verified saved blob: `2a20fd0850e3bb65a8de90e420fd740c884eeba4`; readback confirmed the Forest-specific forced-centering block is absent.
+2. `enchanted-forest-responsive-polish-v1.css`
+   - Appended a final Forest-only leaf-label override: gives each hanging label a visible branchlet connector; adjusts the six label positions; moves the two portrait-tree labels upward so they remain inside the artwork; supplies smaller-screen connector and placement adjustments.
+   - Existing leaf silhouette, text, owl, tree artwork, and theme-independent styles were not edited.
+   - Commit: `13f2c4efc176bd6c0a5acb371ccce9971ecbacd2`.
+   - Verified saved blob: `32adbb176f0ba8fb59a26114aaf782118816258f`; readback confirmed the appended block is present at EOF.
+3. `personal-enchanted-forest-live-v1.js`
+   - Corrected the Creative Direction heading normalizer from a literal-backslash matcher `/\\s+/g` to the intended whitespace matcher `/\s+/g`. The existing exact-heading, Forest-only section removal behavior remains; unrelated headings/sections are not targeted.
+   - Commit: `f92e564b2eef5f26b7f0b08f12d6e2274cf7112b`.
+   - Verified saved blob: `f0f71274439b4f82212b9966b5a7f62dce40b649`; readback confirmed the corrected regex line.
+
+### Read-only inspection and attempted visual check
+- Inspected source for the GitHub portal positioning algorithm, Forest palette selector, label creation/layout, responsive label CSS, and exact-heading removal code before editing.
+- Confirmed the GitHub Explorer JavaScript already calculates popup coordinates from the trigger's `getBoundingClientRect()`, clamps to viewport width, and selects above/below placement based on available space. The deleted Forest CSS override was overriding those coordinates.
+- Confirmed the six label nodes are created as `.forest-hanging-leaf` elements by `enchanted-forest-hero-v1.js`; the owl and tree SVG are created in the same file. That SVG/JS file was read only and not changed.
+- Attempted a live Kitesurf screenshot through Cloudflare Browser Run at `https://sudip-das-preview.pages.dev/`, 1440×1000, with an attempt to select Enchanted Forest. First attempt returned HTTP 422 because Kitesurf does not implement `viewport.deviceScaleFactor`; retried without that option, but the connector did not return a usable image/body to inspect. Therefore no post-change visual pass is claimed.
+- No local browser test, Node test, accessibility test, or screenshot comparison was run after these CSS/JS edits.
+
+### Current status and boundaries
+- Three scoped source changes are committed on `redesign/enchanted-forest-woodland-20261219`; final sequential source commit is `f92e564b2eef5f26b7f0b08f12d6e2274cf7112b`.
+- PR #191 remains open and unmerged. Production site, production default, and Cloudflare Worker were not changed. No merge, production promotion, or manual deployment was performed.
+- Neon Studio remains the approved default in the inspected `index.html` source (`data-theme="neon-studio"`, `data-approved-theme="neon-studio"`, and Neon Studio option selected). This file was not changed in this work.
+- Next action: inspect the updated PR #191 branch preview with a usable visual browser capture at desktop and mobile widths. Verify the GitHub popup is anchored to its trigger and fully visible; labels visually attach to branches and stay within the artwork; Creative Direction strip is absent only in Enchanted Forest; owl remains unchanged; Neon Studio still loads as default. Make only evidence-backed follow-up adjustments, update all LIVETHEME copies, and keep production promotion separately gated by explicit approval.
