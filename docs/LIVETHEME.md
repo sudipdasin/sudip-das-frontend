@@ -2487,3 +2487,8 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 - The code is committed to PR #196 but has not been merged or deployed. The live MasterCI Visual Inspection Centre therefore does not yet inherit this code change. Direct Kitesurf REST capture was used immediately to prove the backend works against the canonical preview without waiting for a Worker deployment.
 - Before deployment, run the complete Node regression suite on the exact final PR head and inspect the Worker's compatibility date and BROWSER binding configuration. Then deploy only with the user's explicit deployment authorization; no production state was changed in this session.
 - Advanced CDP/WebGL/video actions remain outside Kitesurf by design because Cloudflare documents those capabilities as unsupported by Kitesurf. Quick Actions (screenshot, snapshot, content, markdown, PDF, links, scrape, accessibility tree) now explicitly select Kitesurf in the PR candidate.
+
+
+## Section 85 — PR #196 description synchronized with Kitesurf implementation (2026-12-25 IST)
+- Updated the existing PR #196 description after implementation to record the fixed Kitesurf Quick Action backend, status metadata, regression assertions, advanced-session limitation, exact candidate head `4bf0831b9a9437e49e5cdbf2470a285243154bab`, successful direct Kitesurf screenshot, and the unexecuted Node suite limitation.
+- GitHub returned PR #196 open at the same head `4bf0831b9a9437e49e5cdbf2470a285243154bab`; the returned body contained the new “Kitesurf Quick Actions update” section. This was PR metadata only; no code, merge, deployment, Worker, Access, or production mutation occurred in this step.
