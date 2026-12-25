@@ -2438,3 +2438,52 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 - Provenance boundary: the fetched source blobs match the SHAs previously recorded in Sections 79–82. This was source inspection only, not an execution of the PR candidate's test suite and not proof of deployed Worker behavior. No test command was run.
 - No source code, tests, branch, PR metadata, merge state, deployment, Worker, binding, Access policy, secret, token, account setting, DNS, production state, or personal website was changed.
 - Next action: implementation remains gated on explicit user authorization. If authorized, make a small isolated change to the existing PR candidate or a separate approved branch, add focused API argument-forwarding and 429 tests, then test only a workspace proven to match the exact candidate head. Do not merge or deploy without separate approval.
+
+
+## Section 84 — Kitesurf Quick Actions implementation and first live Browser Run capture (2026-12-25 IST)
+
+### User authorization and scope
+- The user explicitly instructed: “stop fucking nonsense and just implement kitesurf already and use it”. This authorizes implementation of the Kitesurf integration and its use for a real Browser Run capture.
+- Implementation scope: MasterCI Visual Inspection Centre in the existing open PR #196, branch `feature/visual-inspector-resilience-20261221`. No merge, production promotion, Worker deployment, Access-policy change, credential change, DNS change, or personal-site code change was performed.
+
+### Read-only candidate verification before mutation
+- Queried PR #196 metadata before editing. It was open and unmerged, base `main` at `70f0939d974ae5f7b7dd79698bc21ba5ba75f807`, head `75f1dd33b08f63e1cd202881ea2bafd2b15ef373`.
+- Fetched exact branch source for `services/visual-inspection-center/api.mjs` (blob `a1423806b8916b47757a96b8107f3cdc3a296291`) and `services/visual-inspection-center/index.test.mjs` (blob `95916163f97c71bf994f1e23eb4e68003e3e6249`).
+- Confirmed the API constructed Quick Action arguments without a Kitesurf selector; the Worker binding router forwarded arguments unchanged. The existing code preserves HTTP 429 and client errors without fallback.
+- Confirmed Cloudflare's official Kitesurf documentation: Worker binding Quick Actions accept `browser: "kitesurf"`; REST Quick Actions accept `browser=kitesurf`; Kitesurf is stateless and intended for one-shot Quick Actions. Kitesurf does not support WebGL or long-running authenticated sessions, so the existing advanced CDP/media/WebGL/video paths remain on their existing Chromium/session path. Source: https://developers.cloudflare.com/browser-run/kitesurf/ and https://developers.cloudflare.com/browser-run/quick-actions/.
+
+### Implementation mutations on PR #196 branch
+- Updated `services/visual-inspection-center/api.mjs`:
+  - status payload now reports `quickActionBrowser: "kitesurf"` (explicitly scoped to Quick Actions, not advanced session-based actions);
+  - every ordinary Quick Action request now passes `browser: "kitesurf"` directly to `env.BROWSER.quickAction(action,args)`;
+  - no user-controlled arbitrary browser name is accepted; Kitesurf is a server-side fixed backend choice;
+  - existing project validation, owner Access boundary, request allowlist, local throttling, artifact integrity metadata, and provider-router 429/no-fallback behavior are unchanged.
+- Updated `services/visual-inspection-center/index.test.mjs`:
+  - status test asserts `quickActionBrowser === "kitesurf"`;
+  - standard Quick Action matrix asserts every forwarded Quick Action contains `args.browser === "kitesurf"`;
+  - HTML Quick Action asserts the same selector is forwarded;
+  - HTTP 429 test captures arguments and asserts the primary call used Kitesurf while preserving Retry-After and exactly one primary call (no fallback).
+- Sequential GitHub contents writes completed; each write used the immediately preceding fetched blob SHA. Resulting commits, in order:
+  - API selector + status: `1d4493d54be9a4aaa47a53e2b5100aa796d8517d` (intermediate blob `c67757e4336de542e1ff1c0b4383170437fc0fe7`).
+  - Initial Quick Action forwarding tests: `59f1b86c1e4a6712d983016037aa7edbb69c7300` (intermediate test blob `80e1b19e84ce667ab783405f398f17150f59cc85`).
+  - Explicit 429 argument assertion: `79d9dc0c8aca0aba400344d2cce5956c951f66f9` (intermediate test blob `278c7869edf3d00ead6399fba3bacd46b609ece8`).
+  - Status naming narrowed to `quickActionBrowser`: `5f33a9fbe669481c5bf56843057411e049dc02b1` (intermediate API blob `9d6632400903fd207070755c5823fdadd6ada479`).
+  - Final status assertion: `4bf0831b9a9437e49e5cdbf2470a285243154bab` (final test blob `ebd5ea23d9c098759fe8604bee60dda231beb721`).
+- Final readback fetched both files from the PR branch and confirmed the API contains `browser: "kitesurf"` and `quickActionBrowser: "kitesurf"`; tests contain the status assertion, all-Quick-Action forwarding assertion, HTML forwarding assertion, and 429 Kitesurf/no-fallback assertion.
+- PR #196 final head after the writes: `4bf0831b9a9437e49e5cdbf2470a285243154bab`; PR remains open and unmerged.
+
+### Test execution status and limitation
+- Attempted a fresh shallow clone of the exact PR branch at the pre-edit head to run `node --test services/visual-inspection-center/index.test.mjs`. The clone failed before checkout because the execution container could not resolve `github.com` (DNS/network unavailable).
+- Therefore no local Node test suite result is claimed. Regression assertions were added and read back from the exact updated branch, but the suite remains unexecuted. Do not describe the tests as passing until run against a checkout proven to match final PR head `4bf0831b9a9437e49e5cdbf2470a285243154bab`.
+
+### Actual Kitesurf use — successful live REST Quick Action
+- Used the connected Cloudflare account API to invoke the official Browser Run REST Quick Action endpoint `POST /accounts/{account_id}/browser-run/screenshot?browser=kitesurf&cacheTTL=0`.
+- Target: canonical WebStudio preview `https://sudip-das-preview.pages.dev/`; viewport 1440×1000; PNG screenshot; navigation waited for `domcontentloaded`; action timeout 45 seconds; cache disabled for this capture.
+- Result: successful Kitesurf response, PNG byte length 837,088. The returned screenshot was rendered and visually inspected in-chat. It shows the canonical preview loading in Neon Studio (the default theme), with the expected navigation and hero visible. This is direct Kitesurf Browser Run evidence, not Chromium/standard Browser Rendering evidence.
+- A preceding full-page Kitesurf screenshot of the same canonical preview also succeeded (PNG byte length 1,661,763). No page interaction or Forest-theme selection was performed in this capture; the evidence is the currently loaded Neon Studio state only.
+- No Kitesurf quota/error response occurred during these calls. This does not establish remaining daily account quota.
+
+### Deployment boundary and next action
+- The code is committed to PR #196 but has not been merged or deployed. The live MasterCI Visual Inspection Centre therefore does not yet inherit this code change. Direct Kitesurf REST capture was used immediately to prove the backend works against the canonical preview without waiting for a Worker deployment.
+- Before deployment, run the complete Node regression suite on the exact final PR head and inspect the Worker's compatibility date and BROWSER binding configuration. Then deploy only with the user's explicit deployment authorization; no production state was changed in this session.
+- Advanced CDP/WebGL/video actions remain outside Kitesurf by design because Cloudflare documents those capabilities as unsupported by Kitesurf. Quick Actions (screenshot, snapshot, content, markdown, PDF, links, scrape, accessibility tree) now explicitly select Kitesurf in the PR candidate.
