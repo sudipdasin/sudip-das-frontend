@@ -2631,3 +2631,25 @@ The following are exact current `main` blob SHA → Preview head blob SHA. All l
 - This was a read-only GitHub metadata/blob/index inspection. No repository file, branch, PR, deployment, Worker, D1 record, or production setting was changed.
 - Blob inequality establishes that files differ, not that Preview is always newer or that its entire contents should replace Live. The next required analysis is focused semantic diffing of the Forest hero CSS/JS, Forest live CSS/JS, GitHub popup CSS/JS, and any required responsive-polish rules against the current Live implementations. Shared Atmosphere files and `webstudio-parity.js` must be treated as shared integration surfaces, not blindly replaced.
 - No Live candidate has been created and no deployment/promotion has occurred. Preserve the explicit approval gate for any production promotion.
+
+
+## Section 93 — Standing instruction reaffirmed: update LIVETHEME.md after every interaction/action (2026-12-26)
+
+### User instruction and operational interpretation
+- User explicitly corrected the workflow: update `docs/LIVETHEME.md` every single time there are new instructions, chat updates, actions, investigations, findings, decisions, tests, verification results, failures, or blockers. This includes recording this instruction/chat update itself, not waiting for a coding milestone.
+- Treat this as an always-on documentation requirement across all four designated documentation branches. At each meaningful interaction boundary, append a concise timestamped record of what the user instructed, what the assistant did or did not do, and the resulting state. Include exact refs/SHAs and test outcomes whenever available.
+- Distinguish read-only inspection from mutations. Do not imply code changes, deployments, tests, or verification occurred unless they actually did.
+- After every documentation write: fetch the same path from the target branch, confirm the new entry is present, and verify the returned content blob SHA matches the write result. Never claim a documentation update is complete before that read-back succeeds.
+- This current operation only records the user's instruction and this documentation maintenance action. No application source, preview, live site, production deployment, PR, Worker, or D1 data was changed.
+
+### Documentation targets
+1. `sudipdasin/sudip-das-frontend` — `docs/liveforest-blueprint`
+2. `sudipdasin/sudip-das-frontend` — `docs/livetheme-preview-20261224`
+3. `sudipdasin/sudip-das-frontend` — `docs/livetheme-live-20261224`
+4. `sudipdasin/webstudio-private` — `docs/webstudio-theme-portability-blueprint-20261224`
+
+### Current status
+- Read-only fetched all four current `docs/LIVETHEME.md` files before editing.
+- Pre-write blob SHAs: blueprint `44b70f1be49b7963f75a85e2f5520a9dfb238f24`; preview `f1909aa74a4e79710b1ffea3c48ca3f6ae4ab7aa`; live `8352882945a5ca96194aa65f641af9b04373188f`; portability `84ff7b757a41b99b342d7e985947fd0eddbb1e56`.
+- The update must be committed independently to each branch and then read back from each branch for content/blob-SHA verification.
+- Next project work remains the focused semantic diff of Preview Forest versus current Live assets, as recorded in Section 92. No Live candidate or production promotion is authorized by this instruction.
