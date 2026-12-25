@@ -2329,3 +2329,19 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 ### Scope and next action
 - No GitHub application source, project branch/PR, Pages deployment, Cloudflare configuration, DNS, production state, MasterCI runtime, credentials or account settings were changed.
 - Next action remains to make the existing Cloudflare Browser Run/Kitesurf execution capability available in this session (or expose its supported invocation through the connected integration), then inspect `https://sudip-das-preview.pages.dev/` with `browser: "kitesurf"`, `cacheTTL: 0`, and an explicit desktop viewport. Do not substitute another provider or infer route failure from tool discovery alone.
+
+
+---
+
+## Section 77 — Plugin-directory discovery for Cloudflare Browser Run/Kitesurf (2026-12-25 IST)
+
+### Read-only plugin discovery
+- Continued capability recovery by searching the available ChatGPT plugin directory for the exact provider/capability terms: Cloudflare, Browser Run, Kitesurf and browser rendering.
+- No Cloudflare Browser Run/Kitesurf plugin or matching browser-execution integration was returned. The results included unrelated services and the already-installed TinyFish plugin; TinyFish is explicitly excluded by the project's operating constraints and was not invoked, suggested, installed, or used as a fallback.
+- No plugin installation, connection, permission change, OAuth flow, or account setting was initiated. Search results do not establish whether a separate user-side Cloudflare Browser Run/Kitesurf feature exists outside this session's exposed plugin directory.
+- Combined with Section 76, the current session has neither a callable Kitesurf execution tool nor a matching discoverable plugin entry. This remains an invocation-surface limitation, not evidence that Kitesurf itself is broken or disconnected.
+
+### Scope and next action
+- No page navigation or visual QA occurred; canonical preview desktop status remains BLOCKED / NOT VERIFIED.
+- No application source, branch/PR, deployment, Cloudflare configuration, DNS, production state, MasterCI runtime, credentials, plugin installation, or permissions were changed.
+- Next action: user-side reconnection/exposure of the existing Cloudflare Browser Run/Kitesurf capability is required. Once the exact execution action is exposed, continue with the documented Kitesurf profile against the canonical preview; do not use TinyFish, Vercel, Product Design, or another provider as a substitute.
