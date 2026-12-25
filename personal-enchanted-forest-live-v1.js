@@ -74,7 +74,7 @@
  const clean=()=>{
   if(body.dataset.theme!=='enchanted-forest')return;
   document.querySelectorAll('main h1,main h2,main h3,main h4').forEach(heading=>{
-   if((heading.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase()!=='creative direction')return;
+   if((heading.textContent||'').replace(/\s+/g,' ').trim().toLowerCase()!=='creative direction')return;
    const section=heading.closest('section');
    if(section)section.remove();
    else heading.closest('.section,.content-block,.creative-direction')?.remove();
