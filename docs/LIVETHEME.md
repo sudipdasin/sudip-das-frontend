@@ -2492,3 +2492,32 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 ## Section 85 — PR #196 description synchronized with Kitesurf implementation (2026-12-25 IST)
 - Updated the existing PR #196 description after implementation to record the fixed Kitesurf Quick Action backend, status metadata, regression assertions, advanced-session limitation, exact candidate head `4bf0831b9a9437e49e5cdbf2470a285243154bab`, successful direct Kitesurf screenshot, and the unexecuted Node suite limitation.
 - GitHub returned PR #196 open at the same head `4bf0831b9a9437e49e5cdbf2470a285243154bab`; the returned body contained the new “Kitesurf Quick Actions update” section. This was PR metadata only; no code, merge, deployment, Worker, Access, or production mutation occurred in this step.
+
+
+## Section 86 — Live MasterCI Kitesurf candidate and Worker binding verification (2026-12-25 IST)
+
+### Read-only GitHub candidate verification
+- Reopened PR #196 in `sudipdasin/CI-Master-Control`: title “Harden Visual Inspection Centre with scoped provider failover”; state `open`; merged `false`; canonical URL https://github.com/sudipdasin/CI-Master-Control/pull/196.
+- Fetched candidate commit `4bf0831b9a9437e49e5cdbf2470a285243154bab` and verified the commit diff is a focused status assertion rename in `services/visual-inspection-center/index.test.mjs`, from `browserBackend` to `quickActionBrowser`.
+- Read the final candidate files directly from that exact commit. Blob SHAs:
+  - `services/visual-inspection-center/api.mjs`: `9d6632400903fd207070755c5823fdadd6ada479`.
+  - `services/visual-inspection-center/provider-router.mjs`: `aba5be3c27a43ea509ebb6c06ddc9467a38e27d1`.
+  - `services/visual-inspection-center/index.test.mjs`: `ebd5ea23d9c098759fe8604bee60dda231beb721`.
+- Source readback confirms `statusPayload` reports `quickActionBrowser: "kitesurf"` and every ordinary Quick Action argument includes `browser: "kitesurf"` (API lines 22 and 91). Test readback confirms the status assertion (line 34), all-Quick-Action selector assertion (line 74), HTML selector assertion (line 84), and HTTP 429 preservation/no-retry assertion (lines 90–93). Existing provider-router tests continue to assert no fallback on 429/403 and fallback only for eligible transport/5xx outcomes (test lines 156–167).
+- A root `package.json` fetch at the candidate commit returned GitHub API 404; this does not establish that no package manifest exists elsewhere in the repository. No test command was executed in this session. The suite remains unverified until run against a workspace proven identical to the final candidate commit.
+
+### Read-only live Cloudflare Worker configuration inspection
+- Queried the connected Cloudflare account list, then fetched settings for Worker script `masterci-browser-renderer`. This was a read-only API inspection; no Worker version, binding, secret, route, Access policy, or account setting was changed.
+- Observed deployed Worker `compatibility_date: 2026-12-05`, with no compatibility flags, `usage_model: standard`, and a configured Browser binding named `BROWSER` (type `browser`). This compatibility date is later than the documented Quick Actions minimum of 2026-03-24, and the required binding name is present.
+- The settings response also listed Access-related plain-text/secret binding names. Secret values were not requested, returned, copied, or recorded.
+- This confirms the deployed Worker configuration has the compatibility-date and binding prerequisites for the Kitesurf Quick Action path. It does not prove that the deployed Worker source contains the PR candidate changes: PR #196 is still open/unmerged, and no deployment was performed.
+
+### Exact-head archive retrieval attempt and test boundary
+- Attempted to open the exact commit archive at GitHub's codeload URL and the corresponding GitHub archive URL. Both web opens returned an inaccessible/internal-error result; the container download helper then declined the codeload URL because it had not been successfully viewed. No archive or exact-head checkout was obtained by this attempt.
+- The final candidate's test source is verified by GitHub blob SHA, but no Node test suite result is claimed. Do not use CI, GitHub Actions, CircleCI, TinyFish, merge, or deployment as a workaround without explicit authorization.
+- User-provided Kitesurf capture evidence remains: canonical preview `https://sudip-das-preview.pages.dev/`, viewport 1440×1000, PNG 837,088 bytes, successfully returned and visually inspected. This is a Browser Run REST capture and does not constitute execution of the PR's Worker code.
+
+### Current state and next action
+- PR #196 remains open and unmerged at candidate head `4bf0831b9a9437e49e5cdbf2470a285243154bab`.
+- Live Worker `masterci-browser-renderer` has a `BROWSER` binding and compatibility date `2026-12-05`, but has not been deployed with this candidate. Production and the canonical personal website remain unchanged.
+- Next action: obtain a runnable workspace whose Git tree and relevant file blobs are proven identical to commit `4bf0831b9a9437e49e5cdbf2470a285243154bab`, then execute `node --test services/visual-inspection-center/index.test.mjs` and record the exact command/output. Keep merge and Worker deployment separate and gated; no production action is authorized by this verification.
