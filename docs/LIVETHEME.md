@@ -2345,3 +2345,21 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 - No page navigation or visual QA occurred; canonical preview desktop status remains BLOCKED / NOT VERIFIED.
 - No application source, branch/PR, deployment, Cloudflare configuration, DNS, production state, MasterCI runtime, credentials, plugin installation, or permissions were changed.
 - Next action: user-side reconnection/exposure of the existing Cloudflare Browser Run/Kitesurf capability is required. Once the exact execution action is exposed, continue with the documented Kitesurf profile against the canonical preview; do not use TinyFish, Vercel, Product Design, or another provider as a substitute.
+
+
+## Section 78 — Cloudflare Browser Run/Kitesurf documentation and connected API-surface verification (2026-12-25 IST)
+
+### Read-only investigation
+- Queried the connected Cloudflare documentation search for Browser Run, Kitesurf, Quick Actions, pricing/limits, and API-token requirements.
+- Cloudflare's official Kitesurf documentation confirms that Kitesurf is a Browser Run backend, selected by adding `browser=kitesurf` to Browser Run Quick Action endpoints or the CDP endpoint. The documented screenshot route is `POST /accounts/{account_id}/browser-run/screenshot?browser=kitesurf`. The Worker browser binding accepts `browser: "kitesurf"` in `env.BROWSER.quickAction(...)`.
+- Cloudflare describes Kitesurf as free during beta, subject to per-account limits. The current Browser Run Free-plan limits documentation states 10 browser minutes/day, 3 concurrent browser sessions, one new browser instance every 20 seconds, a 60-second browser timeout, and one Quick Action request every 10 seconds. These limits are distinct from the previously encountered HTTP 429 on the standard Browser Rendering endpoint; no retry or bypass was attempted.
+- Cloudflare's Get Started documentation says REST Quick Actions require an API token with `Browser Run - Edit` permission. The connected Cloudflare OpenAPI-spec search was then queried specifically for paths containing `browser-run`; it returned an empty list. The currently exposed Cloudflare connector therefore does not expose Browser Run REST operations through its OpenAPI-backed `search/execute` surface.
+- This is stronger evidence than the earlier tool/plugin catalogue checks: the Kitesurf service and documented API route exist, but this session's connected Cloudflare API wrapper does not expose that route, and no dedicated callable Browser Run/Kitesurf tool is present in the current tool catalogue.
+- No Cloudflare API execution was attempted for Browser Run, no Browser Run token was requested or created, and no credentials or permissions were changed. No call was made to the standard Browser Rendering endpoint.
+
+### Outcome and constraints
+- Canonical preview desktop visual QA remains BLOCKED / NOT VERIFIED in this session because there is no callable Kitesurf invocation path here. This does not establish that the user's Cloudflare account lacks Browser Run access or that Kitesurf is unavailable in the Cloudflare dashboard.
+- No website navigation, screenshot, DOM/style inspection, or interaction test was performed.
+- No application source, repository branch/PR, deployment, Cloudflare Worker/binding, account configuration, DNS, production state, MasterCI runtime, credentials, plugin installation, or permissions were changed.
+- Next action: expose a callable Cloudflare Browser Run/Kitesurf integration in this ChatGPT session, or provide an explicitly approved alternative execution route. Once available, use Kitesurf against the canonical preview with the previously documented viewport/inspection profile. Do not substitute TinyFish, Vercel, or standard Browser Rendering.
+
