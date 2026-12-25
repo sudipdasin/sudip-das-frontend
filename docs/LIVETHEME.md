@@ -2571,3 +2571,23 @@ All writes were sequential GitHub contents updates to the existing preview branc
 - A separate screenshot against the Cloudflare Pages immutable branch deployment URL `https://2a0a9141.sudip-das-frontend.pages.dev/` showed a Cloudflare Access login interstitial. That deployment URL is Access-protected in this browser context; it is not the canonical preview alias and was not used to claim visual acceptance. The canonical preview alias remained accessible.
 - Kitesurf screenshots were generated as low-quality JPEG captures at 640×450 to keep the returned image within the tool's response limit. No screenshot files or source assets were committed.
 - Next action: perform a larger desktop capture and a full-page/section inspection on the canonical preview; inspect the popup at its actual trigger position, leaf connectors and bottom bounds, and the Creative Direction strip. Verify Neon Studio still loads by default in a fresh browser context. Keep all further changes preview-only and update all four LIVETHEME copies after each meaningful action. No production promotion is authorized or performed.
+
+
+## Section 91 — Live Forest promotion plan recorded; no live mutation authorized (2026-12-26 01:03 IST)
+
+- User requested the concise execution steps for updating Live Forest from Preview Forest, then instructed that this plan be recorded in `LIVETHEME.md`.
+- Authoritative source remains the user's canonical Preview Forest URL: `https://sudip-das-preview.pages.dev/`. Do not substitute the immutable Cloudflare Pages deployment URL or another preview.
+- Agreed execution sequence:
+  1. Freeze and inspect the canonical Preview Forest source.
+  2. Diff Preview Forest against the current Live Forest implementation and enumerate every Forest-specific file/asset difference.
+  3. Prepare a selective port of approved Forest HTML, CSS, JavaScript, and assets; exclude preview-only code and unrelated changes.
+  4. Preserve the live theme registry, approval flow, shared CSS/engine, theme catalogue, and Neon Studio default.
+  5. Include only the scoped Forest fixes: GitHub popup positioning, hanging-leaf placement, and removal of the Creative Direction strip; leave the working owl implementation untouched.
+  6. Validate the exact candidate at desktop and mobile widths, including popup position/visibility, all leaf positions, owl rendering, section removal, and Neon Studio default.
+  7. Maintain this audit trail on all four documentation branches and verify each write by fetching the file back and checking its blob SHA.
+  8. Deploy the candidate to a separate preview environment; do not overwrite production during preparation or testing.
+  9. Compare the deployed candidate against canonical Preview Forest and verify the exact deployed commit and visual/functional parity.
+  10. Promote to Live only after the user's explicit approval.
+- Current source baseline carried forward: PR #191 remains open and unmerged; Forest preview source branch `redesign/enchanted-forest-woodland-20261219` is at `f92e564b2eef5f26b7f0b08f12d6e2274cf7112b`. The prior preview deployment was successful, but the earlier visual spot-check was limited to 640×450 and did not certify all leaf bounds, desktop popup alignment, Creative Direction absence, owl stability, or fresh-session Neon default.
+- This entry records the plan only. No Live source files were changed, no Live/production deployment or promotion was performed, no PR was merged, and no approval to promote was inferred.
+- Next action: begin the source-by-source Preview-vs-Live diff and record the exact file inventory and provenance before making any Live-candidate edits.
