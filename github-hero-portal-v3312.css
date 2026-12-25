@@ -88,35 +88,3 @@ body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="terminal"]
     background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;
   }
 }
-
-
-/* Enchanted Forest popup: ignore stale anchor coordinates and keep the full
-   explorer centered inside the usable viewport. Its own content scrolls. */
-body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"]{
-  inset: max(76px, calc((100dvh - min(72dvh, 620px))/2)) 12px auto!important;
-  left: 50%!important;
-  right: auto!important;
-  transform: translateX(-50%)!important;
-  width: min(560px, calc(100vw - 24px))!important;
-  min-width: 0!important;
-  max-width: calc(100vw - 24px)!important;
-  max-height: calc(100dvh - 100px)!important;
-  overflow-x: hidden!important;
-  overflow-y: auto!important;
-  overscroll-behavior: contain!important;
-  box-sizing: border-box!important;
-}
-body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"] *{
-  min-width: 0;
-}
-@media(max-width:600px){
-  body.ws-parity > .gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"]{
-    inset: 72px 8px auto!important;
-    left: 8px!important;
-    right: 8px!important;
-    transform: none!important;
-    width: auto!important;
-    max-width: none!important;
-    max-height: calc(100dvh - 84px)!important;
-  }
-}
