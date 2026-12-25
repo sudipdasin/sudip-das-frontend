@@ -281,3 +281,36 @@ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[dat
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="5"]{left:74%!important;top:78%!important}
  body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="6"]{left:74%!important;top:89%!important}
 }
+
+
+/* 2026-12-25 Forest label finish: each botanical label hangs from a visible
+   branchlet; keep the pair of lower portrait-tree labels inside the artwork. */
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf]{
+  overflow:visible!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf]::before{
+  content:""!important;
+  position:absolute!important;
+  left:-31px!important;top:-18px!important;
+  width:36px!important;height:1.5px!important;
+  transform:rotate(13deg)!important;transform-origin:right center!important;
+  background:linear-gradient(90deg,#6d9455,#c5df91)!important;
+  box-shadow:0 0 3px #d7efad55!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="1"]{left:72%!important;top:44%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="2"]{left:75%!important;top:55%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="3"]{left:72%!important;top:66%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="4"]{left:75%!important;top:77%!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="5"]{left:82%!important;top:74%!important;width:124px!important}
+body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="6"]{left:83%!important;top:84%!important;width:124px!important}
+@media(max-width:760px){
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf]::before{
+  left:-19px!important;top:-13px!important;width:23px!important;
+ }
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="1"]{left:61%!important;top:42%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="2"]{left:64%!important;top:53%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="3"]{left:61%!important;top:64%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="4"]{left:64%!important;top:75%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="5"]{left:73%!important;top:74%!important}
+ body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-leaf[data-leaf="6"]{left:73%!important;top:84%!important}
+}
