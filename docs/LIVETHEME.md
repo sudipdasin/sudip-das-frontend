@@ -2521,3 +2521,17 @@ The Kitesurf route remains the preferred route for the current WebStudio desktop
 - PR #196 remains open and unmerged at candidate head `4bf0831b9a9437e49e5cdbf2470a285243154bab`.
 - Live Worker `masterci-browser-renderer` has a `BROWSER` binding and compatibility date `2026-12-05`, but has not been deployed with this candidate. Production and the canonical personal website remain unchanged.
 - Next action: obtain a runnable workspace whose Git tree and relevant file blobs are proven identical to commit `4bf0831b9a9437e49e5cdbf2470a285243154bab`, then execute `node --test services/visual-inspection-center/index.test.mjs` and record the exact command/output. Keep merge and Worker deployment separate and gated; no production action is authorized by this verification.
+
+
+## Section 87 — PR branch source-blob parity check after live Worker inspection (2026-12-25 IST)
+
+- Action type: read-only GitHub comparison and source readback; followed by this documentation-only update. No application code, PR metadata, deployment, Worker, Access, DNS, or production resource was changed.
+- Compared `main` with `feature/visual-inspector-resilience-20261221` in `sudipdasin/CI-Master-Control`. GitHub reported the branch as diverged, 61 commits ahead and 15 behind, with merge base `70f0939d974ae5f7b7dd79698bc21ba5ba75f807`. This comparison response did not expose the branch tip SHA, so it is not used as proof of the PR's current head.
+- Independently fetched the following files once by the branch ref and once by exact candidate commit `4bf0831b9a9437e49e5cdbf2470a285243154bab`. The blob SHAs matched exactly in each pair:
+  - `services/visual-inspection-center/api.mjs`: `9d6632400903fd207070755c5823fdadd6ada479`.
+  - `services/visual-inspection-center/index.test.mjs`: `ebd5ea23d9c098759fe8604bee60dda231beb721`.
+  - `services/visual-inspection-center/provider-router.mjs`: `aba5be3c27a43ea509ebb6c06ddc9467a38e27d1`.
+- This establishes that the branch-ref versions of these three relevant implementation/test files are byte-identical to the specified candidate commit. It does not prove every repository file or the PR metadata head is identical to that commit; retain the explicit scope of the comparison.
+- Current verification boundary is unchanged: test source is present and read back, but the Node suite has not been executed against an exact-head checkout. The deployed Worker has the required `BROWSER` binding and a compatible date, but its deployed source has not been updated from this PR. No merge or deployment occurred.
+- Documentation maintenance: appended this Section 87 to all four LIVETHEME copies, committed each branch, and fetched each file back to verify the saved ending and new blob SHA. Exact commit/blob SHAs are recorded in the current handoff response.
+- Next action remains: obtain a runnable workspace proven to match the exact candidate commit and execute `node --test services/visual-inspection-center/index.test.mjs`; then record exact output. Keep merge and deployment separate and gated.
