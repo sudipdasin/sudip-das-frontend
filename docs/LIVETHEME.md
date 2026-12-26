@@ -2975,3 +2975,6 @@ Read Cloudflare Browser Run documentation through the Cloudflare connector. It c
 The attempt was rejected before page interaction; no theme selection occurred. No site/source/branch/Pages/Worker/D1/PR/deployment or production mutation occurred. Kitesurf content extraction remains successful and the native #theme-select / change handler are confirmed from Section 106.
 
 Next: inspect the official CDP script payload contract, then retry the same Kitesurf script using CDP only. Use a real DOM interaction to set the native selector and dispatch the normal input/change behavior; verify body[data-theme], the selected option, Forest-specific DOM and capture a screenshot from that same script run. Do not use Playwright or another browser backend for Kitesurf.
+
+
+Section 107 readback reconciliation: the first post-write check confirmed the Section 107 text was present, but the wrapper reported a blob-SHA mismatch for this branch. Re-fetched the branch at its current head and re-applied this verification note against that exact fetched blob. This is a documentation-only correction; no site or deployment state changed.
