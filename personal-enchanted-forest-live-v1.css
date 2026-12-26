@@ -606,3 +606,5 @@ body.ws-parity[data-theme="enchanted-forest"] :is(
 body.ws-parity[data-theme="enchanted-forest"] :is(
  button,a,input,select,summary,[tabindex]:not([tabindex="-1"])
 ):focus-visible{outline:3px solid #f0ffd9!important;outline-offset:3px!important}
+
+/* Preview build trigger: canonical Preview branch, Forest contrast review. */
