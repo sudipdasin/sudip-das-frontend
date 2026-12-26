@@ -500,3 +500,112 @@ body.ws-parity[data-theme="enchanted-forest"] .intro-grid .intro-copy strong{
 }
 
 body.ws-parity[data-theme="enchanted-forest"] .ws29-hero-dossier{display:none!important}
+
+
+/* v1.2.1 — Forest-wide legibility pass.
+   Keep text high-contrast on dark woodland surfaces; reserve dark ink for pale
+   accent buttons. Scope every rule to Forest so all other themes remain intact. */
+body.ws-parity[data-theme="enchanted-forest"]{
+ --ink:#f7f9ef!important;
+ --muted:#d2e3d6!important;
+ color:#f7f9ef!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .hero-copy,.location,.ticker span,.section-head>p,.intro-copy,
+ .proof span,.project p,.project-note,.work-aside p,.role .company,
+ .role p,.request-shell-summary p,.request-shell-inner>p,.private-access>p,
+ .accordion-note,.vault-subtitle,.request-preview p,.request-grid label,
+ .request-consent,.privacy-copy,.cap p,.footer,.footnote,.portrait-caption,
+ .float-card .label,.project-explorer-card-description,
+ .project-explorer-facts dd,.project-explorer-evidence-facts dd,
+ .project-explorer-release-status,.project-explorer-provenance,
+ .project-explorer-status,.project-explorer-position
+){color:#d2e3d6!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ h1,h2,h3,h4,h5,h6,.hero-role,.project h3,.vault-title,.cap h3,
+ .request-preview strong,.role h3,.float-card strong,.project-explorer-card h4,
+ .project-explorer-facts dt,.project-explorer-evidence-facts dt
+){color:#fbfff4!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ a:not(.button):not(.project-explorer-trigger),
+ .project-link,.socials a,.request-shell-action,
+ .vault-accordion summary,.project-explorer-details>summary,
+ .project-explorer-evidence>summary
+){color:#d9ffad!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .private-access,.vault-accordion,.vault-accordion[open],
+ .project-explorer-panel,.project-explorer-card,
+ .gh-hero-panel-portal,.pv-theme-panel,.pv-theme-card,
+ .pv-hub-panel-v2,.human-ci-panel #human-ci-content,
+ .ws-visitor-quick-panel,.project-discovery
+){
+ background-color:#071c16!important;
+ color:#f7f9ef!important;
+ border-color:#a9d98b!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .vault-accordion,.vault-accordion[open],.project-explorer-card,
+ .project-explorer-facts>div,.project-explorer-evidence-facts>div,
+ .gh-hero-panel-portal
+){background-image:linear-gradient(145deg,#123b2b 0%,#09251b 100%)!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .vault-accordion summary,.vault-accordion summary *,
+ .project-explorer-panel,.project-explorer-panel *,
+ .gh-hero-panel-portal,.gh-hero-panel-portal *,
+ .pv-theme-panel,.pv-theme-panel *,
+ .pv-hub-panel-v2,.pv-hub-panel-v2 *,
+ .ws-visitor-quick-panel,.ws-visitor-quick-panel *,
+ .human-ci-panel #human-ci-content,.human-ci-panel #human-ci-content *
+){text-shadow:none!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ button,.button,.project-explorer-arrow,.project-explorer-refresh,
+ .request-shell-action,.radio-option,.ws-forest-controls button,
+ .human-ci-actions button,.pv-theme-close,.pv-theme-restore,
+ .gh-hero-trigger,.gh-hero-panel-portal button
+){
+ background-color:#174936!important;
+ color:#f7f9ef!important;
+ border-color:#a9d98b!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .button.primary,.pv-connect-primary-link,
+ .pv-theme-launch,.ws-visitor-quick-toggle[aria-expanded="true"],
+ .ws-forest-controls button[aria-pressed="true"]
+){
+ background:linear-gradient(135deg,#e8f6d5 0%,#cce9b2 100%)!important;
+ color:#10251a!important;
+ border:1px solid #f4ffe8!important;
+ box-shadow:0 8px 24px #020b0870,inset 0 1px #ffffffb8!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .button.primary,.pv-connect-primary-link,
+ .pv-theme-launch,.ws-forest-controls button[aria-pressed="true"]
+) :is(*,strong,small,span,i,svg){color:#10251a!important;opacity:1!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ button,.button,.project-explorer-arrow,.project-explorer-refresh,
+ .radio-option,.ws-forest-controls button,.human-ci-actions button,
+ .pv-theme-close,.pv-theme-restore,.gh-hero-trigger
+):hover{
+ background-color:#285d3e!important;
+ color:#ffffff!important;
+ border-color:#e0f5c8!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ input,select,textarea,.project-explorer-controls input,
+ .project-explorer-controls select,.project-explorer-search,
+ .project-explorer-filter,.project-explorer-audience,
+ .pv-theme-search,.pv-theme-filter,.human-ci-panel select,
+ .human-ci-panel textarea,.request-grid input
+){
+ background:#061811!important;color:#f7f9ef!important;
+ border-color:#a9d98b!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(input,select,textarea)::placeholder{
+ color:#b9d0c0!important;opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .panel-state,.project-state,.project-explorer-badges span
+){color:#dcebdc!important;border-color:#a9d98b!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ button,a,input,select,summary,[tabindex]:not([tabindex="-1"])
+):focus-visible{outline:3px solid #f0ffd9!important;outline-offset:3px!important}
