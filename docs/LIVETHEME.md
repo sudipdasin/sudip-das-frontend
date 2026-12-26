@@ -3341,6 +3341,18 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Isolated Pages preview build for candidate `7cd0f58b088b81a58a71b38ec74d9badb46e3730` failed repository test 118: `scripts/verify-enchanted-forest-live-identity.test.mjs` expects the exact stylesheet URL version `personal-enchanted-forest-live-v1.css?v=1.2.0`.
 - This was a version-string contract failure, not evidence of a visual/CSS runtime failure. The build was not accepted as successful and its deployment URL was not shared as a valid preview.
 - Restored the original `v=1.2.0` reference in `index.html`, retaining the contrast CSS content. Corrected candidate commit: `d8e861cfd7b22e8215bc6d052e66250b3315a3ca`.
-- PR #203 remains draft/open/unmerged. The isolated review branch `preview/forest-visual-review-2-20261227` now points to the corrected SHA. A fresh Pages build and visual inspection are pending.
+- PR #203 remains draft/open/unmerged. The isolated review branch `preview/forest-visual-review-2-20261227` now points to the corrected SHA. A fresh Pages build completed successfully for the corrected SHA; visual inspection and owner contrast acceptance remain pending.
 - No Live or canonical Preview deployment, merge, or production mutation occurred.
+
+
+
+## Section 129: Corrected contrast candidate preview build (2026-12-27)
+
+- Cloudflare Pages preview deployment succeeded for exact candidate SHA `d8e861cfd7b22e8215bc6d052e66250b3315a3ca` on branch `preview/forest-visual-review-2-20261227`.
+- Preview URL: `https://808cf2e6.sudip-das-frontend.pages.dev`. Deployment ID: `808cf2e6-9a30-4de7-8e69-ea4b1597b37e`. All five deployment stages (queued, initialize, clone, build, deploy) reported success.
+- Pages build log reports `# tests 139`, `# pass 139`, `# fail 0`.
+- The earlier failed build at `7cd0f58b...` was caused by the unnecessary stylesheet URL version change and is superseded by the corrected build.
+- A Kitesurf screenshot request was attempted on the corrected preview, but the returned binary was not successfully rendered for visual inspection in this run. Do not treat this as visual acceptance.
+- PR #203 remains draft/open/unmerged; latest candidate SHA is `d8e861cfd7b22e8215bc6d052e66250b3315a3ca`. No Live or canonical Preview deployment, merge, or production mutation occurred.
+- Owner should inspect the corrected preview in an authenticated browser, including main page copy, the private-profile expanded accordions, Project Explorer and GitHub expanded popup, then confirm contrast acceptance.
 
