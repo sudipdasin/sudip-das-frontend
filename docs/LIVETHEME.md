@@ -3333,9 +3333,19 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Updated the isolated candidate stylesheet `personal-enchanted-forest-live-v1.css` with a Forest-only contrast pass. Main copy, headings, muted labels, links, cards, form labels, status text and expanded accordion/menu content now use brighter ivory/mint foregrounds against deep-green surfaces.
 - Controls are differentiated by role: secondary controls use pale text on deep-green backgrounds; primary/contact/theme-launch actions use pale-sage backgrounds with dark evergreen text. Inputs receive dark fills, bright text, clearer borders and readable placeholders; focus outlines are strengthened.
 - All new selectors are scoped to `body.ws-parity[data-theme="enchanted-forest"]`; other themes are not targeted.
-- Stylesheet cache reference bumped to `personal-enchanted-forest-live-v1.css?v=1.2.1` in `index.html`.
+- Kept the required existing stylesheet cache reference `personal-enchanted-forest-live-v1.css?v=1.2.0` in `index.html`; no version bump is required.
 - Candidate branch: `work/livetheme-forest-selective-port-20261226`; latest candidate commit after both writes: `7cd0f58b088b81a58a71b38ec74d9badb46e3730`.
 - PR #203 remains draft/open/unmerged, targeting the unchanged Live baseline `f36682916df8f7d9a5061c638ca9b9a81c898c66`. Compare: 8 commits ahead, 0 behind; six changed paths (the four previously approved selective files plus the Forest stylesheet and stylesheet-version reference).
 - Review branch `preview/forest-visual-review-2-20261227` was advanced to the latest candidate SHA. A new isolated preview deployment and authenticated visual inspection are still pending.
 - No canonical Preview or Live deployment, merge, or production mutation was performed. Contrast acceptance remains pending owner visual review.
+
+
+
+## Section 128: Pages build guardrail and correction (2026-12-27)
+
+- Isolated Pages preview build for candidate `7cd0f58b088b81a58a71b38ec74d9badb46e3730` failed repository test 118: `scripts/verify-enchanted-forest-live-identity.test.mjs` expects the exact stylesheet URL version `personal-enchanted-forest-live-v1.css?v=1.2.0`.
+- This was a version-string contract failure, not evidence of a visual/CSS runtime failure. The build was not accepted as successful and its deployment URL was not shared as a valid preview.
+- Restored the original `v=1.2.0` reference in `index.html`, retaining the contrast CSS content. Corrected candidate commit: `d8e861cfd7b22e8215bc6d052e66250b3315a3ca`.
+- PR #203 remains draft/open/unmerged. The isolated review branch `preview/forest-visual-review-2-20261227` now points to the corrected SHA. A fresh Pages build and visual inspection are pending.
+- No Live or canonical Preview deployment, merge, or production mutation occurred.
 
