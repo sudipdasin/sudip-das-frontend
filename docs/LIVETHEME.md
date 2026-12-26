@@ -3129,3 +3129,17 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 - Next use the canonical staging/personal-preview source as the provenance reference for deployed Preview assets; keep the candidate's four-file selective diff and test the idempotent cleanup in a browser before any promotion.
 - All deployment provenance is now tied to the exact Cloudflare Pages project and canonical deployment above; the exact deployed commit is b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67.
 
+
+
+## Section 117 — Fresh Firecrawl Forest layout recheck (2026-12-27 IST)
+
+- The previous Firecrawl session had been destroyed. Started a fresh read-only Firecrawl session against https://sudip-das-preview.pages.dev/ and selected Enchanted Forest through the visible theme selector.
+- New browser viewport: 1920×993.
+- .hero-art bounding rect: x=1043.17, y=215.69, width=580, height=410, right=1623.17, bottom=625.69.
+- Runtime still contains 30 .forest-hanging-sprig elements, i.e. five repeated copies of the intended six-position set. The six unique right edges are 1361.36px for the left column and 1512.17px for the right column. At this 1920px viewport, the sprigs are within the viewport; at the earlier 1440px viewport the right edge 1512.17px exceeded the viewport by 72.17px. The hero-art itself ends at x=1623.17.
+- This fresh run independently reconfirms the repeated-injection defect and its desktop coordinate geometry. The responsive-width test was not performed because the browser-interaction response did not establish support for resizing; do not claim tablet/mobile measurements.
+- No source, Pages settings, deployment, Worker, D1, PR, Live or production state changed. Only the isolated Preview browser session's theme selection changed.
+- Fresh Firecrawl scrape ID 01a2b445-3add-771d-b82b-7681d6840c7e; conversation ID 4e25c26b-3549-8392-9836-e94b6ccdc491.
+- Candidate fix remains commit 196f8341196f86d127c64437044f9f3a0c8e1859. Candidate has not been deployed to a browser-testable Preview; therefore its runtime effectiveness remains unverified.
+- Next: use a safe, approved candidate-preview path or local browser runtime to validate the fix, repeated theme/atmosphere syncs, cleanup on exit, and responsive leaf positions. Do not change the canonical Preview project's deployment configuration or deploy production merely to obtain test evidence.
+
