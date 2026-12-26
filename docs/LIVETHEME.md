@@ -2788,3 +2788,26 @@ Read current Live `main` `index.html` (blob `5c0373bdf418e0bb9ca27bf557e655a44ea
 
 ### Status
 - This inspection was read-only. No candidate source file has yet been changed and no browser test has run. The candidate branch remains isolated; production remains untouched and promotion approval-gated.
+
+
+## Section 99 — Selective Forest popup/heading candidate edits (2026-12-26 IST)
+
+### Source mutations on isolated branch only
+Applied three narrowly scoped edits to `work/livetheme-forest-selective-port-20261226`, which is based on Live `main` commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`:
+
+| Path | Exact candidate commit | New blob SHA | Change |
+|---|---|---|---|
+| `personal-enchanted-forest-live-v1.js` | `a900344418503f9f05b8cce2f3f9826cf336c808` | `f241491afaf5e5775be8ded0cbdd9c1a9d3e5b0a` | Appended only Preview's separate exact-heading Creative Direction removal IIFE. Kept Live's early-return compatibility IIFE and edition label code intact. |
+| `github-hero-explorer-v324.js` | `47e1d29935cccaaade922bfbb19044793595e310` | `696dd0673fc8eb8ac7c580b030f9e6c528d757ef` | Replaced only `positionPanel()` with the Preview visualViewport-aware/clamped calculation. Kept Live `restorePanel()`, all other functions, cache/data logic, accessibility behavior and event wiring. |
+| `github-hero-opaque-v3313.css` | `cdabc150d00abd14e39a9b64ba16edbeef989f9c` | `fa5f80a5289eb8bed1828098e026cd2386b7786d` | Added only the Forest-specific opaque portaled popup selector. Preserved all existing theme selectors and forced-colors rules. |
+
+### Readback verification
+- Each changed file was fetched from the candidate branch immediately after its write. The fetched blob SHA exactly matched the write result and the fetched content exactly matched the intended candidate content for all three paths.
+- Candidate file readback: all three verified. This establishes source write integrity only; it is not a syntax test, functional test, browser test or deployment verification.
+
+### Hanging-leaf decision
+- No hanging-leaf code or CSS was changed. The current Live hero script creates nested `.forest-hanging-sprig > .forest-hanging-leaf` markup, while Preview responsive polish targets direct-child `.hero-art > .forest-hanging-leaf` markup. Porting those rules without adapting and validating the DOM would be unsafe. Existing Live wrapper positions and responsive sizing remain intact; leaf placement remains pending visual verification through the approved browser route.
+
+### Safety/status
+- All three mutations are on the isolated work branch. No changes to `main`, Preview source branch, PR #191, Pages settings, production deployment, Worker or D1. No PR was opened and no deployment was triggered.
+- Next: compare the exact candidate head with its base, inspect the complete diff, run available static/source checks, and then use Cloudflare Browser Run via Kitesurf for desktop/mobile verification if the route is available. Do not claim browser certification until evidence is captured.
