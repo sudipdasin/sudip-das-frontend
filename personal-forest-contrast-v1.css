@@ -1,0 +1,41 @@
+/* Enchanted Forest — final high-contrast text and menu layer.
+   Loaded last so theme and component styles cannot reintroduce dark text. */
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ h1,h2,h3,h4,h5,h6,p,span,a,li,small,strong,em,b,i,label,summary,
+ dt,dd,blockquote,cite,figcaption,legend,output,option,button
+){color:#f7f9ef!important;opacity:1!important}
+body.ws-parity[data-theme="enchanted-forest"] .pj-launch{
+ background:#123b2b!important;background-image:linear-gradient(145deg,#174936,#0b281f)!important;
+ color:#f7f9ef!important;border-color:#bdff85!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pj-launch :is(
+ .pj-launch-title,.pj-launch-meta,.pj-launch-copy,span,strong,small,i
+){color:#f7f9ef!important;opacity:1!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ [role="dialog"],[role="menu"],[role="listbox"],[aria-expanded="true"],
+ details[open],.gh-hero-panel-portal,.project-explorer-panel,
+ .pv-theme-panel,.pv-hub-panel-v2,.private-access,.vault-accordion,
+ .request-shell,.human-ci-panel,.ws-visitor-quick-panel
+) :is(h1,h2,h3,h4,h5,h6,p,span,a,li,small,strong,em,b,label,summary,dt,dd,button){
+ color:#f7f9ef!important;opacity:1!important
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .button.primary,.pv-connect-primary-link,.pv-theme-launch,
+ .ws-visitor-quick-toggle[aria-expanded="true"],
+ .ws-forest-controls button[aria-pressed="true"]
+),body.ws-parity[data-theme="enchanted-forest"] :is(
+ .button.primary,.pv-connect-primary-link,.pv-theme-launch,
+ .ws-visitor-quick-toggle[aria-expanded="true"],
+ .ws-forest-controls button[aria-pressed="true"]
+) :is(span,strong,small,i){
+ background-color:#e6f4cf!important;color:#10251a!important;opacity:1!important
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ input,select,textarea,option
+){background:#061811!important;color:#f7f9ef!important;border-color:#a9d98b!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(input,textarea)::placeholder{
+ color:#c5d8ca!important;opacity:1!important
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ button,a,input,select,summary,[tabindex]:not([tabindex="-1"])
+):focus-visible{outline:3px solid #f0ffd9!important;outline-offset:3px!important}
