@@ -3357,7 +3357,17 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Preview URL: `https://808cf2e6.sudip-das-frontend.pages.dev`. Deployment ID: `808cf2e6-9a30-4de7-8e69-ea4b1597b37e`. All five deployment stages (queued, initialize, clone, build, deploy) reported success.
 - Pages build log reports `# tests 139`, `# pass 139`, `# fail 0`.
 - The earlier failed build at `7cd0f58b...` was caused by the unnecessary stylesheet URL version change and is superseded by the corrected build.
-- A Kitesurf screenshot request was attempted on the corrected preview, but the returned binary was not successfully rendered for visual inspection in this run. Do not treat this as visual acceptance.
+- Kitesurf successfully captured a 1440×1000 screenshot of the corrected preview, but it showed the Cloudflare Access login screen rather than the portfolio. The preview is Access-protected; visual inspection of the theme itself remains blocked without an authenticated browser session.
 - PR #203 remains draft/open/unmerged; latest candidate SHA is `d8e861cfd7b22e8215bc6d052e66250b3315a3ca`. No Live or canonical Preview deployment, merge, or production mutation occurred.
 - Owner should inspect the corrected preview in an authenticated browser, including main page copy, the private-profile expanded accordions, Project Explorer and GitHub expanded popup, then confirm contrast acceptance.
+
+
+
+## Section 130: Kitesurf Access boundary on corrected preview (2026-12-27)
+
+- Cloudflare Browser Run using `browser=kitesurf` successfully returned a 1440×1000 screenshot for `https://808cf2e6.sudip-das-frontend.pages.dev`.
+- The screenshot showed the Cloudflare Access login page for the Pages project, not the portfolio. Therefore the browser did not reach the Enchanted Forest UI and no visual contrast acceptance is claimed.
+- Build evidence remains valid independently: deployment `808cf2e6-9a30-4de7-8e69-ea4b1597b37e` succeeded for exact SHA `d8e861cfd7b22e8215bc6d052e66250b3315a3ca`; logs report 139/139 tests passing.
+- Owner review link: `https://808cf2e6.sudip-das-frontend.pages.dev`. Inspect using an authenticated browser session, especially main copy, private-profile accordions, Project Explorer and the GitHub popup.
+- PR #203 remains draft/open/unmerged. Live and canonical Preview remain unchanged.
 
