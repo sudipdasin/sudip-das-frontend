@@ -3116,3 +3116,20 @@ Decision: do not create a new provider runtime, deploy a proxy Worker, provision
 4. Fix right-edge positioning only after measuring desktop/tablet/mobile and inspecting a full screenshot.
 5. Keep Cloudflare Browser Run/Kitesurf as a separately required acceptance path. Do not merge or deploy to production without explicit owner approval.
 
+
+
+## Section 115 — Firecrawl confirms GitHub panel scrolls (2026-12-27 IST)
+
+Reused the existing Firecrawl browser session on the canonical Preview, still with Enchanted Forest selected. Ran a focused interaction against #gh-hero-panel only:
+- Initial scrollTop: 0.
+- scrollHeight: 741.
+- clientHeight: 356.
+- After scrolling the panel downward by 200px, scrollTop became 200.
+- The tool returned success and the changed scrollTop, confirming that the panel is scrollable in this session despite computed overflow:hidden. This is a functional scroll result, not merely a bounding-rectangle inference.
+- No other UI action, navigation, form submission, or Live-site interaction occurred. The browser session was already isolated to the Preview.
+- This establishes scrollability at the tested desktop session and viewport only. It does not establish that the panel is visually unclipped, keyboard-scroll accessible, or correct at smaller breakpoints. Those remain to be checked.
+- No source, branch, Pages, Worker, D1, PR, deployment or production state changed during this test. Candidate remains at 196f8341196f86d127c64437044f9f3a0c8e1859.
+- Firecrawl is supplementary browser evidence, not Cloudflare Kitesurf acceptance evidence.
+
+Next: retain the current popup positioning change on the isolated candidate, but test wheel, keyboard and viewport clipping at desktop/tablet/mobile when the candidate is available in a safe Preview deployment. Do not claim a scroll defect based solely on overflow:hidden; the scrollTop test passed.
+
