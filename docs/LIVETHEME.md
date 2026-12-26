@@ -2764,3 +2764,27 @@ Read current Live `main` `index.html` (blob `5c0373bdf418e0bb9ca27bf557e655a44ea
 
 ### Next action
 - Fetch the current candidate-branch versions of the exact target files and the Preview reference files; inspect the Creative Direction condition, GitHub popup positioning/restore logic, Forest opaque CSS selector, hanging-leaf markup and responsive cascade before editing. No code change or browser test is claimed by this entry.
+
+
+## Section 98 — Candidate source inspection: actual DOM and scoped patch decisions (2026-12-26 IST)
+
+### Exact candidate/source reads
+- Candidate branch is `work/livetheme-forest-selective-port-20261226`, currently based on `f36682916df8f7d9a5061c638ca9b9a81c898c66`.
+- Re-fetched the Live candidate and Preview reference files. Candidate/Live blobs: `personal-enchanted-forest-live-v1.js` `70d6ffec40a3252222f27b8ed8d0032e2cfd29f9`; `github-hero-explorer-v324.js` `38e911a5ab88bfbd3df3cf603c1b61a27f798060`; `github-hero-opaque-v3313.css` `175430c2119d3c963823ec4db73b812732c60f80`; `enchanted-forest-hero-v1.js` `c350f0c848b14992cfdc82cf02a9a983cf0a1466`; `enchanted-forest-hero-v1.css` `e97676a4a268ac83a1d040d8776fba63b31034b4`.
+- Preview reference blobs: `personal-enchanted-forest-live-v1.js` `f0f71274439b4f82212b9966b5a7f62dce40b649`; `github-hero-explorer-v324.js` `155720d04a3518b10f88b327d43afa175aeca0ef`; `github-hero-opaque-v3313.css` `11043a024a9122378ddcf0ee2d9ffb6e6d7ee951`; responsive polish CSS `32adbb176f0ba8fb59a26114aaf782118816258f`.
+
+### Findings that refine the prior plan
+- Live `personal-enchanted-forest-live-v1.js` is only 92 lines and its first IIFE intentionally returns immediately for release compatibility. It still has a later active edition-label update, but it does not remove Creative Direction. Preview's same file adds a separate trailing IIFE that removes only an exact normalized “Creative Direction” heading while Forest is active. Port that isolated trailing IIFE only; do not replace the Live file or its early-return compatibility stub.
+- Live `github-hero-explorer-v324.js` has a 368-line existing popup implementation. Preview's 388-line version changes the complete `positionPanel()` calculation to use `window.visualViewport`, offsets and clamping; both versions already have the same inline-style cleanup in `restorePanel()`. Therefore no cleanup patch is needed. Port only the reviewed visualViewport position calculation, preserving all Live loading, event, accessibility, cache, and panel behavior. Do not copy the Preview file wholesale.
+- Live `github-hero-opaque-v3313.css` lacks only the Forest-specific `[data-gh-theme="enchanted-forest"]` opaque surface rule. Add that scoped rule and preserve all existing theme selectors and forced-colors handling.
+- Live `enchanted-forest-hero-v1.js` dynamically creates six `.forest-hanging-sprig` wrappers, each containing a nested `.forest-hanging-leaf`. It sets the six wrapper positions (44%/70% horizontal, 40%/55%/70% vertical) and already injects wrapper/leaf size rules at 900px and 560px breakpoints.
+- Preview responsive polish CSS targets `.hero-art > .forest-hanging-leaf` as a direct child and applies direct-leaf position rules. That selector does not match the current Live nested DOM (`.hero-art > .forest-hanging-sprig > .forest-hanging-leaf`). Do not add this Preview stylesheet or its direct-child leaf positioning; it would not correctly control the current Live DOM and could introduce unrelated nav/project-explorer changes. Reconcile any later leaf adjustment against the actual wrapper DOM and require browser evidence before changing positions.
+
+### Narrow candidate patch plan
+1. Append only the standalone Creative Direction removal IIFE from Preview to the Live Forest live JS, with no changes to the early-return IIFE.
+2. Replace only Live `positionPanel()` with the reviewed visualViewport-aware calculation from Preview; retain Live `restorePanel()`, all other functions and event wiring.
+3. Add only the Forest-specific opaque popup rule from Preview to Live opaque CSS.
+4. Leave hanging-leaf positions and responsive rules unchanged in this source-only pass because the Preview selectors do not match Live's nested DOM. Record as unresolved for Kitesurf/browser visual verification rather than inventing a CSS patch.
+
+### Status
+- This inspection was read-only. No candidate source file has yet been changed and no browser test has run. The candidate branch remains isolated; production remains untouched and promotion approval-gated.
