@@ -3299,3 +3299,15 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 - No CI statuses were reported for the candidate commit; do not describe CI as passing. The browser checks are separately recorded in Section 123.
 - No merge, Pages deployment, Live production change, theme approval/default change, Worker/D1 mutation or Pages configuration change occurred. Do not merge or deploy until the owner explicitly authorizes it.
 - Next: owner review of draft PR #203. If approved for merge/promotion, first follow the LIVETHEME backup and exact-source provenance procedure, then perform only the approved promotion and post-deploy verification. Until then, Live remains unchanged.
+
+
+## Section 125 — Forest contact-action contrast correction (2026-12-27)
+
+Owner visual feedback: the three primary contact actions (Email — “Opportunities & projects”; WhatsApp — “Quick conversation”; Telegram — “Message directly”) were not sufficiently legible against the dark Enchanted Forest contact-card palette.
+
+- Added a Forest-only contrast treatment inside the existing active-theme style injection in `enchanted-forest-hero-v1.js`; no HTML, contact destinations, shared theme tokens or other themes changed.
+- Primary action surfaces now use a pale sage gradient (`#e6f4cf` to `#c8e6a7`) with deep evergreen primary text (`#10251a`), secondary text (`#294a34`), and dark icon/arrow color (`#173b27`). Hover and visible keyboard-focus states receive brighter surface/border treatment.
+- Updated candidate commit: `a41cd465fc64bd2bf18ce0628e88dc1539c1efa4`; changed file remains one of the existing four candidate paths. The PR #203 head now points to this commit.
+- Advanced the isolated visual-review branch `preview/forest-visual-review-2-20261227` to the same commit. The isolated Cloudflare Pages project `liveforest-visual-check` has production deployments disabled; its branch allow-list was extended only to include the review branch. No canonical Preview or Live deployment was initiated.
+- The Cloudflare Pages deployment from the earlier candidate reported a successful preview URL in PR #203 comments (`https://preview-forest-visual-review-m03z.sudip-das-frontend.pages.dev`); that URL refers to the prior candidate SHA and must not be treated as verification of the contrast correction. Verify a fresh deployment for `a41cd46` and visually inspect the three actions at desktop and mobile widths before asking the owner to review again.
+- No merge, Live deployment, production promotion, theme-default/approval change or contact-link change was made. PR #203 remains a review handoff; explicit owner authorization is still required for merge and separately for Live promotion.
