@@ -271,6 +271,29 @@
      body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-sprig .forest-hanging-leaf{min-height:40px!important;margin-top:26px;padding:5px 6px!important}
      body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-sprig small{font-size:.34rem!important}
      body.ws-parity[data-theme="enchanted-forest"] .hero-art>.forest-hanging-sprig strong{font-size:.49rem!important}
+
+    /* Contact actions: raise text contrast against the deep woodland contact card. */
+    body.ws-parity[data-theme="enchanted-forest"] .pv-connect-primary-link{
+     background:linear-gradient(135deg,#e6f4cf 0%,#c8e6a7 100%)!important;
+     color:#10251a!important;border:1px solid #f0ffdc!important;
+     box-shadow:0 8px 24px #020b0870,inset 0 1px #ffffffaa!important;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .pv-connect-primary-link .pv-connect-primary-copy strong{
+     color:#10251a!important;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .pv-connect-primary-link .pv-connect-primary-copy small{
+     color:#294a34!important;opacity:1!important;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .pv-connect-primary-link :is(.pv-connect-primary-icon,.pv-connect-primary-arrow){
+     color:#173b27!important;opacity:1!important;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .pv-connect-primary-link:hover{
+     background:linear-gradient(135deg,#f2ffdf 0%,#d9f3b9 100%)!important;
+     border-color:#ffffff!important;box-shadow:0 12px 30px #020b0888,0 0 0 2px #bdff8544!important;
+    }
+    body.ws-parity[data-theme="enchanted-forest"] .pv-connect-primary-link:focus-visible{
+     outline:3px solid #f4ffd9!important;outline-offset:4px;
+    }
     }`;
    document.head.append(style);
   }
