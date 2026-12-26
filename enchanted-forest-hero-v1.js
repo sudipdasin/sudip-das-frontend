@@ -197,7 +197,7 @@
   if(!active){
    document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
    hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
-   art.querySelectorAll('.forest-leaf,.forest-cinematic-fog').forEach(n=>n.remove());
+   art.querySelectorAll('.forest-leaf,.forest-hanging-sprig,.forest-cinematic-fog').forEach(n=>n.remove());
    delete hero.dataset.forestMotion;
    return;
   }
@@ -210,7 +210,7 @@
    art.prepend(fog);
   }
   hero.querySelectorAll('.forest-owl-overlay').forEach(n=>n.remove());
-  art.querySelectorAll('.forest-leaf').forEach(n=>n.remove());
+  art.querySelectorAll('.forest-leaf,.forest-hanging-sprig').forEach(n=>n.remove());
   document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
   hero.querySelectorAll('.forest-firefly').forEach(n=>n.remove());
   if(!document.getElementById('forest-hanging-leaf-style')){
