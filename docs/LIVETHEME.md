@@ -3284,3 +3284,12 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Advanced the isolated visual-review branch `preview/forest-visual-review-2-20261227` to the same commit. The isolated Cloudflare Pages project `liveforest-visual-check` has production deployments disabled; its branch allow-list was extended only to include the review branch. No canonical Preview or Live deployment was initiated.
 - The Cloudflare Pages deployment from the earlier candidate reported a successful preview URL in PR #203 comments (`https://preview-forest-visual-review-m03z.sudip-das-frontend.pages.dev`); that URL refers to the prior candidate SHA and must not be treated as verification of the contrast correction. Verify a fresh deployment for `a41cd46` and visually inspect the three actions at desktop and mobile widths before asking the owner to review again.
 - No merge, Live deployment, production promotion, theme-default/approval change or contact-link change was made. PR #203 remains a review handoff; explicit owner authorization is still required for merge and separately for Live promotion.
+
+
+## Section 126 — Contrast-fix preview deployment and inspection boundary (2026-12-27)
+
+- Cloudflare Pages deployment for exact candidate commit `a41cd465fc64bd2bf18ce0628e88dc1539c1efa4` completed successfully on the isolated review branch. Visual review URL: `https://35f9a9bf.sudip-das-frontend.pages.dev`.
+- The separate `liveforest-visual-check` Pages project has production deployments disabled; no Live or canonical Preview deployment was triggered.
+- Attempted Kitesurf Browser Run inspection at 1440×1000 with Enchanted Forest selected and Contact in view. The browser was redirected to Cloudflare Access sign-in before the portfolio loaded. Firecrawl inspection also timed out. Therefore no post-fix screenshot or automated visual confirmation is claimed.
+- Owner can open the isolated preview in their already-authenticated browser and confirm the three contact actions. PR #203 body now records the exact commit, contrast change and preview URL; PR remains draft/open/unmerged.
+- LIVETHEME.md Section 125 documents the exact color values and scoped implementation. Section 126 records the deployment and Access limitation. No production action occurred.
