@@ -2910,3 +2910,22 @@ Applied three narrowly scoped edits to `work/livetheme-forest-selective-port-202
 
 **Next:** Use the same Kitesurf Quick Action path for rendered HTML/DOM extraction and, where possible, a targeted popup interaction capture against a safe preview target. Keep the isolated candidate branch unmerged and production untouched. Do not fall back to standard Browser Rendering, Firecrawl, Vercel, TinyFish, or unapproved CI.
 
+
+
+## Section 104 — Kitesurf rendered-HTML extraction of canonical Preview (2026-12-26)
+
+**Read-only action:** Reused the same Cloudflare Browser Run Quick Actions path with `browser=kitesurf` and `cacheTTL=0`, this time calling `POST /accounts/{accountId}/browser-run/content` for `https://sudip-das-preview.pages.dev/` with `gotoOptions.waitUntil=domcontentloaded`.
+
+**Observed response:**
+- Request succeeded; returned rendered HTML string length: 165,495 characters.
+- Document metadata reports `portfolio-visual-build=preview-v3.76.2`; page title is `Professional portfolio`.
+- The returned HTML includes the Forest stylesheet `personal-enchanted-forest-live-v1.css?v=1.1.0`, GitHub Explorer stylesheet `github-hero-explorer-v324.css?v=3.24.0`, portal stylesheet `github-hero-portal-v3312.css?v=3.31.3`, opaque stylesheet `github-hero-opaque-v3313.css?v=3.31.3`, and Forest hero stylesheet `enchanted-forest-hero-v1.css?v=5.23.0&forestfix=1`.
+- The literal phrase `Creative Direction` was not present in the returned HTML string. The string `forest-hanging-leaf` was not present either. This is limited to this returned HTML payload; it does not prove final computed DOM state or visual positioning.
+- `data-theme` was found in theme CSS selectors, but this search did not establish the active runtime theme attribute. Do not infer theme selection from CSS presence.
+- No interactive GitHub popup was opened; no popup scroll/clipping result or hanging-leaf visual result was measured.
+- No source mutation, deployment, or production change occurred.
+
+**Evidence boundary:** Kitesurf Quick Action is now confirmed working for both screenshot and rendered-HTML extraction. Screenshot response is a PNG payload, and content response is HTML. Neither result has yet supplied visual inspection of the screenshot or interaction evidence for the three requested UI changes.
+
+**Next:** Obtain inspectable screenshot/DOM evidence and run the popup interaction checks against the intended preview build. Keep the selective candidate branch isolated; do not deploy or promote to Live without explicit approval.
+
