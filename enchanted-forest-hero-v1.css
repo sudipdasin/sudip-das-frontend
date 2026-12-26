@@ -1174,3 +1174,5 @@ body.ws-parity[data-theme="enchanted-forest"] :is(
 body.ws-parity[data-theme="enchanted-forest"] :is(
  .pj-launch,.pj-launch-title,.pj-launch-meta,.pj-launch-copy
 ){background-color:#123b2b!important}
+
+/* Rebuild canonical Preview after final-loaded Forest contrast override. */
