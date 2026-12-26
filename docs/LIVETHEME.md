@@ -2887,3 +2887,26 @@ Applied three narrowly scoped edits to `work/livetheme-forest-selective-port-202
 ### Next
 - Identify the already-approved Kitesurf Browser Run integration/action or documented invocation path in the existing connected setup. Once available, use it to inspect the exact candidate deployment at desktop/mobile sizes and capture popup, leaf, Creative Direction, owl and Neon-default evidence. Until then, keep candidate isolated and do not trigger a preview deployment through a different route.
 - No application source mutation occurred during this validation step. Production remains untouched.
+
+
+## Section 103 — Kitesurf Browser Run Quick Action successfully invoked (2026-12-26)
+
+**User continuation:** The owner requested the next concrete action and reiterated the required Kitesurf route. Prior context supplied the successful profile: canonical Preview URL, `browser=kitesurf`, `cacheTTL=0`, `waitUntil=domcontentloaded`, desktop capture.
+
+**Read-only tool discovery:**
+- Searched the connected tool catalogue for Kitesurf / Browser Run / Quick Actions / CDP-specific actions. No dedicated Kitesurf-named action was exposed.
+- Queried Cloudflare's current documentation. It confirms that Browser Run Quick Actions accept `browser=kitesurf`; the screenshot endpoint is `POST /accounts/{accountId}/browser-run/screenshot`, with `browser=kitesurf` and `cacheTTL=0` query parameters. Screenshot body supports `url`, `viewport`, and `gotoOptions.waitUntil`.
+- Cloudflare's official Kitesurf guide distinguishes this Browser Run route from standard Browser Rendering. Kitesurf is selected explicitly with `browser=kitesurf`; do not use the standard Browser Rendering endpoint or its cooldown behavior as a substitute.
+- The Cloudflare OpenAPI search index in the connected tool did not list Browser Run paths. The authenticated Cloudflare API execution action nevertheless accepted the documented Browser Run Quick Action request. No credential values were displayed or copied into the record.
+
+**Successful read-only capture:**
+- Destination: `https://sudip-das-preview.pages.dev/` (canonical Preview only).
+- Endpoint: `POST /accounts/{accountId}/browser-run/screenshot?browser=kitesurf&cacheTTL=0`.
+- Body: `viewport: { width: 1440, height: 1000 }`; `gotoOptions: { waitUntil: "domcontentloaded" }`.
+- Result: successful PNG response, `byteLength=837241` on the first captured response. A second repeat capture also succeeded (837721 bytes); output-size variation is recorded, not interpreted as a visual change.
+- No Preview or production source was modified by the capture. No deployment, promotion, PR merge, or production action occurred.
+- The image payload was returned as base64 by the Cloudflare action. This tool output did not yield a rendered image for visual inspection in this step; therefore this confirms successful Kitesurf capture only, not visual acceptance, popup positioning/scrolling, hanging-leaf placement, or Creative Direction removal.
+- No Live-site capture or candidate-branch deployment was performed.
+
+**Next:** Use the same Kitesurf Quick Action path for rendered HTML/DOM extraction and, where possible, a targeted popup interaction capture against a safe preview target. Keep the isolated candidate branch unmerged and production untouched. Do not fall back to standard Browser Rendering, Firecrawl, Vercel, TinyFish, or unapproved CI.
+
