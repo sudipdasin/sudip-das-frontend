@@ -3291,3 +3291,16 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 - No PR was created for the selective candidate in this step. No PR was merged. No canonical Preview deployment, Live deployment, Pages configuration, Worker, D1, production branch, or theme promotion changed.
 - Current status: the selective candidate passes the isolated Firecrawl responsive/interaction checks and Kitesurf Quick Action DOM/render checks at 390, 1024 and 1440 widths. Candidate remains isolated at aecfbdb567c90e51efe87653fc49a569f3bca684.
 - Next: perform final source/diff review and prepare a candidate review handoff. Any production promotion or Live deployment still requires explicit owner authorization and the established backup-before-change procedure.
+
+
+## Section 124 — selective Forest candidate submitted as draft review PR (2026-12-27)
+
+- Following the completed candidate/Kitesurf checks, created draft pull request #203: https://github.com/sudipdasin/sudip-das-frontend/pull/203
+- Title: “Port verified Enchanted Forest fixes to Live selectively”.
+- Head: work/livetheme-forest-selective-port-20261226 at aecfbdb567c90e51efe87653fc49a569f3bca684.
+- Base: main at f36682916df8f7d9a5061c638ca9b9a81c898c66.
+- GitHub readback confirms: state=open, draft=true, merged=false, mergeable=true, four changed files, 51 additions and 17 deletions. PR is a review handoff only.
+- PR body records the selective scope, Firecrawl/Kitesurf evidence, the candidate-only in-memory browser injection method and the no-deployment boundary.
+- No CI statuses were reported for the candidate commit; do not describe CI as passing. The browser checks are separately recorded in Section 123.
+- No merge, Pages deployment, Live production change, theme approval/default change, Worker/D1 mutation or Pages configuration change occurred. Do not merge or deploy until the owner explicitly authorizes it.
+- Next: owner review of draft PR #203. If approved for merge/promotion, first follow the LIVETHEME backup and exact-source provenance procedure, then perform only the approved promotion and post-deploy verification. Until then, Live remains unchanged.
