@@ -2973,3 +2973,14 @@ Read Cloudflare Browser Run documentation through the Cloudflare connector. It c
 The attempt was rejected before page interaction; no theme selection occurred. No site/source/branch/Pages/Worker/D1/PR/deployment or production mutation occurred. Kitesurf content extraction remains successful and the native #theme-select / change handler are confirmed from Section 106.
 
 Next: inspect the official CDP script payload contract, then retry the same Kitesurf script using CDP only. Use a real DOM interaction to set the native selector and dispatch the normal input/change behavior; verify body[data-theme], the selected option, Forest-specific DOM and capture a screenshot from that same script run. Do not use Playwright or another browser backend for Kitesurf.
+
+
+## Section 108 — CDP runner reached; navigation attempt disconnects (2026-12-27 IST)
+
+Official Cloudflare documentation was re-read and confirms the Kitesurf /script contract: omit the library property, pass an async function receiving {send}, and use raw CDP commands. The earlier Playwright rejection is resolved as an understood contract issue. A minimal CDP Runtime.evaluate request returned HTTP 200, proving the CDP runner itself is reachable. Its result was an empty string because the new stateless page had not been navigated.
+
+Two subsequent attempts to issue Page.navigate to the canonical Preview and wait for document load returned HTTP 422 with "CDP WebSocket disconnected (1006): WebSocket disconnected without sending Close frame." The combined interaction attempt was rejected before producing a page state or screenshot. No theme selection occurred. No site/source/branch/Pages/Worker/D1/PR/deployment/production mutation occurred.
+
+Current evidence remains: Kitesurf content extraction works; DOM confirms the native #theme-select, enchanted-forest option, site's change handler, and theme-library button. Kitesurf custom-script CDP can evaluate a minimal command but navigation in this script path currently disconnects. Do not substitute another browser provider.
+
+Next: try the dedicated Kitesurf CDP WebSocket endpoint documented by Cloudflare (browser-run/devtools/browser?browser=kitesurf) using an available CDP-capable connected integration or MCP action, or test the Quick Actions scrape/snapshot route for a supported interaction-free Forest render only if there is a documented way to set UI state. Preserve the requirement to interact through the real theme control; no DOM spoofing.
