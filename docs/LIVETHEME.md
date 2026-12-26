@@ -3181,3 +3181,14 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 - Important distinction: this is an isolated Firecrawl browser test with an in-memory script interception, not Cloudflare Browser Run/Kitesurf final acceptance. Kitesurf remains the required acceptance path and its CDP WebSocket connection blocker remains unresolved. The candidate is not deployed to canonical Preview or Live.
 - No PR was merged; no Pages settings, deployment, Worker, D1, Live, or production state changed. Next: continue targeted candidate checks (especially popup positioning/scrolling and visual review) and resolve the approved Kitesurf CDP execution path. Do not promote or deploy without explicit authorization.
 
+## Section 120 — candidate GitHub popup browser checks (2026-12-27)
+
+- Continued isolated in-memory interception testing on canonical Preview; served candidate `github-hero-explorer-v324.js` and `github-hero-opaque-v3313.css` without deploying or changing the site.
+- At desktop widths, opening `#gh-hero-trigger` displayed `#gh-hero-panel` as a fixed-position panel within the viewport:
+  - 1440×900: panel bounds left 39px, right 487.18px, top 19.05px, bottom 482px; scrollHeight 737px, clientHeight 468px.
+  - 1024×900: panel bounds left 32px, right 480.18px, top 19.29px, bottom 498px; scrollHeight 735px, clientHeight 484px.
+- Programmatic internal scroll to 180px succeeded at both desktop widths. The panel's computed `overflow-y` reports `hidden`, but it remains programmatically scrollable; do not infer user-wheel/touch scroll or keyboard accessibility from this check alone.
+- At 390px, the attempted trigger interaction did not open a visible panel; its measured panel was hidden/zero-sized. Mobile popup behavior is therefore unresolved, not passed.
+- This remains isolated Firecrawl browser evidence, not final Kitesurf acceptance. No deployed source, Preview configuration, PR, Live or production state changed.
+- Next: inspect the mobile trigger/panel visibility rules and test actual pointer/touch/keyboard interaction where supported; continue to keep Kitesurf as the final acceptance requirement. No deployment or promotion is authorized by these tests.
+
