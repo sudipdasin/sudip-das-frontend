@@ -2718,3 +2718,36 @@ Compared the current Live `main` files against Preview commit `f92e564b2eef5f26b
 - Prepare a selective candidate from current Live `main` that retains the existing owl and Live scene, ports the Creative Direction normalization fix, adds only the necessary hanging-leaf responsive rules, and integrates the Forest-specific GitHub portal/opaque/scroll rules without disturbing other theme styles.
 - Before editing, inspect exact function/style blocks and current Live `index.html` stylesheet/script order to determine safe insertion points and prevent duplicated or overridden rules.
 - This step was read-only. No candidate branch, PR, preview deployment, production deployment, or production setting was changed. Production promotion remains approval-gated.
+
+
+## Section 95 — Live integration points and popup delta correction (2026-12-26)
+
+### Current Live dependency/load order
+Read current Live `main` `index.html` (blob `5c0373bdf418e0bb9ca27bf557e655a44ea9f687`):
+- Forest stylesheet: line 131, `personal-enchanted-forest-live-v1.css?v=1.2.0`.
+- GitHub Explorer stylesheet: line 134, `github-hero-explorer-v324.css?v=3.24.0`.
+- GitHub portal stylesheet: line 135, `github-hero-portal-v3312.css?v=3.31.3`.
+- GitHub opaque stylesheet: line 136, `github-hero-opaque-v3313.css?v=3.31.3`.
+- Forest hero stylesheet: line 140, `enchanted-forest-hero-v1.css?v=5.23.2&forestfix=3`.
+- GitHub Explorer script: line 576, `github-hero-explorer-v324.js?v=3.24.1`.
+- Forest live script: line 578, `personal-enchanted-forest-live-v1.js?v=2.1.0`.
+- Forest hero script: line 579, `enchanted-forest-hero-v1.js?v=5.21.0`.
+- Theme picker selects Neon Studio and its default theme state is unchanged. Preserve all existing Live version labels and this order unless a narrowly justified new stylesheet link is added.
+
+### GitHub popup code correction after full block inspection
+- Live `github-hero-explorer-v324.js` blob `38e911a5ab88bfbd3df3cf603c1b61a27f798060`; Preview blob `155720d04a3518b10f88b327d43afa175aeca0ef`.
+- Preview does more than reset inline positioning: its `positionPanel()` uses `window.visualViewport` width/height and offset values, computes an `openUp` choice, and clamps the popup to the visual viewport. Live uses document/window viewport dimensions and an available-top/available-bottom decision. Preview's `restorePanel()` also resets additional inline style values. Do not wholesale replace Live JS; port and test only the visualViewport positioning and cleanup changes if the popup defect reproduces on Live.
+- Live `github-hero-portal-v3312.css` already contains a body-theme-scoped Forest portal correction block, with moss palette, opaque background, border, shadow, heading, repo-link, refresh and metadata colors. Preview portal CSS does not contain this final body-theme correction. Therefore do not port Preview portal CSS or duplicate the Forest correction.
+- Preview `github-hero-opaque-v3313.css` adds a dedicated Forest selector for the portaled popup (gradient, fallback background color, border and text color). Live opaque CSS has no Forest selector. This is a narrow candidate addition; preserve all Live theme selectors.
+- Current Live CSS order already loads portal CSS before opaque CSS, allowing opaque surface rules to remain late-loaded. Keep this order.
+
+### Candidate dependency choices
+- Candidate should retain current Live `index.html` and all current asset version labels.
+- Forest responsive polish may be added as a separate stylesheet only after its rules are reconciled with current Live hero CSS and actual `.forest-hanging-leaf` markup; avoid duplicating legacy leaf positioning.
+- Interaction-fixes stylesheet is not a pure popup fix: it also styles atmosphere controls and project explorer. Extract only the Forest popup sizing/scroll rules if required; do not blindly add the full file.
+- Candidate implementation should include only: the Creative Direction heading normalization, a reviewed visualViewport/cleanup patch if justified, the opaque Forest popup selector, and reconciled hanging-leaf responsive rules. Preserve Live Forest hero/scene/owl, existing Forest portal theme block, other themes and Neon Studio default.
+- This section corrects the broader preliminary interpretation in Section 94: Live already has Forest portal-theme styling; Preview's meaningful portal-side code delta includes visualViewport positioning, not only style resets.
+
+### Status
+- Read-only inspection only. No source files or branches modified; no candidate branch or PR created; no deployment performed.
+- Next: prepare an isolated candidate from the latest Live main SHA, apply only these selective edits, inspect diff, and run available local/static checks before any preview deployment. Production promotion remains approval-gated.
