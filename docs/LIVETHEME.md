@@ -2749,3 +2749,18 @@ Read current Live `main` `index.html` (blob `5c0373bdf418e0bb9ca27bf557e655a44ea
 2. `sudipdasin/sudip-das-frontend` — `docs/livetheme-preview-20261224` — `docs/LIVETHEME.md`.
 3. `sudipdasin/sudip-das-frontend` — `docs/livetheme-live-20261224` — `docs/LIVETHEME.md`.
 4. `sudipdasin/webstudio-private` — `docs/webstudio-theme-portability-blueprint-20261224` — `docs/LIVETHEME.md`.
+
+
+## Section 97 — Isolated candidate branch created (2026-12-26 IST)
+
+### Action and exact provenance
+- Created application work branch `work/livetheme-forest-selective-port-20261226` in `sudipdasin/sudip-das-frontend` from the explicitly checked `main` commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`.
+- Read-only branch API readback confirms the new branch points to commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`. The branch base is therefore the latest `main` head observed immediately before creation; no stale preview or backup branch was used.
+
+### Scope and safety
+- This is an isolated candidate branch only. No application file has yet been edited. `main`, the canonical preview branch, PR #191, production Pages settings and the live deployment remain untouched.
+- Continue with exact source fetches and narrowly scoped semantic edits only. Preserve the Live Forest hero/scene/owl, existing portal theme block, theme registry/approval flow, all other themes, Neon Studio default, and existing Live index asset order/version labels.
+- After each meaningful source action or finding, synchronize this audit trail to all four documentation branches and verify each same-branch readback blob SHA.
+
+### Next action
+- Fetch the current candidate-branch versions of the exact target files and the Preview reference files; inspect the Creative Direction condition, GitHub popup positioning/restore logic, Forest opaque CSS selector, hanging-leaf markup and responsive cascade before editing. No code change or browser test is claimed by this entry.
