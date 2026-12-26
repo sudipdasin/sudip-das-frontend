@@ -3394,3 +3394,15 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - `sudip-das-preview` preview deployment setting is now `custom`, allowing only this review branch. Production branch remains `staging/personal-preview`. No Live change, merge, or production deployment occurred.
 - PR #203 remains draft/open/unmerged. Final review branch fixes have not yet been ported to PR #203 pending owner confirmation of the public Preview.
 
+
+
+## Section 133: Owner screenshot review — contrast regressions and Forest scene artifact (2026-12-27)
+
+- Owner supplied screenshots show two clear regressions from the previous global contrast layer: expanded `People & projects` social links (`.pv-connect-social`) have lime backgrounds with white text/icons; the `Professional Journey` action has separate pale text-span backgrounds, creating white/pale highlight strips.
+- Kitesurf computed-style inspection on public Preview confirmed: `.pv-connect-social` background `rgb(189, 255, 133)`, foreground `rgb(247, 249, 239)`; social `strong`, `small` and SVG inherit the same light foreground. `.pj-launch` background is dark forest, while `.pj-launch-title`, `.pj-launch-summary` and `.pj-launch-meta` receive pale `rgb(230, 244, 207)` backgrounds from the earlier broad descendant rule. Root cause: the previous contrast CSS applied `background-color` to every span/strong/small inside generic primary buttons, rather than only styling the button surface.
+- Corrected `personal-forest-contrast-v1.css`: social link text, labels, arrows and SVG icons are now dark evergreen on the existing lime action surface; Professional Journey is one coherent pale-lime action with dark evergreen text and transparent descendants (no inline text-strip backgrounds); expanded dark panels retain ivory copy. Inputs and focus outlines remain legible.
+- The owner also marked a narrow bright shaft/line in the moonlit scene. This was traced to the SVG `.moon-ray` elements in `enchanted-forest-hero-v1.js` and CSS; the contrast layer now softens all moon rays (`opacity:.22`, `blur(18px)`, no animation) to avoid a hard streak while preserving ambient moonlight.
+- CSS correction commit `f22fc3ed02b60eb0b82258be1d4874f6b2f3adb0`; index cache-buster update `ca2f54463c2ee93ace60686d26ab1301f209ee5b`.
+- Public canonical Preview project `sudip-das-preview`, isolated branch `preview/forest-contrast-review-20261227`. New deployment queued: `https://0f8920bb.sudip-das-preview.pages.dev`, deployment ID `0f8920bb-260d-438f-bfd6-6656c2c012d6`. Final Kitesurf confirmation on this exact deployment is pending.
+- No changes to canonical Preview branch `staging/personal-preview`, Live, PR merge status or production deployment.
+
