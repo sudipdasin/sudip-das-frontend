@@ -3320,3 +3320,17 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Attempted Kitesurf Browser Run inspection at 1440×1000 with Enchanted Forest selected and Contact in view. The browser was redirected to Cloudflare Access sign-in before the portfolio loaded. Firecrawl inspection also timed out. Therefore no post-fix screenshot or automated visual confirmation is claimed.
 - Owner can open the isolated preview in their already-authenticated browser and confirm the three contact actions. PR #203 body now records the exact commit, contrast change and preview URL; PR remains draft/open/unmerged.
 - LIVETHEME.md Section 125 documents the exact color values and scoped implementation. Section 126 records the deployment and Access limitation. No production action occurred.
+
+
+## Section 127: Forest-wide readability correction (2026-12-27)
+
+- Owner clarified that the previous correction was incomplete: main page text and text in expanded menus/menus also lacked sufficient contrast; the issue was not limited to the three contact actions.
+- Updated the isolated candidate stylesheet `personal-enchanted-forest-live-v1.css` with a Forest-only contrast pass. Main copy, headings, muted labels, links, cards, form labels, status text and expanded accordion/menu content now use brighter ivory/mint foregrounds against deep-green surfaces.
+- Controls are differentiated by role: secondary controls use pale text on deep-green backgrounds; primary/contact/theme-launch actions use pale-sage backgrounds with dark evergreen text. Inputs receive dark fills, bright text, clearer borders and readable placeholders; focus outlines are strengthened.
+- All new selectors are scoped to `body.ws-parity[data-theme="enchanted-forest"]`; other themes are not targeted.
+- Stylesheet cache reference bumped to `personal-enchanted-forest-live-v1.css?v=1.2.1` in `index.html`.
+- Candidate branch: `work/livetheme-forest-selective-port-20261226`; latest candidate commit after both writes: `7cd0f58b088b81a58a71b38ec74d9badb46e3730`.
+- PR #203 remains draft/open/unmerged, targeting the unchanged Live baseline `f36682916df8f7d9a5061c638ca9b9a81c898c66`. Compare: 8 commits ahead, 0 behind; six changed paths (the four previously approved selective files plus the Forest stylesheet and stylesheet-version reference).
+- Review branch `preview/forest-visual-review-2-20261227` was advanced to the latest candidate SHA. A new isolated preview deployment and authenticated visual inspection are still pending.
+- No canonical Preview or Live deployment, merge, or production mutation was performed. Contrast acceptance remains pending owner visual review.
+
