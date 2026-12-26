@@ -3371,3 +3371,18 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Owner review link: `https://808cf2e6.sudip-das-frontend.pages.dev`. Inspect using an authenticated browser session, especially main copy, private-profile accordions, Project Explorer and the GitHub popup.
 - PR #203 remains draft/open/unmerged. Live and canonical Preview remain unchanged.
 
+
+
+## Section 131: Use the established public Preview workflow (2026-12-27)
+
+- Owner correction: do not use the Access-protected `sudip-das-frontend` review deployment path. Use the established public Preview project/workflow for visual checks.
+- Verified canonical Preview project: `sudip-das-preview`, production branch `staging/personal-preview`, canonical baseline commit `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`. The previous candidate branch based on Live `main` is 118 commits behind Preview and must not be deployed as a replacement for Preview.
+- Created isolated branch `preview/forest-contrast-review-20261227` from the exact canonical Preview baseline `b544c36e...`; did not move or overwrite `staging/personal-preview`.
+- Ported the contrast-only CSS to this Preview-derived branch, preserving all other Preview content and assets.
+- Updated `sudip-das-preview` project source config from preview deployments disabled to `custom`, including only `preview/forest-contrast-review-20261227`. Production branch remains `staging/personal-preview`; no change to Live project settings.
+- First public Preview branch deployment: `https://5fa0b24f.sudip-das-preview.pages.dev`, exact SHA `a0ec4b96b10e45e9a9ce7f4453e9068114d7e43a`, build 141/141 passing. Kitesurf confirmed this public Preview path is not behind Cloudflare Access and rendered the Forest page.
+- Kitesurf visual inspection showed the Professional Journey signature-panel title and metadata still dark. Root cause: the first contrast layer loaded before later component styles and was overridden.
+- Added a dedicated last-loaded stylesheet `personal-forest-contrast-v1.css?v=1.0.0` and linked it at the end of `index.html`. It applies high-contrast ivory text to Forest headings, body copy, signature-panel content, expanded menus/dialogs/accordions, project and GitHub panels; primary pale-sage actions retain dark evergreen text.
+- Latest Preview branch commits: stylesheet `f399d74061dae561bd60575bfb7307134a827d9d`; index link `ef5eee173b2cb471cc08935df05ce3da0ef38c2f`. Latest build/deployment is queued/in progress at `https://a4468738.sudip-das-preview.pages.dev`; final Kitesurf visual confirmation of the last-loaded override is pending.
+- The branch remains separate from canonical Preview production branch and Live. No merge or Live deployment occurred.
+
