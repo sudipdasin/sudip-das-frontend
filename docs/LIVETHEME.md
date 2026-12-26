@@ -3027,3 +3027,14 @@ Read-only investigation after Section 110:
 Result: no existing authorized execution integration can currently maintain the required direct WebSocket connection to Cloudflare's exact Kitesurf CDP endpoint. The Kitesurf requirement remains blocked; do not ask for credentials, create billable resources, or change provider. The isolated source candidate remains unchanged at cdabc150d00abd14e39a9b64ba16edbeef989f9c. No Forest theme selection, browser interaction, source deployment, Pages/Worker/D1 mutation, PR merge, production change or promotion occurred.
 
 Next permitted step: resume only when a free, already-authorized WebSocket-capable execution path is exposed. Then connect directly to the documented Kitesurf endpoint, navigate the canonical Preview, select Enchanted Forest through the real theme control, and inspect the requested popup, leaves and Creative Direction behavior. Until then, report the visual checks as unverified and keep production untouched.
+
+
+## Section 112 — Exact browser/CDP tool-name audit; no compliant alternate client (2026-12-27 IST)
+
+Follow-up read-only audit:
+- Re-ran a focused search across the complete currently exposed integration tool inventory for WebSocket, CDP, Chrome, Playwright, Puppeteer and Browser Run tool names. No matching callable tool exists.
+- The wider inventory does include Firecrawl browser interaction and Vercel sandbox/desktop execution, but both are expressly outside the required Cloudflare Kitesurf-only inspection route and were not invoked.
+- HeyGen provides an isolated media-processing sandbox, not an authorized project/browser execution environment; it was not invoked.
+- No suitable local/remote shell with an already-authorized Cloudflare Kitesurf WebSocket credential/session is exposed in this turn. No secrets or credentials were requested or surfaced.
+
+Decision: do not create a new provider runtime, deploy a proxy Worker, provision a paid/billable sandbox, or repurpose a media/browser provider. Those would either change the approved architecture, require credentials or fail the explicit Kitesurf-only constraint. Keep the existing isolated candidate and all live/preview resources unchanged. The required next technical prerequisite remains a direct WebSocket-capable Kitesurf CDP client under the existing authorized Cloudflare account context. Forest theme selection and the requested visual checks remain unperformed and unverified.
