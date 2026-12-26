@@ -1139,3 +1139,38 @@ body.ws-parity[data-theme="enchanted-forest"] main#top>#about .intro-copy strong
   grid-template-columns:1fr!important;gap:12px!important;
  }
 }
+
+
+/* Forest legibility override — deliberately last-loaded stylesheet. */
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ h1,h2,h3,h4,h5,h6,p,span,a,li,small,strong,em,b,i,label,summary,
+ dt,dd,blockquote,cite,figcaption,legend,output,option,button
+){color:#f7f9ef!important;opacity:1!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pj-launch,.pj-launch-title,.pj-launch-meta,.pj-launch-copy,
+ .pj-launch-title *,.pj-launch-meta *,.pj-launch-copy *,
+ .pj-launch .pj-launch-title,.pj-launch .pj-launch-meta,
+ .pj-launch .pj-launch-copy
+){color:#f7f9ef!important;opacity:1!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ [role="dialog"],[role="menu"],[role="listbox"],[aria-expanded="true"],
+ details[open],.gh-hero-panel-portal,.project-explorer-panel,
+ .pv-theme-panel,.pv-hub-panel-v2,.private-access,.vault-accordion,
+ .request-shell,.human-ci-panel,.ws-visitor-quick-panel
+) :is(h1,h2,h3,h4,h5,h6,p,span,a,li,small,strong,em,b,label,summary,dt,dd,button){
+ color:#f7f9ef!important;opacity:1!important
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .button.primary,.pv-connect-primary-link,.pv-theme-launch,
+ .ws-visitor-quick-toggle[aria-expanded="true"],
+ .ws-forest-controls button[aria-pressed="true"]
+),body.ws-parity[data-theme="enchanted-forest"] :is(
+ .button.primary,.pv-connect-primary-link,.pv-theme-launch,
+ .ws-visitor-quick-toggle[aria-expanded="true"],
+ .ws-forest-controls button[aria-pressed="true"]
+) :is(span,strong,small,i){
+ color:#10251a!important;opacity:1!important
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
+ .pj-launch,.pj-launch-title,.pj-launch-meta,.pj-launch-copy
+){background-color:#123b2b!important}
