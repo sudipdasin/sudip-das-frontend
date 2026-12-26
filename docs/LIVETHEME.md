@@ -2855,3 +2855,17 @@ Applied three narrowly scoped edits to `work/livetheme-forest-selective-port-202
 ### Next action
 - Discover and use the approved Cloudflare Browser Run via Kitesurf route (not standard Browser Rendering cooldown and not TinyFish). If the supported route cannot be invoked with available integrated tools, record the precise blocker and do not substitute an unapproved paid service.
 - Before any candidate preview deployment, finish source/static validation and confirm the exact candidate commit/deployment mapping. No production deployment or promotion is authorized.
+
+
+## Section 101 — Browser route discovery result (2026-12-26 IST)
+
+### Approved browser route check
+- Searched the currently exposed connected-tool catalogue for Kitesurf, Cloudflare Browser Run, browser-session/run/navigation actions, and Cloudflare Browser Rendering operations.
+- The available Cloudflare connection exposes documentation search, OpenAPI search and Cloudflare API execution, but no dedicated Kitesurf/Browser Run action is exposed in this session. Other exposed browser options include Firecrawl interaction and Vercel desktop; neither is the owner-designated Kitesurf route, and TinyFish is explicitly prohibited. Do not silently substitute them.
+- No browser session was started, no screenshot was captured, and no claim about desktop/mobile popup, hanging leaves, owl, Creative Direction visibility or Neon default is certified by browser evidence.
+
+### Current candidate state
+- Isolated candidate head remains `cdabc150d00abd14e39a9b64ba16edbeef989f9c`, three commits ahead of base `f36682916df8f7d9a5061c638ca9b9a81c898c66`; exactly the three intended files changed (Section 100).
+- Documentation synchronization has been maintained through Section 101 on all four destinations with readback verification after each write.
+- Remaining work: locate/restore access to the already-approved Kitesurf Browser Run integration or its documented invocation, then run desktop/mobile verification against a preview deployment that is explicitly mapped to this candidate SHA. Until that route is available, do not deploy merely to substitute another browser provider, and do not claim browser verification.
+- Production remains untouched. No PR opened, no merge, no deployment, no promotion.
