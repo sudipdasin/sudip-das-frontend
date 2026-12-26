@@ -3203,3 +3203,23 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 - A second Firecrawl attempt explicitly requested mobile:true and screenshot viewport 390×844. The browser reported it could not establish that viewport; actual window.innerWidth remained 1920 and window.innerHeight 993 (visualViewport width 1905, height 993). Theme selection also remained Neon Studio. Therefore this run is NOT a mobile test and does not resolve or reproduce the earlier Section 120 390px failure.
 - Current status: mobile popup remains NOT VERIFIED. Do not infer a CSS root cause from the failed viewport setup. Need a browser runtime that can set viewport/device metrics or direct CDP emulation; then retest the actual candidate trigger with touch, keyboard, viewport clipping and panel scrolling.
 - No application source, branch, Pages setting, deployment, Worker, D1, PR, Live or production state changed in this investigation. Firecrawl remains supplementary and cannot replace required Cloudflare Browser Run/Kitesurf acceptance.
+
+## Section 122 — Forest GitHub popup mobile scrolling root cause and candidate fix (2026-12-27)
+
+### Reproduction and root cause
+- Used Firecrawl's actual Playwright page control to set the isolated canonical Preview browser to 390×844 (window.innerWidth=390, innerHeight=844; visualViewport width=375 due the browser's mobile scrollbar/viewport behavior). Selected Enchanted Forest.
+- The GitHub trigger was visible and enabled at x=34, y=672.36, width=307, height=64. A real click opened the portaled panel and set aria-expanded=true. Its measured bounds were inside the viewport.
+- The popup nevertheless did not scroll with wheel input: computed overflow-y was hidden, scrollHeight 744, clientHeight 638, and wheel left scrollTop at zero. PageDown did not move the panel either. This reproduced the earlier mobile usability defect.
+- CSSOM traversal of all loaded stylesheets found the overriding rule in personal-theme-library.css?v=1.2.1: body.ws-parity:is(...[data-theme="enchanted-forest"]...) #gh-hero-panel sets overflow:hidden. Its specificity overrides the intended overflow:auto in github-hero-explorer-v324.css and github-hero-portal-v3312.css, even after the panel is portaled to BODY. This is the confirmed cause; earlier programmatic scrollTop tests did not establish user scrolling.
+
+### Isolated candidate patch and validation
+- Patched only github-hero-opaque-v3313.css on work/livetheme-forest-selective-port-20261226, adding overflow:auto!important and overscroll-behavior:contain!important to the existing visible portaled-panel rule. The selector is limited to body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal:not([hidden]); it does not change the theme's non-portaled panel or unrelated page elements.
+- Candidate CSS commit: aecfbdb567c90e51efe87653fc49a569f3bca684; new blob: d28d43f464097371ba895c7eaea6188f7ae0eb04. GitHub readback matched the written blob SHA and confirmed both declarations.
+- Replayed the exact candidate github-hero-explorer-v324.js (blob 696dd0673fc8eb8ac7c580b030f9e6c528d757ef) and updated candidate CSS (blob above) in the isolated Preview browser by intercepting the two asset requests in memory; no deployment was performed.
+- At 390×844, candidate trigger remained visible/enabled and a real click opened the popup (aria-expanded=true, hidden=false). Panel bounds x=12, y=150.16, width=345.74, height=512.20; scrollHeight=760 and clientHeight=518. Computed overflow-y was auto.
+- Actual input tests passed: wheel moved scrollTop to 240; PageDown keyboard input moved it to 242; CDP touch swipe moved it to 242. This is stronger mobile interaction evidence than programmatic scrollTop assignment alone.
+- This remains Firecrawl-hosted isolated browser evidence, not Cloudflare Browser Run/Kitesurf acceptance. Kitesurf's required CDP route is still outstanding. The canonical Preview and Live deployments remain unchanged.
+
+### Safety and next
+- Only the isolated candidate CSS file changed. No Preview/Live deployment, Pages setting, Worker, D1, PR merge, production change or theme promotion occurred.
+- Next: retain this narrowly scoped candidate fix; rerun desktop/tablet/mobile panel bounds and scroll regression after all candidate assets are loaded together; then complete required Cloudflare Browser Run/Kitesurf acceptance. Do not promote or deploy to Live without explicit owner authorization.
