@@ -3044,3 +3044,48 @@ Decision: do not create a new provider runtime, deploy a proxy Worker, provision
 4. Keep Cloudflare Browser Run/Kitesurf as the separately required acceptance route. Firecrawl findings may guide source diagnosis but must not be represented as Kitesurf acceptance.
 5. Continue synchronizing this section across all four documentation branches and verify each exact written blob SHA by readback.
 
+
+
+## Section 114 — Served Forest runtime traced; idempotent sprig cleanup patched on isolated candidate (2026-12-27 IST)
+
+### Firecrawl asset-level source inspection
+- Used Firecrawl live scrape with maxAge=0 to fetch the exact Preview-served assets. All returned HTTP 200:
+  - enchanted-forest-hero-v1.js?v=5.13.0 (30,554 HTML-encoded characters in Firecrawl's HTML representation; JavaScript content type)
+  - personal-enchanted-forest-live-v1.js?v=1.4.0 (6,294 characters)
+  - personal-enchanted-forest-live-v1.css?v=1.1.0
+  - github-hero-explorer-v324.js?v=3.27.0
+- The deployed Preview Forest hero script contains the actual wrapper implementation: it creates each .forest-hanging-sprig, nests .forest-hanging-leaf inside it, and appends the wrapper to .hero-art. Its CSS explicitly styles .hero-art > .forest-hanging-sprig .forest-hanging-leaf, matching the runtime DOM.
+- This corrects the older assumption based only on the historical Preview branch source: the currently served Preview asset is not the same content as the 16 KB file fetched from branch redesign/enchanted-forest-woodland-20261219 (blob 7c8d09193db53dcb6fe3ca9b5dc7fbb81a442c62). The deployed Preview script is about 30 KB and its structure matches the current Live/main script fetched at blob c350f0c848b14992cfdc82cf02a9a983cf0a1466, which was also the starting blob on the isolated candidate. The documented Preview branch therefore does not currently provide byte-identical provenance for this served asset. Reconfirm Pages project branch/deployment mapping and exact deployed commit before any claim that this deployed Preview asset came from that branch.
+- The current script's active sync path removes .forest-leaf nodes but leaves .forest-hanging-sprig wrappers in place, then appends six new sprigs. Its inactive path likewise removes .forest-leaf but not the wrapper. This is the direct source-level cause consistent with Firecrawl's five repeated sets of six sprigs. Repeated sync invocations (for example theme, atmosphere, body-attribute or pageshow events) accumulate wrappers because cleanup targets the wrong class.
+- The previous Preview-branch script inspected in the older source record creates direct .forest-leaf children; it is a different implementation and must not be used to reason about the currently served wrapper runtime.
+
+### Isolated candidate correction
+- Applied a narrowly scoped idempotency correction only to enchanted-forest-hero-v1.js on branch work/livetheme-forest-selective-port-20261226:
+  1. In the inactive-theme cleanup, expanded the selector from .forest-leaf,.forest-cinematic-fog to .forest-leaf,.forest-hanging-sprig,.forest-cinematic-fog.
+  2. In the active sync cleanup, expanded .forest-leaf to .forest-leaf,.forest-hanging-sprig before the six intended sprigs are recreated.
+- This removes the wrapper and nested leaf together on both theme exit and re-entry/sync, while preserving the intended six-leaf creation logic and layout values. It does not alter the theme design, positions, scene, owl, shared engine, registry, approval or other theme code.
+- Candidate commit: 196f8341196f86d127c64437044f9f3a0c8e1859.
+- Changed file blob after write/readback: afeeb38d0947c1303f7276662945a616b3d6bc16.
+- Readback confirmed both expanded cleanup selectors are present.
+- Candidate compare against base f36682916df8f7d9a5061c638ca9b9a81c898c66: 4 commits ahead, 0 behind; exactly four changed paths, adding only enchanted-forest-hero-v1.js to the prior three-file selective candidate. No other file was changed by this correction.
+- Combined commit status returned no statuses; this is not a test pass. No JavaScript syntax/test suite, browser regression, responsive, or accessibility tests have yet been run against the updated candidate.
+
+### Still open
+- Firecrawl runtime measurements showed the right-hand sprig column extends beyond the 1440px viewport (right edge around x=1512). This correction intentionally does not change positions. Re-measure at desktop/tablet/mobile and adjust only with screenshot/layout evidence.
+- The GitHub panel has overflow:hidden and content height greater than its client height. The follow-up Firecrawl scroll/duplicate-count request timed out; actual scroll behavior remains NOT VERIFIED.
+- Creative Direction was absent from the active DOM after selecting Forest in the isolated Preview browser session.
+- The interactive browser session used Firecrawl, not Cloudflare Kitesurf. It is supplementary diagnosis only and is not Kitesurf acceptance evidence.
+- The deployed Preview vs documented branch provenance mismatch must be resolved before using that branch as the authoritative source for future ports.
+
+### Mutation and safety ledger
+- One source mutation occurred: the isolated candidate branch file enchanted-forest-hero-v1.js, committed as 196f8341196f86d127c64437044f9f3a0c8e1859.
+- No Preview or Live deployment, Pages/Worker/D1 configuration change, PR merge, production change, or promotion occurred. Live main remains unchanged.
+- Firecrawl interactions remained on the canonical Preview's isolated browser session; no Live-site UI interaction or form submission occurred.
+
+### Next
+1. Reuse the existing Firecrawl session, if available, for a short scrollTop test and count sprigs after repeated Forest sync events; otherwise create a fresh Preview-only session and repeat Forest selection.
+2. Run the exact candidate through local/static syntax checks and browser regression checks; verify one set of six sprigs after repeated theme/atmosphere changes and clean removal on exit.
+3. Investigate the deployed Preview Pages branch/commit mapping and resolve why the served 30 KB script differs from the recorded Preview branch file.
+4. Fix right-edge positioning only after measuring desktop/tablet/mobile and inspecting a full screenshot.
+5. Keep Cloudflare Browser Run/Kitesurf as a separately required acceptance path. Do not merge or deploy to production without explicit owner approval.
+
