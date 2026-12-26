@@ -3006,3 +3006,41 @@ Follow-up read-only audit:
 - No suitable local/remote shell with an already-authorized Cloudflare Kitesurf WebSocket credential/session is exposed in this turn. No secrets or credentials were requested or surfaced.
 
 Decision: do not create a new provider runtime, deploy a proxy Worker, provision a paid/billable sandbox, or repurpose a media/browser provider. Those would either change the approved architecture, require credentials or fail the explicit Kitesurf-only constraint. Keep the existing isolated candidate and all live/preview resources unchanged. The required next technical prerequisite remains a direct WebSocket-capable Kitesurf CDP client under the existing authorized Cloudflare account context. Forest theme selection and the requested visual checks remain unperformed and unverified.
+
+
+## Section 113 — Firecrawl live-browser Forest inspection; duplicate sprig injection and layout evidence (2026-12-27 IST)
+
+**Owner instruction:** The owner directed: “use it and go” after clarifying that Firecrawl should be used. This authorizes Firecrawl for the current diagnostic work. This does not supersede the Cloudflare Browser Run/Kitesurf requirement for final project acceptance evidence; Firecrawl evidence is separately labelled.
+
+### Read-only live fetches
+- Used Firecrawl live scrape with maxAge=0 against the canonical Preview https://sudip-das-preview.pages.dev/ and Live https://sudipdas.is-a.dev/; both returned HTTP 200.
+- Both initial HTML documents reported body data-theme="neon-studio" and data-approved-theme="neon-studio". Preview metadata reported build preview-v3.76.2. Live body included data-ws-catalog-release="enchanted-forest", data-ws-live-world="firefly-glade", data-ws-live-effect="glow", and data-ws-live-shader="none", while its selected theme remained Neon Studio. These are initial page states, not Forest-render acceptance.
+- Preview exposes the real select#theme-select option value enchanted-forest.
+
+### Firecrawl interactive Preview session
+- Opened an isolated Firecrawl live browser session on the canonical Preview and selected Enchanted Forest through the actual visible #theme-select control. This changed only the browser session's current UI state; no site content or persistent application data was intentionally modified.
+- Runtime inspection reported body data-theme="enchanted-forest" while data-approved-theme remained "neon-studio". This is a visitor-selected Preview theme state, not a change to the approved/default theme.
+- The phrase “Creative Direction” was absent from the active DOM (presence=false).
+- GitHub Explorer was open in the session; its panel reported position:fixed, overflow:hidden, z-index:2500, scrollHeight=741 and clientHeight=356. Initial reported scrollTop=0. The panel's bounding rectangle was reported as within viewport bounds at the time of inspection, but an attempted follow-up scroll/duplicate-count check timed out before returning a result. Therefore actual scrollability remains unverified by Firecrawl; do not interpret the initial bounds result as proof of scrolling behavior.
+- Forest stylesheet URLs loaded in this session included personal-enchanted-forest-live-v1.css?v=1.1.0, github-hero-explorer-v324.css?v=3.24.0, github-hero-portal-v3312.css?v=3.31.3, github-hero-opaque-v3313.css?v=3.31.3, and enchanted-forest-hero-v1.css?v=5.23.0&forestfix=1.
+
+### Material new finding — repeated Forest DOM injection
+- Firecrawl runtime inspection found 30 .forest-hanging-sprig nodes and 30 .forest-hanging-leaf nodes.
+- The 30 nodes comprise five repeated sets of the same six sprigs/leaves (data-leaf values 1–6 repeated five times). The first six sprigs use left positions 44% and 70%, top positions 40%, 55%, and 70%; each sprig contains its leaf as a nested child.
+- Selector .hero-art > .forest-hanging-leaf matches zero nodes because the leaves are nested inside .forest-hanging-sprig wrappers. This confirms the selector mismatch previously recorded in the candidate analysis.
+- At 1440px viewport width, the second column's first inspected sprig/leaf bounding rect ended at x=1512.17, beyond the viewport's right edge. The first column ended at x=1361.36. This is concrete evidence of right-edge overflow for that inspected layout; responsive and full visual appearance still require screenshots and further checks.
+- The five repeated sets strongly indicate repeated DOM insertion/initialization in the active Preview session. The exact cause (multiple script executions, theme re-entry, duplicated wrappers, or another lifecycle path) is not yet proven. Inspect the active Forest initializer, script load graph, and re-entry/cleanup behavior before editing. Do not simply hide the extra nodes or change selectors without establishing the intended single-instance lifecycle.
+
+### Scope and safety
+- This was browser-only diagnosis against the canonical Preview. No Live browser interaction was performed.
+- No repository source, branch, Pages configuration, Worker, D1, PR, deployment, production state, or theme approval/default was changed.
+- The isolated candidate remains at cdabc150d00abd14e39a9b64ba16edbeef989f9c. No PR merge or production promotion occurred.
+- Firecrawl interaction session ID: 01a2b43a-c714-76ba-8404-7dcfc8a0fc7a; scrape ID: 01a2b43a-bc3c-77fc-a083-320576fc25a2. A subsequent read-only follow-up interaction timed out; whether that particular follow-up completed is unknown. Do not claim its requested scroll test or screenshot succeeded.
+
+### Next
+1. Reuse the existing Firecrawl session to run a short read-only check: confirm the page remains on Forest, count the 30 sprigs and their script/source initiators, and explicitly test whether scrollTop changes when the GitHub panel is scrolled; if the session is unavailable, start a fresh Preview-only session and select Forest through #theme-select.
+2. Fetch the exact Forest initializer and script/link inclusion graph from the pinned Preview source; identify why the same six nodes are injected five times and add a lifecycle-safe one-instance fix only on the isolated candidate.
+3. Inspect the full-size screenshot and responsive widths after the duplication cause is resolved.
+4. Keep Cloudflare Browser Run/Kitesurf as the separately required acceptance route. Firecrawl findings may guide source diagnosis but must not be represented as Kitesurf acceptance.
+5. Continue synchronizing this section across all four documentation branches and verify each exact written blob SHA by readback.
+
