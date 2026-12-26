@@ -2680,3 +2680,39 @@ The following are exact current `main` blob SHA → Preview head blob SHA. All l
 - Pre-write blob SHAs: blueprint `44b70f1be49b7963f75a85e2f5520a9dfb238f24`; preview `f1909aa74a4e79710b1ffea3c48ca3f6ae4ab7aa`; live `8352882945a5ca96194aa65f641af9b04373188f`; portability `84ff7b757a41b99b342d7e985947fd0eddbb1e56`.
 - The update must be committed independently to each branch and then read back from each branch for content/blob-SHA verification.
 - Next project work remains the focused semantic diff of Preview Forest versus current Live assets, as recorded in Section 92. No Live candidate or production promotion is authorized by this instruction.
+
+
+## Section 94 — Focused semantic diff: Forest assets and GitHub popup (2026-12-26)
+
+### Read-only source inspection
+Compared the current Live `main` files against Preview commit `f92e564b2eef5f26b7f0b08f12d6e2274cf7112b`. All fetched file content and blob SHAs were inspected; no source files were changed.
+
+### Key findings
+- `enchanted-forest-hero-v1.css`: Live has 1,142 lines; Preview has 804. The Preview file is not a simple superset. Live contains 255 distinct non-empty lines absent from Preview, while Preview has only one unique non-empty line under the simple exact-line comparison. Live therefore carries substantial later Forest scene/atmosphere/leaf and layout work; replacing it with Preview would regress content. Keep Live as the base and selectively port only verified missing behavior.
+- `enchanted-forest-hero-v1.js`: Live has 404 lines; Preview has 187. Both include the cute owl construction and keep the SVG scene mounted. Preview adds a living bough/branchlet and hanging-label structure; Live has additional 240 distinct lines not in Preview. Preserve the Live owl and script as the base; do not replace wholesale.
+- `personal-enchanted-forest-live-v1.css`: Preview is shorter (388 vs 503 lines) and exact-line subset analysis shows no unique Preview lines; Live contains additional later rules. Retain Live version.
+- `personal-enchanted-forest-live-v1.js`: Preview includes the heading normalization fix using `replace(/\\s+/g,' ')` before comparing the Creative Direction heading. This is the already-known targeted correction and should be retained when preparing the candidate; the previous Live source did not show that normalized comparison in the inspected key lines.
+- `github-hero-explorer-v324.css`: 264 vs 265 lines, with no unique non-empty lines in either version under exact-line comparison. The popup CSS is effectively equivalent at the line level.
+- `github-hero-explorer-v324.js`: Preview has a small portal implementation delta (20 lines longer): it adds portal cleanup/reset handling for `--gh-panel-shift-x`, `left`, `top`, `bottom`, `width`, and `max-height`, and reports portal state through `getStatus()`. Live already contains the portal path and viewport-based up/down placement logic. Do not replace the Live script; review the narrow reset delta before selectively integrating.
+- `github-hero-portal-v3312.css`: Preview has the Forest-specific portal theme rules that key off `body.ws-parity[data-theme="enchanted-forest"]` after the panel is moved to the body. Live has additional theme-specific styles for other themes. Keep Live file and selectively add only the Forest-scoped portal theme block if confirmed absent.
+- `github-hero-opaque-v3313.css`: Preview adds a Forest-specific opaque popup surface selector; Live retains all other theme selectors. Candidate should preserve Live content and add the missing Forest selector only, rather than replacing the file.
+- Preview-only `enchanted-forest-responsive-polish-v1.css` (blob `32adbb176f0ba8fb59a26114aaf782118816258f`) contains the final hanging-leaf placement authority, twig connectors, and responsive placement rules. It is absent from Live `main`. Its placement rules overlap legacy leaf positioning in the hero CSS, so integrate only after checking selector order and the actual DOM class (`forest-hanging-leaf`).
+- Preview-only `enchanted-forest-interaction-fixes-v1.css` (blob `55ddf042023206583ad22e2aed99ef14a5dab9f6`) contains Forest-scoped portal sizing/scroll behavior (including max-height and overflow), atmosphere menu styling, and project-explorer responsiveness. This is a candidate dependency for popup clipping/scrolling, but it must be checked against current Live popup positioning and stylesheet load order before adding.
+
+### Exact source blob refs
+- Hero CSS: Live `e97676a4a268ac83a1d040d8776fba63b31034b4`; Preview `c2f55a35841a5a3c4d524b790ee52d615f77a092`.
+- Hero JS: Live `c350f0c848b14992cfdc82cf02a9a983cf0a1466`; Preview `7c8d09193db53dcb6fe3ca9b5dc7fbb81a442c62`.
+- Forest live CSS: Live `78e8faff4d7a4e34d2c5bdc0a089cd4ba1ffc154`; Preview `3ee15e692afedb20b7a1f8ce4bcdf3a7426f4fcf`.
+- Forest live JS: Live `70d6ffec40a3252222f27b8ed8d0032e2cfd29f9`; Preview `f0f71274439b4f8222f27b8ed8d0032e2cfd29f9` (Preview blob recorded from fetch: `f0f71274439b4f8222f27b8ed8d0032e2cfd29f9`).
+- GitHub Explorer CSS: Live `02b87a3416f32e4027b18faed6d59015225a6141`; Preview `44443bf95882b4ce426befebb4f64517dc2ead28`.
+- GitHub Explorer JS: Live `38e911a5ab88bfbd3df3cf603c1b61a27f798060`; Preview `155720d04a3518b10f88b327d43afa175aeca0ef`.
+- GitHub portal CSS: Live `d3f25588b21bac73cb7efab9f484bf951b96dda0`; Preview `2a20fd0850e3bb65a8de90e420fd740c884eeba4`.
+- GitHub opaque CSS: Live `175430c2119d3c963823ec4db73b812732c60f80`; Preview `11043a024a9122378ddcf0ee2d9ffb6e6d7ee951`.
+- Preview-only responsive polish CSS: `32adbb176f0ba8fb59a26114aaf782118816258f`.
+- Preview-only interaction fixes CSS: `55ddf042023206583ad22e2aed99ef14a5dab9f6`.
+
+### Decision and next step
+- Do not wholesale-copy or replace any of the main Forest hero, Forest live CSS/JS, or GitHub Explorer assets.
+- Prepare a selective candidate from current Live `main` that retains the existing owl and Live scene, ports the Creative Direction normalization fix, adds only the necessary hanging-leaf responsive rules, and integrates the Forest-specific GitHub portal/opaque/scroll rules without disturbing other theme styles.
+- Before editing, inspect exact function/style blocks and current Live `index.html` stylesheet/script order to determine safe insertion points and prevent duplicated or overridden rules.
+- This step was read-only. No candidate branch, PR, preview deployment, production deployment, or production setting was changed. Production promotion remains approval-gated.
