@@ -3183,3 +3183,28 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 - This section records the documentation refresh and the next safe action: inspect the exact candidate diff and run non-mutating source/syntax checks. Do not deploy to canonical Preview, change Pages configuration, merge a PR, or promote to Live without explicit authorization.
 - No application source, Pages configuration, deployment, Worker, D1, PR, or production state changed in this documentation refresh.
 
+## Section 119 — isolated candidate runtime and responsive geometry validation (2026-12-27)
+
+- Recompared candidate `196f8341196f86d127c64437044f9f3a0c8e1859` against Live baseline `f36682916df8f7d9a5061c638ca9b9a81c898c66`: four commits ahead, zero behind, exactly four intended modified paths. No other files changed.
+- Candidate blobs read directly from GitHub:
+  - `enchanted-forest-hero-v1.js`: `afeeb38d0947c1303f7276662945a616b3d6bc16`
+  - `github-hero-explorer-v324.js`: `696dd0673fc8eb8ac7c580b030f9e6c528d757ef`
+  - `personal-enchanted-forest-live-v1.js`: `f241491afaf5e5775be8ded0cbdd9c1a9d3e5b0a`
+  - `github-hero-opaque-v3313.css`: `fa5f80a5289eb8bed1828098e026cd2386b7786d`
+- Non-mutating Node parser checks passed for all three candidate JavaScript files: `enchanted-forest-hero-v1.js` (30,358 chars), `github-hero-explorer-v324.js` (18,243 chars), and `personal-enchanted-forest-live-v1.js` (6,995 chars). The stylesheet was not run through a CSS parser.
+- Stronger isolated browser validation: used Firecrawl's temporary browser session, intercepted the canonical Preview's `enchanted-forest-hero-v1.js` network request, and served the candidate blob in memory. No deployed asset or site setting was changed.
+- Candidate behavior in that isolated Preview page:
+  - First Forest activation: exactly 6 `.forest-hanging-sprig` nodes.
+  - Four Neon ↔ Forest cycles: still exactly 6 nodes, not 30.
+  - Switching out to Neon: 0 sprig nodes remain.
+  - This validates the candidate's repeated-sync and theme-exit cleanup behavior in the tested desktop browser session.
+- Responsive geometry measured in the same isolated session at viewport widths 1920, 1440, 1024, 768, and 390px. All five measurements reported exactly six sprigs; every measured sprig right edge remained inside the viewport:
+  - 1920px: rightmost edge 1548.29px
+  - 1440px: rightmost edge 1242.70px
+  - 1024px: rightmost edge 397.47px
+  - 768px: rightmost edge 458.36px
+  - 390px: rightmost edge 273.16px
+- At 1024px the hero art was positioned low in the document (top about 748px); this is a vertical layout observation, not horizontal overflow. No claim is made about visual quality, touch behavior, or accessibility from geometry alone.
+- Important distinction: this is an isolated Firecrawl browser test with an in-memory script interception, not Cloudflare Browser Run/Kitesurf final acceptance. Kitesurf remains the required acceptance path and its CDP WebSocket connection blocker remains unresolved. The candidate is not deployed to canonical Preview or Live.
+- No PR was merged; no Pages settings, deployment, Worker, D1, Live, or production state changed. Next: continue targeted candidate checks (especially popup positioning/scrolling and visual review) and resolve the approved Kitesurf CDP execution path. Do not promote or deploy without explicit authorization.
+
