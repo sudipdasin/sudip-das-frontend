@@ -3175,3 +3175,16 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 - Candidate fix remains commit 196f8341196f86d127c64437044f9f3a0c8e1859. Candidate has not been deployed to a browser-testable Preview; therefore its runtime effectiveness remains unverified.
 - Next: use a safe, approved candidate-preview path or local browser runtime to validate the fix, repeated theme/atmosphere syncs, cleanup on exit, and responsive leaf positions. Do not change the canonical Preview project's deployment configuration or deploy production merely to obtain test evidence.
 
+## Section 118 — continuation handoff: documentation refreshed before candidate validation (2026-12-27)
+
+- User instruction: “UPDATE LIVETHEME.MD AND PROCEED.”
+- Re-opened the current `docs/LIVETHEME.md` on all four required branches before writing. The fetched blob SHAs matched the Section 117 readback:
+  - `docs/liveforest-blueprint`: `ace6a08c00894c810e15bd6f5b62a67ac400fa9f`
+  - `docs/livetheme-preview-20261224`: `ef2a84616f7cb6552e8182933c96e98307212566`
+  - `docs/livetheme-live-20261224`: `3a383dd4d34031c4b73b9c750edd569e54f8c709`
+  - `webstudio-private/docs/webstudio-theme-portability-blueprint-20261224`: `2b22deefd66cbc6589336d740427f713c4dc60bc`
+- Section 117 remains the latest confirmed deployed-Preview observation: 30 hanging sprigs (five repeated groups of six); 1440px layout overflowed by about 72px; 1920px layout fit. Tablet/mobile measurements remain unknown.
+- Candidate remains isolated at `work/livetheme-forest-selective-port-20261226`, commit `196f8341196f86d127c64437044f9f3a0c8e1859`, based on Live baseline `f36682916df8f7d9a5061c638ca9b9a81c898c66`. Its cleanup-selector patch has not yet been runtime-validated.
+- This section records the documentation refresh and the next safe action: inspect the exact candidate diff and run non-mutating source/syntax checks. Do not deploy to canonical Preview, change Pages configuration, merge a PR, or promote to Live without explicit authorization.
+- No application source, Pages configuration, deployment, Worker, D1, PR, or production state changed in this documentation refresh.
+
