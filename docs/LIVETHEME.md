@@ -2929,3 +2929,22 @@ Applied three narrowly scoped edits to `work/livetheme-forest-selective-port-202
 
 **Next:** Obtain inspectable screenshot/DOM evidence and run the popup interaction checks against the intended preview build. Keep the selective candidate branch isolated; do not deploy or promote to Live without explicit approval.
 
+
+
+## Section 105 — Inspectable Kitesurf screenshot of canonical Preview (2026-12-26 IST)
+
+### Kitesurf Quick Action capture
+- Reused Cloudflare Browser Run Quick Actions with explicit `browser=kitesurf` and `cacheTTL=0`; called `POST /accounts/{accountId}/browser-run/screenshot` for the canonical Preview URL `https://sudip-das-preview.pages.dev/`.
+- Viewport: 1440×1000; `gotoOptions.waitUntil=domcontentloaded`.
+- Request succeeded and returned an inspectable PNG; response byte length: 837,181 bytes. The image was rendered for visual inspection in this session.
+
+### What the captured frame establishes
+- The initial page state in this capture is Neon Studio: the theme picker visibly reads “Neon Studio”. This is a read-only observation of the canonical Preview's initial state, not evidence about the isolated candidate or production.
+- The captured viewport shows the page's Neon hero and content. It does not show Enchanted Forest, so it cannot establish Forest leaf placement, Forest popup appearance/scrolling, Creative Direction removal, or Forest owl/scene parity.
+- No interactive theme selection or GitHub popup opening was performed in this capture. Do not treat the screenshot as Forest acceptance evidence.
+
+### Mutation and safety ledger
+- Read-only capture only. No source, branch, Pages configuration, Worker, D1 data, PR, or deployment was modified. Candidate remains isolated at `cdabc150d00abd14e39a9b64ba16edbeef989f9c`; production remains untouched.
+
+### Next
+- Use Kitesurf Quick Actions to inspect the canonical Preview's actual theme-picker DOM and supported selection mechanism, then select Enchanted Forest in a controlled browser session and capture the requested Forest-specific visual/interaction evidence. Do not infer or fake selection by changing presentation-only attributes. Keep candidate deployment and production promotion approval-gated.
