@@ -3106,3 +3106,26 @@ Reused the existing Firecrawl browser session on the canonical Preview, still wi
 
 Next: retain the current popup positioning change on the isolated candidate, but test wheel, keyboard and viewport clipping at desktop/tablet/mobile when the candidate is available in a safe Preview deployment. Do not claim a scroll defect based solely on overflow:hidden; the scrollTop test passed.
 
+
+
+## Section 116 — Cloudflare Pages deployment provenance resolved (2026-12-27 IST)
+
+### Read-only Cloudflare Pages project audit
+- Queried Cloudflare Pages projects through the connected Cloudflare API (GET only).
+- Confirmed the canonical Preview project is named sudip-das-preview, connected to GitHub repository sudipdasin/sudip-das-frontend, with configured production branch staging/personal-preview.
+- Its canonical deployment is deployment c5784d48-7f42-4c93-9b4c-c6fe6f3f1dd5, URL https://c5784d48.sudip-das-preview.pages.dev, created 2026-12-23T15:53:01Z, successful deployment from branch staging/personal-preview at commit b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67. The canonical alias is https://sudip-das-preview.pages.dev.
+- The previous note treating redesign/enchanted-forest-woodland-20261219 as the Pages project's deployed source branch was incorrect. That branch is not the configured production branch for this Pages project.
+
+### Exact source comparison
+Fetched enchanted-forest-hero-v1.js from three repository refs:
+- staging/personal-preview: blob be90f5deac9209c4404b1d2d5ae7abcb46bc81c3, 30,314 characters, includes .forest-hanging-sprig wrapper implementation.
+- main: blob c350f0c848b14992cfdc82cf02a9a983cf0a1466, 30,314 characters, same wrapper implementation.
+- redesign/enchanted-forest-woodland-20261219: blob 7c8d09193db53dcb6fe3ca9b5dc7fbb81a442c62, 16,109 characters, different direct-child .forest-leaf implementation.
+- The served Preview asset's 30 KB wrapper implementation therefore aligns with the actual Pages production branch staging/personal-preview (and current main), not the historical redesign branch. The source/deployment mismatch is resolved at the branch-selection level. The active source defect is present in staging/personal-preview: sync cleanup removes .forest-leaf but not its .forest-hanging-sprig wrapper.
+- The selective candidate starts from the recorded Live main baseline and now contains the wrapper cleanup fix. Do not cherry-pick the historical redesign branch's direct-child leaf implementation or claim it is the deployed Preview source.
+
+### Safety and next
+- This was read-only Pages configuration and GitHub file inspection. No Pages settings, deployment, Worker, D1, repository production branch, or production content was changed.
+- Next use the canonical staging/personal-preview source as the provenance reference for deployed Preview assets; keep the candidate's four-file selective diff and test the idempotent cleanup in a browser before any promotion.
+- All deployment provenance is now tied to the exact Cloudflare Pages project and canonical deployment above; the exact deployed commit is b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67.
+
