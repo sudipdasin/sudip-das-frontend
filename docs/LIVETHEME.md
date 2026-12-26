@@ -3250,3 +3250,39 @@ Fetched enchanted-forest-hero-v1.js from three repository refs:
 ### Safety and next
 - Only the isolated candidate CSS file changed. No Preview/Live deployment, Pages setting, Worker, D1, PR merge, production change or theme promotion occurred.
 - Next: retain this narrowly scoped candidate fix; rerun desktop/tablet/mobile panel bounds and scroll regression after all candidate assets are loaded together; then complete required Cloudflare Browser Run/Kitesurf acceptance. Do not promote or deploy to Live without explicit owner authorization.
+
+
+## Section 123 — Kitesurf Browser Run acceptance via Quick Actions; candidate responsive checks complete (2026-12-27)
+
+### Candidate and source provenance
+- Continued from the user's instruction to keep LIVETHEME.md updated with every new instruction, chat snippet, action and result.
+- Candidate branch: work/livetheme-forest-selective-port-20261226. Latest candidate commit: aecfbdb567c90e51efe87653fc49a569f3bca684. Compared with Live baseline f36682916df8f7d9a5061c638ca9b9a81c898c66: 5 commits ahead, 0 behind, exactly four changed paths:
+  - enchanted-forest-hero-v1.js — blob afeeb38d0947c1303f7276662945a616b3d6bc16
+  - github-hero-explorer-v324.js — blob 696dd0673fc8eb8ac7c580b030f9e6c528d757ef
+  - personal-enchanted-forest-live-v1.js — blob f241491afaf5e5775be8ded0cbdd9c1a9d3e5b0a
+  - github-hero-opaque-v3313.css — blob d28d43f464097371ba895c7eaea6188f7ae0eb04
+- Latest commit diff is narrowly scoped: adds overflow:auto!important and overscroll-behavior:contain!important to the visible portaled popup rule. GitHub readback confirmed the new CSS blob. Combined CI status returned an empty statuses array; this is not a CI pass or a test-suite result.
+
+### Cloudflare Browser Run / Kitesurf route recovered
+- Cloudflare documentation search identified the Browser Run Quick Actions route as the supported path to use Kitesurf without a separate CDP WebSocket client: POST /accounts/{account_id}/browser-rendering/content?browser=kitesurf&cacheTTL=0 and the corresponding screenshot endpoint. Quick Actions accept viewport, addScriptTag and addStyleTag. Kitesurf does not support viewport.deviceScaleFactor, viewport.hasTouch or viewport.isMobile in this endpoint; omit those fields.
+- A direct POST to the Kitesurf CDP script endpoint was also tried; Page.navigate returned “CDP connection is closed”. Do not treat that direct script attempt as successful. The Quick Actions route succeeded and is now the acceptance route used here.
+- Ran Kitesurf Quick Actions against the canonical Preview URL with cacheTTL=0. Blocked the corresponding deployed Forest/GitHub JS and opaque CSS requests and injected the exact candidate file contents into the isolated request in memory. No candidate source was deployed and no Pages setting was changed.
+- Kitesurf rendered DOM/content checks passed at:
+  - 390×844: Enchanted Forest selected; 6 sprigs; Creative Direction strip absent; GitHub popup visible and portaled; computed overflow-y auto; popup bounds x=12, y=29.58, right=372.51, bottom=659, inside viewport; test marker pass.
+  - 1024×768: 6 sprigs; popup visible and portaled; overflow-y auto; bounds x=32, y=27.05, right=480.18, bottom=490, inside viewport; test marker pass.
+  - 1440×1000: 6 sprigs; popup visible and portaled; overflow-y auto; bounds x=42, y=594, right=490.18, bottom=973.23, inside viewport; test marker pass.
+- Kitesurf screenshot Quick Action succeeded at 1440×1000 and captured the Forest hero with the popup open; screenshot was visually inspected in this conversation. A separate 390×844 screenshot attempt timed out during renderFrame after 15 seconds; the mobile Kitesurf DOM/content check above still passed. Do not claim a mobile screenshot was captured.
+- This completes Kitesurf Browser Run acceptance for the candidate's checked desktop/tablet/mobile layout and popup visibility/overflow state. It does not establish touch interaction inside Kitesurf; Firecrawl supplied the separate actual input checks below.
+
+### Firecrawl candidate regression with all candidate assets
+- Replayed all three candidate JavaScript files and candidate opaque CSS together in an isolated Firecrawl browser session by intercepting the canonical Preview's matching asset requests in memory.
+- At 1920×993, 1440×900, 1024×768, 768×900 and 390×844: popup bounds stayed within viewport; sprig count remained six; rightmost sprig edge remained within viewport; computed overflow-y was auto; real wheel input moved scrollTop by 160px at every tested width.
+- At 390×844, PageDown keyboard input moved scrollTop to 226 and CDP touch swipe moved scrollTop to 226.
+- Candidate Forest lifecycle: first activation created six sprigs; four Neon ↔ Forest cycles each returned zero after Neon and six after Forest. Final count remained six. This confirms idempotent cleanup in the isolated candidate browser test.
+- Firecrawl results are supplementary; they are not substituted for the Kitesurf evidence above.
+
+### Related PR and safety ledger
+- Rechecked PR #191: it remains open, unmerged, from redesign/enchanted-forest-woodland-20261219 into main, and is not this selective candidate. Its mergeable field is false. Do not merge it as a shortcut; it is not the candidate branch or deployed Preview provenance.
+- No PR was created for the selective candidate in this step. No PR was merged. No canonical Preview deployment, Live deployment, Pages configuration, Worker, D1, production branch, or theme promotion changed.
+- Current status: the selective candidate passes the isolated Firecrawl responsive/interaction checks and Kitesurf Quick Action DOM/render checks at 390, 1024 and 1440 widths. Candidate remains isolated at aecfbdb567c90e51efe87653fc49a569f3bca684.
+- Next: perform final source/diff review and prepare a candidate review handoff. Any production promotion or Live deployment still requires explicit owner authorization and the established backup-before-change procedure.
