@@ -3381,3 +3381,16 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Latest Preview branch commits: stylesheet `f399d74061dae561bd60575bfb7307134a827d9d`; index link `ef5eee173b2cb471cc08935df05ce3da0ef38c2f`. Latest build/deployment is queued/in progress at `https://a4468738.sudip-das-preview.pages.dev`; final Kitesurf visual confirmation of the last-loaded override is pending.
 - The branch remains separate from canonical Preview production branch and Live. No merge or Live deployment occurred.
 
+
+
+## Section 132: Last-loaded Forest contrast layer and Kitesurf verification (2026-12-27)
+
+- Identified why the first broad contrast CSS was still overridden: `personal-enchanted-forest-live-v1.css` loads before later component and Forest hero styles. The Professional Journey launch-card text remained dark after later styles were applied.
+- Added dedicated `personal-forest-contrast-v1.css` and linked it as the final stylesheet in `index.html` (`?v=1.0.0`), after every theme/component stylesheet. The layer sets high-contrast ivory text on Forest headings, body copy, signature/Professional Journey launch content, expanded menus, dialogs, accordions, Project Explorer and GitHub popup surfaces. Pale-sage primary actions use dark evergreen text; secondary controls retain light text on dark surfaces.
+- Final layer commit: `f399d74061dae561bd60575bfb7307134a827d9d`; final index link commit: `ef5eee173b2cb471cc08935df05ce3da0ef38c2f`.
+- Public Preview deployment for exact index commit `ef5eee173b2cb471cc08935df05ce3da0ef38c2f`: `https://a4468738.sudip-das-preview.pages.dev`, deployment ID `a4468738-498e-4f23-a1f6-d5538bac410f`, all stages succeeded, 141 tests passed / 0 failed.
+- Kitesurf (`browser=kitesurf`, `cacheTTL=0`) captured the Forest page at 1440×1000. The signature/Professional Journey launch card now has high-contrast dark text on its pale accent surface. Kitesurf also opened Project Explorer; the expanded panel's heading, search field, filters, project details, metadata and accordion label were readable against the dark-green surfaces.
+- The current review URL is an ordinary public Preview deployment on `sudip-das-preview`, not the Access-protected Live project. Branch `preview/forest-contrast-review-20261227` is based on canonical Preview commit `b544c36e6d1376bbd88f6ee712e9bd0d33d7ad67`; the canonical branch `staging/personal-preview` remains unchanged.
+- `sudip-das-preview` preview deployment setting is now `custom`, allowing only this review branch. Production branch remains `staging/personal-preview`. No Live change, merge, or production deployment occurred.
+- PR #203 remains draft/open/unmerged. Final review branch fixes have not yet been ported to PR #203 pending owner confirmation of the public Preview.
+
