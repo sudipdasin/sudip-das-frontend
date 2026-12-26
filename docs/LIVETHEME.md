@@ -2984,3 +2984,12 @@ Two subsequent attempts to issue Page.navigate to the canonical Preview and wait
 Current evidence remains: Kitesurf content extraction works; DOM confirms the native #theme-select, enchanted-forest option, site's change handler, and theme-library button. Kitesurf custom-script CDP can evaluate a minimal command but navigation in this script path currently disconnects. Do not substitute another browser provider.
 
 Next: try the dedicated Kitesurf CDP WebSocket endpoint documented by Cloudflare (browser-run/devtools/browser?browser=kitesurf) using an available CDP-capable connected integration or MCP action, or test the Quick Actions scrape/snapshot route for a supported interaction-free Forest render only if there is a documented way to set UI state. Preserve the requirement to interact through the real theme control; no DOM spoofing.
+
+
+## Section 109 — Minimal Kitesurf CDP navigation reproducer (2026-12-27 IST)
+
+A minimal raw-CDP reproducer was run with the documented Kitesurf /script request shape: browser=kitesurf, no library, code async ({send}) => send('Page.navigate', {url: canonical Preview}). It again returned HTTP 422, "CDP WebSocket disconnected (1006): WebSocket disconnected without sending Close frame." This removes the prior load-wait and DOM-interaction logic as causes; the failure occurs on the basic Page.navigate command itself. A separate minimal Runtime.evaluate had returned HTTP 200, but with an empty result on the un-navigated page.
+
+No page interaction or Forest selection occurred. No source or production state changed. The Kitesurf /content Quick Action continues to be the functioning route for read-only rendered HTML, and /screenshot works for images. Current blocker is specifically scripted CDP navigation/interaction.
+
+Next: use a documented Kitesurf interaction-capable connection path other than the failing /script navigation command, if one is exposed by the connected Cloudflare integration. Do not substitute standard Browser Rendering, TinyFish, Firecrawl, or Vercel. Until an interaction-capable Kitesurf path is available, do not claim Forest visual verification.
