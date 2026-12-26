@@ -1,41 +1,80 @@
-/* Enchanted Forest — final high-contrast text and menu layer.
-   Loaded last so theme and component styles cannot reintroduce dark text. */
+/* Enchanted Forest contrast layer — last-loaded, component-aware.
+   Never paint inline text spans independently of their parent controls. */
 body.ws-parity[data-theme="enchanted-forest"] :is(
  h1,h2,h3,h4,h5,h6,p,span,a,li,small,strong,em,b,i,label,summary,
  dt,dd,blockquote,cite,figcaption,legend,output,option,button
 ){color:#f7f9ef!important;opacity:1!important}
+
+/* Lime social actions: dark text and icons on the light accent surface. */
+body.ws-parity[data-theme="enchanted-forest"] .pv-connect-card :is(
+ .pv-connect-social,.pv-connect-email,.pv-connect-copy-email
+){
+ color:#10251a!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-connect-card :is(
+ .pv-connect-social,.pv-connect-email,.pv-connect-copy-email
+) :is(span,strong,small,b,i,em){
+ color:#10251a!important;background:transparent!important;opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-connect-card .pv-connect-social svg{
+ color:#10251a!important;stroke:#10251a!important;opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pv-connect-card .pv-connect-social .pv-connect-arrow{
+ color:#10251a!important;
+}
+
+/* Professional Journey: one coherent lime button, no pale text-strip backgrounds. */
 body.ws-parity[data-theme="enchanted-forest"] .pj-launch{
- background:#123b2b!important;background-image:linear-gradient(145deg,#174936,#0b281f)!important;
- color:#f7f9ef!important;border-color:#bdff85!important;
+ background:#bdff85!important;background-image:linear-gradient(115deg,#d8ffab,#bdff85)!important;
+ color:#10251a!important;border:1px solid #e2ffb8!important;
 }
 body.ws-parity[data-theme="enchanted-forest"] .pj-launch :is(
- .pj-launch-title,.pj-launch-meta,.pj-launch-copy,span,strong,small,i
-){color:#f7f9ef!important;opacity:1!important}
+ .pj-launch-title,.pj-launch-summary,.pj-launch-meta,.pj-arrow,
+ span,strong,small,i
+){
+ color:#10251a!important;background:transparent!important;opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pj-launch .pj-mini{
+ background:rgba(16,37,26,.08)!important;border-radius:9px!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] .pj-launch .pj-mini svg{
+ color:#10251a!important;stroke:#10251a!important;
+}
+
+/* Expanded dark panels keep readable ivory copy; don't override light action cards. */
 body.ws-parity[data-theme="enchanted-forest"] :is(
- [role="dialog"],[role="menu"],[role="listbox"],[aria-expanded="true"],
- details[open],.gh-hero-panel-portal,.project-explorer-panel,
- .pv-theme-panel,.pv-hub-panel-v2,.private-access,.vault-accordion,
- .request-shell,.human-ci-panel,.ws-visitor-quick-panel
-) :is(h1,h2,h3,h4,h5,h6,p,span,a,li,small,strong,em,b,label,summary,dt,dd,button){
- color:#f7f9ef!important;opacity:1!important
+ [role="dialog"],[role="menu"],[role="listbox"],details[open],
+ .gh-hero-panel-portal,.project-explorer-panel,.pv-theme-panel,
+ .pv-hub-panel-v2,.private-access,.vault-accordion,.request-shell,
+ .human-ci-panel,.ws-visitor-quick-panel
+) :is(h1,h2,h3,h4,h5,h6,p,span,a,li,small,strong,em,b,label,summary,dt,dd){
+ color:#f7f9ef!important;opacity:1!important;
 }
 body.ws-parity[data-theme="enchanted-forest"] :is(
  .button.primary,.pv-connect-primary-link,.pv-theme-launch,
  .ws-visitor-quick-toggle[aria-expanded="true"],
  .ws-forest-controls button[aria-pressed="true"]
-),body.ws-parity[data-theme="enchanted-forest"] :is(
+){
+ background:#bdff85!important;color:#10251a!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] :is(
  .button.primary,.pv-connect-primary-link,.pv-theme-launch,
  .ws-visitor-quick-toggle[aria-expanded="true"],
  .ws-forest-controls button[aria-pressed="true"]
 ) :is(span,strong,small,i){
- background-color:#e6f4cf!important;color:#10251a!important;opacity:1!important
+ color:#10251a!important;background:transparent!important;opacity:1!important;
 }
-body.ws-parity[data-theme="enchanted-forest"] :is(
- input,select,textarea,option
-){background:#061811!important;color:#f7f9ef!important;border-color:#a9d98b!important}
+body.ws-parity[data-theme="enchanted-forest"] :is(input,select,textarea,option){
+ background:#061811!important;color:#f7f9ef!important;border-color:#a9d98b!important;
+}
 body.ws-parity[data-theme="enchanted-forest"] :is(input,textarea)::placeholder{
- color:#c5d8ca!important;opacity:1!important
+ color:#c5d8ca!important;opacity:1!important;
 }
 body.ws-parity[data-theme="enchanted-forest"] :is(
  button,a,input,select,summary,[tabindex]:not([tabindex="-1"])
 ):focus-visible{outline:3px solid #f0ffd9!important;outline-offset:3px!important}
+
+/* Keep moonlight atmospheric, not a hard vertical streak. */
+body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray{
+ opacity:.22!important;filter:blur(18px)!important;animation:none!important;
+}
