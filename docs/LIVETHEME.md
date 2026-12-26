@@ -2950,3 +2950,19 @@ Applied three narrowly scoped edits to `work/livetheme-forest-selective-port-202
 
 ### Next
 - Use Kitesurf Quick Actions to inspect the canonical Preview's actual theme-picker DOM and supported selection mechanism, then select Enchanted Forest in a controlled browser session and capture the requested Forest-specific visual/interaction evidence. Do not infer or fake selection by changing presentation-only attributes. Keep candidate deployment and production promotion approval-gated.
+
+
+## Section 106 — Kitesurf DOM inspection and verified theme-picker controls (2026-12-27 IST)
+
+Read-only Kitesurf Browser Run content inspection succeeded against the canonical Preview URL https://sudip-das-preview.pages.dev/ using browser=kitesurf and cacheTTL=0, waitUntil=domcontentloaded. The response returned the actual HTML document (165,495 characters), HTTP 200, title "Professional portfolio", and Preview build marker preview-v3.76.2.
+
+DOM evidence:
+- Native theme control: label.theme-control with select#theme-select, aria-label="Choose site theme".
+- Its real option value is enchanted-forest (label "Enchanted Forest"); the initial selected option remains neon-studio.
+- The page script binds themeSelect.addEventListener('change',()=>setTheme(themeSelect.value)); startup calls setTheme(document.body.dataset.approvedTheme||'neon-studio').
+- A visitor theme library also contains actual button[data-theme="enchanted-forest"] with aria-pressed state, and the launch control is #pv-theme-launch. This provides a second real UI selection path.
+- The DOM therefore confirms a native select and an actual theme-library button; no synthetic data-theme mutation is needed or acceptable.
+
+No click/change interaction has yet been performed. No Forest state, popup, leaves, or Creative Direction removal has been visually verified by this DOM-only capture. No source, branch, Pages, Worker, D1, PR, deployment, or production mutation occurred. Candidate remains isolated at cdabc150d00abd14e39a9b64ba16edbeef989f9c.
+
+Next: identify the supported Kitesurf Browser Run interaction Quick Action and use it to change the native #theme-select through a real UI interaction (or click the actual library button), then capture the resulting Forest DOM and screenshot. Continue to prohibit DOM attribute spoofing or alternate browser providers.
