@@ -2751,3 +2751,30 @@ Read current Live `main` `index.html` (blob `5c0373bdf418e0bb9ca27bf557e655a44ea
 ### Status
 - Read-only inspection only. No source files or branches modified; no candidate branch or PR created; no deployment performed.
 - Next: prepare an isolated candidate from the latest Live main SHA, apply only these selective edits, inspect diff, and run available local/static checks before any preview deployment. Production promotion remains approval-gated.
+
+
+## Section 96 — Owner correction: record missed update and resume execution (2026-12-26 IST)
+
+### User instruction / correction
+- User explicitly stated that the preceding workflow failed to follow the blueprint and that the information from the prior work must be written into `LIVETHEME.md` now, before continuing. User further instructed that the document remain updated continuously as work proceeds.
+- Acknowledge the documentation gap: the preceding assistant response described Sections 94–95 and proposed the next step but did not itself execute the required documentation write in that turn. This section closes that gap and records the instruction and correction.
+- Standing requirement remains: synchronize this audit trail across all four designated documentation branches after every meaningful instruction, chat update, action, investigation, finding, decision, test, verification, failure or blocker. After each write, fetch the same file from the same branch and verify both that the new section is present and that the fetched blob SHA exactly matches the write result. Record read-only versus mutating actions honestly.
+
+### Context carried forward from the preceding work
+- Sections 94 and 95 contain the focused Preview-vs-Live semantic diff, exact source blob SHAs, Live stylesheet/script order, the correction that Live already has its Forest-scoped portal theme block, and the selective-port boundaries. Those sections remain the source record; this section does not replace or broaden their conclusions.
+- The next implementation step is an isolated candidate branch from the latest verified Live `main` head. Candidate scope remains limited to the Creative Direction heading normalization, a narrowly justified visualViewport/inline-style cleanup adjustment, the Forest opaque popup selector, and reconciled hanging-leaf responsive rules. Preserve Live Forest scene/hero/owl, current index ordering/version labels, shared infrastructure, all other themes and Neon Studio default.
+- No wholesale Preview branch merge, no PR #191 merge, no production source edit, no production deployment, and no promotion without explicit owner approval.
+
+### Fresh repository ref check
+- Read-only GitHub branch endpoint check returned current `main` head `f36682916df8f7d9a5061c638ca9b9a81c898c66` (branch `main`; commit timestamp 2026-12-24T11:59:30Z). This confirms the earlier Section 92/95 baseline and supersedes any assumption that a newer `main` SHA was already observed in this turn.
+- No application source branch or candidate has yet been created in this section. The next operation is to create a dedicated work branch from this exact SHA, after this documentation write has been verified, then fetch and inspect candidate source files before editing.
+
+### Mutation and verification ledger
+- Mutations in this section: documentation only, on the four documentation branches listed below. No application source, production branch, deployment configuration, Cloudflare resource, PR, Worker or D1 data was changed.
+- Each documentation write must be followed by a same-branch fetch and exact content-blob-SHA comparison. The resulting commit SHAs and blob SHAs are recorded in the synchronized update receipt immediately following this section when available.
+
+### Required documentation destinations
+1. `sudipdasin/sudip-das-frontend` — `docs/liveforest-blueprint` — `docs/LIVETHEME.md`.
+2. `sudipdasin/sudip-das-frontend` — `docs/livetheme-preview-20261224` — `docs/LIVETHEME.md`.
+3. `sudipdasin/sudip-das-frontend` — `docs/livetheme-live-20261224` — `docs/LIVETHEME.md`.
+4. `sudipdasin/webstudio-private` — `docs/webstudio-theme-portability-blueprint-20261224` — `docs/LIVETHEME.md`.
