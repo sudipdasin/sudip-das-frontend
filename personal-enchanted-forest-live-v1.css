@@ -639,3 +639,5 @@ body.ws-parity[data-theme="enchanted-forest"] :is(
 ) :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,a,li){
  color:#f7f9ef!important;opacity:1!important
 }
+
+/* Public Preview rebuild after Kitesurf contrast inspection. */
