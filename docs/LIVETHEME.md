@@ -2966,3 +2966,16 @@ A minimal raw-CDP reproducer was run with the documented Kitesurf /script reques
 No page interaction or Forest selection occurred. No source or production state changed. The Kitesurf /content Quick Action continues to be the functioning route for read-only rendered HTML, and /screenshot works for images. Current blocker is specifically scripted CDP navigation/interaction.
 
 Next: use a documented Kitesurf interaction-capable connection path other than the failing /script navigation command, if one is exposed by the connected Cloudflare integration. Do not substitute standard Browser Rendering, TinyFish, Firecrawl, or Vercel. Until an interaction-capable Kitesurf path is available, do not claim Forest visual verification.
+
+
+## Section 110 — Official Kitesurf WebSocket route identified; HTTP session API rejected as fallback (2026-12-27 IST)
+
+Cloudflare's official Browser Run CDP and Kitesurf documentation confirms the supported interaction route is a direct CDP WebSocket:
+wss://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser?browser=kitesurf
+The docs explicitly state Kitesurf is selected by browser=kitesurf on this WebSocket endpoint. They also document /script as a separate execution path, and Kitesurf's HTTP /content and /screenshot Quick Actions are already working.
+
+Tested whether the connected Cloudflare REST executor could acquire the same Kitesurf session through POST /accounts/{accountId}/browser-run/devtools/browser?browser=kitesurf. The response unexpectedly returned a browser-rendering/devtools WebSocket URL, not a Kitesurf URL. To honor the no-provider-substitution directive, that non-Kitesurf session was immediately closed with DELETE; no navigation or page interaction was performed in it.
+
+Conclusion: the supported Kitesurf interaction route is known, but the available Cloudflare connector exposes HTTP requests only and cannot itself hold a WebSocket connection. The /script route remains unusable for Page.navigate due CDP WebSocket disconnect 1006. No direct WebSocket-capable MCP client/tool is currently exposed in the available connected integrations. No TinyFish, Firecrawl, Vercel or standard Browser Rendering route was used for site interaction. No theme selection occurred and no source/site/Pages/Worker/D1/PR/deployment/production state changed.
+
+Next: provide a direct WebSocket-capable Cloudflare Kitesurf CDP client through an already-authorized local/remote execution integration, without requiring paid services or user credentials, then connect to the exact endpoint above and operate #theme-select via the real UI. Until that is available, preserve the candidate and do not claim Forest visual verification.
