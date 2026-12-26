@@ -2840,3 +2840,20 @@ Applied three narrowly scoped edits to `work/livetheme-forest-selective-port-202
 ### Safety/status
 - All three mutations are on the isolated work branch. No changes to `main`, Preview source branch, PR #191, Pages settings, production deployment, Worker or D1. No PR was opened and no deployment was triggered.
 - Next: compare the exact candidate head with its base, inspect the complete diff, run available static/source checks, and then use Cloudflare Browser Run via Kitesurf for desktop/mobile verification if the route is available. Do not claim browser certification until evidence is captured.
+
+
+## Section 100 — Candidate diff review and scope check (2026-12-26 IST)
+
+### Exact branch comparison
+- Compared candidate branch `work/livetheme-forest-selective-port-20261226` against its base `f36682916df8f7d9a5061c638ca9b9a81c898c66`.
+- Candidate head is `cdabc150d00abd14e39a9b64ba16edbeef989f9c`; GitHub compare reports status `ahead`, 3 commits ahead, 0 behind, merge base exactly equal to the base SHA.
+- Exactly three files changed: `github-hero-explorer-v324.js` (+20/-14), `github-hero-opaque-v3313.css` (+6/-0), and `personal-enchanted-forest-live-v1.js` (+21/-1). No index, registry, shared engine, owl/hero scene, other theme, or server file was changed.
+
+### Validation status
+- GitHub compare confirms the intended three-path diff only. File-level readbacks from Section 99 confirm the written blobs.
+- JavaScript syntax checks, CSS parsing, automated test suite, visual browser checks and deployment checks have NOT yet been run. Do not label the candidate tested or browser-verified.
+- Hanging-leaf placement remains unchanged and unresolved for visual review, as explained in Section 98.
+
+### Next action
+- Discover and use the approved Cloudflare Browser Run via Kitesurf route (not standard Browser Rendering cooldown and not TinyFish). If the supported route cannot be invoked with available integrated tools, record the precise blocker and do not substitute an unapproved paid service.
+- Before any candidate preview deployment, finish source/static validation and confirm the exact candidate commit/deployment mapping. No production deployment or promotion is authorized.
