@@ -2966,3 +2966,12 @@ DOM evidence:
 No click/change interaction has yet been performed. No Forest state, popup, leaves, or Creative Direction removal has been visually verified by this DOM-only capture. No source, branch, Pages, Worker, D1, PR, deployment, or production mutation occurred. Candidate remains isolated at cdabc150d00abd14e39a9b64ba16edbeef989f9c.
 
 Next: identify the supported Kitesurf Browser Run interaction Quick Action and use it to change the native #theme-select through a real UI interaction (or click the actual library button), then capture the resulting Forest DOM and screenshot. Continue to prohibit DOM attribute spoofing or alternate browser providers.
+
+
+## Section 107 — Kitesurf interaction route discovery and Playwright limitation (2026-12-27 IST)
+
+Read Cloudflare Browser Run documentation through the Cloudflare connector. It confirms that custom browser automation is available at POST /accounts/{accountId}/browser-run/script and supports Kitesurf via browser=kitesurf. The official script documentation states Kitesurf runs CDP scripts; the initial attempt incorrectly supplied library=playwright and was rejected with HTTP 400, error message: "Kitesurf script execution supports CDP only". This is a documented execution-mode constraint, not a Kitesurf outage and not a reason to switch browser providers.
+
+The attempt was rejected before page interaction; no theme selection occurred. No site/source/branch/Pages/Worker/D1/PR/deployment or production mutation occurred. Kitesurf content extraction remains successful and the native #theme-select / change handler are confirmed from Section 106.
+
+Next: inspect the official CDP script payload contract, then retry the same Kitesurf script using CDP only. Use a real DOM interaction to set the native selector and dispatch the normal input/change behavior; verify body[data-theme], the selected option, Forest-specific DOM and capture a screenshot from that same script run. Do not use Playwright or another browser backend for Kitesurf.
