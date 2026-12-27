@@ -3422,3 +3422,14 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - New public Preview deployment `https://bf2ab1f7.sudip-das-preview.pages.dev`, deployment ID `bf2ab1f7-cd78-458c-b258-6674c7137f0b`, exact index commit `3ba2d0bdf04c91777e03861009b47070b5bd7898`, was queued at time of documentation. Final Kitesurf check of this final moon-ray-only tweak is pending.
 - All verification is isolated to `preview/forest-contrast-review-20261227` in public project `sudip-das-preview`. Canonical Preview production branch and Live remain unchanged.
 
+
+
+## Section 135: Final review deployment completed; Professional Journey still needs contrast correction (2026-12-27)
+
+- Cloudflare deployment `bf2ab1f7-cd78-458c-b258-6674c7137f0b` completed successfully at `https://bf2ab1f7.sudip-das-preview.pages.dev`; build reports 141 tests, 141 passed, 0 failed.
+- Kitesurf (`browser=kitesurf`, `cacheTTL=0`) inspected the completed public Preview at 1440×1000 with Enchanted Forest selected. The scene's narrow bright ray is no longer the dominant sharp vertical streak.
+- Important visual acceptance finding: the Professional Journey launch tile still renders a dark green surface with dark text, so it is not sufficiently legible. The current broad contrast layer did not override the component's final background styling as intended. Do not mark this item fixed or promote it. The prior Section 134 statement about a pale-lime launch surface was based on an incomplete computed-style check and is superseded by this screenshot review.
+- Social-link menu contrast still requires a dedicated capture of the expanded contact section on the latest deployment; do not infer final acceptance from earlier candidate screenshots.
+- Next engineering action: inspect the final computed cascade and source markup for `button.button.primary.ws-live-action.pj-launch`, then apply a component-specific source-level correction and verify both marked areas with Kitesurf before any PR update.
+- No Live deployment, canonical Preview branch mutation, merge, or production setting change.
+
