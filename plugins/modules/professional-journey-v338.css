@@ -127,3 +127,13 @@ body[data-theme="design-2"] .pj-map[data-style="constellation"]{background:radia
  .pj-dialog .pj-pin{width:44px;height:44px}
  .pj-dialog .pj-detail{padding:12px}
 }
+
+/* Forest-only launcher repair. Keep the signature tile light with dark ink;
+   do not alter the Professional Journey dialog or any other theme. */
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch{
+ background:linear-gradient(135deg,#e8f4d5 0%,#cce5b3 100%)!important;color:#10251a!important;border:1px solid #f3ffdf!important;box-shadow:0 7px 20px #020b0866,inset 0 1px #ffffffaa!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch :is(.pj-launch-title,.pj-launch-summary,.pj-launch-meta,.pj-arrow){color:#10251a!important;opacity:1!important;text-shadow:none!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch .pj-mini{background:#d7eac1!important;border-color:#53734a!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch:hover{background:linear-gradient(135deg,#f1ffdf 0%,#d9efbd 100%)!important;border-color:#ffffff!important}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch:focus-visible{outline:3px solid #f4ffd9!important;outline-offset:4px!important}
