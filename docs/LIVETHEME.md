@@ -3507,3 +3507,26 @@ Owner explicitly challenged the repeated angular/vertical lines across the Fores
 - Firecrawl: restored operationally in this chat and used successfully; 1 credit consumed for a fresh scrape/screenshot.
 - Kitesurf: not callable from this chat's currently exposed tool registry; the prior Kitesurf endpoint and requirements are preserved. No substitute was misrepresented as Kitesurf.
 - No PR merge, production deployment, Live mutation, Cloudflare configuration change, paid resource, TinyFish, or GitHub Actions/CircleCI use occurred.
+
+
+## Section 142 — Corrected browser workflow: reuse the proven Kitesurf + Firecrawl path (2026-12-28)
+
+This section supersedes any wording in Section 141 that could be read as saying Kitesurf was never successfully used or that the prior workflow is merely theoretical.
+
+### Verified prior-chat evidence
+- Kitesurf was successfully used on 2026-12-27 against the public Preview deployment at 1440×1000. Section 134 records explicitly selecting Enchanted Forest through the visible `#theme-select` option and checking the expanded People & projects menu, Professional Journey computed colors, and the Forest moonlight treatment. The Kitesurf route was Cloudflare Browser Run with backend Kitesurf, `browser=kitesurf`, and `cacheTTL=0`.
+- Firecrawl was also successfully used in the prior chat for live, uncached Preview/Live inspection (`maxAge: 0`), rendered HTML, screenshots, DOM/CSS and network inspection, navigation/scroll, and interactive browser actions. The 2026-12-26 record confirms a successful scroll from `scrollTop=0` to `200`; Firecrawl also diagnosed Forest UI and supported theme/UI interaction.
+- These are two proven tools in the same project workflow. Firecrawl interaction is not a substitute for a Kitesurf Browser Run capture, but neither tool should be declared unavailable based solely on a failed lookup in one chat's tool registry.
+
+### Correct operating procedure
+1. Start from the latest successful Kitesurf workflow already established in the prior chat/blueprint: Cloudflare Browser Run, Kitesurf backend, `browser=kitesurf`, `cacheTTL=0`, and the canonical public Preview URL or the exact current public review deployment URL. Use the established browser-run connector/session mechanism from the prior working chat; do not replace it with standard Browser Rendering.
+2. Use Kitesurf for full-browser visual acceptance: viewport sizing, theme selection via the actual visible selector, navigation/click-through, opening menus/popups, scrolling, screenshots, and computed-style/DOM checks. Record the exact URL, viewport, selected theme, actions, screenshot evidence, and observed result.
+3. Use Firecrawl directly when its tools are present: `firecrawl_scrape` with `maxAge: 0` for fresh rendered HTML/screenshot/network/DOM evidence; `firecrawl_interact` for live navigation, clicks, form/control interaction, and browser code. Reuse the returned session/scrape identifiers as required. Record Firecrawl evidence separately from Kitesurf evidence.
+4. When a new chat's visible tool registry differs, first inspect the available tools and prior chat/blueprint workflow. Do not infer that the user's established Kitesurf integration or successful prior session is globally unavailable. A missing callable Kitesurf tool in one chat is a session-specific access/registration issue; continue with Firecrawl where appropriate and preserve the known Kitesurf route rather than rewriting the project workflow around that temporary limitation.
+5. Never report a theme as selected merely because the page loaded. Explicitly select Forest in the visible theme selector, verify the root/theme state and hero state after selection, then test the required UI. Do not accept a Neon-default capture as Forest verification.
+6. No TinyFish, no paid service, no new Worker/bridge, no Cloudflare configuration mutation, no production change, and no PR merge without separate explicit authorization.
+
+### Correction to Section 141
+- Section 141 correctly records that Firecrawl was available in that chat and that the current chat's inspected tool registry did not expose a direct persistent Kitesurf WebSocket client. Its recovery wording was too absolute if interpreted as negating the proven prior Kitesurf workflow. The authoritative project workflow remains the successful Kitesurf + Firecrawl process above.
+- The exact Kitesurf endpoint remains `wss://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser?browser=kitesurf`; this endpoint detail alone does not establish that a generic HTTP connector can maintain the WebSocket. Use the already-proven Browser Run session mechanism, not the standard Browser Rendering endpoint.
+- No Live/production mutation, deployment, PR merge, or Cloudflare configuration change is authorized by this documentation correction.
