@@ -3480,3 +3480,11 @@ Owner explicitly challenged the repeated angular/vertical lines across the Fores
 - Updated only those two expected cache tokens in `scripts/verify-enchanted-forest-live-identity.test.mjs`; no assertions were removed or skipped. Commit: `11a89265a6218f5e0aa75309164e2ccf558870a9`; new test blob `6256168ef815e05608f0e99bd98f85a275d61fa6`.
 - Cloudflare Pages auto-queued a new non-production Preview deployment for this exact commit: deployment `ae2e8a27-49f8-4fd3-bf8f-74a09ba9d8d3`, URL `https://ae2e8a27.sudip-das-preview.pages.dev`. At documentation time it remained queued; build/deploy and Kitesurf visual acceptance are not yet verified.
 - Kitesurf / Cloudflare Browser Run is not exposed as an available direct tool in this session. Do not substitute TinyFish or the standard Browser Rendering path; use the user's established Kitesurf route when available. No PR merge, Live mutation, or production deployment was performed.
+
+
+## Section 140 — Preview build and deployment passed (2026-12-27)
+
+- Cloudflare Pages deployment `ae2e8a27-49f8-4fd3-bf8f-74a09ba9d8d3` for branch `preview/forest-contrast-review-20261227`, commit `11a89265a6218f5e0aa75309164e2ccf558870a9`, completed all five stages successfully: queued, initialize, clone_repo, build, deploy. Deployment URL: `https://ae2e8a27.sudip-das-preview.pages.dev`; preview alias: `https://preview-forest-contrast-revi.sudip-das-preview.pages.dev`.
+- Cloudflare reports the configured build command `node --test scripts/verify-webstudio-live-release.test.mjs` succeeded. The failed test-120 cache mismatch is therefore cleared by the exact assertion update recorded in Section 139.
+- This is a successful Preview build/deployment, not visual acceptance. Kitesurf is still required for desktop/mobile visual inspection of Forest rays, popup bounds/internal scrolling, Professional Journey contrast, and unchanged contact/social controls. Kitesurf / Cloudflare Browser Run is not exposed as a callable tool in this session; do not substitute TinyFish or the standard Browser Rendering path.
+- No PR merge, Live mutation, production deployment, or theme promotion occurred.
