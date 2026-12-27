@@ -3428,3 +3428,13 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Next engineering action: inspect the final computed cascade and source markup for `button.button.primary.ws-live-action.pj-launch`, then apply a component-specific source-level correction and verify both marked areas with Kitesurf before any PR update.
 - No Live deployment, canonical Preview branch mutation, merge, or production setting change.
 
+
+
+## Section 136: Professional Journey specificity fix — isolated Preview queued (2026-12-27)
+
+- Root cause confirmed in source: `plugins/modules/professional-journey-v338.css` v3.39 applies a highly specific selector `body.ws-parity[data-theme] main>.hero.hd-hero .hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch`, setting the dark theme-variable background with `!important`. Earlier generic `.pj-launch` overrides could not win the cascade. The forest contrast file also lacked the exact specificity.
+- Added a Forest-only override matching that exact component selector and set pale-lime background `#bdff85` (gradient `#d8ffab → #bdff85`), dark evergreen foreground `#10251a`, transparent text descendants, and dark icon treatment. No global theme tokens or other themes changed.
+- Contrast stylesheet commit `c029f0f846da800c874b0c2193e55835205f2814`; index cache-buster commit `c5bd092748b2f99f6b6389e2613d46ee6d581f6c` (`v1.3.0`).
+- Isolated public Preview deployment queued for exact index commit: `https://0e8aff1e.sudip-das-preview.pages.dev`, deployment ID `0e8aff1e-6b4d-49ed-a4d7-f82cc4371d07`, branch `preview/forest-contrast-review-20261227`. At record time deployment stage was `queued`; Kitesurf verification pending.
+- No canonical Preview branch changes, Live deployment, merge, or production settings change.
+
