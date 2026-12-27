@@ -3580,3 +3580,14 @@ The next assistant must be able to resume by reading this section plus the lates
 ### Scope and result
 - No source, branch, PR, Cloudflare setting, or Live site was mutated during this diagnostic step.
 - Firecrawl evidence is recorded as Firecrawl only. Kitesurf visual acceptance remains pending.
+
+
+## Section 145 — Preview source confirms the visible Forest selector is present (2026-12-28)
+
+- Follow-up source inspection corrected the initial interpretation of the Firecrawl DOM extraction: the extraction result omitted the navigation/header subtree, so its `themeSelector: null` did not prove the selector was absent from the deployed source.
+- Exact source readback from `preview/forest-contrast-review-20261227`: `index.html`, blob `10debfdcea0110d2172c776e29b8e8bdf2da893c`. It contains the visible `<select id="theme-select">` and the `Enchanted Forest` option (`value="enchanted-forest"`).
+- The same source contains the theme handler: `setTheme(theme)` validates `enchanted-forest`, applies `document.body.dataset.theme=value`, updates the selector value and localStorage; `themeSelect.addEventListener('change',()=>setTheme(themeSelect.value))` is registered. Startup calls `setTheme(document.body.dataset.approvedTheme||'neon-studio')`.
+- The branch intentionally ships `data-theme="neon-studio"` and `data-approved-theme="neon-studio"` as its default. This explains the initial Neon state; it does not establish a broken Forest implementation. Forest remains a visitor-selectable theme through the visible selector.
+- The Firecrawl scrape/parse response omitted the selector subtree even though exact branch source contains it. Treat that as an extraction limitation. The Firecrawl browser-agent interaction failed in this session and cannot establish whether a user-driven selector change succeeds.
+- Next: use the proven Kitesurf Browser Run session to open the exact deployed URL at 1440×1000, select Enchanted Forest through the visible `#theme-select`, verify `body[data-theme="enchanted-forest"]` and hero `data-hd-theme`, then capture the required controls. Do not change source or default approval state unless Kitesurf demonstrates an actual defect.
+- Exact index source readback only; no source mutation, deployment, PR merge, canonical Preview mutation, Live change, or Cloudflare setting change occurred.
