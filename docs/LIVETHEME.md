@@ -3535,3 +3535,32 @@ This section supersedes any wording in Section 141 that could be read as saying 
 - Section 141 correctly records that Firecrawl was available in that chat and that the current chat's inspected tool registry did not expose a direct persistent Kitesurf WebSocket client. Its recovery wording was too absolute if interpreted as negating the proven prior Kitesurf workflow. The authoritative project workflow remains the successful Kitesurf + Firecrawl process above.
 - The exact Kitesurf endpoint remains `wss://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser?browser=kitesurf`; this endpoint detail alone does not establish that a generic HTTP connector can maintain the WebSocket. Use the already-proven Browser Run session mechanism, not the standard Browser Rendering endpoint.
 - No Live/production mutation, deployment, PR merge, or Cloudflare configuration change is authorized by this documentation correction.
+
+
+## Section 143 — Mandatory cross-chat quick-start and memory protocol (2026-12-28)
+
+**Purpose:** Make this file the operational memory that lets the next chat resume immediately without asking the user to restate established tools, routes, constraints, or decisions.
+
+### Mandatory first action on every LIVETHEME continuation
+1. Read the latest `docs/LIVETHEME.md` on the active documentation branch before proposing a workflow or taking an action.
+2. Use the quick-start facts below, then read the latest relevant sections for the current task and the most recent checkpoint. Do not start from generic tool discovery or assumptions.
+3. Treat recorded successful actions as established project capabilities. A missing tool in the current chat's exposed registry is a session-specific limitation, not proof that the integration or workflow never existed.
+4. Continue from the recorded checkpoint; do not repeat completed investigation, ask the user to re-authorize already-authorized steps, or make the user explain the blueprint.
+5. After every meaningful instruction, action, result, blocker, or decision, append a chronological entry to this file on all four documentation branches and read each copy back to verify it.
+
+### Quick-start: browser workflow
+- **Kitesurf is an established, previously successful workflow.** Use Cloudflare Browser Run with the Kitesurf backend, `browser=kitesurf`, `cacheTTL=0`, and the canonical public Preview URL/current explicitly authorized public review URL. The recorded endpoint pattern is `wss://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser?browser=kitesurf`. Use the already-proven Browser Run/session mechanism from prior work; do not silently substitute standard Browser Rendering.
+- **Kitesurf's role:** full browser rendering and visual acceptance, viewport sizing, selecting themes through the actual UI, clicking/navigation, opening and testing menus/popups, scrolling, screenshots, and DOM/computed-style checks.
+- **Firecrawl is also established and available when its connector is exposed.** Use `mcp__Firecrawl__firecrawl_scrape` with `maxAge: 0` for fresh rendered HTML/DOM/CSS/network/screenshot evidence; use `mcp__Firecrawl__firecrawl_interact` for live browser navigation, clicks, scroll, form/control interaction and browser code. Follow the returned conversation/session identifiers on subsequent calls.
+- Keep evidence distinct: Firecrawl evidence is valid Firecrawl evidence; Kitesurf acceptance must be captured through the Kitesurf Browser Run workflow. Do not label one tool's run as the other.
+- If Kitesurf is not directly exposed in a new chat, inspect the previous workflow and available connected tools, use Firecrawl for the work it supports, and preserve the established Kitesurf procedure for a Kitesurf-capable session. Do not claim global unavailability, replace it with TinyFish, create a new paid bridge, or mutate Cloudflare configuration.
+- Always explicitly select Forest using the visible theme selector before Forest acceptance. Confirm the selected theme/root state and hero state after selection. A page's initial Neon default is not Forest verification.
+
+### Quick-start: project safety and scope
+- Work on public Preview/review branches first. Never merge a PR, deploy to production, or mutate Live without separate explicit user authorization.
+- No paid services/upgrades, TinyFish, unapproved Workers/bridges, GitHub Actions, or CircleCI.
+- Preserve Neon Studio as the default and preserve other themes, theme registry/selector, approval flow, shared CSS/engines, hero/scene/owl, script/index ordering and version labels. Make only scoped Forest fixes.
+- Back up before any authorized Live mutation. Do not claim visual acceptance, tests, screenshots, deployment, or source verification without the corresponding actual evidence.
+
+### Continuity rule
+The next assistant must be able to resume by reading this section plus the latest chronological checkpoint, then acting. Do not make the user repeat this established workflow. Section 143 supplements Sections 134 and 141–142; it does not erase their evidence or chronology.
