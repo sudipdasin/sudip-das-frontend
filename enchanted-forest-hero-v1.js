@@ -22,18 +22,7 @@
   s.append(el('circle',{cx:1115,cy:145,r:54,fill:'#e8f2ca',class:'forest-moon'}));
   s.append(el('circle',{cx:1138,cy:124,r:48,fill:'#0c2418',class:'moon-shadow'}));
   for(let i=0;i<24;i++){const x=760+(i*83%620),y=35+(i*47%245);s.append(el('circle',{cx:x,cy:y,r:i%5===0?2:1.15,class:'forest-star',style:'--delay:'+(-i*.37)+'s'}))}
-  // Moonlight shafts: broad, translucent rays break through the canopy and drift subtly.
-  const rayGroup=el('g',{class:'moonlight-rays'});
-  const rayDefs=el('linearGradient',{id:'ef-moon-ray',x1:'0',y1:'0',x2:'0',y2:'1'});
-  rayDefs.append(el('stop',{offset:'0%','stop-color':'#f4ffd8','stop-opacity':'.30'}),el('stop',{offset:'48%','stop-color':'#dff6b6','stop-opacity':'.12'}),el('stop',{offset:'100%','stop-color':'#c8ef9b','stop-opacity':'0'}));
-  defs.append(rayDefs);
-  [
-   'M1080 175L1110 175L790 555L690 555Z',
-   'M1120 178L1144 180L1000 565L910 565Z',
-   'M1150 184L1170 190L1260 550L1190 550Z',
-   'M1060 185L1078 180L560 500L500 500Z'
-  ].forEach((d,i)=>rayGroup.append(el('path',{d,fill:'url(#ef-moon-ray)',class:'moon-ray ray-'+i})));
-  s.append(rayGroup);
+  // No geometric moonbeams: retain the moon and soft aura without angular overlays.
   // Giant foreground trees with bark ridges, branching crowns and distinct leaf clusters.
   const trees=[
    {x:25,flip:1,scale:1.22},{x:205,flip:1,scale:.72},{x:1375,flip:-1,scale:1.3},{x:1210,flip:-1,scale:.78}
