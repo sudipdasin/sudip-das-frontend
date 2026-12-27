@@ -3532,3 +3532,24 @@ This section supersedes any wording in Section 141 that could be read as saying 
 
 ### Continuity rule
 The next assistant must be able to resume by reading this section plus the latest chronological checkpoint, then acting. Do not make the user repeat this established workflow. Section 143 supplements Sections 134 and 141–142; it does not erase their evidence or chronology.
+
+
+## Section 144 — Latest Preview theme-activation diagnosis (2026-12-28)
+
+### Fresh Firecrawl evidence
+- Re-fetched the exact deployed public Preview `https://ae2e8a27.sudip-das-preview.pages.dev/` with Firecrawl `maxAge: 0`, HTML and screenshot; HTTP 200, `portfolio-environment=preview`, `portfolio-visual-build=preview-v3.76.2`.
+- Rendered document state is still Neon: `body[data-theme="neon-studio"]`, `data-approved-theme="neon-studio"`, `data-wsx-theme="neon-studio"`; hero reports `data-hd-theme="neon-studio"`. The Forest descriptor text is present in the dossier, but that text is not evidence that the Forest theme is active.
+- Deterministic DOM extraction found no `#theme-select` element and no options in the returned rendered HTML. This differs from the earlier Kitesurf-tested Preview flow where a visible `#theme-select` was used to select Enchanted Forest. Do not attempt to certify Forest or infer that the visual fixes are working from this Neon capture.
+- Firecrawl interaction attempts were not successful: first Node execution failed because `playwright` is not installed in the interaction runtime; a subsequent natural-language browser-agent attempt failed to execute. These are runtime-specific Firecrawl interaction failures, not proof that the website's selector or Kitesurf workflow is unavailable.
+- Current callable tool inventory was checked for Kitesurf / Browser Run / CDP / WebSocket tools and returned no matching direct tool in this chat. This does not override the previously proven Kitesurf workflow in Sections 134 and 142–143. Use the already-established Kitesurf-enabled session mechanism for the next full-browser run; do not substitute standard Browser Rendering or label Firecrawl as Kitesurf.
+
+### Next action
+1. Inspect the exact Preview branch `preview/forest-contrast-review-20261227` source for theme selector markup, theme approval initialization, preview gating, and script order; compare only relevant files against the previously Kitesurf-verified Preview source/commit.
+2. Determine why this deployment's rendered HTML lacks `#theme-select` and pins `data-approved-theme` to Neon Studio. Do not change theme defaults, approval state, or production configuration speculatively.
+3. Restore the intended visible selector/approved Forest preview through a narrowly scoped Preview-only source correction if source evidence proves the cause; run the existing tests and redeploy only the allowlisted public Preview branch.
+4. Then use the proven Kitesurf Browser Run flow to select Forest through the visible UI and test moon-ray absence, GitHub popup viewport bounds/internal scrolling, Professional Journey contrast, and preserved contact/social contrast at desktop and mobile sizes.
+5. No PR merge, canonical Preview branch mutation, Live/production deployment, or Cloudflare configuration change is authorized by this diagnosis.
+
+### Scope and result
+- No source, branch, PR, Cloudflare setting, or Live site was mutated during this diagnostic step.
+- Firecrawl evidence is recorded as Firecrawl only. Kitesurf visual acceptance remains pending.
