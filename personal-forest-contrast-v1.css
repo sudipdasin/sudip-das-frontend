@@ -78,3 +78,30 @@ body.ws-parity[data-theme="enchanted-forest"] :is(
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray{
  opacity:.05!important;filter:blur(26px)!important;animation:none!important;
 }
+
+
+/* v1.3 — match the Professional Journey component's full v3.39 selector.
+   Its source stylesheet uses a higher-specificity signature-host selector. */
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero
+.hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch{
+ background:#bdff85!important;
+ background-image:linear-gradient(115deg,#d8ffab,#bdff85)!important;
+ color:#10251a!important;
+ border:1px solid #e2ffb8!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero
+.hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch
+:is(.pj-launch-title,.pj-launch-summary,.pj-launch-meta,.pj-arrow,span,strong,small,i){
+ color:#10251a!important;
+ background:transparent!important;
+ opacity:1!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero
+.hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch .pj-mini{
+ background:rgba(16,37,26,.08)!important;
+ border-color:rgba(16,37,26,.25)!important;
+}
+body.ws-parity[data-theme="enchanted-forest"] main>.hero.hd-hero
+.hero-text.ws-signature-host>.actions.ws-signature-actions>.pj-launch .pj-mini svg{
+ color:#10251a!important;stroke:#10251a!important;
+}
