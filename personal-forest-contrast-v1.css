@@ -76,5 +76,5 @@ body.ws-parity[data-theme="enchanted-forest"] :is(
 
 /* Keep moonlight atmospheric, not a hard vertical streak. */
 body.ws-parity[data-theme="enchanted-forest"] .forest-scene-v4 .moon-ray{
- opacity:.22!important;filter:blur(18px)!important;animation:none!important;
+ opacity:.05!important;filter:blur(26px)!important;animation:none!important;
 }
