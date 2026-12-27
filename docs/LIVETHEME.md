@@ -3411,3 +3411,14 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Public canonical Preview project `sudip-das-preview`, isolated branch `preview/forest-contrast-review-20261227`. New deployment queued: `https://0f8920bb.sudip-das-preview.pages.dev`, deployment ID `0f8920bb-260d-438f-bfd6-6656c2c012d6`. Final Kitesurf confirmation on this exact deployment is pending.
 - No changes to canonical Preview branch `staging/personal-preview`, Live, PR merge status or production deployment.
 
+
+
+## Section 134: Kitesurf recheck of owner-marked contrast regions (2026-12-27)
+
+- Rechecked public Preview deployment `https://0f8920bb.sudip-das-preview.pages.dev` with Kitesurf at 1440×1000, explicitly selecting Enchanted Forest by matching the visible option text in `#theme-select`.
+- Verified the previously problematic expanded `People & projects` menu: LinkedIn, GitHub and Microsoft Teams labels, subtitles, icons and arrows now render dark evergreen on the lime action backgrounds; Kitesurf screenshot confirms readable text at normal scale.
+- Rechecked Professional Journey styles: its button background is now the pale-lime surface and title/summary/meta are transparent descendants with dark evergreen foreground; no white text-highlight strips. Kitesurf computed styles confirm `.pj-launch` foreground `rgb(16, 37, 26)` and background `rgb(243, 245, 223)`.
+- The narrow moonlight streak was still visually too sharp after the first softening. Reduced all `.moon-ray` elements to `opacity:.05`, `blur(26px)`, and disabled their animation. This final tweak is in CSS commit `3cc2b5e6e673870b56d19fcff71d1981a6918f20`; index cache-buster update `3ba2d0bdf04c91777e03861009b47070b5bd7898`.
+- New public Preview deployment `https://bf2ab1f7.sudip-das-preview.pages.dev`, deployment ID `bf2ab1f7-cd78-458c-b258-6674c7137f0b`, exact index commit `3ba2d0bdf04c91777e03861009b47070b5bd7898`, was queued at time of documentation. Final Kitesurf check of this final moon-ray-only tweak is pending.
+- All verification is isolated to `preview/forest-contrast-review-20261227` in public project `sudip-das-preview`. Canonical Preview production branch and Live remain unchanged.
+
