@@ -3411,3 +3411,27 @@ Owner visual feedback: the three primary contact actions (Email — “Opportuni
 - Isolated public Preview deployment queued for exact index commit: `https://0e8aff1e.sudip-das-preview.pages.dev`, deployment ID `0e8aff1e-6b4d-49ed-a4d7-f82cc4371d07`, branch `preview/forest-contrast-review-20261227`. At record time deployment stage was `queued`; Kitesurf verification pending.
 - No canonical Preview branch changes, Live deployment, merge, or production settings change.
 
+
+
+## Section 137 — Root-cause correction: remove unintended angular moonbeams and stabilize Forest controls (2026-12-27)
+
+Owner explicitly challenged the repeated angular/vertical lines across the Forest canvas and required prevention of new visual artefacts while preparing a final selective Live port.
+
+### Root cause
+- The lines were not browser rendering artefacts: they were deliberately authored in `enchanted-forest-hero-v1.js` as four large SVG quadrilateral polygons in a `.moonlight-rays` group, filled by `ef-moon-ray` linearGradient. The original source comment described them as broad translucent moonlight shafts intended to add cinematic depth and movement.
+- `enchanted-forest-hero-v1.css` then made those polygons visible with `.moonlight-rays` screen blending, blur, opacity, and an animated `moon-ray-breathe` keyframe. Their long diagonal geometry crossed the canvas, producing the unwanted angular streaks seen in the owner's screenshots. This was an intentional design addition, but it was not suitable for the desired clean Forest scene and must not be reintroduced.
+- The Professional Journey launcher used generic v3.39 styling based on shared `--pj-*` variables; no exact Forest launcher treatment existed. The dark shared/default surface and dark text could therefore conflict after theme changes and cascade order.
+- The GitHub popup already had a viewport-aware positioning attempt, but its portaled CSS lacked a strict visual-viewport-sized box constraint. The popup could still extend beyond the visible area.
+
+### Candidate-only corrective changes
+- New isolated branch: `work/livetheme-forest-regression-cleanup-20261227`, based on reviewed candidate `d8e861cfd7b22e8215bc6d052e66250b3315a3ca`; no Live or canonical Preview mutation.
+- Removed the four moonbeam polygons and their SVG gradient from `enchanted-forest-hero-v1.js`. Kept the moon disc, soft aura, stars, forest silhouettes, fog and wildlife intact.
+- Removed the associated ray opacity, blur, animation and keyframe rules from `enchanted-forest-hero-v1.css`. The angular shafts are not part of the accepted Forest visual design going forward.
+- Added visual-viewport box constraints, internal vertical scrolling, and horizontal overflow clipping to the Forest portaled GitHub popup stylesheet.
+- Added a narrowly scoped, high-specificity Forest-only Professional Journey launcher style: pale sage button, dark evergreen title/subtitle/metadata/icon, consistent mini-art surface and visible focus treatment. Dialog styling and all other themes remain untouched.
+- Source updates were committed sequentially; latest candidate commit after these four file updates: `c147077371ae2710742bb6de7868e0742b3612f5`.
+
+### Verification and release boundary
+- Source-level changes are committed, but no new Pages deployment or Kitesurf visual acceptance is claimed yet. Required checks: desktop/mobile popup viewport bounds and internal scroll; no `.moonlight-rays`/ `.moon-ray` elements or styles; stable Professional Journey computed colors after reload and repeated Forest/Neon switching.
+- Use the established public Preview workflow for Kitesurf. Do not use Access-restricted review branches. Do not promote or deploy to Live without separate explicit owner approval.
+- Preserve the latest owner-accepted contrast improvements to contact/social controls; do not broaden this correction beyond the three reported regressions.
