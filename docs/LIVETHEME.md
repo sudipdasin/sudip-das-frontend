@@ -3596,3 +3596,28 @@ The next assistant must be able to resume by reading this section plus the lates
 - The Firecrawl scrape/parse response omitted the selector subtree even though exact branch source contains it. Treat that as an extraction limitation. The Firecrawl browser-agent interaction failed in this session and cannot establish whether a user-driven selector change succeeds.
 - Next: use the proven Kitesurf Browser Run session to open the exact deployed URL at 1440×1000, select Enchanted Forest through the visible `#theme-select`, verify `body[data-theme="enchanted-forest"]` and hero `data-hd-theme`, then capture the required controls. Do not change source or default approval state unless Kitesurf demonstrates an actual defect.
 - Exact index source readback only; no source mutation, deployment, PR merge, canonical Preview mutation, Live change, or Cloudflare setting change occurred.
+
+
+## Section 146 — Firecrawl live interaction: Forest activated; hero identity mismatch confirmed (2026-12-28)
+
+### Successful visible theme interaction
+- Firecrawl `firecrawl_interact` successfully opened the exact deployed review Preview `https://ae2e8a27.sudip-das-preview.pages.dev/`, exposed the rendered top navigation and visible Theme dropdown, and selected the actual UI option `Enchanted Forest`.
+- Returned browser accessibility tree confirms `Choose site theme` selected option `Enchanted Forest`. Browser-evaluated state: `bodyTheme="enchanted-forest"`, `heroTheme="neon-studio"`, and `forestActive=true`.
+- The hero visibly contains the Forest scene SVG (`forest-scene forest-scene-v4`), moon, tree silhouettes, owl/leaf art and firefly field. The Forest descriptor is visible: `WOODLAND CREATIVE · ENCHANTED FOREST` and `Moonlit woodland · cinematic nature · v3.76.2`.
+- **Confirmed defect / acceptance blocker:** after selecting Forest, the hero container still reports `data-hd-theme="neon-studio"` and `data-hd-layout="neon"` (also `data-wsx-theme="neon-studio"` in its captured markup) while the body is `data-theme="enchanted-forest"` and the Forest SVG is active. This is a split theme identity. Investigate the hero/theme adapter and shared HD engine synchronization before claiming Forest parity; do not blindly rewrite all attributes because they may be consumed by shared rendering logic.
+- Firecrawl evidence only; this interaction is not a Kitesurf Browser Run capture and does not satisfy the Kitesurf visual acceptance requirement.
+
+### Other UI evidence / limits
+- The same Firecrawl browser session exposed and opened the `Preview public GitHub repositories` panel; the public repository catalogue displayed a temporary GitHub HTTP 403 status and fell back to four reviewed project dossiers. This may be external rate-limit/API behavior, not caused by the Forest changes.
+- A follow-up Firecrawl agent inspection did not return reliable computed color values or panel bounding rectangles for the Professional Journey / GitHub panels. Popup viewport bounds, internal scrolling, and exact Professional Journey contrast remain unverified; do not mark these as passed.
+- The top navigation and theme dropdown were present and usable in the live browser, correcting the earlier Firecrawl DOM-parse omission recorded in Section 144.
+
+### Next action
+1. Inspect `enchanted-forest-hero-v1.js`, shared HD hero theme initialization/adapters, and the relevant script ordering on `preview/forest-contrast-review-20261227`. Identify the exact code responsible for the Forest SVG activating while hero identity remains Neon.
+2. Compare against the prior Kitesurf-verified Forest implementation (Section 134) and preserve the shared Atmosphere / HD engine contract. Make a narrow Preview-only fix only if source evidence establishes the cause; add/update targeted tests without weakening existing assertions.
+3. Re-run Firecrawl to confirm the identity state and use Kitesurf Browser Run for required desktop/mobile visual acceptance, popup geometry/scrolling and computed contrast.
+4. No Live change, production deployment, PR merge, Cloudflare config mutation, or default theme change is authorized.
+
+### Scope and result
+- Firecrawl interaction changed only the browser's visitor-selected theme and opened a read-only public GitHub panel. No site content, repository source, PR, deployment, Live setting, or Cloudflare configuration was mutated.
+- Kitesurf acceptance remains pending. No source edits were made during this step.
