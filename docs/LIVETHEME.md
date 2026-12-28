@@ -3743,3 +3743,31 @@ The next assistant must be able to resume by reading this section plus the lates
 2. Use Kitesurf/Cloudflare Browser Run or Firecrawl on the canonical Preview deployment to select Forest, test scroll, repeated Forest-Neon-Forest switching, desktop/mobile layout, GitHub popup scrolling, text contrast and contact controls. Do not use TinyFish.
 3. If Preview checks pass, run equivalent post-fix visual/runtime checks against Live. If they pass, prepare the isolated Live fix for PR/review; do not deploy to Live until visual/runtime evidence supports it.
 4. Keep Neon as the default; no Live production files, D1 records, Cloudflare settings or production deployment were changed by this section.
+
+
+## Section 153 — First Live fix deployed; follow-up effective-tier performance defect identified (2026-12-29)
+
+### First fix promotion and result
+- Created backup `backup/pre-forest-freeze-fix-20261229` from pre-fix Live main `6c7da18a0979dc3e8002d4ce67157be9ad2053ee`.
+- PR #204 (`Prevent repeated Enchanted Forest initialization from freezing Live`) was squash-merged at `b77094b4d49f013ffccb6dd562cd763a84db6434`; exact PR head was `528a280fc7a3a90d12ef9635b134e453aa8f4f31`.
+- Cloudflare production deployment `5f63f0b0-097c-4667-aeec-efb7e7dccc00` for exact main commit `b77094b4d49f013ffccb6dd562cd763a84db6434` succeeded through all five stages. Production auto-deploy remained disabled; the skipped deployment was explicitly retried. Build gate: 140 passed, 0 failed. Custom domain remains `https://sudipdas.is-a.dev/`.
+- Fresh Firecrawl interaction after deploy confirmed Live loads, Neon remains selected by default, Forest remains an available option, and the page scrolls. A subsequent attempt to select Forest timed out before returning runtime state. Therefore the first fix is deployed but is NOT certified as having resolved the reported Live freeze.
+
+### Second root-cause finding
+- Inspected `atmosphere-engine-v328.js`: `resolveTier()` explicitly downgrades Cinematic to Balanced for Enchanted Forest. However, the Forest runtime previously set `cinematic` from the requested mode (`mode==='cinematic'`) rather than the effective tier. A manual Cinematic request could therefore retain the high particle count/speed even after the central engine downgraded the renderer to Balanced.
+- Previous Forest workload in the heavier path: 34 hero particles plus 5 per each of five sections (59 total), with four large layered box shadows and three drop-shadow filters per particle. The ordinary balanced path also created 22 hero particles plus 3 per section (37 total). Canonical Preview's visual test browser had been automatically downgraded to Eco by the performance watchdog, so that earlier pass did not exercise the heavier Live path.
+- This mismatch between requested and effective quality, combined with the excessive blur/filter workload, is a stronger performance-risk explanation for low-power devices than duplicate initialization alone. It remains source-based until post-fix Live interaction is successfully captured.
+
+### Second fix in progress
+- Created `backup/pre-forest-performance-cap-20261229` and isolated branch `work/livetheme-forest-performance-20261229` from current main (which already contains the first fix).
+- Live Forest script updated in commit `9caa0242c3a0c99b8b48236f7e554ff5d7f026dc`, blob `676c3f8eeb89c0bbe4f5b94bf023c631698f6ab7`.
+- Forest now derives cinematic intensity from effective `tier`, not requested `mode`; Balanced is capped at 12 hero particles plus one per page section (17 total), mobile at 8 hero particles with no secondary fields, and Eco/Off/reduced-motion create no animated particles or RAF loop. Balanced animation is capped at 20 fps. Default glow drops from four large box-shadow layers plus three drop-shadow filters to two smaller layers; the cinematic-only glow is isolated behind the effective cinematic tier.
+- Added regression test in commit `bfee1a2b0bc661cee8c81575a5f6854379da4c7b`, blob `8c94a2f4c9a782595727a5d84506a86b3b70c7ca`.
+- Mirrored the same performance cap and test to canonical Preview `staging/personal-preview`: JS commit `bfcbf3d76e37a4d579ce8691474ff01cff9d8ddc`, blob `d356aff718e226516635de3978599df3a8cdfc7f`; test commit `01a6efbadcd6694fe984d654261ecfeae21eaa25`, blob `cc6f720820d8df6c7fe28d2baca099c52b880291`.
+- New canonical Preview deployment `e47140af-17f0-4f71-a1ed-f05b30824ea0`, URL `https://e47140af.sudip-das-preview.pages.dev`, exact commit `01a6efbadcd6694fe984d654261ecfeae21eaa25`; deployment was queued at the time of this update. Build and visual validation remain pending.
+
+### Current release boundary
+- The first fix is live but the user-reported freeze is not confirmed resolved. Do not claim completion.
+- No second-fix source has been merged to main or deployed to Live yet. Neon default and all other themes remain unchanged.
+- Next: complete the new Preview build, inspect test logs, visually select Forest and test repeated switching/scrolling and component readability; then create a narrowly scoped PR for the second fix. After promotion, repeat the Live selection test. Keep both backup branches.
+- Mobile emulation was requested from Firecrawl but the session remained 1920×993; do not claim mobile visual acceptance. Use a true mobile viewport when a working Kitesurf/Browser Run session is available.
