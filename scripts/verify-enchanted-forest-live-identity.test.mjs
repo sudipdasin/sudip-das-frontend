@@ -155,3 +155,19 @@ test('Forest activation is idempotent across picker, body observer, atmosphere a
  assert.match(forestHero,/new MutationObserver\(sync\)\.observe\(body/);
  assert.match(forestHero,/ws-atmosphere-change/);
 });
+
+
+test('Forest particle workload follows effective Atmosphere tier and respects Eco/mobile caps',()=>{
+ const syncStart=forestHero.indexOf('function sync(event){');
+ const syncEnd=forestHero.indexOf('// Forest identity copy',syncStart);
+ const sync=forestHero.slice(syncStart,syncEnd);
+ assert.match(sync,/const cinematic=tier==='cinematic'/,'requested Cinematic mode must not override a safety downgrade');
+ assert.match(sync,/const eco=tier==='eco'\|\|tier==='off'/);
+ assert.match(sync,/const compact=matchMedia\('\(max-width: 600px\)'\)\.matches/);
+ assert.match(sync,/const effectsDisabled=mode==='off'\|\|tier==='off'\|\|eco\|\|reducedMotion/);
+ assert.match(sync,/const amount=effectsDisabled\?0:index===0\?\(cinematic\?34:compact\?8:12\):\(cinematic\?5:compact\?0:1\)/);
+ assert.match(sync,/const frameInterval=cinematic\?32:50/);
+ assert.match(sync,/if\(!effectsDisabled\)/);
+ assert.match(sync,/data-atmosphere-tier="cinematic"/);
+ assert.match(sync,/drop-shadow\(0 0 2px #baff72\).*drop-shadow\(0 0 5px #63f58a\)/);
+});
