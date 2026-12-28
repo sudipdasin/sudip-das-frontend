@@ -3959,3 +3959,23 @@ The next assistant must be able to resume by reading this section plus the lates
 - Restored Live Forest interactive check: UNKNOWN / NOT VERIFIED (Firecrawl interaction timed out).
 - Kitesurf interactive trace: NOT YET RUN.
 - Source edits or new deployments after rollback: NONE.
+
+
+## Section 159 — Owner-directed rollback to the first pre-promotion Live backup (2026-12-29)
+
+### Owner report and rollback target
+- Owner reports that the previously restored deployment at commit `6c7da18a0979dc3e8002d4ce67157be9ad2053ee` still has a broken Forest theme picker: Forest cannot be selected.
+- Re-read the backup history. The first backup immediately preceding the Forest promotion is `backup/pre-livetheme-forest-promotion-20261229`, commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`. This is distinct from the later `backup/pre-forest-freeze-fix-20261229` checkpoint at `6c7da18...`.
+- Verified the Cloudflare production deployment for the first backup commit: deployment `de4821da-4b83-41e7-977e-8d6429d9e3ac`, created 2026-12-24, source commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`, alias `https://sudipdas.is-a.dev`.
+
+### Rollback completed
+- Cloudflare Pages rollback to deployment `de4821da-4b83-41e7-977e-8d6429d9e3ac` returned `success: true`.
+- The deployment object confirms production environment and custom-domain alias `https://sudipdas.is-a.dev`.
+- Fresh Firecrawl fetch of the Live alias returned HTTP 200, title `Professional portfolio`, and root attributes `data-theme="neon-studio"`, `data-approved-theme="neon-studio"`, `data-atmosphere-mode="auto"`, `data-atmosphere-tier="cinematic"`. The fetched HTML contains an Enchanted Forest option reference. This is only static page verification; it does NOT prove the Forest selection interaction works.
+- No Git branch, main commit, D1 database, Worker, DNS or production auto-deploy setting was changed. Production auto-deploy remains disabled.
+
+### Current state / next checks
+- Live is now pinned to the FIRST pre-promotion backup deployment `de4821da...` / commit `f366829...` (not the later `6c7da18...` backup deployment).
+- Forest picker interaction after this rollback: NOT YET VERIFIED. Do not claim it works until an actual browser selects Forest and confirms the page remains responsive.
+- Before any new customization or fix, inspect this first-backup runtime and its theme picker/bootstrap implementation. Use the exact source from `backup/pre-livetheme-forest-promotion-20261229` as the current restored baseline. Keep Live protected while fixing and validating on canonical Preview.
+- Continue preserving Neon Studio as default, all other themes, existing Forest design quality and high-contrast readable controls/text. Update all four LIVETHEME copies after each meaningful action and verify readback.
