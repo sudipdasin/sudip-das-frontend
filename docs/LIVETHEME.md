@@ -3974,3 +3974,27 @@ The next assistant must be able to resume by reading this section plus the lates
 - Forest picker interaction after this rollback: NOT YET VERIFIED. Do not claim it works until an actual browser selects Forest and confirms the page remains responsive.
 - Before any new customization or fix, inspect this first-backup runtime and its theme picker/bootstrap implementation. Use the exact source from `backup/pre-livetheme-forest-promotion-20261229` as the current restored baseline. Keep Live protected while fixing and validating on canonical Preview.
 - Continue preserving Neon Studio as default, all other themes, existing Forest design quality and high-contrast readable controls/text. Update all four LIVETHEME copies after each meaningful action and verify readback.
+
+## Section 160 — Owner reports Forest still fails after first-backup rollback; widen rollback-scope audit (2026-12-29)
+
+### Owner report
+- Owner reports Forest still does not work after the rollback to the first pre-promotion Pages deployment and suspects another changed dependency/state was not restored.
+- Treat this as a valid unresolved hypothesis. Do not assume the Pages deployment rollback restored the complete theme system.
+
+### Confirmed scope and source read
+- The rollback recorded in Section 159 was a Cloudflare Pages deployment rollback to deployment `de4821da-4b83-41e7-977e-8d6429d9e3ac`, source commit `f36682916df8f7d9a5061c638ca9b9a81c898c66`. It did not rewrite GitHub main or, by itself, roll back separate Workers, D1 databases, KV/R2 resources, browser storage, or client caches.
+- Re-read all four LIVETHEME copies before continuing. First-backup branch `backup/pre-livetheme-forest-promotion-20261229` source readbacks: `index.html` blob `5c0373bdf418e0bb9ca27bf557e655a44ea9f687`; `enchanted-forest-hero-v1.js` blob `c350f0c848b14992cfdc82cf02a9a983cf0a1466`; `webstudio-parity.js` blob `26ba5bcb2d71e27f11a726c479340839e2d3e44e`. These are source references, not proof of the current deployed bytes or working interaction.
+- The restored baseline's WebStudio parity script dynamically builds visitor theme buttons that set the native theme select and dispatch a bubbling `change` event. This is one interaction path to trace alongside the native picker; no failure has yet been established from source inspection alone.
+
+### Required read-only audit before any repair
+1. Verify the actual deployed first-backup HTML and all theme-related script/CSS response bodies against the exact backup blobs; capture response headers/cache metadata where available.
+2. Inventory current production-bound Workers, routes, bindings, D1/KV/R2 dependencies and compare their configuration/version history with the pre-promotion baseline. Do not mutate or roll back shared resources without identifying ownership and obtaining an evidence-backed target.
+3. Inspect theme persistence and bootstrap: localStorage/sessionStorage/cookies, picker value, body `data-theme`, approved-theme state, WebStudio parity flags, Atmosphere state and any cross-tab listeners. Distinguish browser-local state from server-side state.
+4. Trace the actual native picker and Quick Actions theme-button event paths in an approved Kitesurf/Cloudflare Browser Run session. Capture console exceptions, event-loop responsiveness and resulting DOM/theme attributes. If unavailable, mark NOT RUN.
+5. Compare the first-backup baseline with current shared dependencies and identify the first concrete divergence. No speculative code, Worker, D1, cache, or production changes.
+
+### Guardrails and status
+- Live remains on the first-backup Pages deployment; no new deployment, source edit, Worker/D1/KV/R2 mutation, DNS change, or auto-deploy change was made in this step.
+- Forest interaction: STILL REPORTED BROKEN / NOT VERIFIED.
+- Root cause: UNKNOWN. Shared dependency/state regression is a hypothesis, not yet proven.
+- Next: complete the read-only deployed asset + shared dependency + browser-state audit, then record evidence before proposing a narrow repair.
