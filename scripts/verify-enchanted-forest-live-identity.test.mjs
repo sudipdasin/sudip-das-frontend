@@ -19,7 +19,7 @@ const parity=await read('webstudio-parity.js'),svg=await read('webstudio/native-
 
 test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra selectable theme',()=>{
  assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
- assert.match(html,/src="personal-native-worlds-v1.js\\?v=1\\.1\\.0"/);
+ assert.match(html,/src="personal-native-worlds-v1.js\?v=1\.1\.0"/);
  assert.doesNotMatch(html,/data-ws-preview-available-theme/);
  assert.match(html,/<option value="neon-studio" selected>Neon Studio<\/option>/);
  assert.match(html,/<option value="enchanted-forest">Enchanted Forest<\/option>/);
@@ -134,7 +134,7 @@ function runNativeRegistry(host,liveApproved=false){
  runInNewContext(registry,{window,document,location:{hostname:host}});
  return window.WebStudioNativeWorlds?.ids||null;
 }
-test('review Preview registers only its explicit Forest candidate without granting live approval',()=>{
+test('review Preview registers only Forest on its dedicated host without granting live approval',()=>{
  assert.deepEqual(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev'),['enchanted-forest']);
  assert.equal(runNativeRegistry('sudipdas.is-a.dev'),null);
  assert.deepEqual(runNativeRegistry('sudipdas.is-a.dev',true),['enchanted-forest']);
