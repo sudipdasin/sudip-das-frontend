@@ -3740,3 +3740,33 @@ The next assistant must be able to resume by reading this section plus the lates
 ### Scope and release boundary
 - This section records a source-based diagnosis and a reproducible next-step plan, not a confirmed runtime diagnosis or a fix.
 - No source file, branch, PR, deployment, Cloudflare setting, production state, visitor preference, or database was changed.
+
+
+## Section 151 — Live-versus-Preview comparison and first idempotent Forest lifecycle fix (2026-12-29)
+
+### Baseline comparison
+- Fresh Firecrawl captures of Live (`https://sudipdas.is-a.dev/`) and canonical Preview (`https://sudip-das-preview.pages.dev/`) both returned HTTP 200. Both preserve the original portfolio sections and theme selector. Live reports visual build `production-v3.77.0`; canonical Preview reports `preview-v3.76.2`.
+- The canonical Preview's existing Forest was interactively selected, scrolled down and back to the top, switched to Neon Studio and back to Forest. The browser reported that the page stayed responsive, Forest scene/fog/sprigs/firefly fields rendered, and main sections/controls remained available. This is the current best known visual/interaction baseline, not proof that the Live version behaves the same.
+- The Live Forest script is larger than canonical Preview's: 31,653 bytes vs 30,314 bytes at the inspected source revisions. Live adds six hanging sprigs/leaf labels and their styles, expanded cleanup, and contact-action contrast rules. Both scripts previously rebuilt firefly fields and restarted their animation on every sync notification.
+- Correction to Section 150: the current Live source stores the initial RAF handle immediately after scheduling (`frame=requestAnimationFrame(flyFrame); hero.__forestFrame=frame`) as well as on subsequent frames. Therefore the earlier assertion that the handle was stored only inside the first callback was inaccurate. The confirmed source issue is repeated full DOM/particle reconstruction on duplicate picker, MutationObserver, atmosphere and pageshow notifications; the RAF handle is cancellable. Treat duplicated initialization as a performance/lifecycle risk consistent with the report, not as a proven sole runtime root cause.
+
+### First fix implemented on isolated Live work branch
+- Branch: `work/livetheme-forest-freeze-20261229` from current main; prior Live promotion rollback point remains `backup/pre-livetheme-forest-promotion-20261229`.
+- `enchanted-forest-hero-v1.js` updated in commit `775bbeb191aa5853ffacbd31f8b6bf7511bd7f38`, blob `cf247a1488d8edc5d5dc79caa2c92fa597d6a4d8`.
+- `scripts/verify-enchanted-forest-live-identity.test.mjs` updated in commit `528a280fc7a3a90d12ef9635b134e453aa8f4f31`, blob `7c4997f4565d130ec8220f2a5e0b63343d82af74`.
+- `sync()` now computes a state signature from Atmosphere mode, tier and reduced-motion preference. If Forest is already mounted with the same signature, duplicate notifications return before cancelling the current animation or rebuilding the scene, six labels, firefly fields and particles. Deactivation clears the mounted/signature flags; a genuine mode/tier/reduced-motion change still rebuilds once.
+- Isolated Live-branch Pages preview build/deployment: `https://693e88fb.sudip-das-frontend.pages.dev`, deployment `693e88fb-e67f-43c3-96bc-22defb8a2480`, exact commit `528a280fc7a3a90d12ef9635b134e453aa8f4f31`. All stages succeeded. The configured release gate reported 140 tests passed, 0 failed, including the new Forest idempotence regression test.
+- This random Live-project branch URL is behind Cloudflare Access. Firecrawl reached the Access login page; no visual acceptance claim is made for that isolated build.
+
+### Canonical Preview mirrored for visual validation
+- Created backup branch `backup/pre-forest-idempotence-preview-20261229` from `staging/personal-preview` before modifying Preview.
+- Mirrored the idempotent sync guard to `staging/personal-preview`: JS commit `29e0c2fbfab2dc2e6d441f9cfa85ee942c1df1fe`, blob `5a8852e499cf13d4164c3488645bdb48a5804ac2`.
+- Added the same regression test to Preview build gate: commit `9b9eee4916eb34bc793eb345fc7cbbedceaf1cc9`, blob `5caa29f61812da2daf68ee724780b82331a1cb70`.
+- Cloudflare `sudip-das-preview` deployment for exact commit `9b9eee4916eb34bc793eb345fc7cbbedceaf1cc9` was created as deployment `8df9f7e0-b384-4ff8-bbbf-eeedb4c59ed4`, URL `https://8df9f7e0.sudip-das-preview.pages.dev`. At the time of this section update it was queued; build and visual checks remain pending.
+- The public canonical Preview's prior baseline was visually exercised successfully before mirroring the fix. Do not conflate that baseline result with visual acceptance of the new Preview build.
+
+### Release boundary / next steps
+1. Wait for the mirrored canonical Preview deployment to finish; inspect build logs and regression-test result.
+2. Use Kitesurf/Cloudflare Browser Run or Firecrawl on the canonical Preview deployment to select Forest, test scroll, repeated Forest-Neon-Forest switching, desktop/mobile layout, GitHub popup scrolling, text contrast and contact controls. Do not use TinyFish.
+3. If Preview checks pass, run equivalent post-fix visual/runtime checks against Live. If they pass, prepare the isolated Live fix for PR/review; do not deploy to Live until visual/runtime evidence supports it.
+4. Keep Neon as the default; no Live production files, D1 records, Cloudflare settings or production deployment were changed by this section.
