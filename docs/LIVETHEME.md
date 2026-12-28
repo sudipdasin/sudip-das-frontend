@@ -3709,3 +3709,34 @@ The next assistant must be able to resume by reading this section plus the lates
 - Rollback source is preserved at `backup/pre-livetheme-forest-promotion-20261229` (pre-promotion main baseline above). Previous Pages production deployment remains available in Cloudflare deployment history.
 - No production auto-deploy setting was enabled, no Cloudflare project configuration was changed, and no canonical Preview source was altered.
 - Next efficient check: open `https://sudipdas.is-a.dev/`, select Enchanted Forest in the visible theme dropdown, and confirm readability, GitHub popup bounds/scrolling, Professional Journey and contact actions at desktop and mobile. If a defect is found, make only a Forest-scoped correction and preserve the Neon default.
+
+
+## Section 150 — Repeated Live Forest selection freeze reported; selection lifecycle defect under investigation (2026-12-29)
+
+### Owner report
+- User reports the same blocking symptom after the Section 149 Live deployment: selecting Enchanted Forest freezes the page. Treat this as a release blocker; do not describe the Forest promotion as accepted or complete.
+- No further production mutation or deployment was made during this investigation.
+
+### Exact production source inspected
+- Read current main source after the Section 149 deployment.
+- enchanted-forest-hero-v1.js current blob: e401067a0c7a79003fd1c3d19fd1ac8a6f218830.
+- personal-native-worlds-v1.js current blob: e0c4212df53e97d435153740ffb7144af2e1d202.
+- index.html current blob: 5c0373bdf418e0bb9ca27bf557e655a44ea9f687.
+- The inline setTheme() changes body.dataset.theme and the select value. The Forest script independently registers a picker change handler, a ws-atmosphere-change handler, and a body MutationObserver watching data-theme, data-atmosphere-mode, and data-atmosphere-tier.
+- In the active Forest path, sync() removes/recreates all firefly fields and six hanging sprigs on each invocation, and rebuilds particle arrays. It also starts a new requestAnimationFrame animation loop. The scheduled frame identifier is assigned to hero.__forestFrame only inside the first frame callback; multiple synchronous sync() invocations before that callback can therefore start more than one loop without cancelling the earlier scheduled frame. Later calls cancel only the most recently stored frame ID. This is a concrete lifecycle/race risk consistent with the reported freeze, but is not yet runtime-proven as the sole cause.
+- The current theme-selection path invokes Forest sync through the picker change handler and the body MutationObserver; atmosphere events can invoke it again. The redundant non-idempotent rebuild/animation startup is the first code path to correct.
+
+### Runtime verification attempt and limitations
+- A fresh Firecrawl browser-agent attempt against https://sudipdas.is-a.dev/ timed out before returning an interaction result. Do not interpret this as a successful or failed browser selection.
+- A direct Node browser-script attempt could not run because the hosted execution environment does not have the playwright module. No user cookies or local browser session were accessed.
+- The page source and script delivery were inspected, but no reliable post-selection browser state, console trace, performance profile, or Kitesurf screenshot was obtained. Runtime root cause remains pending confirmation.
+
+### Next action — narrow Forest-only correction
+1. Refactor sync() into an idempotent lifecycle: create the Forest scene, CSS, sprigs, firefly fields and particle state once on activation; repeated picker/body/atmosphere notifications must update only the relevant mode/tier state, not rebuild the DOM or restart animation.
+2. Store/cancel the RAF handle immediately when scheduling, and use one explicit animation-loop guard/token so at most one loop can exist per active Forest session. Cancel it on deactivation/page lifecycle changes.
+3. Add targeted regression tests for duplicate sync notifications, one active RAF loop, no duplicate firefly fields/sprigs, clean Forest-to-Neon-to-Forest switching, and reduced-motion/off modes. Preserve the native registry and shared HD/WSX/Atmosphere contracts.
+4. Build and verify on an isolated review Preview first. Only promote after successful selection remains responsive and desktop/mobile checks pass. Preserve Neon as the default. Keep the existing backup branch and deployment rollback point.
+
+### Scope and release boundary
+- This section records a source-based diagnosis and a reproducible next-step plan, not a confirmed runtime diagnosis or a fix.
+- No source file, branch, PR, deployment, Cloudflare setting, production state, visitor preference, or database was changed.
