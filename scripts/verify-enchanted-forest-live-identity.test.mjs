@@ -132,7 +132,7 @@ function runNativeRegistry(host,liveApproved=false){
  const document={body,getElementById:id=>id==='theme-select'?select:ids.has(id)?{id}:null,createElement:()=>({dataset:{},setAttribute(){}})};
  const window={PORTFOLIO_PREVIEW_MODE:false};
  runInNewContext(registry,{window,document,location:{hostname:host}});
- return window.WebStudioNativeWorlds?.ids||null;
+ return window.WebStudioNativeWorlds?Array.from(window.WebStudioNativeWorlds.ids):null;
 }
 test('review Preview registers only Forest on its dedicated host without granting live approval',()=>{
  assert.deepEqual(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev'),['enchanted-forest']);
