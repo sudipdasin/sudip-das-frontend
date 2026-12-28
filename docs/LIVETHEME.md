@@ -3616,3 +3616,34 @@ The next assistant must be able to resume by reading this section plus the lates
 ### Scope and result
 - Firecrawl interaction changed only the browser's visitor-selected theme and opened a read-only public GitHub panel. No site content, repository source, PR, deployment, Live setting, or Cloudflare configuration was mutated.
 - Kitesurf acceptance remains pending. No source edits were made during this step.
+
+
+## Section 147 — Forest/HD hero split-state root cause traced to missing native-theme registration (2026-12-29)
+
+### Exact Preview source inspected
+- Review Preview URL: `https://ae2e8a27.sudip-das-preview.pages.dev/`.
+- Source branch: `preview/forest-contrast-review-20261227`; exact source commit remains the deployment's recorded commit `11a89265a6218f5e0aa75309164e2ccf558870a9`.
+- `index.html` blob `10debfdcea0110d2172c776e29b8e8bdf2da893c`: visible Forest option is present; body starts with `data-theme="neon-studio" data-approved-theme="neon-studio"`; the review candidate does not set `data-ws-preview-available-theme`. The inline runtime flags in source set `PORTFOLIO_PREVIEW_MODE=false` and `PORTFOLIO_VISITOR_FEATURES=true`.
+- `personal-native-worlds-v1.js` blob `e0c4212df53e97d435153740ffb7144af2e1d202`: the registry selects its candidate only from `body.dataset.wsPreviewAvailableTheme` when `PORTFOLIO_PREVIEW_MODE===true`, or from `wsCatalogRelease` when `wsLiveNativeApproved==='true'`. If no single candidate is eligible, it returns before defining `window.WebStudioNativeWorlds`.
+- `webstudio-live-theme-approval-v1.js` blob `325e66d7a4c818c8cc30c20df1321c526a564c65`: its static approval is restricted to hostname `sudipdas.is-a.dev`; it intentionally does not approve or load live-native renderers on the review Preview host.
+- `hero-display-engine-v327.js` blob `4dce6d48fa3aef5dab0e56612d6e574c584d3c23`: its `PROFILES` map adds native profiles only from `window.WebStudioNativeWorlds?.themes`; `chooseTheme()` falls back to Neon when the selected theme is absent from that map.
+- `webstudio-engine-mesh-v328.js` blob `c69d0dec80a2094712105de624f81a91b94c3237`: its shared `THEMES` map likewise adds the single native theme only from `window.WebStudioNativeWorlds?.themes`; when Forest is absent, its selected-theme resolver falls back to Neon and writes `data-wsx-theme="neon-studio"` / Neon layout metadata.
+- Script order in `index.html` loads `personal-native-worlds-v1.js` before the HD hero engine and the shared engine mesh. The missing registry therefore affects both downstream theme-state consumers; this is not a Forest SVG scene-generation defect.
+- Forest scene source `enchanted-forest-hero-v1.js` blob `3a05e2255908a7e3d5945a5c06c0b81525fb3431` independently checks the body theme and visible picker, then mounts the Forest SVG. This explains why the scene appears even while the shared engines retain Neon identity.
+
+### Runtime confirmation (Firecrawl only)
+- Fresh browser interaction on the exact review Preview selected `Enchanted Forest` through `#theme-select`; observed `body[data-theme]="enchanted-forest"` and an active `.forest-scene`, while hero `data-hd-theme="neon-studio"`, `data-hd-layout="neon"`, and `data-wsx-theme="neon-studio"` remained unchanged.
+- Runtime inspection found `window.WebStudioNativeWorlds` absent. This matches the registry's early-return path: the review deployment has Neon as its approved default, is not on the production hostname, and supplies no preview candidate to the registry.
+- This is a confirmed registration/adapter handoff defect: the visitor-facing picker exposes Forest, but the review Preview does not provide the one explicitly staged native-theme record required by the HD hero and shared engine mesh. The static Forest SVG script can still activate independently.
+- The previous Section 134 Kitesurf record verified visual controls on an earlier deployment, but did not record the HD/WSX identity attributes; it is not evidence that this split-state condition was absent then.
+- Firecrawl only. Kitesurf Browser Run visual acceptance remains pending. Popup bounds/internal scroll and Professional Journey computed contrast remain unverified.
+
+### Narrow correction plan — not yet applied
+1. On the allowlisted review Preview branch only, provide the exact staged candidate `enchanted-forest` to the native registry before the HD hero and engine mesh execute. Preserve the Neon default and do not set a production/live approval flag.
+2. Keep the candidate restricted to the explicit Preview host/environment and the one Forest theme; do not expose all native themes or alter the production-only approval script.
+3. Add a regression test proving the Preview host registers exactly Forest, the production host does not receive Preview approval, and the downstream HD/WSX theme profiles include Forest when the registry is present.
+4. Rebuild/deploy only the allowlisted public Preview branch after tests pass; then use Firecrawl for state confirmation and Kitesurf for required visual acceptance.
+
+### Scope and safety
+- Read-only source/runtime investigation only. No repository source edits, branch changes, test execution, deployment, PR merge, canonical Preview mutation, Live change, or Cloudflare configuration change occurred.
+- No changes to Neon default, production allowlist, shared Atmosphere contract, or other themes are authorized by this diagnosis.
