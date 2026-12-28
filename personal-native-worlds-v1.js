@@ -106,8 +106,8 @@
  const publicPreview=host==='sudip-das-preview.pages.dev'||host.endsWith('.sudip-das-preview.pages.dev');
  // The public review Pages project may expose only the exact staged candidate.
  // This is not a live approval and does not enable the production renderers.
- const candidate=(window.PORTFOLIO_PREVIEW_MODE===true||publicPreview)?
-  body?.dataset.wsPreviewAvailableTheme:
+ const candidate=publicPreview?'enchanted-forest':
+  window.PORTFOLIO_PREVIEW_MODE===true?body?.dataset.wsPreviewAvailableTheme:
   body?.dataset.wsLiveNativeApproved==='true'?body.dataset.wsCatalogRelease:null;
  const eligible=definitions.filter(theme=>theme.id===candidate);
  if(eligible.length!==1||!body?.classList.contains('ws-parity')||!select||
