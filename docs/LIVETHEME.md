@@ -3677,3 +3677,40 @@ The next assistant must be able to resume by reading this section plus the lates
 
 ### Scope
 - Changes were confined to the allowlisted public review branch and its candidate-only Pages deployment. No canonical Preview or Live source, production approval, default theme, PR merge, Cloudflare project configuration, or production deployment was changed.
+
+
+## Section 149 — Owner-authorized Forest fixes merged and deployed to Live (2026-12-29)
+
+### Owner instruction and backup
+- User explicitly requested that the selective Enchanted Forest theme update be completed on the Live website as soon as possible. This superseded the previous hold on PR #203 and Live promotion.
+- Before merging, created Git backup branch `backup/pre-livetheme-forest-promotion-20261229` from the pre-promotion `main` baseline `f36682916df8f7d9a5061c638ca9b9a81c898c66`.
+
+### Merge and production deployment
+- PR #203, `Port verified Enchanted Forest fixes to Live selectively`, was marked ready and squash-merged with exact expected head `d8e861cfd7b22e8215bc6d052e66250b3315a3ca`.
+- Merge commit: `6c7da18a0979dc3e8002d4ce67157be9ad2053ee`. PR state: merged.
+- The normal Cloudflare Pages production auto-deploy remained disabled as previously authorized. To fulfil the explicit owner request without changing that setting, retried the skipped production deployment for the exact merged main commit.
+- Production Pages project: `sudip-das-frontend`; deployment ID `0982e0ea-a7d4-4aee-8351-fd43d6825a0e`; deployment URL `https://0982e0ea.sudip-das-frontend.pages.dev`; custom-domain alias `https://sudipdas.is-a.dev`.
+- All stages succeeded: queued, initialize, clone_repo, build, deploy. Configured build command `node --test scripts/verify-webstudio-live-release.test.mjs` completed successfully; PR candidate's corrected Preview build previously reported 139 tests passed, 0 failed.
+- Cloudflare deployment manifest confirms 362 files and includes the exact promoted assets:
+  - `/enchanted-forest-hero-v1.js`: `4e56cefad3d6fd7a89ef4e66c0032667`
+  - `/github-hero-explorer-v324.js`: `0ae16b863ed6d2e7260f3e46a72f97f2`
+  - `/github-hero-opaque-v3313.css`: `bcc3ed796dbee12246a097a4f5680c4a`
+  - `/personal-enchanted-forest-live-v1.css`: `c4231afbc849744a3093c9900c2efc15`
+  - `/index.html`: `e1e6d3f04a036bad88369ee08348cc4d`
+
+### Promoted changes
+- Forest hanging-sprig cleanup is idempotent across theme switches.
+- GitHub popup uses visual-viewport-aware clamped positioning and restores internal wheel, keyboard and touch scrolling.
+- Forest-wide typography, labels, links, controls, menus and expanded panels receive high-contrast woodland styling; pale-sage primary actions use dark evergreen text.
+- All rules remain Forest-scoped. No other theme, shared theme registry, Neon default, production approval allowlist, D1 state, or Cloudflare deployment configuration was changed.
+
+### Post-deploy verification
+- Fresh Firecrawl scrape of `https://sudipdas.is-a.dev/` returned HTTP 200 after deployment.
+- Production HTML still defaults to `data-theme="neon-studio"` and `data-approved-theme="neon-studio"`; existing live-native approval metadata still selects the Forest native release. This is intentional: Forest is selectable, not forced as the site default.
+- Deployment object confirms alias `https://sudipdas.is-a.dev`, commit `6c7da18a0979dc3e8002d4ce67157be9ad2053ee`, all stages successful, and the four promoted Forest assets plus index in the published manifest.
+- A fresh Firecrawl interactive attempt to select Forest on Live timed out before returning runtime state. Therefore post-selection visual/runtime inspection of the updated popup and contrast remains pending; deployment success and asset publication are confirmed, but do not claim a fresh Kitesurf screenshot or interactive visual acceptance.
+
+### Recovery and release boundary
+- Rollback source is preserved at `backup/pre-livetheme-forest-promotion-20261229` (pre-promotion main baseline above). Previous Pages production deployment remains available in Cloudflare deployment history.
+- No production auto-deploy setting was enabled, no Cloudflare project configuration was changed, and no canonical Preview source was altered.
+- Next efficient check: open `https://sudipdas.is-a.dev/`, select Enchanted Forest in the visible theme dropdown, and confirm readability, GitHub popup bounds/scrolling, Professional Journey and contact actions at desktop and mobile. If a defect is found, make only a Forest-scoped correction and preserve the Neon default.
