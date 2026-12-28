@@ -13,11 +13,13 @@ const githubPortal=await read('github-hero-portal-v3312.css');
 const approval=await read('webstudio-live-theme-approval-v1.js');
 const audio=await read('atmosphere-audio-v328.js'),engine=await read('atmosphere-engine-v328.js');
 const library=await read('personal-theme-library.js'),registry=await read('personal-native-worlds-v1.js');
+const mesh=await read('webstudio-engine-mesh-v328.js');
 const liveWorld=await read('personal-native-live-world-v1.js'),liveEffects=await read('personal-native-live-effects-v1.js');
 const parity=await read('webstudio-parity.js'),svg=await read('webstudio/native-preview-worlds/enchanted-forest/firefly-glade.svg');
 
 test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra selectable theme',()=>{
  assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
+ assert.match(html,/data-ws-preview-available-theme="enchanted-forest"/);
  assert.match(html,/<option value="neon-studio" selected>Neon Studio<\/option>/);
  assert.match(html,/<option value="enchanted-forest">Enchanted Forest<\/option>/);
  assert.doesNotMatch(html,/<option value="enchanted-forest" selected>/);
@@ -119,6 +121,26 @@ test('live browser scripts parse without syntax errors',()=>{
  assert.doesNotThrow(()=>new Script(forestHero));
  assert.doesNotThrow(()=>new Script(heroDisplay));
  assert.doesNotThrow(()=>new Script(audio));
+});
+
+function runNativeRegistry(host,candidate){
+ const ids=new Set(['navlinks','language-select','projects','experience','private-details','ws-visitor-quick-panel','ws-visitor-quick-open']);
+ const values=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento','enchanted-forest'];
+ const select={options:values.map(value=>({value,disabled:false})),value:'neon-studio',add(option){this.options.push(option)},dispatchEvent(){}};
+ const body={classList:{contains:value=>value==='ws-parity'},dataset:{approvedTheme:'neon-studio',theme:'neon-studio',wsPreviewAvailableTheme:candidate}};
+ const document={body,getElementById:id=>id==='theme-select'?select:ids.has(id)?{id}:null,createElement:()=>({dataset:{},setAttribute(){}})};
+ const window={PORTFOLIO_PREVIEW_MODE:false};
+ runInNewContext(registry,{window,document,location:{hostname:host}});
+ return window.WebStudioNativeWorlds?.ids||null;
+}
+test('review Preview registers only its explicit Forest candidate without granting live approval',()=>{
+ assert.deepEqual(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev','enchanted-forest'),['enchanted-forest']);
+ assert.equal(runNativeRegistry('sudipdas.is-a.dev','enchanted-forest'),null);
+ assert.equal(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev',null),null);
+ assert.match(heroDisplay,/WebStudioNativeWorlds\\?\\.themes/);
+ assert.match(mesh,/WebStudioNativeWorlds\\?\\.themes/);
+ assert.match(heroDisplay,/hero\\.dataset\\.hdTheme=theme/);
+ assert.match(mesh,/body\\.dataset\\.wsxTheme=id/);
 });
 test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
  assert.match(liveWorld,/location\.hostname!=='sudipdas\.is-a\.dev'/);assert.match(liveWorld,/firefly-glade/);
