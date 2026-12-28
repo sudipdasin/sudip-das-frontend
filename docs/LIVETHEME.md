@@ -3829,3 +3829,39 @@ The next assistant must be able to resume by reading this section plus the lates
 
 ### Next step
 - User-side validation is now needed on the actual device/browser: hard-refresh Live, select Enchanted Forest once, wait, then scroll. If it still freezes, record whether the freeze is immediate or delayed and the browser/version; do not deploy another speculative change. Mobile and repeat-switch visual checks must be completed with a true mobile viewport and a stable Kitesurf/Cloudflare Browser Run session.
+
+
+## Section 155 — Owner reports freeze persists; Live/Preview Forest runtime parity defect identified (2026-12-29)
+
+### Owner report and correction to prior diagnosis
+- Owner confirms the same freeze still occurs when selecting Forest on Live after Sections 153–154.
+- The previous performance-cap diagnosis was not supported by a successful Live interaction trace. Preview had already demonstrated the Forest experience rendering and remaining responsive; reducing its workload was therefore a speculative intervention and did not establish the Live failure cause.
+- Do not make further particle-budget, animation-quality, CSS-effect or production changes as a proxy for diagnosis. Do not claim the issue is resolved.
+
+### Fresh source readback
+- Re-read this runbook through all four documentation branches before investigation.
+- Current production `main` commit remains recorded in Section 154 as `1ca06cf003eea8cbf30df2e8b0b3b96e478ffb19`.
+- Current Live `enchanted-forest-hero-v1.js` blob: `676c3f8eeb89c0bbe4f5b94bf023c631698f6ab7` (32,760 bytes, 444 lines).
+- Current canonical Preview `staging/personal-preview` `enchanted-forest-hero-v1.js` blob: `d356aff718e226516635de3978599df3a8cdfc7f` (31,347 bytes, 420 lines).
+- These are not byte-identical implementations. Live contains additional Forest hanging-sprig DOM and dynamically injected style rules, while Preview's corresponding runtime does not contain that Live-only sprig implementation. The two versions also differ in their deactivation cleanup selectors and related runtime sections. This is a concrete parity gap and the next investigation target; it is not yet proof that this difference alone causes the freeze.
+- The Live HTML still references the changed Forest JavaScript as `enchanted-forest-hero-v1.js?v=5.21.0`, although the current source blob has changed. The CSS reference is `v=5.23.2&forestfix=3`. Treat the unchanged JS query version as a cache-invalidation defect to verify against the actual deployed response headers/content; do not assume it is the sole freeze cause.
+- The shared Forest CSS is byte-identical between branches (blob `e97676a4a268ac83a1d040d8776fba63b31034b4`, 83,167 bytes). The shared Atmosphere engine is byte-identical (blob `36f6c15dc63e2810dcae4882794314f88ad36d49`, 24,677 bytes). The shared theme library is byte-identical (blob `3a21465c6a3e561cb31065b26838dc53610a37ff`, 11,331 bytes). These shared modules are not the immediate source-level divergence in this comparison.
+- Both HTML files preserve the same relevant script order: WebStudio parity, theme library, Atmosphere engine, legacy Forest compatibility script, then Forest hero runtime. No script-order difference has been established by this readback.
+- Source inspection only: no new browser runtime trace, console/stack trace, network waterfall, or Kitesurf screenshot was obtained in this step. Live-vs-Preview deployment behavior remains to be proven at runtime.
+
+### Required next investigation — no speculative patch
+1. Pin the exact deployed Live and canonical Preview HTML and script response bodies, response headers, cache status/ETag and content hashes. Verify what JavaScript the browser actually receives, not merely what Git currently contains.
+2. Trace the Live-only sprig injection and teardown path, including MutationObserver callbacks, theme picker callback, Atmosphere event callback, identity observer, and all DOM mutations triggered by selecting Forest. Compare the exact call order against Preview.
+3. Reconcile Live-only markup/style additions against the approved Preview implementation. Preserve the desired six hanging labels and all approved Forest visuals, but establish whether the extra runtime injection is necessary or can be represented by the existing shared CSS/markup without adding another mutation path.
+4. Add a regression test that executes the exact Live runtime with the exact Live HTML/DOM fixture and simulates a real theme selection, then compare with the exact Preview fixture. Test one selection, delayed state notifications, switching away, and re-entry. Source-level unit tests alone are not browser acceptance.
+5. Use the approved Cloudflare Browser Run/Kitesurf route for controlled Live and Preview interaction, capturing console errors, long tasks, event-loop responsiveness, DOM mutation counts and screenshots. Do not use TinyFish. If the browser session is unavailable or times out, report that as NOT RUN; do not infer a pass.
+6. No further Live merge, deployment, rollback, or Cloudflare configuration change until a specific cause is demonstrated and the narrow fix passes Preview and Live interaction checks. Keep Neon as default and preserve all other themes.
+
+### Current status
+- Freeze: REPRODUCED by owner on Live; unresolved.
+- Live/Preview runtime parity: FAIL (different Forest JavaScript blobs and Live-only dynamic sprig/style path).
+- Shared Forest CSS, Atmosphere engine and theme library: source-identical in this comparison.
+- Script ordering: no difference identified in the relevant HTML references.
+- Cache invalidation: suspicious stale version token identified; deployed response not yet verified.
+- Browser root-cause trace: NOT RUN in this source-read step.
+- Code changes, PRs and deployments: NONE in this step.
