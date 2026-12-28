@@ -14,6 +14,8 @@ body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal:not([hidden]) {
   background-image:none!important;
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
   mix-blend-mode:normal!important;
   filter:none!important;
   isolation:isolate;
@@ -38,6 +40,12 @@ body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal[data-gh-theme="neon-
 }
 body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal[data-gh-theme="design-2"]:not([hidden]) {
   background:#1c1740!important;
+}
+body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal[data-gh-theme="enchanted-forest"]:not([hidden]) {
+  background:linear-gradient(155deg,#10281b 0%,#0b1d14 100%)!important;
+  background-color:#0b1d14!important;
+  border-color:#789b62!important;
+  color:#f2f5e8!important;
 }
 /* Never show the closed disclosure, including during transition cancellation. */
 body.ws-parity > section.gh-hero-panel.gh-hero-panel-portal[hidden]{
