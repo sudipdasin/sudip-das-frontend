@@ -3870,3 +3870,38 @@ The next assistant must be able to resume by reading this section plus the lates
 - Cache invalidation: suspicious stale version token identified; deployed response not yet verified.
 - Browser root-cause trace: NOT RUN in this source-read step.
 - Code changes, PRs and deployments: NONE in this step.
+
+
+## Section 156 — Deployed-response verification corrects prior parity and performance claims (2026-12-29)
+
+### Exact deployed JavaScript response checks
+- Fresh Firecrawl live fetch with `maxAge: 0` captured the actual browser network response for `https://sudipdas.is-a.dev/enchanted-forest-hero-v1.js?v=5.21.0`: HTTP 200, 32,760 bytes, 444 lines.
+- The captured Live response is byte-for-byte equal to the Git `main` file (`enchanted-forest-hero-v1.js`, blob `676c3f8eeb89c0bbe4f5b94bf023c631698f6ab7`). Therefore the stale query token is not currently serving an older/different JavaScript body than production `main`; it remains a poor cache-versioning practice, but this test does NOT establish it as the freeze cause.
+- Fresh canonical Preview fetch captured `https://sudip-das-preview.pages.dev/enchanted-forest-hero-v1.js?v=5.21.0`: HTTP 200, 31,347 bytes. It is byte-for-byte equal to the Preview branch file (blob `d356aff718e226516635de3978599df3a8cdfc7f`).
+- The Live and Preview delivered JavaScript bodies are different, matching their respective Git branch source. Both contain the hanging-sprig creation and style-injection implementation; Section 155's statement that Preview lacks that implementation is incorrect and is superseded by this evidence.
+- Both delivered scripts contain the `cinematic?34:compact?8:12` hero particle expression. Section 154's statement that Balanced desktop is capped at 12 hero particles is NOT reflected in either currently delivered script. The previous performance-cap change was not actually present in the deployed source bodies inspected here. This invalidates the prior claim that the production runtime is executing the stated 12-particle Balanced cap; do not treat the build-gate count as proof of runtime behavior.
+- The Live and Preview HTML both request the Forest script with `v=5.21.0`; exact network response body identity with each branch has now been proven. Response headers were not exposed by this Firecrawl capture, so Cache-Control, ETag and Age remain unverified.
+
+### What is now known / not known
+- The issue is NOT explained by a stale cached JavaScript body relative to Live `main`; exact equality was proven.
+- The hanging-sprig feature is present in both deployed runtime files; it is not a Live-only implementation.
+- Live and Preview remain non-identical JavaScript builds (32,760 vs 31,347 bytes), so the exact code differences still need targeted analysis. Do not describe the sprig implementation alone as the distinguishing defect.
+- Both pages were scraped successfully (HTTP 200). Firecrawl did not provide response headers, and no reliable interactive Live Forest selection trace, browser console stack, long-task trace, or event-loop measurement was obtained.
+- No source, PR, deployment, rollback, or production setting was changed in this investigation.
+
+### Corrected next investigation
+1. Diff the exact two delivered script bodies and the full deployed HTML/inline initialization—not merely the Git source files. Focus on executable differences in state resolution, event listeners, teardown, and DOM ownership; ignore comments/format-only changes.
+2. Compare Live and Preview page bootstrap state at initial load and immediately after a controlled Forest selection, especially `data-atmosphere-mode`, `data-atmosphere-tier`, `data-atmosphere-renderer`, `data-theme`, picker value, and any WebStudio parity flags.
+3. Obtain an actual browser interaction trace via approved Cloudflare Browser Run/Kitesurf, including console errors and the first exception or repeating callback. If the browser route is unavailable/timeouts, mark the trace NOT RUN rather than substituting a static scrape.
+4. Build a regression harness from exact Live and Preview HTML/script artifacts and reproduce the same selection sequence before proposing any code change.
+5. Do not change particle counts, animation effects, script versions, Live code, deployment, or Cloudflare configuration until the causal difference is demonstrated. Keep Neon as default and preserve other themes.
+
+### Status
+- Live delivered JS vs Live main source: EXACT MATCH.
+- Preview delivered JS vs Preview source: EXACT MATCH.
+- Live vs Preview JS: DIFFERENT.
+- Hanging-sprig injection: present in BOTH.
+- Claimed 12-particle Balanced runtime cap: NOT PRESENT in inspected delivered scripts; Section 154 runtime claim is corrected.
+- Stale JS query token as stale-body cause: NOT SUPPORTED by exact-body check.
+- Interactive root-cause trace: NOT RUN.
+- Changes/deployments: NONE.
