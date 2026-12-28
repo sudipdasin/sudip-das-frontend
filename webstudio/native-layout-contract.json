@@ -22,8 +22,8 @@
   "assets": {
     "js": {
       "path": "/personal-native-worlds-v1.js",
-      "sha256": "1d84b1df1444e558b1b7d8fd1de6fb0f13b2eee6b2aea23c57185f2f7c522fef",
-      "bytes": 4221
+      "sha256": "d60d2d329d59dbfd09d9ed65e71f278942daa8e6dc2216f08f1111a112e1c6f9",
+      "bytes": 4616
     },
     "css": {
       "path": "/personal-native-worlds-v1.css",
