@@ -193,12 +193,23 @@
  }
  function sync(event){
   const active=body.dataset.theme==='enchanted-forest'&&picker.value==='enchanted-forest';
+  const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
+  const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
+  const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const signature=[mode,tier,reducedMotion?'reduced':'motion'].join('|');
+  // The picker, body observer, atmosphere event and pageshow can all report
+  // the same state. Mounting the scene/particles is expensive, so treat those
+  // duplicate notifications as a no-op instead of rebuilding the whole page.
+  if(active&&hero.dataset.forestMounted==='true'&&hero.dataset.forestSignature===signature)return;
   if(hero.__forestFrame){cancelAnimationFrame(hero.__forestFrame);hero.__forestFrame=0}
   if(!active){
    document.querySelectorAll('.forest-firefly-field').forEach(n=>n.remove());
    hero.querySelectorAll('.forest-scene,.forest-firefly,.forest-owl-overlay').forEach(n=>n.remove());
    art.querySelectorAll('.forest-leaf,.forest-hanging-sprig,.forest-cinematic-fog').forEach(n=>n.remove());
    delete hero.dataset.forestMotion;
+   delete hero.dataset.forestMounted;
+   delete hero.dataset.forestSignature;
    return;
   }
   // Keep the SVG scene (and its owl) mounted. Rebuilding it on every
@@ -332,14 +343,10 @@
    caption.textContent=a;label.textContent=b;leaf.append(caption,label);
    sprig.append(stem,leaf);art.append(sprig);
   });
-  const atmosphere=window.__wsAtmosphere328?.getStatus?.()||{};
-  const mode=event?.detail?.mode||atmosphere.mode||body.dataset.atmosphereMode||'auto';
-  const tier=event?.detail?.effective||atmosphere.effective||body.dataset.atmosphereTier||'balanced';
   const cinematic=mode==='cinematic';
   // Layered forest fireflies: bright bioluminescent blooms, long dim phases,
   // independent drift/orbit/dart behaviours, and sparse continuation through page sections.
   const main=document.querySelector('main');
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const eco=tier==='eco';
   const fields=[];
   const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
@@ -405,6 +412,8 @@
    };
    frame=requestAnimationFrame(flyFrame);hero.__forestFrame=frame;
   }
+  hero.dataset.forestMounted='true';
+  hero.dataset.forestSignature=signature;
  }
 
   // Forest identity copy belongs to the separate signature dossier, not the top-left edition marker.
