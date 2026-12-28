@@ -3905,3 +3905,30 @@ The next assistant must be able to resume by reading this section plus the lates
 - Stale JS query token as stale-body cause: NOT SUPPORTED by exact-body check.
 - Interactive root-cause trace: NOT RUN.
 - Changes/deployments: NONE.
+
+
+## Section 157 — Owner-directed Live rollback to protected backup (2026-12-29)
+
+### Action authorized and completed
+- Owner explicitly instructed: restore the Live backup, keep checking/updating this runbook, and continue applying/customizing/fixing the Forest experience.
+- Before rollback, verified the Cloudflare Pages production deployment history for project `sudip-das-frontend`.
+- Selected the pre-Forest-freeze-fix backup deployment `0982e0ea-a7d4-4aee-8351-fd43d6825a0e`, whose source commit is `6c7da18a0979dc3e8002d4ce67157be9ad2053ee`; this is the recorded `backup/pre-forest-freeze-fix-20261229` checkpoint and predates both speculative freeze/performance changes.
+- Cloudflare Pages rollback endpoint returned success for deployment `0982e0ea-a7d4-4aee-8351-fd43d6825a0e`; response confirms production environment and alias `https://sudipdas.is-a.dev`.
+- Fresh Firecrawl fetch of the live alias returned the portfolio HTML with `data-theme="neon-studio"`, `data-approved-theme="neon-studio"`, and the existing WebStudio/Atmosphere bootstrap attributes. This confirms the live site is serving a page after rollback; it does NOT yet prove the Forest picker interaction is responsive.
+- Rollback is deployment-level only. GitHub `main` was not rewritten; it remains at the later commit until a separately reviewed code integration is made. Pages auto-deploy remains disabled; no automatic redeploy was enabled.
+- No D1 database, Worker, DNS, or other theme settings were changed.
+
+### Work rules from this point
+1. Keep production on the restored backup while diagnosing and iterating on the canonical Preview / isolated working branch.
+2. Continue to inspect the exact live-vs-preview delivered code and reproduce the freeze; no speculative particle caps or unrelated visual reductions.
+3. Preserve Neon Studio as the default, Forest as selectable, all other themes, the six hanging labels, the established Forest atmosphere and visual quality, and the high-contrast readable controls/text.
+4. For each proposed fix: identify the specific cause, patch narrowly, run the repository's relevant regression suite, deploy to canonical Preview only, then perform real Kitesurf/Cloudflare Browser Run interaction checks. Do not promote to Live until Preview passes and the owner-requested Live restoration remains protected.
+5. Update this runbook immediately after each meaningful action and keep all four copies synchronized/readback-verified.
+
+### Status
+- Live rollback API: SUCCESS; target backup deployment and source commit recorded above.
+- Live page fetch after rollback: SUCCESS; Neon default and bootstrap attributes present.
+- Forest interaction after rollback: NOT YET VERIFIED.
+- GitHub main: unchanged; no branch rewrite.
+- Production auto-deploy: remains disabled.
+- Next action: inspect exact restored deployment's Forest assets and compare with canonical Preview, then continue root-cause diagnosis and isolated Preview fixes.
