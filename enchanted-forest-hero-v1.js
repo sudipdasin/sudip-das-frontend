@@ -290,12 +290,16 @@
     body[data-theme="enchanted-forest"] .forest-firefly-field .forest-firefly{
      background:radial-gradient(circle at 38% 34%,#f0ffd1 0%,#caff75 24%,#69f58b 58%,#16a85e 100%)!important;
      border:1px solid #cfff91!important;
+     filter:drop-shadow(0 0 2px #baff72) drop-shadow(0 0 5px #63f58a)!important;
+     box-shadow:0 0 3px 1px #dfff9a,0 0 9px 4px #a9f35b!important;
+    }
+    body[data-theme="enchanted-forest"][data-atmosphere-tier="cinematic"] .forest-firefly-field .forest-firefly{
      filter:drop-shadow(0 0 3px #baff72) drop-shadow(0 0 8px #63f58a) drop-shadow(0 0 17px #25dc75)!important;
      box-shadow:0 0 4px 2px #dfff9a,0 0 12px 6px #a9f35b,0 0 25px 12px #42e77dcc,0 0 48px 22px #19c96a88!important;
     }
     body[data-theme="enchanted-forest"] .forest-scene-v4 .forest-pollen{
      fill:#9cff70!important;opacity:.82!important;
-     filter:drop-shadow(0 0 3px #aaff69) drop-shadow(0 0 8px #35dc73)!important;
+     filter:drop-shadow(0 0 2px #aaff69) drop-shadow(0 0 5px #35dc73)!important;
     }`;
    document.head.append(glowStyle);
   }
@@ -319,11 +323,14 @@
    caption.textContent=a;label.textContent=b;leaf.append(caption,label);
    sprig.append(stem,leaf);art.append(sprig);
   });
-  const cinematic=mode==='cinematic';
-  // Layered forest fireflies: bright bioluminescent blooms, long dim phases,
-  // independent drift/orbit/dart behaviours, and sparse continuation through page sections.
+  // Particle intensity must follow the effective safety tier, not the requested
+  // mode. Atmosphere can downgrade a Cinematic request to Balanced on Forest.
+  const cinematic=tier==='cinematic';
+  const eco=tier==='eco'||tier==='off';
+  const compact=matchMedia('(max-width: 600px)').matches;
+  const effectsDisabled=mode==='off'||tier==='off'||eco||reducedMotion;
+  // Layered fireflies stay sparse on Balanced and disappear in Eco/reduced-motion.
   const main=document.querySelector('main');
-  const eco=tier==='eco';
   const fields=[];
   const targets=[hero,...(main?[...main.querySelectorAll('#about,#projects,#experience,#capabilities,#contact')]:[])].filter(Boolean);
   targets.forEach((section,index)=>{
@@ -331,7 +338,7 @@
    const field=document.createElement('div');field.className='forest-firefly-field';field.setAttribute('aria-hidden','true');
    Object.assign(field.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:index===0?'2':'1'});
    section.append(field);
-   const amount=index===0?(cinematic?34:eco?10:22):(eco?2:index===0?0:cinematic?5:3);
+   const amount=effectsDisabled?0:index===0?(cinematic?34:compact?8:12):(cinematic?5:compact?0:1);
    const bounds=section.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
    const particles=[];
    for(let i=0;i<amount;i++){
@@ -352,13 +359,14 @@
    }
    fields.push({section,field,particles,index});
   });
-  hero.dataset.forestMotion=mode==='off'?'off':cinematic?'cinematic':'auto';
-  if(mode!=='off'&&!reducedMotion){
+  hero.dataset.forestMotion=effectsDisabled?'off':cinematic?'cinematic':'balanced';
+  if(!effectsDisabled){
+   const frameInterval=cinematic?32:50;
    let last=performance.now(),frame=0,lastPaint=0,stopped=false;
    const flyFrame=now=>{
     if(!hero.isConnected||body.dataset.theme!=='enchanted-forest'||hero.dataset.forestMotion==='off'){cancelAnimationFrame(frame);return}
     if(document.hidden){frame=requestAnimationFrame(flyFrame);return}
-    if(now-lastPaint<32){frame=requestAnimationFrame(flyFrame);return}
+    if(now-lastPaint<frameInterval){frame=requestAnimationFrame(flyFrame);return}
     const dt=Math.min(.045,(now-last)/1000);last=now;lastPaint=now;
     for(const group of fields){
      const bounds=group.section.getBoundingClientRect(),w=Math.max(1,bounds.width),h=Math.max(1,bounds.height);
