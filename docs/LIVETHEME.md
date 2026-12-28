@@ -3927,3 +3927,30 @@ The next assistant must be able to resume by reading this section plus the lates
 - GitHub main: unchanged; no branch rewrite.
 - Production auto-deploy: remains disabled.
 - Next action: inspect exact restored deployment's Forest assets and compare with canonical Preview, then continue root-cause diagnosis and isolated Preview fixes.
+
+
+## Section 158 — Restored-runtime inspection and browser trace attempt (2026-12-29)
+
+### Restored Live asset inspection
+- Fresh Firecrawl network capture against the restored Live alias returned HTTP 200 for `enchanted-forest-hero-v1.js?v=5.21.0` and `atmosphere-audio-v328.js?v=3.75.1`.
+- The restored Forest runtime response begins with the same v5 scene implementation recorded on `backup/pre-forest-freeze-fix-20261229`; the backup source blob is `e401067a0c7a79003fd1c3d19fd1ac8a6f218830` (31,653 bytes). A byte-for-byte comparison of the Firecrawl HTML-wrapped response is inconclusive because the tool HTML-escapes JavaScript characters; do not label it an exact match from that representation.
+- The restored runtime still contains the extensive Forest SVG scene, six hanging-label sprigs, fog and firefly-field generation, MutationObserver/theme listeners, and requestAnimationFrame particle loop. This is expected for the selected backup; the freeze must be checked interactively rather than inferred from file size or feature count.
+
+### Browser attempt
+- A controlled Firecrawl browser interaction was requested against the restored Live alias: select Enchanted Forest once, wait, then scroll down and back, with no other actions.
+- The interaction request timed out before returning an answer; the browser session was stopped. It is UNKNOWN whether the requested action ran. No pass/fail or console diagnosis can be claimed from this attempt.
+- Approved Cloudflare Browser Run/Kitesurf interaction evidence remains outstanding. Do not substitute this timed-out Firecrawl attempt for Kitesurf acceptance.
+
+### Next implementation sequence
+1. Keep Live pinned to restored deployment `0982e0ea-a7d4-4aee-8351-fd43d6825a0e` / commit `6c7da18a0979dc3e8002d4ce67157be9ad2053ee` while iterating.
+2. Compare the exact backup Forest runtime with canonical Preview and isolate executable differences in theme-state synchronization, event listeners, observers, cleanup, and frame scheduling.
+3. Reproduce the same Forest-selection lifecycle in an isolated Preview regression harness before editing the runtime. Preserve all established Forest visual details and high-contrast text/controls; do not lower visual quality as a substitute for fixing lifecycle defects.
+4. Apply only evidence-backed changes to the Preview working branch, run tests, then use the approved Kitesurf route for interactive validation. Do not promote to Live during this repair loop.
+
+### Status
+- Live backup rollback: COMPLETE.
+- Live page fetch: HTTP 200; Neon remains default.
+- Restored Forest/Atmosphere assets: HTTP 200.
+- Restored Live Forest interactive check: UNKNOWN / NOT VERIFIED (Firecrawl interaction timed out).
+- Kitesurf interactive trace: NOT YET RUN.
+- Source edits or new deployments after rollback: NONE.
