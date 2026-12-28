@@ -3771,3 +3771,34 @@ The next assistant must be able to resume by reading this section plus the lates
 - No second-fix source has been merged to main or deployed to Live yet. Neon default and all other themes remain unchanged.
 - Next: complete the new Preview build, inspect test logs, visually select Forest and test repeated switching/scrolling and component readability; then create a narrowly scoped PR for the second fix. After promotion, repeat the Live selection test. Keep both backup branches.
 - Mobile emulation was requested from Firecrawl but the session remained 1920×993; do not claim mobile visual acceptance. Use a true mobile viewport when a working Kitesurf/Browser Run session is available.
+
+
+## Section 154 — Effective-tier Forest performance cap merged and deployed to Live (2026-12-29)
+
+### Merge, backups and production deployment
+- Before this step, created `backup/pre-forest-performance-cap-20261229` from main commit `b77094b4d49f013ffccb6dd562cd763a84db6434` (the first idempotence fix).
+- PR #205 (`Reduce Enchanted Forest rendering cost on low-power devices`) was squash-merged at `1ca06cf003eea8cbf30df2e8b0b3b96e478ffb19`; exact PR head `bfee1a2b0bc661cee8c81575a5f6854379da4c7b`.
+- Cloudflare Pages production deployment `92727443-51c9-4f65-846b-9dacac27ed35`, URL `https://92727443.sudip-das-frontend.pages.dev`, alias `https://sudipdas.is-a.dev`, exact commit `1ca06cf003eea8cbf30df2e8b0b3b96e478ffb19`. All five stages succeeded. Production auto-deploy remained disabled; the exact skipped main deployment was retried explicitly.
+- Production build gate: 141 tests passed, 0 failed, including idempotence and effective-tier particle-budget regression tests.
+
+### Effective-tier workload changes
+- Forest particle intensity now follows `tier` returned by Atmosphere, not the requested mode. A Cinematic request downgraded to Balanced can no longer retain the cinematic particle count.
+- Balanced desktop: 12 hero fireflies plus one in each of five major sections (17 total), capped at 20 fps.
+- Balanced mobile: 8 hero fireflies and no secondary-section fields.
+- Eco, Off and reduced-motion: no animated firefly nodes and no Forest RAF loop; the static Forest scene/fog remain.
+- Default firefly glow reduced from four large shadow layers plus three drop-shadow filters to two smaller layers. The cinematic glow remains isolated behind the effective cinematic tier.
+- Neon remains the approved/default theme; no other theme, registry, D1 data or Cloudflare configuration was changed.
+
+### Preview and visual checks
+- Canonical Preview deployment `e47140af-17f0-4f71-a1ed-f05b30824ea0` for exact Preview commit `01a6efbadcd6694fe984d654261ecfeae21eaa25` succeeded. Build gate: 143 passed, 0 failed.
+- Firecrawl browser report on the updated Preview: first Forest selection succeeded; the page remained responsive during the wait and scroll down/back; forest scene, portrait, hanging labels, fog and fireflies rendered. A rapid repeat-switch sequence ended with a Firecrawl Hangar connection timeout, so repeated-switch visual acceptance is not claimed.
+- A requested mobile emulation still reported viewport 1920×993; mobile visual acceptance remains unverified.
+- Desktop component QA on the prior idempotence Preview: Professional Journey dialog fit the viewport; GitHub popup stayed within viewport and wheel input advanced scrollTop; contact action used dark foreground on pale background. Those checks were desktop only.
+
+### Live post-deploy status
+- Fresh Firecrawl scrape of `https://sudipdas.is-a.dev/` after the second deployment returned HTTP 200. Production HTML still has `data-theme="neon-studio"` and `data-approved-theme="neon-studio"`, and the Forest option remains selectable. No forced-default change was made.
+- Firecrawl's post-deploy Live browser session repeatedly timed out before returning a reliable Forest selection state; some attempts hit the concurrent-session limit. Do not claim the user-reported freeze is definitively resolved based on deployment or Preview results alone.
+- Current production commit is `1ca06cf003eea8cbf30df2e8b0b3b96e478ffb19`. Rollback checkpoints: `backup/pre-forest-freeze-fix-20261229` (pre-first-fix) and `backup/pre-forest-performance-cap-20261229` (first-fix state before second cap).
+
+### Next step
+- User-side validation is now needed on the actual device/browser: hard-refresh Live, select Enchanted Forest once, wait, then scroll. If it still freezes, record whether the freeze is immediate or delayed and the browser/version; do not deploy another speculative change. Mobile and repeat-switch visual checks must be completed with a true mobile viewport and a stable Kitesurf/Cloudflare Browser Run session.
