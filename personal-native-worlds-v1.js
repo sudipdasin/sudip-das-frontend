@@ -102,7 +102,11 @@
  // A staged preview or approved public release adds ONLY the one explicitly
  // selected first-party theme to the existing seven choices. Installing source
  // assets is never permission to expose all ten in the visitor-facing menu.
- const candidate=window.PORTFOLIO_PREVIEW_MODE===true?
+ const host=typeof location==='object'&&typeof location.hostname==='string'?location.hostname:'';
+ const publicPreview=host==='sudip-das-preview.pages.dev'||host.endsWith('.sudip-das-preview.pages.dev');
+ // The public review Pages project may expose only the exact staged candidate.
+ // This is not a live approval and does not enable the production renderers.
+ const candidate=(window.PORTFOLIO_PREVIEW_MODE===true||publicPreview)?
   body?.dataset.wsPreviewAvailableTheme:
   body?.dataset.wsLiveNativeApproved==='true'?body.dataset.wsCatalogRelease:null;
  const eligible=definitions.filter(theme=>theme.id===candidate);
