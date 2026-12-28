@@ -19,7 +19,8 @@ const parity=await read('webstudio-parity.js'),svg=await read('webstudio/native-
 
 test('LIVE keeps Neon Studio as default and adds Enchanted Forest as an extra selectable theme',()=>{
  assert.match(html,/data-theme="neon-studio" data-approved-theme="neon-studio"/);
- assert.match(html,/data-ws-preview-available-theme="enchanted-forest"/);
+ assert.match(html,/src="personal-native-worlds-v1.js\\?v=1\\.1\\.0"/);
+ assert.doesNotMatch(html,/data-ws-preview-available-theme/);
  assert.match(html,/<option value="neon-studio" selected>Neon Studio<\/option>/);
  assert.match(html,/<option value="enchanted-forest">Enchanted Forest<\/option>/);
  assert.doesNotMatch(html,/<option value="enchanted-forest" selected>/);
@@ -123,20 +124,20 @@ test('live browser scripts parse without syntax errors',()=>{
  assert.doesNotThrow(()=>new Script(audio));
 });
 
-function runNativeRegistry(host,candidate){
+function runNativeRegistry(host,liveApproved=false){
  const ids=new Set(['navlinks','language-select','projects','experience','private-details','ws-visitor-quick-panel','ws-visitor-quick-open']);
  const values=['orbit','editorial','terminal','aurora-peak','neon-studio','design-2','bento','enchanted-forest'];
  const select={options:values.map(value=>({value,disabled:false})),value:'neon-studio',add(option){this.options.push(option)},dispatchEvent(){}};
- const body={classList:{contains:value=>value==='ws-parity'},dataset:{approvedTheme:'neon-studio',theme:'neon-studio',wsPreviewAvailableTheme:candidate}};
+ const body={classList:{contains:value=>value==='ws-parity'},dataset:{approvedTheme:'neon-studio',theme:'neon-studio',wsLiveNativeApproved:liveApproved?'true':undefined,wsCatalogRelease:liveApproved?'enchanted-forest':undefined}};
  const document={body,getElementById:id=>id==='theme-select'?select:ids.has(id)?{id}:null,createElement:()=>({dataset:{},setAttribute(){}})};
  const window={PORTFOLIO_PREVIEW_MODE:false};
  runInNewContext(registry,{window,document,location:{hostname:host}});
  return window.WebStudioNativeWorlds?.ids||null;
 }
 test('review Preview registers only its explicit Forest candidate without granting live approval',()=>{
- assert.deepEqual(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev','enchanted-forest'),['enchanted-forest']);
- assert.equal(runNativeRegistry('sudipdas.is-a.dev','enchanted-forest'),null);
- assert.equal(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev',null),null);
+ assert.deepEqual(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev'),['enchanted-forest']);
+ assert.equal(runNativeRegistry('sudipdas.is-a.dev'),null);
+ assert.deepEqual(runNativeRegistry('sudipdas.is-a.dev',true),['enchanted-forest']);
  assert.match(heroDisplay,/WebStudioNativeWorlds\?\.themes/);
  assert.match(mesh,/WebStudioNativeWorlds\?\.themes/);
  assert.match(heroDisplay,/hero\.dataset\.hdTheme=theme/);
