@@ -3620,3 +3620,28 @@ The next assistant must be able to resume by reading this section plus the lates
 ### Scope and safety
 - Read-only source/runtime investigation only. No repository source edits, branch changes, test execution, deployment, PR merge, canonical Preview mutation, Live change, or Cloudflare configuration change occurred.
 - No changes to Neon default, production allowlist, shared Atmosphere contract, or other themes are authorized by this diagnosis.
+
+
+## Section 148 — Preview-only native registry correction deployed; 142/142 build tests pass (2026-12-29)
+
+### Final source correction
+- Kept the protected `index.html` shell byte-for-byte identical to its pre-correction blob `10debfdcea0110d2172c776e29b8e8bdf2da893c`. The body remains exactly `<body class="ws-parity" data-theme="neon-studio" data-approved-theme="neon-studio">`; the original `personal-native-worlds-v1.js?v=1.1.0` script reference is preserved. No new body attribute, default-theme change, or production flag was introduced.
+- Updated only `personal-native-worlds-v1.js` (blob `7a3d2c788ae5152bbb9bd5d15a16f82f7742ae50`): the exact Pages project hostname `sudip-das-preview.pages.dev` and its deployment subdomains register only `enchanted-forest`. Other hosts still require the existing explicit preview candidate or production `wsLiveNativeApproved/wsCatalogRelease` path. This is not a Live approval and does not load production-only renderers.
+- Updated `webstudio/native-layout-contract.json` (blob `575b7b1273536f2939e364040bbb7970df13558d`) to pin the exact modified registry asset: 4,616 bytes, SHA-256 `d60d2d329d59dbfd09d9ed65e71f278942daa8e6dc2216f08f1111a112e1c6f9`. CSS integrity pin unchanged.
+- Added a host-boundary regression test to `scripts/verify-enchanted-forest-live-identity.test.mjs` (final blob `728fe2d6b4e5f1605be5e6cf1f13046ccd677a2b`): the review Pages host receives exactly Forest; the Live hostname does not receive preview approval; the existing explicit Live allowlist path still works; both HD hero and WSX mesh consume the shared native registry.
+
+### Build corrections and evidence
+- First attempted implementation added a body data attribute and changed the native registry query version. Cloudflare's `assertNativeShell` intentionally rejected that markup change (`NATIVE_SITE_SHELL_NOT_VERIFIED`). This was not bypassed: the original index shell and pinned script URL were restored exactly.
+- The next build exposed the native-layout integrity contract and one VM cross-realm array assertion. The contract SHA/byte count was updated to the exact asset; the test helper now normalizes VM values into the host realm. No assertions were removed or skipped.
+- Final Cloudflare Pages Preview deployment: ID `215b6987-b016-4fb4-be28-fea14f40c0b8`; URL `https://215b6987.sudip-das-preview.pages.dev`; branch `preview/forest-contrast-review-20261227`; exact commit `4c2e7e62f41f866965ca41fa87e7f41c43ea2a3f`. Queued, initialize, clone, build and deploy stages all succeeded.
+- Build command `node --test scripts/verify-webstudio-live-release.test.mjs`: **142 tests, 142 passed, 0 failed, 0 skipped**. New test 123 passed.
+- Fresh Firecrawl scrape of the deployed URL returned HTTP 200 and captured the updated `personal-native-worlds-v1.js?v=1.1.0` response as HTTP 200 with the exact Pages-host candidate gate. Initial page state remains Neon, as intended. This confirms deployed asset delivery, not the post-selection browser state.
+- Firecrawl interactive browser attempts against the new deployment timed out before returning an evaluation result. Therefore the actual post-selection `data-hd-theme`, `data-hd-layout`, and `data-wsx-theme` values are **not yet runtime-verified** on this deployment. Kitesurf Browser Run remains the required acceptance path; do not mark the identity mismatch fixed until Forest is selected in the browser and all three values match.
+
+### Next action and release boundary
+1. Use the established Cloudflare Browser Run / Kitesurf backend on `https://215b6987.sudip-das-preview.pages.dev` (or its branch alias), visibly select Enchanted Forest, and verify `body[data-theme]`, `data-hd-theme`, `data-hd-layout`, `data-wsx-theme`, and the native registry contains only Forest.
+2. Then complete Kitesurf desktop/mobile acceptance: no moon-ray streaks, GitHub popup viewport bounds and internal scrolling, Professional Journey computed contrast, and previously accepted contact/social contrast.
+3. Do not merge PR #203, alter canonical Preview, change Live/production, or modify Cloudflare settings without separate authorization.
+
+### Scope
+- Changes were confined to the allowlisted public review branch and its candidate-only Pages deployment. No canonical Preview or Live source, production approval, default theme, PR merge, Cloudflare project configuration, or production deployment was changed.
