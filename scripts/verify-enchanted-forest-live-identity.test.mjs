@@ -137,10 +137,10 @@ test('review Preview registers only its explicit Forest candidate without granti
  assert.deepEqual(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev','enchanted-forest'),['enchanted-forest']);
  assert.equal(runNativeRegistry('sudipdas.is-a.dev','enchanted-forest'),null);
  assert.equal(runNativeRegistry('ae2e8a27.sudip-das-preview.pages.dev',null),null);
- assert.match(heroDisplay,/WebStudioNativeWorlds\\?\\.themes/);
- assert.match(mesh,/WebStudioNativeWorlds\\?\\.themes/);
- assert.match(heroDisplay,/hero\\.dataset\\.hdTheme=theme/);
- assert.match(mesh,/body\\.dataset\\.wsxTheme=id/);
+ assert.match(heroDisplay,/WebStudioNativeWorlds\?\.themes/);
+ assert.match(mesh,/WebStudioNativeWorlds\?\.themes/);
+ assert.match(heroDisplay,/hero\.dataset\.hdTheme=theme/);
+ assert.match(mesh,/body\.dataset\.wsxTheme=id/);
 });
 test('native Firefly Glade world and glow use the live-only first-party renderers',()=>{
  assert.match(liveWorld,/location\.hostname!=='sudipdas\.is-a\.dev'/);assert.match(liveWorld,/firefly-glade/);
