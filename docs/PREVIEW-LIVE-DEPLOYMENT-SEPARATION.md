@@ -1,3 +1,9 @@
+## Optional TinyFish and Firecrawl account routing — 2027-01-01
+
+TinyFish and Firecrawl are approved for bounded public-web research and non-conflicting inspection. Select an explicit already-connected account through the tool's `link_id`; check balance/allowance, billing window and scope before metered work. Switch to another already-connected eligible account if needed and recheck. Record sanitized usage receipts; never expose account IDs, emails, tokens, cookies or private user/site data. Bound calls; quotas do not pool. No paid top-ups, auto-reload, upgrades, overages, quota evasion or credential transfer.
+
+**Existing LIVETHEME/Forest route remains binding:** canonical browser screenshots and visual capture use Cloudflare Browser Run with the Kitesurf backend. Do not substitute TinyFish or Firecrawl for this route. They may assist research or non-conflicting checks only. Preserve preview/live separation, exact-source provenance, backup/rollback and explicit production-promotion gates. No live theme changes, deployments or production mutations are authorized by provider availability.
+
 # Preview and LIVE Deployment Separation
 
 ## Environment ownership
